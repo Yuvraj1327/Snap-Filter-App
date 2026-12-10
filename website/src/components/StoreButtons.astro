@@ -1,0 +1,29 @@
+---
+import { site } from '../config/site.js'
+
+// Store download buttons. A button is a link ONLY when its URL is configured and valid
+// (see src/config/site.js); otherwise it is shown as "coming soon", never as a fake link.
+const { place = 'hero' } = Astro.props
+const stores = [
+  { id: 'google-play', name: 'Google Play', url: site.stores.googlePlay, lead: 'Get it on' },
+  { id: 'app-store', name: 'App Store', url: site.stores.appStore, lead: 'Download on the' },
+]
+---
+<ul class:list={['stores', `stores--${place}`]} aria-label="Download the app">
+  {stores.map((s) => (
+    <li>
+      {s.url ? (
+        <a class="store" href={s.url} target="_blank" rel="noopener noreferrer" data-store={s.id} data-place={place}>
+          <span class="store__lead">{s.lead}</span>
+          <span class="store__name">{s.name}</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      ) : (
+        <span class="store is-disabled" data-store={s.id} data-place={place} aria-disabled="true">
+          <span class="store__lead">Coming soon on</span>
+          <span class="store__name">{s.name}</span>
+        </span>
+      )}
+    </li>
+  ))}
+</ul>

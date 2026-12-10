@@ -1,0 +1,11 @@
+# Minimal lint configuration (Step 10). Default rule set (pycodestyle errors, pyflakes) plus
+# import sorting and bugbear-style checks that catch real mistakes; style opinions are left out.
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "I"]
+ignore = [
+  "B008",  # FastAPI uses Depends()/Query() in argument defaults by design
+]

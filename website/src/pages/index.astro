@@ -1,0 +1,48 @@
+---
+import Notice from '../components/Notice.astro'
+import StoreButtons from '../components/StoreButtons.astro'
+import { site } from '../config/site.js'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import copy from '../content/copy.json'
+---
+<BaseLayout pageKey="home">
+  <section class="hero">
+    <div class="container">
+      <h1>{site.appName}</h1>
+      <p class="lead">{copy.tagline}</p>
+      <p>{copy.intro}</p>
+      <StoreButtons place="hero" />
+      <div class="cta-row">
+        <a class="button button--ghost" href="/features/">See what the app can do</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="highlights">
+    <div class="container">
+      <h2 id="highlights">App highlights</h2>
+      <div class="grid grid--2">
+        {copy.highlights.map((h) => (
+          <article class="card">
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:1.5rem">{copy.statusNote}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="download">
+    <div class="container">
+      <h2 id="download">Get the app</h2>
+      <p>Download {site.appName} for Android or iOS.</p>
+      <StoreButtons place="hero" />
+      {!site.stores.googlePlay && !site.stores.appStore && (
+        <div style="margin-top:1.25rem">
+          <Notice>The app is not in the stores yet. The download buttons will become links as soon as the store pages are live.</Notice>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

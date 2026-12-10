@@ -1,0 +1,462 @@
+{
+  "@@locale": "en",
+  "commonTryAgain": "Try again",
+  "commonCancel": "Cancel",
+  "commonClose": "Close",
+  "commonCopy": "Copy",
+  "commonOpenSettings": "Open settings",
+  "commonLoading": "Loading…",
+  "commonNotSet": "Not set",
+  "commonComingSoon": "Coming soon",
+  "errorNetwork": "Unable to reach the server. Check your connection.",
+  "errorTimeout": "The server took too long to respond. Please try again.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "errorInvalidCredentials": "Incorrect email or password.",
+  "errorEmailNotConfirmed": "Your email is not verified yet. Check your inbox for the verification link.",
+  "errorUserExists": "An account with this email already exists. Try logging in.",
+  "errorWeakPassword": "That password is too weak. Use at least 8 characters with upper-case, lower-case and a number.",
+  "errorSignupDisabled": "Sign-ups are currently disabled.",
+  "errorRateLimited": "Too many attempts. Please wait a moment and try again.",
+  "errorInvalidInput": "Please check the details you entered.",
+  "errorAuthFailed": "Authentication failed. Please try again.",
+  "errorSessionExpired": "Your session has expired. Please log in again.",
+  "errorAssetDownload": "The filter file could not be downloaded.",
+  "errorInvalidReferral": "This referral code is not valid.",
+  "errorSelfReferral": "You cannot use your own referral code.",
+  "errorReferralUsed": "You have already used a referral code.",
+  "errorPurchaseClaimed": "This purchase is already linked to another account.",
+  "errorPurchaseOtherAccount": "This purchase was made with a different account.",
+  "errorPurchaseInvalid": "The store did not recognise this purchase.",
+  "errorPurchasePending": "This purchase is still pending payment.",
+  "errorPurchaseUnknownProduct": "This product is not available as a plan.",
+  "errorVerificationUnavailable": "Purchase verification is not available right now. You have not been charged for anything that is not confirmed; please try again later.",
+  "validationEmailRequired": "Enter your email address.",
+  "validationEmailInvalid": "Enter a valid email address.",
+  "validationPasswordRequired": "Enter your password.",
+  "validationPasswordChoose": "Choose a password.",
+  "validationPasswordShort": "Use at least 8 characters.",
+  "validationPasswordComplexity": "Include an uppercase letter, a lowercase letter and a number.",
+  "validationPasswordMismatch": "Passwords do not match.",
+  "validationNameRequired": "Enter your name.",
+  "validationNameTooLong": "Use 100 characters or fewer.",
+  "validationReferralRequired": "Enter a referral code.",
+  "authWelcomeBack": "Welcome back",
+  "authLoginSubtitle": "Log in to continue to {appName}",
+  "@authLoginSubtitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authConfirmPassword": "Confirm password",
+  "authFullName": "Full name",
+  "authLogIn": "Log in",
+  "authLogOut": "Log out",
+  "authSignUp": "Sign up",
+  "authNoAccount": "Don't have an account?",
+  "authHaveAccount": "Already have an account?",
+  "authCreateAccount": "Create your account",
+  "authResendVerification": "Resend verification email",
+  "authVerifyTitle": "Verify your email",
+  "authVerifyBodyEmail": "We sent a verification link to {email}. Open it to activate your account, then log in.",
+  "@authVerifyBodyEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authVerifyBody": "We sent you a verification link. Open it to activate your account, then log in.",
+  "authVerifySpamHint": "Can't find it? Check your spam folder.",
+  "authVerifiedLogIn": "I have verified, log in",
+  "authResendCooldown": "Resend email ({seconds}s)",
+  "@authResendCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authVerificationSent": "Verification email sent.",
+  "authLogoutTitle": "Log out?",
+  "authLogoutBody": "You will need to log in again to use the app.",
+  "splashConfigMissing": "App configuration is missing: {keys}. Run with --dart-define-from-file=.env.",
+  "@splashConfigMissing": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "splashServerUnreachable": "We could not reach the server. Check your connection.",
+  "homeGreeting": "Hi, {name}!",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingFallback": "there",
+  "homeBody": "Open the camera to try filters and take photos.",
+  "homeOpenCamera": "Open camera",
+  "homeGallery": "Gallery",
+  "homeProfile": "Profile",
+  "homeSettings": "Settings",
+  "profileTitle": "Profile",
+  "profileLoadFailed": "Your profile could not be loaded.",
+  "profileEdit": "Edit profile",
+  "profileSaveChanges": "Save changes",
+  "profileUpdated": "Profile updated.",
+  "profileFullName": "Full name",
+  "profileLanguage": "Language",
+  "profileReferralCode": "Your referral code",
+  "profileCopyCode": "Copy code",
+  "profileMemberSince": "Member since",
+  "settingsTitle": "Settings",
+  "settingsAccount": "Account",
+  "settingsProfile": "Profile settings",
+  "settingsPreferences": "Preferences",
+  "settingsMembership": "Membership",
+  "settingsHelpAbout": "Help & information",
+  "settingsLanguage": "Language",
+  "settingsSubscription": "Subscription",
+  "settingsReferral": "Refer & invite",
+  "settingsNotifications": "Notifications",
+  "settingsHelp": "Help & Support",
+  "settingsAbout": "About Us",
+  "settingsTerms": "Terms & Conditions",
+  "settingsPrivacy": "Privacy Policy",
+  "languageTitle": "Language",
+  "languageSystem": "System default",
+  "languageSystemHint": "Follows your device language when it is supported.",
+  "languageSyncFailed": "Language changed on this device. It could not be saved to your account right now.",
+  "cameraAccessTitle": "Camera access needed",
+  "cameraRestrictedTitle": "Camera is restricted",
+  "cameraAccessBody": "Allow camera access to preview yourself and use filters. Photos stay on your device.",
+  "cameraRestrictedBody": "Camera access is restricted on this device.",
+  "cameraAllow": "Allow camera",
+  "cameraPromptHint": "If the permission prompt does not appear, enable Camera in Settings.",
+  "cameraUnavailableTitle": "Camera unavailable",
+  "cameraNoneTitle": "No camera found",
+  "cameraNoneBody": "No camera was found on this device.",
+  "cameraStartFailed": "The camera could not be started.",
+  "cameraClose": "Close camera",
+  "cameraTrackingShow": "Show tracking debug",
+  "cameraTrackingHide": "Hide tracking debug",
+  "cameraFlashLabel": "Flash: {mode}",
+  "@cameraFlashLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraFlashOff": "off",
+  "cameraFlashAuto": "auto",
+  "cameraFlashOn": "on",
+  "cameraFilters": "Filters",
+  "cameraSwitch": "Switch camera",
+  "cameraTakePhoto": "Take photo",
+  "cameraGallery": "Gallery",
+  "cameraFaceTracked": "Face tracked",
+  "cameraFaceLost": "Face lost",
+  "cameraFaceSearching": "Looking for a face…",
+  "cameraSaved": "Saved to your photos.",
+  "cameraNoticeFlash": "Flash is not available on this camera.",
+  "cameraNoticeTracking": "Face tracking is unavailable on this device.",
+  "cameraNoticeEngine": "Filters are not available yet: the AR engine is not set up.",
+  "cameraNoticeFilterGone": "\"{name}\" is no longer available.",
+  "@cameraNoticeFilterGone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraNoticeFilterOffline": "Could not download \"{name}\". Check your connection and try again.",
+  "@cameraNoticeFilterOffline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraNoticeFilterLoad": "Could not load \"{name}\". Please try again.",
+  "@cameraNoticeFilterLoad": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraNoticeFilterApply": "Could not apply \"{name}\".",
+  "@cameraNoticeFilterApply": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "captureFailed": "The photo could not be taken.",
+  "captureFilterUnsupported": "Filters cannot be applied to photos yet, so nothing was saved.",
+  "captureFilterNotApplied": "The filter could not be applied to the photo, so nothing was saved.",
+  "photoAccessSave": "Allow photo access in Settings to save pictures to your gallery.",
+  "photoAccessPick": "Allow photo access in Settings to choose a picture from your gallery.",
+  "photoStorageFull": "Not enough free storage to save the photo.",
+  "photoInvalid": "The photo could not be read.",
+  "photoUnsupportedSave": "This photo format cannot be saved.",
+  "photoUnsupportedPick": "That file type is not supported. Choose a JPEG, PNG, WebP or GIF photo.",
+  "photoSaveFailed": "The photo could not be saved.",
+  "photoGalleryOpenFailed": "The gallery could not be opened.",
+  "filtersEngineNotice": "The AR filter engine is not set up yet, so filters cannot be applied.",
+  "filtersLoadFailed": "Filters could not be loaded.",
+  "filtersEmpty": "No filters available yet.",
+  "filtersNone": "None",
+  "filtersAll": "All",
+  "galleryTitle": "Gallery",
+  "galleryNoPhoto": "No photo selected",
+  "galleryNoPhotoBody": "Choose a picture from your gallery. Photos you take with this app are saved to the \"{album}\" album.",
+  "@galleryNoPhotoBody": {
+    "placeholders": {
+      "album": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryChoose": "Choose from gallery",
+  "galleryOpenPhotos": "Open photos app",
+  "galleryAccessOff": "Photo access is off",
+  "galleryUnsupported": "Unsupported file",
+  "gallerySomethingWrong": "Something went wrong",
+  "galleryCannotShow": "This photo cannot be shown",
+  "galleryTryDifferent": "Try a different picture.",
+  "galleryPhotosAppFailed": "The photos app could not be opened.",
+  "referralTitle": "Refer & invite",
+  "referralYourCode": "Your referral code",
+  "referralCopyCode": "Copy code",
+  "referralCopied": "Referral code copied.",
+  "referralShare": "Share invite",
+  "referralShareText": "Join me on {appName}! Use my referral code {code} when you sign up.",
+  "@referralShareText": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "referralShareTextLink": "Join me on {appName}! Use my referral code {code} when you sign up. {link}",
+  "@referralShareTextLink": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "referralTotal": "{count, plural, =0{No friends have joined yet} =1{1 friend has joined} other{{count} friends have joined}}",
+  "@referralTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "referralApplyTitle": "Have a referral code?",
+  "referralApplyHint": "Enter a friend's code. You can only do this once.",
+  "referralApplyField": "Referral code",
+  "referralApplyButton": "Apply code",
+  "referralApplied": "Referral code applied.",
+  "referralAlreadyApplied": "You joined with a referral code.",
+  "referralHistory": "Referral history",
+  "referralHistoryEmpty": "When friends join with your code, they will appear here.",
+  "referralStatusJoined": "Joined",
+  "referralJoinedOn": "Joined on {date}",
+  "@referralJoinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "referralFriend": "Friend {number}",
+  "@referralFriend": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "referralLoadFailed": "Your referral details could not be loaded.",
+  "referralPrivacyNote": "For privacy, friends are shown without names.",
+  "subTitle": "Subscription",
+  "subCurrent": "Current subscription",
+  "subNone": "You don't have an active subscription.",
+  "subActiveUntil": "{plan} · valid until {date}",
+  "@subActiveUntil": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subCancelledUntil": "{plan} · cancelled, access until {date}",
+  "@subCancelledUntil": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subStatusActive": "Active",
+  "subStatusCancelled": "Cancelled",
+  "subStatusExpired": "Expired",
+  "subExpiredNotice": "Your subscription has expired. Choose a plan to subscribe again.",
+  "subPlans": "Plans",
+  "subPlansEmpty": "No plans are available right now.",
+  "subPlansLoadFailed": "Plans could not be loaded.",
+  "subDurationDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@subDurationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "subPriceFor": "{price} for {duration}",
+  "@subPriceFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "subSubscribe": "Subscribe",
+  "subCurrentPlanBadge": "Your plan",
+  "subNotInStore": "Not available on this device",
+  "subStoreUnavailable": "The store is not available. Check that you are signed in to Google Play or the App Store and try again.",
+  "subRestore": "Restore purchases",
+  "subRestoring": "Checking your purchases…",
+  "subRestoreNone": "No purchases to restore.",
+  "subRestoreDone": "Your purchases were checked.",
+  "subVerifying": "Confirming your purchase with the store…",
+  "subSuccess": "Thank you! Your subscription is active.",
+  "subPending": "Your purchase is pending. We'll activate it once the store confirms payment.",
+  "subCancelled": "Purchase cancelled.",
+  "subFailed": "The purchase could not be completed.",
+  "subVerifyFailed": "We could not confirm your purchase yet. If you were charged, tap Restore purchases or try again later.",
+  "subHistory": "Subscription history",
+  "subHistoryEmpty": "No subscriptions yet.",
+  "subHistoryRange": "{start} – {end}",
+  "@subHistoryRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "subManage": "Manage in the store",
+  "subManageHint": "To cancel or change a subscription, use your Google Play or App Store subscription settings.",
+  "subStoreLoadingPrices": "Prices come from the store and may differ by country.",
+  "notifTitle": "Notifications",
+  "notifEmpty": "No notifications yet.",
+  "notifLoadFailed": "Notifications could not be loaded.",
+  "notifUnread": "{count} unread",
+  "@notifUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifPushTitle": "Push notifications",
+  "notifPushOn": "Notifications are on for this device.",
+  "notifPushOff": "Turn on notifications to hear about new filters and offers.",
+  "notifPushDenied": "Notifications are blocked for this app. Enable them in Settings.",
+  "notifPushNotConfigured": "Push notifications are not set up in this build.",
+  "notifPushFailed": "This device could not be registered for notifications. Please try again.",
+  "notifEnable": "Turn on notifications",
+  "supportTitle": "Help & Support",
+  "supportIntro": "Need help? Get in touch and we'll get back to you.",
+  "supportEmailUs": "Email us",
+  "supportVisitSite": "Visit our support website",
+  "supportContactInfo": "Contact information",
+  "supportNotProvided": "Contact details have not been provided yet.",
+  "supportCopyEmail": "Copy email address",
+  "supportEmailCopied": "Email address copied.",
+  "supportNoEmailApp": "No email app is available. You can write to us at {email}.",
+  "@supportNoEmailApp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "supportEmailSubject": "{appName} support",
+  "@supportEmailSubject": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "linkOpenFailed": "The link could not be opened.",
+  "aboutTitle": "About Us",
+  "aboutTagline": "Snapchat-style camera filters for your photos.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutCompany": "Developed by {company}",
+  "@aboutCompany": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEmailUs": "Email us",
+  "aboutVisitWebsite": "Visit our website",
+  "aboutFollowInstagram": "Follow us on Instagram",
+  "legalTermsTitle": "Terms & Conditions",
+  "legalPrivacyTitle": "Privacy Policy",
+  "legalPlaceholder": "The {document} text will be published here once the final approved version is provided.",
+  "@legalPlaceholder": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "legalReadOnline": "Read online",
+  "legalDocTerms": "Terms & Conditions",
+  "legalDocPrivacy": "Privacy Policy",
+  "notifView": "View"
+}

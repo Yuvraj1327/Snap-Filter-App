@@ -1,0 +1,59 @@
+{
+  "note": "Statuses reflect what is working in the app today. Change a status to \"available\" only when the feature really works for users.",
+  "features": [
+    {
+      "id": "camera",
+      "title": "Real-time camera",
+      "status": "available",
+      "summary": "Open the camera, switch between front and back, use the flash and take a photo. The app asks for camera permission first."
+    },
+    {
+      "id": "face-tracking",
+      "title": "Face detection and tracking",
+      "status": "in-development",
+      "summary": "The app detects and follows faces on the camera preview. It is still being tuned and tested on real devices."
+    },
+    {
+      "id": "live-preview",
+      "title": "Live filter preview",
+      "status": "in-development",
+      "summary": "See a filter on your face in the camera preview before you take the photo. This depends on the AR engine, which is not final yet."
+    },
+    {
+      "id": "filters",
+      "title": "150 customized AR filters",
+      "status": "in-development",
+      "summary": "A library of 150 custom AR filters is planned. The filters are still being created, so they are not in the app yet."
+    },
+    {
+      "id": "photo-capture",
+      "title": "Photo capture and saving",
+      "status": "available",
+      "summary": "Take a photo and save it to your gallery. Saving photos with a filter applied will arrive with the filters."
+    },
+    {
+      "id": "categories",
+      "title": "Filter categories",
+      "status": "in-development",
+      "summary": "Filters will be grouped into categories you can browse. The categories fill up as filters are added."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "status": "in-development",
+      "summary": "Subscription plans are built into the app but are not on sale yet. They will be offered through Google Play and the App Store."
+    },
+    {
+      "id": "referral",
+      "title": "Referral and invite",
+      "status": "in-development",
+      "summary": "Each user gets a referral code to share with friends, and a friend can apply a code once. This is still being finished."
+    },
+    {
+      "id": "languages",
+      "title": "Multilingual support",
+      "status": "available",
+      "summary": "The app is available in English and Hindi. You can pick a language or follow your device language."
+    }
+  ]
+}

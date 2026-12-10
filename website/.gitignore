@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+*.log
+
+# Local environment files (never commit real values)
+.env
+.env.*
+!.env.example
+.DS_Store

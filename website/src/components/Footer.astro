@@ -1,0 +1,40 @@
+---
+import { PAGES } from '../config/pages.js'
+import { site } from '../config/site.js'
+import StoreButtons from './StoreButtons.astro'
+
+const links = PAGES.filter((p) => p.key !== 'home')
+const owner = site.company.name || site.appName
+const { supportEmail, instagramUrl } = site.contact
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__title">{site.appName}</p>
+      <p class="muted">A camera app built around real-time AR face filters.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="site-footer__title">Explore</p>
+      <ul class="plain">
+        <li><a href="/">Home</a></li>
+        {links.map((p) => <li><a href={p.path}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <p class="site-footer__title">Download</p>
+      <StoreButtons place="footer" />
+    </div>
+    {(supportEmail || instagramUrl) && (
+      <div>
+        <p class="site-footer__title">Contact</p>
+        <ul class="plain">
+          {supportEmail && <li><a href={`mailto:${supportEmail}`}>{supportEmail}</a></li>}
+          {instagramUrl && <li><a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>}
+        </ul>
+      </div>
+    )}
+  </div>
+  <div class="container site-footer__legal">
+    <p>© {new Date().getFullYear()} {owner}. All rights reserved.</p>
+  </div>
+</footer>

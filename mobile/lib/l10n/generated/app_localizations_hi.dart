@@ -1,0 +1,869 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get commonTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get commonCancel => 'रद्द करें';
+
+  @override
+  String get commonClose => 'बंद करें';
+
+  @override
+  String get commonCopy => 'कॉपी करें';
+
+  @override
+  String get commonOpenSettings => 'सेटिंग्स खोलें';
+
+  @override
+  String get commonLoading => 'लोड हो रहा है…';
+
+  @override
+  String get commonNotSet => 'सेट नहीं है';
+
+  @override
+  String get commonComingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get errorNetwork =>
+      'सर्वर से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें।';
+
+  @override
+  String get errorTimeout =>
+      'सर्वर ने जवाब देने में बहुत समय लिया। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get errorUnknown => 'कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get errorInvalidCredentials => 'ईमेल या पासवर्ड गलत है।';
+
+  @override
+  String get errorEmailNotConfirmed =>
+      'आपका ईमेल अभी सत्यापित नहीं हुआ है। सत्यापन लिंक के लिए अपना इनबॉक्स देखें।';
+
+  @override
+  String get errorUserExists =>
+      'इस ईमेल से खाता पहले से मौजूद है। लॉग इन करके देखें।';
+
+  @override
+  String get errorWeakPassword =>
+      'यह पासवर्ड बहुत कमज़ोर है। कम से कम 8 अक्षर रखें, जिनमें बड़े अक्षर, छोटे अक्षर और एक अंक हो।';
+
+  @override
+  String get errorSignupDisabled => 'अभी नए खाते बनाना बंद है।';
+
+  @override
+  String get errorRateLimited =>
+      'बहुत ज़्यादा प्रयास हो गए। कृपया थोड़ा रुककर फिर कोशिश करें।';
+
+  @override
+  String get errorInvalidInput => 'कृपया दर्ज की गई जानकारी जाँचें।';
+
+  @override
+  String get errorAuthFailed => 'प्रमाणीकरण विफल रहा। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get errorSessionExpired =>
+      'आपका सत्र समाप्त हो गया है। कृपया फिर से लॉग इन करें।';
+
+  @override
+  String get errorAssetDownload => 'फ़िल्टर फ़ाइल डाउनलोड नहीं हो सकी।';
+
+  @override
+  String get errorInvalidReferral => 'यह रेफ़रल कोड मान्य नहीं है।';
+
+  @override
+  String get errorSelfReferral =>
+      'आप अपना ही रेफ़रल कोड इस्तेमाल नहीं कर सकते।';
+
+  @override
+  String get errorReferralUsed =>
+      'आप पहले ही एक रेफ़रल कोड इस्तेमाल कर चुके हैं।';
+
+  @override
+  String get errorPurchaseClaimed =>
+      'यह खरीदारी पहले से किसी दूसरे खाते से जुड़ी है।';
+
+  @override
+  String get errorPurchaseOtherAccount =>
+      'यह खरीदारी किसी दूसरे खाते से की गई थी।';
+
+  @override
+  String get errorPurchaseInvalid => 'स्टोर इस खरीदारी को पहचान नहीं सका।';
+
+  @override
+  String get errorPurchasePending => 'इस खरीदारी का भुगतान अभी लंबित है।';
+
+  @override
+  String get errorPurchaseUnknownProduct =>
+      'यह उत्पाद प्लान के रूप में उपलब्ध नहीं है।';
+
+  @override
+  String get errorVerificationUnavailable =>
+      'खरीदारी का सत्यापन अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get validationEmailRequired => 'अपना ईमेल पता दर्ज करें।';
+
+  @override
+  String get validationEmailInvalid => 'मान्य ईमेल पता दर्ज करें।';
+
+  @override
+  String get validationPasswordRequired => 'अपना पासवर्ड दर्ज करें।';
+
+  @override
+  String get validationPasswordChoose => 'एक पासवर्ड चुनें।';
+
+  @override
+  String get validationPasswordShort => 'कम से कम 8 अक्षर रखें।';
+
+  @override
+  String get validationPasswordComplexity =>
+      'एक बड़ा अक्षर, एक छोटा अक्षर और एक अंक शामिल करें।';
+
+  @override
+  String get validationPasswordMismatch => 'पासवर्ड मेल नहीं खाते।';
+
+  @override
+  String get validationNameRequired => 'अपना नाम दर्ज करें।';
+
+  @override
+  String get validationNameTooLong => '100 या उससे कम अक्षर रखें।';
+
+  @override
+  String get validationReferralRequired => 'रेफ़रल कोड दर्ज करें।';
+
+  @override
+  String get authWelcomeBack => 'वापसी पर स्वागत है';
+
+  @override
+  String authLoginSubtitle(String appName) {
+    return '$appName जारी रखने के लिए लॉग इन करें';
+  }
+
+  @override
+  String get authEmail => 'ईमेल';
+
+  @override
+  String get authPassword => 'पासवर्ड';
+
+  @override
+  String get authConfirmPassword => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get authFullName => 'पूरा नाम';
+
+  @override
+  String get authLogIn => 'लॉग इन';
+
+  @override
+  String get authLogOut => 'लॉग आउट';
+
+  @override
+  String get authSignUp => 'साइन अप';
+
+  @override
+  String get authNoAccount => 'खाता नहीं है?';
+
+  @override
+  String get authHaveAccount => 'पहले से खाता है?';
+
+  @override
+  String get authCreateAccount => 'अपना खाता बनाएँ';
+
+  @override
+  String get authResendVerification => 'सत्यापन ईमेल दोबारा भेजें';
+
+  @override
+  String get authVerifyTitle => 'अपना ईमेल सत्यापित करें';
+
+  @override
+  String authVerifyBodyEmail(String email) {
+    return 'हमने $email पर एक सत्यापन लिंक भेजा है। खाता चालू करने के लिए उसे खोलें, फिर लॉग इन करें।';
+  }
+
+  @override
+  String get authVerifyBody =>
+      'हमने आपको एक सत्यापन लिंक भेजा है। खाता चालू करने के लिए उसे खोलें, फिर लॉग इन करें।';
+
+  @override
+  String get authVerifySpamHint => 'नहीं मिला? अपना स्पैम फ़ोल्डर देखें।';
+
+  @override
+  String get authVerifiedLogIn => 'मैंने सत्यापित कर लिया है, लॉग इन करें';
+
+  @override
+  String authResendCooldown(int seconds) {
+    return 'ईमेल दोबारा भेजें ($seconds सेकंड)';
+  }
+
+  @override
+  String get authVerificationSent => 'सत्यापन ईमेल भेज दिया गया।';
+
+  @override
+  String get authLogoutTitle => 'लॉग आउट करें?';
+
+  @override
+  String get authLogoutBody =>
+      'ऐप इस्तेमाल करने के लिए आपको फिर से लॉग इन करना होगा।';
+
+  @override
+  String splashConfigMissing(String keys) {
+    return 'ऐप कॉन्फ़िगरेशन अधूरा है: $keys। --dart-define-from-file=.env के साथ चलाएँ।';
+  }
+
+  @override
+  String get splashServerUnreachable =>
+      'हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें।';
+
+  @override
+  String homeGreeting(String name) {
+    return 'नमस्ते, $name!';
+  }
+
+  @override
+  String get homeGreetingFallback => 'आप';
+
+  @override
+  String get homeBody => 'फ़िल्टर आज़माने और फ़ोटो लेने के लिए कैमरा खोलें।';
+
+  @override
+  String get homeOpenCamera => 'कैमरा खोलें';
+
+  @override
+  String get homeGallery => 'गैलरी';
+
+  @override
+  String get homeProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get homeSettings => 'सेटिंग्स';
+
+  @override
+  String get profileTitle => 'प्रोफ़ाइल';
+
+  @override
+  String get profileLoadFailed => 'आपकी प्रोफ़ाइल लोड नहीं हो सकी।';
+
+  @override
+  String get profileEdit => 'प्रोफ़ाइल संपादित करें';
+
+  @override
+  String get profileSaveChanges => 'बदलाव सहेजें';
+
+  @override
+  String get profileUpdated => 'प्रोफ़ाइल अपडेट हो गई।';
+
+  @override
+  String get profileFullName => 'पूरा नाम';
+
+  @override
+  String get profileLanguage => 'भाषा';
+
+  @override
+  String get profileReferralCode => 'आपका रेफ़रल कोड';
+
+  @override
+  String get profileCopyCode => 'कोड कॉपी करें';
+
+  @override
+  String get profileMemberSince => 'सदस्यता की शुरुआत';
+
+  @override
+  String get settingsTitle => 'सेटिंग्स';
+
+  @override
+  String get settingsAccount => 'खाता';
+
+  @override
+  String get settingsProfile => 'प्रोफ़ाइल सेटिंग्स';
+
+  @override
+  String get settingsPreferences => 'पसंद';
+
+  @override
+  String get settingsMembership => 'सदस्यता';
+
+  @override
+  String get settingsHelpAbout => 'सहायता और जानकारी';
+
+  @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get settingsSubscription => 'सब्सक्रिप्शन';
+
+  @override
+  String get settingsReferral => 'रेफ़र करें और आमंत्रित करें';
+
+  @override
+  String get settingsNotifications => 'सूचनाएँ';
+
+  @override
+  String get settingsHelp => 'सहायता और सपोर्ट';
+
+  @override
+  String get settingsAbout => 'हमारे बारे में';
+
+  @override
+  String get settingsTerms => 'नियम और शर्तें';
+
+  @override
+  String get settingsPrivacy => 'गोपनीयता नीति';
+
+  @override
+  String get languageTitle => 'भाषा';
+
+  @override
+  String get languageSystem => 'सिस्टम की डिफ़ॉल्ट भाषा';
+
+  @override
+  String get languageSystemHint =>
+      'समर्थित होने पर आपके डिवाइस की भाषा का पालन करता है।';
+
+  @override
+  String get languageSyncFailed =>
+      'इस डिवाइस पर भाषा बदल गई। अभी इसे आपके खाते में सहेजा नहीं जा सका।';
+
+  @override
+  String get cameraAccessTitle => 'कैमरा एक्सेस ज़रूरी है';
+
+  @override
+  String get cameraRestrictedTitle => 'कैमरा प्रतिबंधित है';
+
+  @override
+  String get cameraAccessBody =>
+      'खुद को देखने और फ़िल्टर इस्तेमाल करने के लिए कैमरा एक्सेस दें। फ़ोटो आपके डिवाइस पर ही रहती हैं।';
+
+  @override
+  String get cameraRestrictedBody => 'इस डिवाइस पर कैमरा एक्सेस प्रतिबंधित है।';
+
+  @override
+  String get cameraAllow => 'कैमरा अनुमति दें';
+
+  @override
+  String get cameraPromptHint =>
+      'अगर अनुमति का संदेश न दिखे, तो सेटिंग्स में कैमरा चालू करें।';
+
+  @override
+  String get cameraUnavailableTitle => 'कैमरा उपलब्ध नहीं है';
+
+  @override
+  String get cameraNoneTitle => 'कोई कैमरा नहीं मिला';
+
+  @override
+  String get cameraNoneBody => 'इस डिवाइस पर कोई कैमरा नहीं मिला।';
+
+  @override
+  String get cameraStartFailed => 'कैमरा शुरू नहीं हो सका।';
+
+  @override
+  String get cameraClose => 'कैमरा बंद करें';
+
+  @override
+  String get cameraTrackingShow => 'ट्रैकिंग डीबग दिखाएँ';
+
+  @override
+  String get cameraTrackingHide => 'ट्रैकिंग डीबग छिपाएँ';
+
+  @override
+  String cameraFlashLabel(String mode) {
+    return 'फ़्लैश: $mode';
+  }
+
+  @override
+  String get cameraFlashOff => 'बंद';
+
+  @override
+  String get cameraFlashAuto => 'ऑटो';
+
+  @override
+  String get cameraFlashOn => 'चालू';
+
+  @override
+  String get cameraFilters => 'फ़िल्टर';
+
+  @override
+  String get cameraSwitch => 'कैमरा बदलें';
+
+  @override
+  String get cameraTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get cameraGallery => 'गैलरी';
+
+  @override
+  String get cameraFaceTracked => 'चेहरा ट्रैक हो रहा है';
+
+  @override
+  String get cameraFaceLost => 'चेहरा खो गया';
+
+  @override
+  String get cameraFaceSearching => 'चेहरा खोजा जा रहा है…';
+
+  @override
+  String get cameraSaved => 'आपकी फ़ोटो में सहेज दिया गया।';
+
+  @override
+  String get cameraNoticeFlash => 'इस कैमरे पर फ़्लैश उपलब्ध नहीं है।';
+
+  @override
+  String get cameraNoticeTracking =>
+      'इस डिवाइस पर फ़ेस ट्रैकिंग उपलब्ध नहीं है।';
+
+  @override
+  String get cameraNoticeEngine =>
+      'फ़िल्टर अभी उपलब्ध नहीं हैं: AR इंजन सेट नहीं है।';
+
+  @override
+  String cameraNoticeFilterGone(String name) {
+    return '\"$name\" अब उपलब्ध नहीं है।';
+  }
+
+  @override
+  String cameraNoticeFilterOffline(String name) {
+    return '\"$name\" डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचकर फिर कोशिश करें।';
+  }
+
+  @override
+  String cameraNoticeFilterLoad(String name) {
+    return '\"$name\" लोड नहीं हो सका। कृपया फिर कोशिश करें।';
+  }
+
+  @override
+  String cameraNoticeFilterApply(String name) {
+    return '\"$name\" लागू नहीं हो सका।';
+  }
+
+  @override
+  String get captureFailed => 'फ़ोटो नहीं ली जा सकी।';
+
+  @override
+  String get captureFilterUnsupported =>
+      'फ़िल्टर अभी फ़ोटो पर लागू नहीं किए जा सकते, इसलिए कुछ भी सहेजा नहीं गया।';
+
+  @override
+  String get captureFilterNotApplied =>
+      'फ़िल्टर फ़ोटो पर लागू नहीं हो सका, इसलिए कुछ भी सहेजा नहीं गया।';
+
+  @override
+  String get photoAccessSave =>
+      'फ़ोटो गैलरी में सहेजने के लिए सेटिंग्स में फ़ोटो एक्सेस की अनुमति दें।';
+
+  @override
+  String get photoAccessPick =>
+      'गैलरी से फ़ोटो चुनने के लिए सेटिंग्स में फ़ोटो एक्सेस की अनुमति दें।';
+
+  @override
+  String get photoStorageFull =>
+      'फ़ोटो सहेजने के लिए पर्याप्त खाली स्टोरेज नहीं है।';
+
+  @override
+  String get photoInvalid => 'फ़ोटो पढ़ी नहीं जा सकी।';
+
+  @override
+  String get photoUnsupportedSave => 'यह फ़ोटो फ़ॉर्मेट सहेजा नहीं जा सकता।';
+
+  @override
+  String get photoUnsupportedPick =>
+      'यह फ़ाइल प्रकार समर्थित नहीं है। JPEG, PNG, WebP या GIF फ़ोटो चुनें।';
+
+  @override
+  String get photoSaveFailed => 'फ़ोटो सहेजी नहीं जा सकी।';
+
+  @override
+  String get photoGalleryOpenFailed => 'गैलरी नहीं खोली जा सकी।';
+
+  @override
+  String get filtersEngineNotice =>
+      'AR फ़िल्टर इंजन अभी सेट नहीं है, इसलिए फ़िल्टर लागू नहीं किए जा सकते।';
+
+  @override
+  String get filtersLoadFailed => 'फ़िल्टर लोड नहीं हो सके।';
+
+  @override
+  String get filtersEmpty => 'अभी कोई फ़िल्टर उपलब्ध नहीं है।';
+
+  @override
+  String get filtersNone => 'कोई नहीं';
+
+  @override
+  String get filtersAll => 'सभी';
+
+  @override
+  String get galleryTitle => 'गैलरी';
+
+  @override
+  String get galleryNoPhoto => 'कोई फ़ोटो नहीं चुनी गई';
+
+  @override
+  String galleryNoPhotoBody(String album) {
+    return 'अपनी गैलरी से एक फ़ोटो चुनें। इस ऐप से ली गई फ़ोटो \"$album\" एल्बम में सहेजी जाती हैं।';
+  }
+
+  @override
+  String get galleryChoose => 'गैलरी से चुनें';
+
+  @override
+  String get galleryOpenPhotos => 'फ़ोटो ऐप खोलें';
+
+  @override
+  String get galleryAccessOff => 'फ़ोटो एक्सेस बंद है';
+
+  @override
+  String get galleryUnsupported => 'असमर्थित फ़ाइल';
+
+  @override
+  String get gallerySomethingWrong => 'कुछ गड़बड़ हो गई';
+
+  @override
+  String get galleryCannotShow => 'यह फ़ोटो दिखाई नहीं जा सकती';
+
+  @override
+  String get galleryTryDifferent => 'कोई दूसरी फ़ोटो चुनकर देखें।';
+
+  @override
+  String get galleryPhotosAppFailed => 'फ़ोटो ऐप नहीं खोला जा सका।';
+
+  @override
+  String get referralTitle => 'रेफ़र करें और आमंत्रित करें';
+
+  @override
+  String get referralYourCode => 'आपका रेफ़रल कोड';
+
+  @override
+  String get referralCopyCode => 'कोड कॉपी करें';
+
+  @override
+  String get referralCopied => 'रेफ़रल कोड कॉपी हो गया।';
+
+  @override
+  String get referralShare => 'आमंत्रण साझा करें';
+
+  @override
+  String referralShareText(String appName, String code) {
+    return '$appName पर मेरे साथ जुड़ें! साइन अप करते समय मेरा रेफ़रल कोड $code इस्तेमाल करें।';
+  }
+
+  @override
+  String referralShareTextLink(String appName, String code, String link) {
+    return '$appName पर मेरे साथ जुड़ें! साइन अप करते समय मेरा रेफ़रल कोड $code इस्तेमाल करें। $link';
+  }
+
+  @override
+  String referralTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दोस्त जुड़े हैं',
+      one: '1 दोस्त जुड़ा है',
+      zero: 'अभी तक कोई दोस्त नहीं जुड़ा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get referralApplyTitle => 'क्या आपके पास रेफ़रल कोड है?';
+
+  @override
+  String get referralApplyHint =>
+      'किसी दोस्त का कोड दर्ज करें। आप यह केवल एक बार कर सकते हैं।';
+
+  @override
+  String get referralApplyField => 'रेफ़रल कोड';
+
+  @override
+  String get referralApplyButton => 'कोड लागू करें';
+
+  @override
+  String get referralApplied => 'रेफ़रल कोड लागू हो गया।';
+
+  @override
+  String get referralAlreadyApplied => 'आप रेफ़रल कोड से जुड़े थे।';
+
+  @override
+  String get referralHistory => 'रेफ़रल इतिहास';
+
+  @override
+  String get referralHistoryEmpty =>
+      'जब दोस्त आपके कोड से जुड़ेंगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get referralStatusJoined => 'जुड़ गए';
+
+  @override
+  String referralJoinedOn(String date) {
+    return '$date को जुड़े';
+  }
+
+  @override
+  String referralFriend(int number) {
+    return 'दोस्त $number';
+  }
+
+  @override
+  String get referralLoadFailed => 'आपका रेफ़रल विवरण लोड नहीं हो सका।';
+
+  @override
+  String get referralPrivacyNote =>
+      'गोपनीयता के लिए दोस्तों को बिना नाम के दिखाया जाता है।';
+
+  @override
+  String get subTitle => 'सब्सक्रिप्शन';
+
+  @override
+  String get subCurrent => 'वर्तमान सब्सक्रिप्शन';
+
+  @override
+  String get subNone => 'आपके पास कोई सक्रिय सब्सक्रिप्शन नहीं है।';
+
+  @override
+  String subActiveUntil(String plan, String date) {
+    return '$plan · $date तक मान्य';
+  }
+
+  @override
+  String subCancelledUntil(String plan, String date) {
+    return '$plan · रद्द, $date तक उपयोग कर सकते हैं';
+  }
+
+  @override
+  String get subStatusActive => 'सक्रिय';
+
+  @override
+  String get subStatusCancelled => 'रद्द';
+
+  @override
+  String get subStatusExpired => 'समाप्त';
+
+  @override
+  String get subExpiredNotice =>
+      'आपका सब्सक्रिप्शन समाप्त हो गया है। दोबारा लेने के लिए कोई प्लान चुनें।';
+
+  @override
+  String get subPlans => 'प्लान';
+
+  @override
+  String get subPlansEmpty => 'अभी कोई प्लान उपलब्ध नहीं है।';
+
+  @override
+  String get subPlansLoadFailed => 'प्लान लोड नहीं हो सके।';
+
+  @override
+  String subDurationDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subPriceFor(String price, String duration) {
+    return '$duration के लिए $price';
+  }
+
+  @override
+  String get subSubscribe => 'सब्सक्राइब करें';
+
+  @override
+  String get subCurrentPlanBadge => 'आपका प्लान';
+
+  @override
+  String get subNotInStore => 'इस डिवाइस पर उपलब्ध नहीं';
+
+  @override
+  String get subStoreUnavailable =>
+      'स्टोर उपलब्ध नहीं है। जाँचें कि आप Google Play या App Store में साइन इन हैं, फिर कोशिश करें।';
+
+  @override
+  String get subRestore => 'खरीदारी बहाल करें';
+
+  @override
+  String get subRestoring => 'आपकी खरीदारी जाँची जा रही है…';
+
+  @override
+  String get subRestoreNone => 'बहाल करने के लिए कोई खरीदारी नहीं है।';
+
+  @override
+  String get subRestoreDone => 'आपकी खरीदारी जाँच ली गई।';
+
+  @override
+  String get subVerifying => 'स्टोर से आपकी खरीदारी की पुष्टि हो रही है…';
+
+  @override
+  String get subSuccess => 'धन्यवाद! आपका सब्सक्रिप्शन सक्रिय है।';
+
+  @override
+  String get subPending =>
+      'आपकी खरीदारी लंबित है। स्टोर से भुगतान की पुष्टि होते ही हम इसे चालू कर देंगे।';
+
+  @override
+  String get subCancelled => 'खरीदारी रद्द कर दी गई।';
+
+  @override
+  String get subFailed => 'खरीदारी पूरी नहीं हो सकी।';
+
+  @override
+  String get subVerifyFailed =>
+      'हम अभी आपकी खरीदारी की पुष्टि नहीं कर सके। अगर पैसे कटे हैं, तो \'खरीदारी बहाल करें\' दबाएँ या बाद में फिर कोशिश करें।';
+
+  @override
+  String get subHistory => 'सब्सक्रिप्शन इतिहास';
+
+  @override
+  String get subHistoryEmpty => 'अभी तक कोई सब्सक्रिप्शन नहीं।';
+
+  @override
+  String subHistoryRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get subManage => 'स्टोर में प्रबंधित करें';
+
+  @override
+  String get subManageHint =>
+      'सब्सक्रिप्शन रद्द करने या बदलने के लिए अपनी Google Play या App Store सब्सक्रिप्शन सेटिंग्स का उपयोग करें।';
+
+  @override
+  String get subStoreLoadingPrices =>
+      'कीमतें स्टोर से आती हैं और देश के अनुसार अलग हो सकती हैं।';
+
+  @override
+  String get notifTitle => 'सूचनाएँ';
+
+  @override
+  String get notifEmpty => 'अभी कोई सूचना नहीं।';
+
+  @override
+  String get notifLoadFailed => 'सूचनाएँ लोड नहीं हो सकीं।';
+
+  @override
+  String notifUnread(int count) {
+    return '$count अपठित';
+  }
+
+  @override
+  String get notifPushTitle => 'पुश नोटिफ़िकेशन';
+
+  @override
+  String get notifPushOn => 'इस डिवाइस के लिए सूचनाएँ चालू हैं।';
+
+  @override
+  String get notifPushOff =>
+      'नए फ़िल्टर और ऑफ़र की जानकारी पाने के लिए सूचनाएँ चालू करें।';
+
+  @override
+  String get notifPushDenied =>
+      'इस ऐप के लिए सूचनाएँ बंद हैं। उन्हें सेटिंग्स में चालू करें।';
+
+  @override
+  String get notifPushNotConfigured =>
+      'इस बिल्ड में पुश नोटिफ़िकेशन सेट नहीं हैं।';
+
+  @override
+  String get notifPushFailed =>
+      'इस डिवाइस को सूचनाओं के लिए पंजीकृत नहीं किया जा सका। कृपया फिर कोशिश करें।';
+
+  @override
+  String get notifEnable => 'सूचनाएँ चालू करें';
+
+  @override
+  String get supportTitle => 'सहायता और सपोर्ट';
+
+  @override
+  String get supportIntro =>
+      'मदद चाहिए? हमसे संपर्क करें, हम आपसे संपर्क करेंगे।';
+
+  @override
+  String get supportEmailUs => 'हमें ईमेल करें';
+
+  @override
+  String get supportVisitSite => 'हमारी सपोर्ट वेबसाइट देखें';
+
+  @override
+  String get supportContactInfo => 'संपर्क जानकारी';
+
+  @override
+  String get supportNotProvided => 'संपर्क विवरण अभी उपलब्ध नहीं कराए गए हैं।';
+
+  @override
+  String get supportCopyEmail => 'ईमेल पता कॉपी करें';
+
+  @override
+  String get supportEmailCopied => 'ईमेल पता कॉपी हो गया।';
+
+  @override
+  String supportNoEmailApp(String email) {
+    return 'कोई ईमेल ऐप उपलब्ध नहीं है। आप हमें $email पर लिख सकते हैं।';
+  }
+
+  @override
+  String supportEmailSubject(String appName) {
+    return '$appName सपोर्ट';
+  }
+
+  @override
+  String get linkOpenFailed => 'लिंक नहीं खोला जा सका।';
+
+  @override
+  String get aboutTitle => 'हमारे बारे में';
+
+  @override
+  String get aboutTagline =>
+      'आपकी फ़ोटो के लिए स्नैपचैट-शैली के कैमरा फ़िल्टर।';
+
+  @override
+  String aboutVersion(String version) {
+    return 'संस्करण $version';
+  }
+
+  @override
+  String aboutCompany(String company) {
+    return '$company द्वारा विकसित';
+  }
+
+  @override
+  String get aboutEmailUs => 'हमें ईमेल करें';
+
+  @override
+  String get aboutVisitWebsite => 'हमारी वेबसाइट देखें';
+
+  @override
+  String get aboutFollowInstagram => 'हमें इंस्टाग्राम पर फ़ॉलो करें';
+
+  @override
+  String get legalTermsTitle => 'नियम और शर्तें';
+
+  @override
+  String get legalPrivacyTitle => 'गोपनीयता नीति';
+
+  @override
+  String legalPlaceholder(String document) {
+    return 'अंतिम स्वीकृत संस्करण मिलने पर $document का पाठ यहाँ प्रकाशित किया जाएगा।';
+  }
+
+  @override
+  String get legalReadOnline => 'ऑनलाइन पढ़ें';
+
+  @override
+  String get legalDocTerms => 'नियम और शर्तें';
+
+  @override
+  String get legalDocPrivacy => 'गोपनीयता नीति';
+
+  @override
+  String get notifView => 'देखें';
+}

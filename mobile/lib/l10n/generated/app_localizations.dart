@@ -1,0 +1,1628 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_hi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+  ];
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonTryAgain;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get commonCopy;
+
+  /// No description provided for @commonOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get commonOpenSettings;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get commonLoading;
+
+  /// No description provided for @commonNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get commonNotSet;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get commonComingSoon;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to reach the server. Check your connection.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to respond. Please try again.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorUnknown;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is not verified yet. Check your inbox for the verification link.'**
+  String get errorEmailNotConfirmed;
+
+  /// No description provided for @errorUserExists.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Try logging in.'**
+  String get errorUserExists;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is too weak. Use at least 8 characters with upper-case, lower-case and a number.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorSignupDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-ups are currently disabled.'**
+  String get errorSignupDisabled;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a moment and try again.'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the details you entered.'**
+  String get errorInvalidInput;
+
+  /// No description provided for @errorAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Please try again.'**
+  String get errorAuthFailed;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get errorSessionExpired;
+
+  /// No description provided for @errorAssetDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'The filter file could not be downloaded.'**
+  String get errorAssetDownload;
+
+  /// No description provided for @errorInvalidReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral code is not valid.'**
+  String get errorInvalidReferral;
+
+  /// No description provided for @errorSelfReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot use your own referral code.'**
+  String get errorSelfReferral;
+
+  /// No description provided for @errorReferralUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used a referral code.'**
+  String get errorReferralUsed;
+
+  /// No description provided for @errorPurchaseClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase is already linked to another account.'**
+  String get errorPurchaseClaimed;
+
+  /// No description provided for @errorPurchaseOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase was made with a different account.'**
+  String get errorPurchaseOtherAccount;
+
+  /// No description provided for @errorPurchaseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The store did not recognise this purchase.'**
+  String get errorPurchaseInvalid;
+
+  /// No description provided for @errorPurchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase is still pending payment.'**
+  String get errorPurchasePending;
+
+  /// No description provided for @errorPurchaseUnknownProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'This product is not available as a plan.'**
+  String get errorPurchaseUnknownProduct;
+
+  /// No description provided for @errorVerificationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase verification is not available right now. You have not been charged for anything that is not confirmed; please try again later.'**
+  String get errorVerificationUnavailable;
+
+  /// No description provided for @validationEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address.'**
+  String get validationEmailRequired;
+
+  /// No description provided for @validationEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get validationEmailInvalid;
+
+  /// No description provided for @validationPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get validationPasswordRequired;
+
+  /// No description provided for @validationPasswordChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password.'**
+  String get validationPasswordChoose;
+
+  /// No description provided for @validationPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get validationPasswordShort;
+
+  /// No description provided for @validationPasswordComplexity.
+  ///
+  /// In en, this message translates to:
+  /// **'Include an uppercase letter, a lowercase letter and a number.'**
+  String get validationPasswordComplexity;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @validationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get validationNameRequired;
+
+  /// No description provided for @validationNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 100 characters or fewer.'**
+  String get validationNameTooLong;
+
+  /// No description provided for @validationReferralRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a referral code.'**
+  String get validationReferralRequired;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to continue to {appName}'**
+  String authLoginSubtitle(String appName);
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullName;
+
+  /// No description provided for @authLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLogIn;
+
+  /// No description provided for @authLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get authLogOut;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authResendVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification email'**
+  String get authResendVerification;
+
+  /// No description provided for @authVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get authVerifyTitle;
+
+  /// No description provided for @authVerifyBodyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a verification link to {email}. Open it to activate your account, then log in.'**
+  String authVerifyBodyEmail(String email);
+
+  /// No description provided for @authVerifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a verification link. Open it to activate your account, then log in.'**
+  String get authVerifyBody;
+
+  /// No description provided for @authVerifySpamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it? Check your spam folder.'**
+  String get authVerifySpamHint;
+
+  /// No description provided for @authVerifiedLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'I have verified, log in'**
+  String get authVerifiedLogIn;
+
+  /// No description provided for @authResendCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email ({seconds}s)'**
+  String authResendCooldown(int seconds);
+
+  /// No description provided for @authVerificationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification email sent.'**
+  String get authVerificationSent;
+
+  /// No description provided for @authLogoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get authLogoutTitle;
+
+  /// No description provided for @authLogoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to log in again to use the app.'**
+  String get authLogoutBody;
+
+  /// No description provided for @splashConfigMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'App configuration is missing: {keys}. Run with --dart-define-from-file=.env.'**
+  String splashConfigMissing(String keys);
+
+  /// No description provided for @splashServerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not reach the server. Check your connection.'**
+  String get splashServerUnreachable;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}!'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'there'**
+  String get homeGreetingFallback;
+
+  /// No description provided for @homeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the camera to try filters and take photos.'**
+  String get homeBody;
+
+  /// No description provided for @homeOpenCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Open camera'**
+  String get homeOpenCamera;
+
+  /// No description provided for @homeGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get homeGallery;
+
+  /// No description provided for @homeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get homeProfile;
+
+  /// No description provided for @homeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get homeSettings;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile could not be loaded.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEdit;
+
+  /// No description provided for @profileSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSaveChanges;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileUpdated;
+
+  /// No description provided for @profileFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get profileFullName;
+
+  /// No description provided for @profileLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileLanguage;
+
+  /// No description provided for @profileReferralCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code'**
+  String get profileReferralCode;
+
+  /// No description provided for @profileCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get profileCopyCode;
+
+  /// No description provided for @profileMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get profileMemberSince;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile settings'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// No description provided for @settingsMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get settingsMembership;
+
+  /// No description provided for @settingsHelpAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & information'**
+  String get settingsHelpAbout;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get settingsSubscription;
+
+  /// No description provided for @settingsReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & invite'**
+  String get settingsReferral;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Us'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get languageSystem;
+
+  /// No description provided for @languageSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your device language when it is supported.'**
+  String get languageSystemHint;
+
+  /// No description provided for @languageSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Language changed on this device. It could not be saved to your account right now.'**
+  String get languageSyncFailed;
+
+  /// No description provided for @cameraAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access needed'**
+  String get cameraAccessTitle;
+
+  /// No description provided for @cameraRestrictedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera is restricted'**
+  String get cameraRestrictedTitle;
+
+  /// No description provided for @cameraAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access to preview yourself and use filters. Photos stay on your device.'**
+  String get cameraAccessBody;
+
+  /// No description provided for @cameraRestrictedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is restricted on this device.'**
+  String get cameraRestrictedBody;
+
+  /// No description provided for @cameraAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get cameraAllow;
+
+  /// No description provided for @cameraPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the permission prompt does not appear, enable Camera in Settings.'**
+  String get cameraPromptHint;
+
+  /// No description provided for @cameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable'**
+  String get cameraUnavailableTitle;
+
+  /// No description provided for @cameraNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera found'**
+  String get cameraNoneTitle;
+
+  /// No description provided for @cameraNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera was found on this device.'**
+  String get cameraNoneBody;
+
+  /// No description provided for @cameraStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not be started.'**
+  String get cameraStartFailed;
+
+  /// No description provided for @cameraClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close camera'**
+  String get cameraClose;
+
+  /// No description provided for @cameraTrackingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tracking debug'**
+  String get cameraTrackingShow;
+
+  /// No description provided for @cameraTrackingHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide tracking debug'**
+  String get cameraTrackingHide;
+
+  /// No description provided for @cameraFlashLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash: {mode}'**
+  String cameraFlashLabel(String mode);
+
+  /// No description provided for @cameraFlashOff.
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get cameraFlashOff;
+
+  /// No description provided for @cameraFlashAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'auto'**
+  String get cameraFlashAuto;
+
+  /// No description provided for @cameraFlashOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get cameraFlashOn;
+
+  /// No description provided for @cameraFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get cameraFilters;
+
+  /// No description provided for @cameraSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get cameraSwitch;
+
+  /// No description provided for @cameraTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get cameraTakePhoto;
+
+  /// No description provided for @cameraGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get cameraGallery;
+
+  /// No description provided for @cameraFaceTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Face tracked'**
+  String get cameraFaceTracked;
+
+  /// No description provided for @cameraFaceLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Face lost'**
+  String get cameraFaceLost;
+
+  /// No description provided for @cameraFaceSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for a face…'**
+  String get cameraFaceSearching;
+
+  /// No description provided for @cameraSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your photos.'**
+  String get cameraSaved;
+
+  /// No description provided for @cameraNoticeFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash is not available on this camera.'**
+  String get cameraNoticeFlash;
+
+  /// No description provided for @cameraNoticeTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Face tracking is unavailable on this device.'**
+  String get cameraNoticeTracking;
+
+  /// No description provided for @cameraNoticeEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters are not available yet: the AR engine is not set up.'**
+  String get cameraNoticeEngine;
+
+  /// No description provided for @cameraNoticeFilterGone.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is no longer available.'**
+  String cameraNoticeFilterGone(String name);
+
+  /// No description provided for @cameraNoticeFilterOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download \"{name}\". Check your connection and try again.'**
+  String cameraNoticeFilterOffline(String name);
+
+  /// No description provided for @cameraNoticeFilterLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load \"{name}\". Please try again.'**
+  String cameraNoticeFilterLoad(String name);
+
+  /// No description provided for @cameraNoticeFilterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not apply \"{name}\".'**
+  String cameraNoticeFilterApply(String name);
+
+  /// No description provided for @captureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be taken.'**
+  String get captureFailed;
+
+  /// No description provided for @captureFilterUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters cannot be applied to photos yet, so nothing was saved.'**
+  String get captureFilterUnsupported;
+
+  /// No description provided for @captureFilterNotApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'The filter could not be applied to the photo, so nothing was saved.'**
+  String get captureFilterNotApplied;
+
+  /// No description provided for @photoAccessSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo access in Settings to save pictures to your gallery.'**
+  String get photoAccessSave;
+
+  /// No description provided for @photoAccessPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo access in Settings to choose a picture from your gallery.'**
+  String get photoAccessPick;
+
+  /// No description provided for @photoStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free storage to save the photo.'**
+  String get photoStorageFull;
+
+  /// No description provided for @photoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be read.'**
+  String get photoInvalid;
+
+  /// No description provided for @photoUnsupportedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo format cannot be saved.'**
+  String get photoUnsupportedSave;
+
+  /// No description provided for @photoUnsupportedPick.
+  ///
+  /// In en, this message translates to:
+  /// **'That file type is not supported. Choose a JPEG, PNG, WebP or GIF photo.'**
+  String get photoUnsupportedPick;
+
+  /// No description provided for @photoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be saved.'**
+  String get photoSaveFailed;
+
+  /// No description provided for @photoGalleryOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The gallery could not be opened.'**
+  String get photoGalleryOpenFailed;
+
+  /// No description provided for @filtersEngineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The AR filter engine is not set up yet, so filters cannot be applied.'**
+  String get filtersEngineNotice;
+
+  /// No description provided for @filtersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters could not be loaded.'**
+  String get filtersLoadFailed;
+
+  /// No description provided for @filtersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No filters available yet.'**
+  String get filtersEmpty;
+
+  /// No description provided for @filtersNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get filtersNone;
+
+  /// No description provided for @filtersAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filtersAll;
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo selected'**
+  String get galleryNoPhoto;
+
+  /// No description provided for @galleryNoPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture from your gallery. Photos you take with this app are saved to the \"{album}\" album.'**
+  String galleryNoPhotoBody(String album);
+
+  /// No description provided for @galleryChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get galleryChoose;
+
+  /// No description provided for @galleryOpenPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open photos app'**
+  String get galleryOpenPhotos;
+
+  /// No description provided for @galleryAccessOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off'**
+  String get galleryAccessOff;
+
+  /// No description provided for @galleryUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported file'**
+  String get galleryUnsupported;
+
+  /// No description provided for @gallerySomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get gallerySomethingWrong;
+
+  /// No description provided for @galleryCannotShow.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo cannot be shown'**
+  String get galleryCannotShow;
+
+  /// No description provided for @galleryTryDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different picture.'**
+  String get galleryTryDifferent;
+
+  /// No description provided for @galleryPhotosAppFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos app could not be opened.'**
+  String get galleryPhotosAppFailed;
+
+  /// No description provided for @referralTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & invite'**
+  String get referralTitle;
+
+  /// No description provided for @referralYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code'**
+  String get referralYourCode;
+
+  /// No description provided for @referralCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get referralCopyCode;
+
+  /// No description provided for @referralCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code copied.'**
+  String get referralCopied;
+
+  /// No description provided for @referralShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite'**
+  String get referralShare;
+
+  /// No description provided for @referralShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on {appName}! Use my referral code {code} when you sign up.'**
+  String referralShareText(String appName, String code);
+
+  /// No description provided for @referralShareTextLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on {appName}! Use my referral code {code} when you sign up. {link}'**
+  String referralShareTextLink(String appName, String code, String link);
+
+  /// No description provided for @referralTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No friends have joined yet} =1{1 friend has joined} other{{count} friends have joined}}'**
+  String referralTotal(int count);
+
+  /// No description provided for @referralApplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a referral code?'**
+  String get referralApplyTitle;
+
+  /// No description provided for @referralApplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a friend\'s code. You can only do this once.'**
+  String get referralApplyHint;
+
+  /// No description provided for @referralApplyField.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code'**
+  String get referralApplyField;
+
+  /// No description provided for @referralApplyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply code'**
+  String get referralApplyButton;
+
+  /// No description provided for @referralApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code applied.'**
+  String get referralApplied;
+
+  /// No description provided for @referralAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined with a referral code.'**
+  String get referralAlreadyApplied;
+
+  /// No description provided for @referralHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral history'**
+  String get referralHistory;
+
+  /// No description provided for @referralHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'When friends join with your code, they will appear here.'**
+  String get referralHistoryEmpty;
+
+  /// No description provided for @referralStatusJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get referralStatusJoined;
+
+  /// No description provided for @referralJoinedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined on {date}'**
+  String referralJoinedOn(String date);
+
+  /// No description provided for @referralFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend {number}'**
+  String referralFriend(int number);
+
+  /// No description provided for @referralLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral details could not be loaded.'**
+  String get referralLoadFailed;
+
+  /// No description provided for @referralPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'For privacy, friends are shown without names.'**
+  String get referralPrivacyNote;
+
+  /// No description provided for @subTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subTitle;
+
+  /// No description provided for @subCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current subscription'**
+  String get subCurrent;
+
+  /// No description provided for @subNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have an active subscription.'**
+  String get subNone;
+
+  /// No description provided for @subActiveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · valid until {date}'**
+  String subActiveUntil(String plan, String date);
+
+  /// No description provided for @subCancelledUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · cancelled, access until {date}'**
+  String subCancelledUntil(String plan, String date);
+
+  /// No description provided for @subStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subStatusActive;
+
+  /// No description provided for @subStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subStatusCancelled;
+
+  /// No description provided for @subStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get subStatusExpired;
+
+  /// No description provided for @subExpiredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription has expired. Choose a plan to subscribe again.'**
+  String get subExpiredNotice;
+
+  /// No description provided for @subPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get subPlans;
+
+  /// No description provided for @subPlansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans are available right now.'**
+  String get subPlansEmpty;
+
+  /// No description provided for @subPlansLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans could not be loaded.'**
+  String get subPlansLoadFailed;
+
+  /// No description provided for @subDurationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String subDurationDays(int days);
+
+  /// No description provided for @subPriceFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} for {duration}'**
+  String subPriceFor(String price, String duration);
+
+  /// No description provided for @subSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subSubscribe;
+
+  /// No description provided for @subCurrentPlanBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get subCurrentPlanBadge;
+
+  /// No description provided for @subNotInStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this device'**
+  String get subNotInStore;
+
+  /// No description provided for @subStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is not available. Check that you are signed in to Google Play or the App Store and try again.'**
+  String get subStoreUnavailable;
+
+  /// No description provided for @subRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get subRestore;
+
+  /// No description provided for @subRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your purchases…'**
+  String get subRestoring;
+
+  /// No description provided for @subRestoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases to restore.'**
+  String get subRestoreNone;
+
+  /// No description provided for @subRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchases were checked.'**
+  String get subRestoreDone;
+
+  /// No description provided for @subVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your purchase with the store…'**
+  String get subVerifying;
+
+  /// No description provided for @subSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your subscription is active.'**
+  String get subSuccess;
+
+  /// No description provided for @subPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is pending. We\'ll activate it once the store confirms payment.'**
+  String get subPending;
+
+  /// No description provided for @subCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase cancelled.'**
+  String get subCancelled;
+
+  /// No description provided for @subFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be completed.'**
+  String get subFailed;
+
+  /// No description provided for @subVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not confirm your purchase yet. If you were charged, tap Restore purchases or try again later.'**
+  String get subVerifyFailed;
+
+  /// No description provided for @subHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription history'**
+  String get subHistory;
+
+  /// No description provided for @subHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions yet.'**
+  String get subHistoryEmpty;
+
+  /// No description provided for @subHistoryRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String subHistoryRange(String start, String end);
+
+  /// No description provided for @subManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in the store'**
+  String get subManage;
+
+  /// No description provided for @subManageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To cancel or change a subscription, use your Google Play or App Store subscription settings.'**
+  String get subManageHint;
+
+  /// No description provided for @subStoreLoadingPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices come from the store and may differ by country.'**
+  String get subStoreLoadingPrices;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// No description provided for @notifEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get notifEmpty;
+
+  /// No description provided for @notifLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications could not be loaded.'**
+  String get notifLoadFailed;
+
+  /// No description provided for @notifUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String notifUnread(int count);
+
+  /// No description provided for @notifPushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifPushTitle;
+
+  /// No description provided for @notifPushOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on for this device.'**
+  String get notifPushOn;
+
+  /// No description provided for @notifPushOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications to hear about new filters and offers.'**
+  String get notifPushOff;
+
+  /// No description provided for @notifPushDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this app. Enable them in Settings.'**
+  String get notifPushDenied;
+
+  /// No description provided for @notifPushNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications are not set up in this build.'**
+  String get notifPushNotConfigured;
+
+  /// No description provided for @notifPushFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device could not be registered for notifications. Please try again.'**
+  String get notifPushFailed;
+
+  /// No description provided for @notifEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get notifEnable;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get supportTitle;
+
+  /// No description provided for @supportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help? Get in touch and we\'ll get back to you.'**
+  String get supportIntro;
+
+  /// No description provided for @supportEmailUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get supportEmailUs;
+
+  /// No description provided for @supportVisitSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit our support website'**
+  String get supportVisitSite;
+
+  /// No description provided for @supportContactInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact information'**
+  String get supportContactInfo;
+
+  /// No description provided for @supportNotProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details have not been provided yet.'**
+  String get supportNotProvided;
+
+  /// No description provided for @supportCopyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy email address'**
+  String get supportCopyEmail;
+
+  /// No description provided for @supportEmailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address copied.'**
+  String get supportEmailCopied;
+
+  /// No description provided for @supportNoEmailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app is available. You can write to us at {email}.'**
+  String supportNoEmailApp(String email);
+
+  /// No description provided for @supportEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} support'**
+  String supportEmailSubject(String appName);
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get linkOpenFailed;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Us'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapchat-style camera filters for your photos.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by {company}'**
+  String aboutCompany(String company);
+
+  /// No description provided for @aboutEmailUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get aboutEmailUs;
+
+  /// No description provided for @aboutVisitWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit our website'**
+  String get aboutVisitWebsite;
+
+  /// No description provided for @aboutFollowInstagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow us on Instagram'**
+  String get aboutFollowInstagram;
+
+  /// No description provided for @legalTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get legalTermsTitle;
+
+  /// No description provided for @legalPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legalPrivacyTitle;
+
+  /// No description provided for @legalPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'The {document} text will be published here once the final approved version is provided.'**
+  String legalPlaceholder(String document);
+
+  /// No description provided for @legalReadOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Read online'**
+  String get legalReadOnline;
+
+  /// No description provided for @legalDocTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get legalDocTerms;
+
+  /// No description provided for @legalDocPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legalDocPrivacy;
+
+  /// No description provided for @notifView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notifView;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

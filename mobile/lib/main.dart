@@ -1,0 +1,95 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'app.dart';
+import 'config/app_config.dart';
+import 'core/providers/providers.dart';
+import 'features/auth/data/supabase_auth_repository.dart';
+import 'features/ads/application/ad_controller.dart';
+import 'features/localization/application/locale_controller.dart';
+import 'features/localization/data/locale_store.dart';
+import 'features/notifications/application/push_controller.dart';
+import 'features/notifications/data/device_store.dart';
+import 'features/notifications/data/push_service.dart';
+import 'features/subscription/application/subscription_providers.dart';
+import 'features/subscription/data/purchase_service.dart';
+import 'utils/app_logger.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final config = AppConfig.fromEnvironment();
+  if (!config.isConfigured) {
+    AppLogger.error(
+      'Missing build-time config: ${config.missingRequiredKeys.join(', ')}. '
+      'Run with --dart-define-from-file=.env (see .env.example).',
+    );
+    // Show a clear on-screen message instead of crashing in Supabase.initialize.
+    runApp(_MissingConfigApp(missing: config.missingRequiredKeys));
+    return;
+  }
+
+  // Only the public client key is used here (legacy anon key or the newer
+  // sb_publishable_ key; both go in SUPABASE_ANON_KEY). The SDK persists the session and
+  // refreshes tokens automatically.
+  // The three start-up tasks do not depend on each other, so they run concurrently instead of
+  // one after another (shorter time to the first frame). Firebase only starts when its settings
+  // were supplied; otherwise push reports itself as off.
+  final (_, prefs, push) = await (
+    Supabase.initialize(url: config.supabaseUrl, publishableKey: config.supabaseAnonKey),
+    SharedPreferences.getInstance(),
+    FirebasePushService.create(config),
+  ).wait;
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        appConfigProvider.overrideWithValue(config),
+        localeStoreProvider.overrideWithValue(SharedPreferencesLocaleStore(prefs)),
+        deviceStoreProvider.overrideWithValue(SharedPreferencesDeviceStore(prefs)),
+        pushServiceProvider.overrideWithValue(push),
+        purchaseServiceProvider.overrideWithValue(InAppPurchaseService()),
+        adServiceProvider.overrideWithValue(
+          createAdService(config, isIos: defaultTargetPlatform == TargetPlatform.iOS),
+        ),
+        beforeSignOutProvider.overrideWith(
+          (ref) => () => ref.read(pushControllerProvider.notifier).unregisterDevice(),
+        ),
+        authRepositoryProvider.overrideWithValue(
+          SupabaseAuthRepository(
+            Supabase.instance.client.auth,
+            emailRedirectUrl: config.authRedirectUrl,
+          ),
+        ),
+      ],
+      child: const SnapFilterApp(),
+    ),
+  );
+}
+
+class _MissingConfigApp extends StatelessWidget {
+  const _MissingConfigApp({required this.missing});
+
+  final List<String> missing;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'App configuration is missing: ${missing.join(', ')}.\n\n'
+              'Run with --dart-define-from-file=.env (see .env.example).',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

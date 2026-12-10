@@ -1,0 +1,38 @@
+---
+import Notice from '../components/Notice.astro'
+import PageHero from '../components/PageHero.astro'
+import StoreButtons from '../components/StoreButtons.astro'
+import { site } from '../config/site.js'
+import copy from '../content/copy.json'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const { company } = site
+const hasCompany = Boolean(company.name || company.description || company.address)
+---
+<BaseLayout pageKey="about">
+  <PageHero title="About Us" lead={`About ${site.appName} and the team behind it.`} />
+  <section class="section">
+    <div class="container prose">
+      <h2>The app</h2>
+      <p>{copy.about.intro}</p>
+
+      <h2>The project</h2>
+      <p>{copy.about.project}</p>
+
+      <h2>The company</h2>
+      {hasCompany ? (
+        <>
+          {company.name && <p><strong>{company.name}</strong></p>}
+          {company.description && <p>{company.description}</p>}
+          {company.address && <address>{company.address}</address>}
+        </>
+      ) : (
+        <Notice>Company information has not been published yet.</Notice>
+      )}
+      <p style="margin-top:1.5rem">Questions? Visit the <a href="/contact/">Contact Us</a> page.</p>
+
+      <h2>Download</h2>
+      <StoreButtons place="hero" />
+    </div>
+  </section>
+</BaseLayout>

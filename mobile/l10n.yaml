@@ -1,0 +1,8 @@
+# Localization: strings live in lib/l10n/app_<locale>.arb; app_en.arb is the template.
+# To add a language: add app_<code>.arb (same keys) and one entry in
+# lib/features/localization/supported_languages.dart. Regenerate with `flutter gen-l10n`.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-dir: lib/l10n/generated
+nullable-getter: false

@@ -1,0 +1,48 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import { absoluteUrl, pageByKey } from '../config/pages.js'
+import { site } from '../config/site.js'
+
+// Everything SEO-related for a page comes from here, driven by src/config/pages.js.
+const { pageKey, noindex = false } = Astro.props
+const page = pageByKey(pageKey) ?? pageByKey('home')
+const title = page.title(site.appName)
+const description = page.description(site.appName)
+const canonical = absoluteUrl(site.siteUrl, page.path)
+const hide = noindex || site.siteUrlIsPlaceholder
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.siteUrlIsPlaceholder && <link rel="canonical" href={canonical} />}
+    {hide && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#6C4DFF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.appName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en" />
+    {!site.siteUrlIsPlaceholder && <meta property="og:url" content={canonical} />}
+    {site.ogImageUrl && <meta property="og:image" content={site.ogImageUrl} />}
+    <meta name="twitter:card" content={site.ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {site.ogImageUrl && <meta name="twitter:image" content={site.ogImageUrl} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header current={pageKey} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

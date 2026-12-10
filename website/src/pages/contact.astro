@@ -1,0 +1,44 @@
+---
+import Notice from '../components/Notice.astro'
+import PageHero from '../components/PageHero.astro'
+import { site } from '../config/site.js'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const { supportEmail, contactEmail, phone, phoneHref, supportUrl, instagramUrl } = site.contact
+const { address } = site.company
+const items = [
+  supportEmail && { title: 'Support email', body: { href: `mailto:${supportEmail}`, text: supportEmail } },
+  contactEmail && { title: 'General enquiries', body: { href: `mailto:${contactEmail}`, text: contactEmail } },
+  phone && { title: 'Phone', body: { href: `tel:${phoneHref}`, text: phone } },
+  supportUrl && { title: 'Support website', body: { href: supportUrl, text: supportUrl, external: true } },
+  instagramUrl && { title: 'Instagram', body: { href: instagramUrl, text: instagramUrl, external: true } },
+].filter(Boolean)
+---
+<BaseLayout pageKey="contact">
+  <PageHero title="Contact Us" lead="Get in touch with the team." />
+  <section class="section">
+    <div class="container">
+      {items.length === 0 && !address ? (
+        <Notice>Contact details have not been published yet. Please check back soon.</Notice>
+      ) : (
+        <ul class="contact-list">
+          {items.map((i) => (
+            <li class="card">
+              <h2 style="font-size:0.95rem" class="muted">{i.title}</h2>
+              <p>
+                <a href={i.body.href} {...(i.body.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.body.text}{i.body.external && <span class="sr-only"> (opens in a new tab)</span>}</a>
+              </p>
+            </li>
+          ))}
+          {address && (
+            <li class="card">
+              <h2 style="font-size:0.95rem" class="muted">Address</h2>
+              <p><address>{address}</address></p>
+            </li>
+          )}
+        </ul>
+      )}
+      <p style="margin-top:2rem">Looking for help with the app? See <a href="/support/">Help &amp; Support</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

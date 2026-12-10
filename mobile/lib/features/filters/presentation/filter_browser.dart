@@ -1,0 +1,301 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/l10n/l10n.dart';
+import '../../../models/filter_models.dart';
+import '../../../theme/app_spacing.dart';
+import '../../camera/application/camera_controller.dart';
+import '../../camera/domain/ar_models.dart';
+import '../application/filter_providers.dart';
+
+/// Bottom panel on the camera screen: category chips (horizontal) over a
+/// horizontal strip of filter thumbnails. Tapping a thumbnail applies that
+/// filter to the live camera at once; the panel stays open so filters can be
+/// compared. Only active filters are ever listed (the backend enforces that).
+class FilterBrowser extends ConsumerWidget {
+  const FilterBrowser({super.key});
+
+  static const double thumbSize = 68;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final categories = ref.watch(filterCategoriesProvider);
+    final rendersFilters = ref.watch(arEngineProvider).capabilities.rendersFilters;
+
+    return Material(
+      color: Colors.black.withValues(alpha: 0.78),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!rendersFilters) const _EngineNotice(),
+              SizedBox(
+                height: 44,
+                child: categories.when(
+                  loading: () => const SizedBox.shrink(),
+                  error: (_, _) => const SizedBox.shrink(),
+                  data: (list) => _CategoryChips(categories: list),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: thumbSize + 28, child: _FilterStrip()),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EngineNotice extends StatelessWidget {
+  const _EngineNotice();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+        child: Row(
+          children: [
+            const Icon(Icons.info_outline, color: Colors.amber, size: 18),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                context.l10n.filtersEngineNotice,
+                key: const Key('engine-notice'),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: Colors.white70),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+class _CategoryChips extends ConsumerWidget {
+  const _CategoryChips({required this.categories});
+
+  final List<FilterCategory> categories;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(selectedCategoryProvider);
+    final notifier = ref.read(selectedCategoryProvider.notifier);
+    return ListView(
+      key: const Key('category-list'),
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      children: [
+        _chip(context.l10n.filtersAll, selected == null, () => notifier.select(null), const Key('category-all')),
+        for (final c in categories)
+          _chip(c.name, selected == c.id, () => notifier.select(c.id), Key('category-${c.id}')),
+      ],
+    );
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap, Key key) => Padding(
+        padding: const EdgeInsets.only(right: AppSpacing.sm),
+        child: ChoiceChip(
+          key: key,
+          label: Text(label),
+          selected: selected,
+          onSelected: (_) => onTap(),
+        ),
+      );
+}
+
+class _FilterStrip extends ConsumerWidget {
+  const _FilterStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final filters = ref.watch(filterListProvider);
+    return filters.when(
+      loading: () => const Center(
+        child: CircularProgressIndicator(key: Key('filters-loading'), color: Colors.white),
+      ),
+      error: (_, _) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(context.l10n.filtersLoadFailed, style: const TextStyle(color: Colors.white70)),
+            TextButton(
+              key: const Key('filters-retry'),
+              onPressed: () => ref.read(filtersRevisionProvider.notifier).bump(),
+              child: Text(context.l10n.commonTryAgain),
+            ),
+          ],
+        ),
+      ),
+      data: (list) {
+        if (list.isEmpty) {
+          return Center(
+            child: Text(
+              context.l10n.filtersEmpty,
+              key: const Key('filters-empty'),
+              style: const TextStyle(color: Colors.white70),
+            ),
+          );
+        }
+        return ListView.builder(
+          key: const Key('filter-strip'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          // +1: the leading "no filter" tile.
+          itemCount: list.length + 1,
+          itemBuilder: (context, i) => i == 0
+              ? const _NoFilterTile()
+              : _FilterTile(filter: list[i - 1]),
+        );
+      },
+    );
+  }
+}
+
+class _NoFilterTile extends ConsumerWidget {
+  const _NoFilterTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final active = ref.watch(cameraControllerProvider.select((s) => s.activeFilter));
+    return _Tile(
+      key: const Key('filter-none'),
+      label: context.l10n.filtersNone,
+      selected: active == null,
+      loading: false,
+      onTap: () => ref.read(cameraControllerProvider.notifier).selectFilter(null),
+      child: const Icon(Icons.block, color: Colors.white70),
+    );
+  }
+}
+
+class _FilterTile extends ConsumerWidget {
+  const _FilterTile({required this.filter});
+
+  final FilterSummary filter;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activeId = ref.watch(cameraControllerProvider.select((s) => s.activeFilter?.id));
+    final loadingId = ref.watch(cameraControllerProvider.select((s) => s.loadingFilterId));
+    final url = filter.thumbnailUrl;
+    return _Tile(
+      key: Key('filter-${filter.id}'),
+      label: filter.name,
+      selected: activeId == filter.id,
+      loading: loadingId == filter.id,
+      onTap: () => ref.read(cameraControllerProvider.notifier).selectFilter(
+            ArFilter(
+              id: filter.id,
+              name: filter.name,
+              categoryId: filter.categoryId,
+              thumbnailUrl: url,
+            ),
+          ),
+      child: url == null
+          ? const Icon(Icons.auto_awesome, color: Colors.white54)
+          : Image.network(
+              url,
+              fit: BoxFit.cover,
+              // Decode at thumbnail size, not full resolution: 150 filters.
+              cacheWidth: (FilterBrowser.thumbSize * 3).round(),
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: Colors.white54),
+              loadingBuilder: (_, child, progress) => progress == null
+                  ? child
+                  : const Center(
+                      child: SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white54),
+                      ),
+                    ),
+            ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.loading,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String label;
+  final bool selected;
+  final bool loading;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: AppSpacing.sm),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: SizedBox(
+            width: FilterBrowser.thumbSize + 8,
+            child: Column(
+              children: [
+                Container(
+                  width: FilterBrowser.thumbSize,
+                  height: FilterBrowser.thumbSize,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: Colors.white12,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: selected ? Colors.white : Colors.transparent,
+                      width: 3,
+                    ),
+                  ),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Center(child: child),
+                      if (loading)
+                        const ColoredBox(
+                          color: Colors.black54,
+                          child: Center(
+                            child: SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: selected ? Colors.white : Colors.white70,
+                    fontSize: 11,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

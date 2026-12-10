@@ -1,0 +1,100 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../core/providers/providers.dart';
+import '../features/auth/application/auth_state.dart';
+import '../features/auth/presentation/login_screen.dart';
+import '../features/auth/presentation/sign_up_screen.dart';
+import '../features/auth/presentation/splash_screen.dart';
+import '../features/auth/presentation/verify_email_screen.dart';
+import '../features/camera/presentation/camera_screen.dart';
+import '../features/gallery/presentation/gallery_screen.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/profile/presentation/edit_profile_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
+import '../features/legal/presentation/legal_screen.dart';
+import '../features/localization/presentation/language_screen.dart';
+import '../features/notifications/presentation/notifications_screen.dart';
+import '../features/referral/presentation/referral_screen.dart';
+import '../features/subscription/presentation/subscription_screen.dart';
+import '../features/support/presentation/about_screen.dart';
+import '../features/support/presentation/support_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
+import 'app_routes.dart';
+
+/// Pure redirect rule, separated from GoRouter so it can be unit tested.
+///
+/// - While the session is being restored / verified: stay on the splash.
+/// - Signed out: only login, sign-up and verify-email are reachable.
+/// - Signed in: login / sign-up / splash bounce to home.
+String? authRedirect(AuthStatus status, String location) {
+  final path = Uri.parse(location).path;
+  switch (status) {
+    case AuthStatus.initializing:
+    case AuthStatus.bootstrapFailed:
+      return path == AppRoutes.splash ? null : AppRoutes.splash;
+    case AuthStatus.unauthenticated:
+      return (AppRoutes.public.contains(path) || AppRoutes.shared.contains(path))
+          ? null
+          : AppRoutes.login;
+    case AuthStatus.authenticated:
+      return (path == AppRoutes.splash || AppRoutes.public.contains(path))
+          ? AppRoutes.home
+          : null;
+  }
+}
+
+/// Router wired to the auth state: any change re-evaluates the redirect, so
+/// logout and session expiry always land on the login screen.
+final routerProvider = Provider<GoRouter>((ref) {
+  final status = ValueNotifier<AuthStatus>(ref.read(authControllerProvider).status);
+  ref.listen<AuthState>(authControllerProvider, (_, next) => status.value = next.status);
+  ref.onDispose(status.dispose);
+
+  final router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    refreshListenable: status,
+    redirect: (context, state) => authRedirect(status.value, state.uri.toString()),
+    routes: [
+      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpScreen()),
+      GoRoute(
+        path: AppRoutes.verifyEmail,
+        builder: (_, state) => VerifyEmailScreen(email: state.extra as String?),
+      ),
+      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (_, _) => const ProfileScreen(),
+        routes: [
+          GoRoute(path: 'edit', builder: (_, _) => const EditProfileScreen()),
+        ],
+      ),
+      GoRoute(path: AppRoutes.camera, builder: (_, _) => const CameraScreen()),
+      GoRoute(path: AppRoutes.gallery, builder: (_, _) => const GalleryScreen()),
+      GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: AppRoutes.language, builder: (_, _) => const LanguageScreen()),
+      GoRoute(path: AppRoutes.referral, builder: (_, _) => const ReferralScreen()),
+      GoRoute(path: AppRoutes.subscription, builder: (_, _) => const SubscriptionScreen()),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (_, state) => NotificationsScreen(openId: state.uri.queryParameters['id']),
+      ),
+      GoRoute(path: AppRoutes.support, builder: (_, _) => const SupportScreen()),
+      GoRoute(path: AppRoutes.about, builder: (_, _) => const AboutScreen()),
+      GoRoute(
+        path: AppRoutes.terms,
+        builder: (_, _) => const LegalScreen(document: LegalDocument.terms),
+      ),
+      GoRoute(
+        path: AppRoutes.privacy,
+        builder: (_, _) => const LegalScreen(document: LegalDocument.privacy),
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

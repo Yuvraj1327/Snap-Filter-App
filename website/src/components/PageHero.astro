@@ -1,0 +1,9 @@
+---
+const { title, lead } = Astro.props
+---
+<section class="page-hero">
+  <div class="container">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>

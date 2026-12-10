@@ -1,0 +1,11 @@
+---
+import { site } from '../config/site.js'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+<BaseLayout pageKey="home" noindex>
+  <section class="container error-page">
+    <h1>Page not found</h1>
+    <p class="lead">We couldn't find the page you were looking for.</p>
+    <p><a class="button" href="/">Back to {site.appName}</a></p>
+  </section>
+</BaseLayout>

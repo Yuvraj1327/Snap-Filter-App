@@ -1,0 +1,9 @@
+---
+// Placeholder monogram, like the mobile app's: no logo asset has been supplied yet.
+// To use the real logo, replace this component's content (and public/favicon.svg).
+const { name } = Astro.props
+---
+<span class="logo">
+  <span class="logo__mark" aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
+  <span class="logo__name">{name}</span>
+</span>

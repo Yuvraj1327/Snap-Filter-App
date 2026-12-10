@@ -1,0 +1,46 @@
+---
+import { PAGES } from '../config/pages.js'
+import { site } from '../config/site.js'
+import Logo from './Logo.astro'
+
+const { current } = Astro.props
+const nav = PAGES.filter((p) => p.key !== 'home')
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="/" aria-label={`${site.appName}, home`}><Logo name={site.appName} /></a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {nav.map((p) => (
+          <li><a href={p.path} aria-current={current === p.key ? 'page' : undefined}>{p.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile menu: a native <details>, so it works without JavaScript. -->
+    <details class="nav-mobile" id="mobile-nav">
+      <summary aria-label="Menu"><span class="nav-mobile__icon" aria-hidden="true"></span><span class="nav-mobile__label">Menu</span></summary>
+      <nav aria-label="Main (mobile)">
+        <ul>
+          <li><a href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</a></li>
+          {nav.map((p) => (
+            <li><a href={p.path} aria-current={current === p.key ? 'page' : undefined}>{p.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script is:inline>
+  // Progressive enhancement: close the mobile menu on Escape, on link click and when the viewport grows.
+  (function () {
+    var menu = document.getElementById('mobile-nav')
+    if (!menu) return
+    var close = function () { menu.open = false }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { close(); menu.querySelector('summary').focus() } })
+    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) close() })
+    if (window.matchMedia) window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) close() })
+  })()
+</script>

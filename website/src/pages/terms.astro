@@ -1,0 +1,34 @@
+---
+import Notice from '../components/Notice.astro'
+import PageHero from '../components/PageHero.astro'
+import { getLegal } from '../lib/legal.js'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+// Shows the APPROVED document only (see src/lib/legal.js). No legal text is written by the website.
+const doc = getLegal('terms')
+const { Content } = doc
+---
+<BaseLayout pageKey="terms" noindex={doc.state === 'pending'}>
+  <PageHero title="Terms & Conditions" lead={doc.updated ? `Last updated: ${doc.updated}` : undefined} />
+  <section class="section">
+    <div class="container">
+      {doc.state === 'content' && (
+        <article class="prose legal">
+          <Content />
+          {doc.externalUrl && <p class="muted">Also available at <a href={doc.externalUrl} target="_blank" rel="noopener noreferrer">{doc.externalUrl}<span class="sr-only"> (opens in a new tab)</span></a>.</p>}
+        </article>
+      )}
+      {doc.state === 'link' && (
+        <div class="prose">
+          <p>The Terms and Conditions is published at:</p>
+          <p><a class="button" href={doc.externalUrl} target="_blank" rel="noopener noreferrer">Read the Terms and Conditions<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      )}
+      {doc.state === 'pending' && (
+        <div class="prose">
+          <Notice>The Terms and Conditions will be published here once it has been approved.</Notice>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
