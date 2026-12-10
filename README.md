@@ -1,5 +1,4 @@
 # Snap Filter App
-
 Snapchat-style camera app with real-time AR filters (target: 150 custom
 filters), plus an admin panel and an application website. A UC App Studio
 project.
@@ -120,3 +119,6 @@ Full details (schema, RLS, storage, manual dashboard setup): [docs/DATABASE.md](
 - [Database, auth, RLS & storage](docs/DATABASE.md)
 - [Conventions](docs/CONVENTIONS.md)
 - [Deployment guide and pre-launch checklist](docs/DEPLOYMENT.md)
+
+
+.
