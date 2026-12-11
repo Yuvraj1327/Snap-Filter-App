@@ -6,7 +6,7 @@ import {
   validateLanguage, validateNewPassword, validatePasswordChange,
 } from './validation.js'
 
-const ok = { app_name: 'Snap Filter' }
+const ok = { app_name: 'New Looks' }
 
 test('app settings: a valid minimal record passes, blanks are fine for optional fields', () => {
   assert.deepEqual(validateAppSettings(ok), {})

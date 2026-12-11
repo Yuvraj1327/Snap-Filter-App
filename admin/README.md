@@ -1,7 +1,7 @@
-# Snap Filter Admin (React)
+# New Looks Admin (React)
 
 
-Admin panel for the Snap Filter app: dashboard, filters (with files, featured and trending), categories,
+Admin panel for the New Looks app: dashboard, filters (with files, featured and trending), categories,
 users, referrals, subscriptions, push notifications, feedback & support, reports, app configuration
 (versions, maintenance, languages) and account settings. React 19 + Vite + react-router-dom, plain JavaScript.
 

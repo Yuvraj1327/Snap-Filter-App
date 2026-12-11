@@ -19,7 +19,7 @@ abstract interface class GallerySaver {
 }
 
 /// Album (iOS) / folder under Pictures (Android) used for saved photos.
-const String galleryAlbumName = 'Snap Filter App';
+const String galleryAlbumName = 'New Looks';
 
 /// [GallerySaver] backed by the `gal` plugin:
 ///  * Android 10+: MediaStore insert; no storage permission is needed.
@@ -96,7 +96,7 @@ class GalGallerySaver implements GallerySaver {
     final stamp = '${t.year}${two(t.month)}${two(t.day)}_${two(t.hour)}${two(t.minute)}${two(t.second)}';
     final ms = t.millisecond.toString().padLeft(3, '0');
     // The sequence keeps two saves within the same millisecond distinct.
-    return 'SnapFilter_${stamp}_$ms${_sequence++ % 100}.$extension';
+    return 'NewLooks_${stamp}_$ms${_sequence++ % 100}.$extension';
   }
 
   PhotoFailure _map(GalException e) => switch (e.type) {

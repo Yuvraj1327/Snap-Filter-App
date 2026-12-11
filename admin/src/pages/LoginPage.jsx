@@ -59,7 +59,7 @@ export default function LoginPage() {
     <main className="login">
       <form className="card login__card form" onSubmit={submit} noValidate>
         <div className="login__title">
-          <h1>Snap Filter Admin</h1>
+          <h1>New Looks Admin</h1>
           <p className="muted">Sign in with your administrator account</p>
         </div>
         {missingEnvKeys.length > 0 && <Notice tone="warning">Missing configuration: {missingEnvKeys.join(', ')} (see .env.example).</Notice>}

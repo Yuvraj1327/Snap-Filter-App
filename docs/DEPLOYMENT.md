@@ -56,8 +56,8 @@ Needs: a host that runs a container or a Python 3.11 process, HTTPS termination,
 was unavailable, so do a first build in CI or on a machine with Docker and run `/health` against it).
 ```bash
 cd backend
-docker build -t snap-filter-api .
-docker run --rm -p 8000:8000 --env-file <your-prod-env-file> snap-filter-api
+docker build -t new-looks-api .
+docker run --rm -p 8000:8000 --env-file <your-prod-env-file> new-looks-api
 curl -fsS http://localhost:8000/health
 ```
 **Without Docker:**

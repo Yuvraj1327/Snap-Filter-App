@@ -69,7 +69,7 @@ export function loadSiteConfig(raw = {}) {
   if (phone && phoneHref.replace(/\D/g, '').length < 6) issues.push('PUBLIC_CONTACT_PHONE does not look like a phone number and was ignored.')
 
   return {
-    appName: text('PUBLIC_APP_NAME') || 'Snap Filter App',
+    appName: text('PUBLIC_APP_NAME') || 'New Looks',
     // Without a real public URL, canonical links / sitemap would be wrong, so the site marks
     // itself noindex until PUBLIC_SITE_URL is set.
     siteUrl: siteUrlValue || PLACEHOLDER_SITE_URL,

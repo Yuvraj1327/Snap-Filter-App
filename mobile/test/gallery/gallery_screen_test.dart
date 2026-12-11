@@ -47,7 +47,7 @@ void main() {
   testWidgets('starts with an empty state that explains where photos are saved', (tester) async {
     await pump(tester);
     expect(find.text('No photo selected'), findsOneWidget);
-    expect(find.textContaining('Snap Filter App'), findsOneWidget);
+    expect(find.textContaining('New Looks'), findsOneWidget);
     expect(find.byKey(const Key('picked-photo')), findsNothing);
   });
 

@@ -19,7 +19,7 @@ from app.integrations.storage import StorageClient, create_storage_client
 logger = logging.getLogger(__name__)
 
 API_DESCRIPTION = """
-Backend for the Snap Filter app (customer mobile app + admin panel).
+Backend for the New Looks app (customer mobile app + admin panel).
 
 **Authentication:** sign up / log in with **Supabase Auth**, then send the returned access token as
 `Authorization: Bearer <token>`. Use *Authorize* above to try authenticated endpoints.

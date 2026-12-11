@@ -13,7 +13,7 @@ def code(response):
 # ------------------------------------------------------------------ app settings
 def test_settings_start_with_defaults_and_can_be_updated(client, admin):
     body = client.get(f"{A}/app-settings", headers=admin.headers).json()
-    assert body["app_name"] == "Snap Filter" and body["maintenance_mode"] is False
+    assert body["app_name"] == "New Looks" and body["maintenance_mode"] is False
     assert body["logo_url"] is None and body["support_email"] is None
 
     res = client.patch(

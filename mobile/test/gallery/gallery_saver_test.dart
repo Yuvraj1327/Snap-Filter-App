@@ -66,10 +66,10 @@ void main() {
   test('saves a JPEG into the app album with a descriptive unique name', () async {
     final src = writeTemp(dir, 'raw.jpg', jpegBytes());
     final saved = await saver.save(src.path);
-    expect(saved.name, matches(RegExp(r'^SnapFilter_20261210_090507_042\d+\.jpg$')));
-    expect(saved.album, 'Snap Filter App');
+    expect(saved.name, matches(RegExp(r'^NewLooks_20261210_090507_042\d+\.jpg$')));
+    expect(saved.album, 'New Looks');
     final put = puts().single;
-    expect(put.arguments['album'], 'Snap Filter App');
+    expect(put.arguments['album'], 'New Looks');
     expect((put.arguments['path'] as String).endsWith(saved.name), isTrue);
     expect(putFileExisted.single, isTrue, reason: 'the file must exist when the plugin reads it');
   });

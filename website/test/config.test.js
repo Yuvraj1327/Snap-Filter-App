@@ -8,7 +8,7 @@ const STORE = 'https://apps.apple.com/in/app/snap/id123456789'
 
 test('nothing configured: defaults only, nothing invented', () => {
   const c = loadSiteConfig({})
-  assert.equal(c.appName, 'Snap Filter App')
+  assert.equal(c.appName, 'New Looks')
   assert.equal(c.siteUrlIsPlaceholder, true)
   assert.deepEqual(c.stores, { googlePlay: '', appStore: '' })
   assert.equal(c.contact.supportEmail, '')

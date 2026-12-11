@@ -26,7 +26,7 @@ describe('every page', () => {
       const html = site.page(p)
       const t = title(html)
       const d = meta(html, 'description')
-      assert.ok(t && t.includes('Snap Filter App'), `${p} title`)
+      assert.ok(t && t.includes('New Looks'), `${p} title`)
       assert.ok(d && d.length >= 50 && d.length <= 200, `${p} description length ${d?.length}`)
       titles.add(t)
       descriptions.add(d)

@@ -64,10 +64,10 @@ void main() {
     });
 
     test('mailto links carry an encoded subject', () {
-      final u = mailtoUri('help@example.com', subject: 'Snap Filter App support');
+      final u = mailtoUri('help@example.com', subject: 'New Looks support');
       expect(u.scheme, 'mailto');
       expect(u.path, 'help@example.com');
-      expect(u.toString(), contains('subject=Snap%20Filter%20App%20support'));
+      expect(u.toString(), contains('subject=New%20Looks%20support'));
     });
   });
 

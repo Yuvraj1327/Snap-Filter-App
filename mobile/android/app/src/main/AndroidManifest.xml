@@ -17,7 +17,7 @@
     <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
 
     <application
-        android:label="Snap Filter App"
+        android:label="New Looks"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

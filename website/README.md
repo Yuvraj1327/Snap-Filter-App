@@ -1,4 +1,4 @@
-# Snap Filter App: website
+# New Looks: website
 
 Public, responsive information website for the app: Home, Features, About Us, Contact Us,
 Help & Support, Terms & Conditions and Privacy Policy.
@@ -43,7 +43,7 @@ Invalid values are ignored and reported in the build log (for example `[site con
 | Variable | Used for |
 |---|---|
 | `PUBLIC_SITE_URL` | Canonical URLs, Open Graph URLs, `robots.txt`, `sitemap.xml`. **Required for production** |
-| `PUBLIC_APP_NAME` | Name shown everywhere (default `Snap Filter App`, same as the mobile app) |
+| `PUBLIC_APP_NAME` | Name shown everywhere (default `New Looks`, same as the mobile app) |
 | `PUBLIC_GOOGLE_PLAY_URL`, `PUBLIC_APP_STORE_URL` | Download buttons (home page hero and download section, every footer) |
 | `PUBLIC_SUPPORT_EMAIL`, `PUBLIC_CONTACT_EMAIL`, `PUBLIC_CONTACT_PHONE`, `PUBLIC_SUPPORT_URL`, `PUBLIC_INSTAGRAM_URL` | Contact, Support and footer links |
 | `PUBLIC_COMPANY_NAME`, `PUBLIC_COMPANY_DESCRIPTION`, `PUBLIC_COMPANY_ADDRESS` | About page and footer copyright |

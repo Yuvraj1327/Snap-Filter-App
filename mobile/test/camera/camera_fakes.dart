@@ -284,7 +284,7 @@ class FakeGallerySaver implements GallerySaver {
   Future<SavedPhoto> save(String path) async {
     if (failure != null) throw failure!;
     saved.add(path);
-    return SavedPhoto(name: 'SnapFilter_${saved.length}.jpg', album: 'Snap Filter App');
+    return SavedPhoto(name: 'NewLooks_${saved.length}.jpg', album: 'New Looks');
   }
 
   @override

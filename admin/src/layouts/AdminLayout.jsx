@@ -73,7 +73,7 @@ function Shell() {
       <aside className={`sidebar${navOpen ? ' open' : ''}`} aria-label="Main navigation">
         <div className="sidebar__brand">
           <span className="sidebar__logo">S</span>
-          Snap Filter Admin
+          New Looks Admin
         </div>
         <nav className="sidebar__nav">
           {NAV_GROUPS.map((group) => (

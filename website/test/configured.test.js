@@ -81,7 +81,7 @@ describe('contact links', () => {
 
   test('support page links the support email with a subject; footer shows contact links', () => {
     const support = site.page('/support/')
-    assert.ok(hrefs(support).includes('mailto:support@snap-filter.test?subject=Snap%20Filter%20App%20support'))
+    assert.ok(hrefs(support).includes('mailto:support@snap-filter.test?subject=New%20Looks%20support'))
     assert.ok(hrefs(site.page('/')).includes('mailto:support@snap-filter.test'))
   })
 

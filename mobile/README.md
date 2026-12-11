@@ -159,7 +159,7 @@ Platform setup:
 - Capture: `capture()` takes the still, then **no filter:** `PhotoProcessor` bakes EXIF rotation into the pixels and mirrors front-camera
   photos (JPEG q95, in an isolate); **filter active:** `ArEngine.composeCapture` must return the rendered image, otherwise capture fails and
   **nothing is saved** (an unfiltered image is never saved in place of a filtered one). The result is validated (complete JPEG/PNG) and saved.
-- Saving (`data/gallery_saver.dart`, the `gal` plugin): album "Snap Filter App", unique names `SnapFilter_yyyyMMdd_HHmmss_<ms><n>.jpg`.
+- Saving (`data/gallery_saver.dart`, the `gal` plugin): album "New Looks", unique names `NewLooks_yyyyMMdd_HHmmss_<ms><n>.jpg`.
   Android 10+ writes through MediaStore without any storage permission; Android 9 and below use `WRITE_EXTERNAL_STORAGE`
   (declared with `maxSdkVersion=28`, matching the camera plugin); iOS asks for add-only photo access (`NSPhotoLibraryAddUsageDescription`).
   Denied permission, full storage and unsupported formats have specific messages; denied access offers a Settings shortcut.

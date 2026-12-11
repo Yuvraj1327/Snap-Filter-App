@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     )
 
     # --- Application -------------------------------------------------------
-    app_name: str = "Snap Filter API"
+    app_name: str = "New Looks API"
     app_env: Literal["dev", "staging", "prod"] = "dev"
     debug: bool = False
     log_level: str = "INFO"

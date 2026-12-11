@@ -123,7 +123,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
 }
 
 /// Album name shown to the user (matches what the saver creates).
-const String galleryAlbumLabel = 'Snap Filter App';
+const String galleryAlbumLabel = 'New Looks';
 
 class _FailureView extends StatelessWidget {
   const _FailureView({required this.failure});

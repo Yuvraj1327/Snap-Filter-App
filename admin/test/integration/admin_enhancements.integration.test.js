@@ -72,7 +72,7 @@ test('every new admin route refuses a customer (403 admin_required)', async () =
 // ------------------------------------------------------------------ app settings
 test('app settings: defaults, validation errors map to fields, save persists', async () => {
   const initial = await appConfigService.getSettings()
-  assert.equal(initial.app_name, 'Snap Filter')
+  assert.equal(initial.app_name, 'New Looks')
   assert.equal(initial.maintenance_mode, false)
 
   const error = await rejection(appConfigService.updateSettings({ support_email: 'nope', website_url: 'ftp://x' }))
@@ -84,17 +84,17 @@ test('app settings: defaults, validation errors map to fields, save persists', a
   assert.equal((await rejection(appConfigService.updateSettings({ min_supported_version_ios: '2.0.0', latest_version_ios: '1.0.0' }))).status, 422)
 
   const saved = await appConfigService.updateSettings({
-    app_name: 'Snap Filter Pro', support_email: 'help@example.test', website_url: 'https://example.test',
+    app_name: 'New Looks Pro', support_email: 'help@example.test', website_url: 'https://example.test',
     privacy_url: 'https://example.test/privacy', min_supported_version_android: '1.2.0', latest_version_android: '1.4.0',
     store_url_android: 'https://play.example.test/app',
   })
   assert.equal(saved.updated_by, state.adminId)
-  assert.equal((await appConfigService.getSettings()).app_name, 'Snap Filter Pro')
+  assert.equal((await appConfigService.getSettings()).app_name, 'New Looks Pro')
 })
 
 test('public config needs no sign-in, shows only customer-facing fields and follows maintenance mode', async () => {
   let cfg = await (await fetch(`${API}/app/config`)).json()
-  assert.equal(cfg.app_name, 'Snap Filter Pro')
+  assert.equal(cfg.app_name, 'New Looks Pro')
   assert.equal(cfg.maintenance.enabled, false)
   assert.equal(cfg.android.latest, '1.4.0')
   assert.equal(cfg.links.privacy, 'https://example.test/privacy')
