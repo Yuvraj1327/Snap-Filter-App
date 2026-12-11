@@ -351,7 +351,7 @@ def test_account_endpoints_are_per_admin(client, admin, make_user):
 
 def test_admin_preferences(client, admin, customer, make_user):
     prefs = client.get(f"{A}/me/preferences", headers=admin.headers).json()
-    assert prefs["theme"] == "system" and prefs["in_app_feedback"] is True
+    assert prefs["theme"] == "light" and prefs["in_app_feedback"] is True
     assert prefs["email_enabled"] is False and prefs["email_delivery_configured"] is False
 
     saved = client.put(
@@ -366,7 +366,7 @@ def test_admin_preferences(client, admin, customer, make_user):
     assert client.put(f"{A}/me/preferences", json={"theme": "neon"}, headers=admin.headers).status_code == 422
     assert client.put(f"{A}/me/preferences", json={"bogus": True}, headers=admin.headers).status_code == 422
     other = make_user("admin2@example.test", role="admin")
-    assert client.get(f"{A}/me/preferences", headers=other.headers).json()["theme"] == "system"
+    assert client.get(f"{A}/me/preferences", headers=other.headers).json()["theme"] == "light"
     assert client.get(f"{A}/me/preferences", headers=customer.headers).status_code == 403
 
 

@@ -280,7 +280,7 @@ test('admin account: display name, avatar upload/remove, preferences persist', a
   assert.ok(!(await storedObjects()).some((o) => o.bucket === 'admin-avatars'), 'the removed avatar is deleted from storage')
 
   const prefs = await accountService.getPreferences()
-  assert.equal(prefs.theme, 'system')
+  assert.equal(prefs.theme, 'light')
   assert.equal(prefs.email_delivery_configured, false)
   const saved = await accountService.savePreferences({ theme: 'dark', in_app_feedback: false, email_enabled: true })
   assert.deepEqual([saved.theme, saved.in_app_feedback, saved.email_enabled], ['dark', false, true])

@@ -150,7 +150,7 @@ create trigger feedback_set_updated_at
 -- ---------------------------------------------------------------------------
 create table public.admin_preferences (
   user_id                 uuid primary key references public.profiles (id) on delete cascade,
-  theme                   text not null default 'system',
+  theme                   text not null default 'light',
   in_app_new_users        boolean not null default true,
   in_app_feedback         boolean not null default true,
   in_app_subscriptions    boolean not null default true,

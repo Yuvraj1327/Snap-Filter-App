@@ -1,12 +1,14 @@
-// Light / dark / system theme. The choice is kept in localStorage (instant, no flash on
+// Light / dark / system theme. Light is the default; `system` is an explicit choice. The choice is kept in localStorage (instant, no flash on
 // reload) and mirrored to the admin's saved preferences on the server (follows them across
-// browsers). `system` follows the operating-system setting live.
+// browsers). `system` (only when chosen) follows the operating-system setting live.
 
 export const THEME_KEY = 'snapfilter.admin.theme'
 export const THEMES = Object.freeze(['light', 'dark', 'system'])
 
+export const DEFAULT_THEME = 'light'
+
 export function normalizeTheme(value) {
-  return THEMES.includes(value) ? value : 'system'
+  return THEMES.includes(value) ? value : DEFAULT_THEME
 }
 
 export function resolveTheme(mode, systemPrefersDark) {
@@ -18,7 +20,7 @@ export function loadTheme(storage) {
   try {
     return normalizeTheme(storage.getItem(THEME_KEY))
   } catch {
-    return 'system'
+    return DEFAULT_THEME
   }
 }
 
