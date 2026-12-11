@@ -212,4 +212,13 @@ class FakeAdService implements AdService {
     interstitialShows++;
     return true;
   }
+
+  bool privacyOptions = false;
+  int privacyOptionsShown = 0;
+
+  @override
+  Future<bool> privacyOptionsRequired() async => privacyOptions;
+
+  @override
+  Future<void> showPrivacyOptions() async => privacyOptionsShown++;
 }

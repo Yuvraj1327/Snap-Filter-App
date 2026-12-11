@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import Button from '../../components/ui/Button.jsx'
 import { Card } from '../../components/ui/Card.jsx'
 import { TextField } from '../../components/ui/Form.jsx'
+import SignOutDialog from '../../components/SignOutDialog.jsx'
 import { ConfirmDialog } from '../../components/ui/Modal.jsx'
 import { Notice } from '../../components/ui/States.jsx'
 import { useAuth } from '../../context/authContext.js'
@@ -84,9 +85,7 @@ function Sessions({ security, logout }) {
         </ConfirmDialog>
       )}
       {confirm === 'all' && (
-        <ConfirmDialog title="Sign out?" confirmLabel="Sign out" onCancel={() => setConfirm(null)} onConfirm={logout}>
-          <p>You will need to sign in again.</p>
-        </ConfirmDialog>
+        <SignOutDialog onCancel={() => setConfirm(null)} onSignOut={logout} />
       )}
     </Card>
   )

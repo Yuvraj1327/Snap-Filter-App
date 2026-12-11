@@ -12,6 +12,15 @@ abstract final class AppRoutes {
   static const String camera = '/camera';
   static const String gallery = '/gallery';
 
+  // Settings sub-screens (children of /settings).
+  static const String settingsSecurity = '/settings/security';
+  static const String changePassword = '/settings/security/password';
+  static const String changeEmail = '/settings/security/email';
+  static const String appearance = '/settings/appearance';
+  static const String notificationSettings = '/settings/notifications';
+  static const String privacySettings = '/settings/privacy';
+  static const String deleteAccount = '/settings/privacy/delete-account';
+
   static const String language = '/language';
   static const String referral = '/referral';
   static const String subscription = '/subscription';

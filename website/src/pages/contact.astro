@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro'
 import Notice from '../components/Notice.astro'
 import PageHero from '../components/PageHero.astro'
 import { site } from '../config/site.js'
@@ -6,16 +7,40 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
 const { supportEmail, contactEmail, phone, phoneHref, supportUrl, instagramUrl } = site.contact
 const { address } = site.company
+const app = site.appName
+const email = supportEmail || contactEmail
+
+// One card per way to reach the team. When the support and general addresses are the same,
+// they are shown once rather than twice.
+const sameEmail = supportEmail && contactEmail && supportEmail === contactEmail
 const items = [
-  supportEmail && { title: 'Support email', body: { href: `mailto:${supportEmail}`, text: supportEmail } },
-  contactEmail && { title: 'General enquiries', body: { href: `mailto:${contactEmail}`, text: contactEmail } },
-  phone && { title: 'Phone', body: { href: `tel:${phoneHref}`, text: phone } },
-  supportUrl && { title: 'Support website', body: { href: supportUrl, text: supportUrl, external: true } },
-  instagramUrl && { title: 'Instagram', body: { href: instagramUrl, text: instagramUrl, external: true } },
+  sameEmail && { icon: 'mail', title: 'Email', body: { href: `mailto:${supportEmail}`, text: supportEmail }, note: 'Support and general enquiries' },
+  !sameEmail && supportEmail && { icon: 'help', title: 'Support email', body: { href: `mailto:${supportEmail}`, text: supportEmail } },
+  !sameEmail && contactEmail && { icon: 'mail', title: 'General enquiries', body: { href: `mailto:${contactEmail}`, text: contactEmail } },
+  phone && { icon: 'call', title: 'Phone', body: { href: `tel:${phoneHref}`, text: phone }, note: 'Call this number' },
+  supportUrl && { icon: 'globe', title: 'Support website', body: { href: supportUrl, text: supportUrl, external: true } },
+  instagramUrl && { icon: 'instagram', title: 'Instagram', body: { href: instagramUrl, text: instagramUrl, external: true } },
 ].filter(Boolean)
+
+// Ready-made emails, only when there is an address to send them to.
+const mail = (subject, body = '') => `mailto:${email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
+const topics = email && [
+  { icon: 'help', title: 'Get help', text: 'Trouble with your account, the camera, photos or a purchase.', href: mail(`${app} support`) },
+  { icon: 'sparkles', title: 'Share feedback or an idea', text: 'Tell us what you like and what could be better.', href: mail(`${app} feedback`) },
+  { icon: 'shield', title: 'Report a problem', text: 'Something is broken. We will ask for a few details so we can fix it.', href: mail(`${app} problem report`, 'What were you doing?\n\nWhat happened?\n\nWhat did you expect to happen?\n\nPhone model and Android or iOS version:\n\nApp version (Settings, About the app):\n') },
+  { icon: 'link', title: 'Account or data question', text: 'Questions about your account, your information or deleting it.', href: mail(`${app} account question`) },
+]
+const checklist = [
+  'The email address you registered with. Never send us your password.',
+  'What you were doing and what happened, in your own words.',
+  'Your phone model and its Android or iOS version.',
+  'The app version, shown under Settings, then About the app.',
+  'A screenshot of any message the app showed, if you can.',
+]
 ---
 <BaseLayout pageKey="contact">
-  <PageHero title="Contact Us" lead="Get in touch with the team." />
+  <PageHero eyebrow="We would love to hear from you" title="Contact Us" lead={`Questions, problems or ideas about ${app}? Write to us or call. This page tells you how, and what to include so we can help quickly.`} />
+
   <section class="section">
     <div class="container">
       {items.length === 0 && !address ? (
@@ -23,22 +48,61 @@ const items = [
       ) : (
         <ul class="contact-list">
           {items.map((i) => (
-            <li class="card">
-              <h2 style="font-size:0.95rem" class="muted">{i.title}</h2>
-              <p>
-                <a href={i.body.href} {...(i.body.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.body.text}{i.body.external && <span class="sr-only"> (opens in a new tab)</span>}</a>
-              </p>
+            <li class="card card--icon">
+              <span class="icon-tile"><Icon name={i.icon} /></span>
+              <div>
+                <h2 class="contact-list__title">{i.title}</h2>
+                <p>
+                  <a href={i.body.href} {...(i.body.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.body.text}{i.body.external && <span class="sr-only"> (opens in a new tab)</span>}</a>
+                </p>
+                {i.note && <p class="contact-list__note">{i.note}</p>}
+              </div>
             </li>
           ))}
           {address && (
-            <li class="card">
-              <h2 style="font-size:0.95rem" class="muted">Address</h2>
-              <p><address>{address}</address></p>
+            <li class="card card--icon">
+              <span class="icon-tile"><Icon name="pin" /></span>
+              <div>
+                <h2 class="contact-list__title">Address</h2>
+                <address>{address}</address>
+              </div>
             </li>
           )}
         </ul>
       )}
-      <p style="margin-top:2rem">Looking for help with the app? See <a href="/support/">Help &amp; Support</a>.</p>
+    </div>
+  </section>
+
+  {topics && (
+    <section class="section section--alt" aria-labelledby="how-can-we-help">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-can-we-help">How can we help?</h2>
+          <p class="lead">Pick a topic and your email app opens with a message ready to send.</p>
+        </div>
+        <div class="grid grid--2">
+          {topics.map((t) => (
+            <a class="card card--icon topic" href={t.href}>
+              <span class="icon-tile"><Icon name={t.icon} /></span>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="include">
+    <div class="container prose">
+      <h2 id="include">What to include in your message</h2>
+      <p>The more we know, the faster we can help. Please tell us:</p>
+      <ul class="check-list">
+        {checklist.map((c) => <li><span class="status-list__icon status-list__icon--ok"><Icon name="check" size={16} /></span><span>{c}</span></li>)}
+      </ul>
+      <p class="contact-note">Looking for a quick answer first? Many questions are answered on <a href="/support/">Help &amp; Support</a>.</p>
     </div>
   </section>
 </BaseLayout>

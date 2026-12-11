@@ -1,49 +1,93 @@
 ---
+import Icon from '../components/Icon.astro'
 import Notice from '../components/Notice.astro'
 import PageHero from '../components/PageHero.astro'
 import { site } from '../config/site.js'
 import faq from '../content/faq.json'
+import featureData from '../content/features.json'
 import BaseLayout from '../layouts/BaseLayout.astro'
 
-const { supportEmail, supportUrl } = site.contact
+const { supportEmail, contactEmail, phone, phoneHref, supportUrl } = site.contact
+const email = supportEmail || contactEmail
 const subject = encodeURIComponent(`${site.appName} support`)
-const showFaq = faq.approved === true && faq.items.length > 0
+const hasContact = Boolean(email || phone || supportUrl)
+
+// The written help is shown only when it is marked approved (src/content/faq.json). Older files with a
+// flat `items` list still work. A category tied to a feature shows a notice while that feature is in development.
+const categories = (faq.approved === true ? (faq.categories ?? (faq.items?.length ? [{ id: 'general', title: 'Frequently asked questions', items: faq.items }] : [])) : [])
+  .filter((c) => c.items?.length > 0)
+const features = Object.fromEntries(featureData.features.map((f) => [f.id, f]))
+const pending = (c) => (c.feature && features[c.feature] && features[c.feature].status !== 'available' ? features[c.feature] : null)
+const questions = categories.reduce((n, c) => n + c.items.length, 0)
 ---
 <BaseLayout pageKey="support">
-  <PageHero title="Help & Support" lead="Need help with the app? Start here." />
+  <PageHero eyebrow="We are here to help" title="Help & Support" lead="Need help with the app? Find quick answers below, or get in touch." />
 
   <section class="section">
-    <div class="container prose">
-      <h2>Contact support</h2>
-      {supportEmail || supportUrl ? (
-        <>
-          {supportEmail && <p>Email us at <a href={`mailto:${supportEmail}?subject=${subject}`}>{supportEmail}</a>.</p>}
-          {supportUrl && <p>Support website: <a href={supportUrl} target="_blank" rel="noopener noreferrer">{supportUrl}<span class="sr-only"> (opens in a new tab)</span></a></p>}
-        </>
-      ) : (
-        <Notice>Support contact details have not been published yet.</Notice>
-      )}
+    <div class="container">
+      <article class="card card--icon support-contact">
+        <span class="icon-tile"><Icon name="help" /></span>
+        <div>
+          <h2>Contact support</h2>
+          {hasContact ? (
+            <>
+              <p>Cannot find your answer? Write to us or call and we will help.</p>
+              <div class="cta-row support-contact__actions">
+                {email && <a class="button" href={`mailto:${email}?subject=${subject}`}><Icon name="mail" size={18} /> {email}</a>}
+                {phone && <a class="button button--ghost" href={`tel:${phoneHref}`}><Icon name="call" size={18} /> {phone}</a>}
+              </div>
+              {supportUrl && <p class="support-contact__site">Support website: <a href={supportUrl} target="_blank" rel="noopener noreferrer">{supportUrl}<span class="sr-only"> (opens in a new tab)</span></a></p>}
+              <p class="muted support-contact__hint">When you write, include the email you registered with, your phone model and Android or iOS version, and what happened. <a href="/contact/">More about contacting us</a>.</p>
+            </>
+          ) : (
+            <Notice>Support contact details have not been published yet.</Notice>
+          )}
+        </div>
+      </article>
 
-      {showFaq && (
+      {categories.length > 0 && (
         <>
-          <h2>Frequently asked questions</h2>
-          {faq.items.map((item) => (
-            <details class="faq">
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
+          <div class="section-head section-head--inline">
+            <h2 id="topics">Browse help by topic</h2>
+            <p class="muted">{questions} answers, written from how the app really works.</p>
+          </div>
+          <nav class="topic-nav" aria-labelledby="topics">
+            <ul class="chips">
+              {categories.map((c) => <li><a class="chip chip--link" href={`#help-${c.id}`}>{c.title}</a></li>)}
+            </ul>
+          </nav>
+
+          {categories.map((c) => (
+            <div class="faq-block" id={`help-${c.id}`}>
+              <h2>{c.title}</h2>
+              {c.intro && <p class="muted">{c.intro}</p>}
+              {pending(c) && (
+                <div class="faq-block__notice">
+                  <Notice tone="warn"><p><strong>{pending(c).title}</strong> is still in development, so some of this may not be available in your version of the app yet. See the <a href="/features/">Features</a> page.</p></Notice>
+                </div>
+              )}
+              {c.items.map((item) => (
+                <details class="faq">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
           ))}
         </>
       )}
 
-      <h2>Using the app</h2>
-      <ul>
-        <li><strong>Verify your email.</strong> After you sign up, open the verification link we send you, then log in. If you can't find it, check your spam folder.</li>
-        <li><strong>Camera access.</strong> The app needs permission to use your camera to show the camera preview. If you declined it, you can allow it in your device's settings.</li>
-        <li><strong>Language.</strong> In the app, open Settings, then Language, to choose English or Hindi, or to follow your device language.</li>
-        <li><strong>Referral code.</strong> In the app, open Settings, then Refer &amp; invite, to see your code. A friend can apply a code once.</li>
-      </ul>
-      <p class="muted">Not everything in the app is available yet. See the <a href="/features/">Features</a> page for the current status.</p>
+      {hasContact && (
+        <article class="card still-need">
+          <h2>Still need help?</h2>
+          <p>We would like to hear from you. Email or call us using the details above, and tell us what is happening.</p>
+          <div class="cta-row">
+            {email && <a class="button" href={`mailto:${email}?subject=${subject}`}>Email support</a>}
+            <a class="button button--ghost" href="/contact/">Contact page</a>
+          </div>
+        </article>
+      )}
+      <p class="muted status-note">Not everything in the app is available yet. See the <a href="/features/">Features</a> page for the current status.</p>
     </div>
   </section>
 </BaseLayout>

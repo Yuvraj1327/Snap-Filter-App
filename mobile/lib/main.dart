@@ -14,6 +14,8 @@ import 'features/localization/data/locale_store.dart';
 import 'features/notifications/application/push_controller.dart';
 import 'features/notifications/data/device_store.dart';
 import 'features/notifications/data/push_service.dart';
+import 'features/settings/application/theme_controller.dart';
+import 'features/settings/data/theme_store.dart';
 import 'features/subscription/application/subscription_providers.dart';
 import 'features/subscription/data/purchase_service.dart';
 import 'utils/app_logger.dart';
@@ -49,6 +51,7 @@ Future<void> main() async {
       overrides: [
         appConfigProvider.overrideWithValue(config),
         localeStoreProvider.overrideWithValue(SharedPreferencesLocaleStore(prefs)),
+        themeStoreProvider.overrideWithValue(SharedPreferencesThemeStore(prefs)),
         deviceStoreProvider.overrideWithValue(SharedPreferencesDeviceStore(prefs)),
         pushServiceProvider.overrideWithValue(push),
         purchaseServiceProvider.overrideWithValue(InAppPurchaseService()),
@@ -57,6 +60,9 @@ Future<void> main() async {
         ),
         beforeSignOutProvider.overrideWith(
           (ref) => () => ref.read(pushControllerProvider.notifier).unregisterDevice(),
+        ),
+        afterAccountDeletedProvider.overrideWith(
+          (ref) => () => ref.read(pushControllerProvider.notifier).forgetDevice(),
         ),
         authRepositoryProvider.overrideWithValue(
           SupabaseAuthRepository(

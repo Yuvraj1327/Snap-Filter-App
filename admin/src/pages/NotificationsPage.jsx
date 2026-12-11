@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import { Badge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -119,7 +120,12 @@ function SendDialog({ notification, onClose, onSent }) {
 
 export default function NotificationsPage() {
   const [page, setPage] = useState(1)
-  const [composing, setComposing] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const [composing, setComposing] = useState(params.get('new') === '1') // ?new=1 comes from Quick Actions
+  useEffect(() => {
+    if (params.get('new') === '1') setParams({}, { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [sending, setSending] = useState(null)
   const { data, error, loading, reload } = useResource((signal) => notificationsService.list({ page, page_size: PAGE_SIZE }, { signal }), [page])
 

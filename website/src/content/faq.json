@@ -1,4 +1,204 @@
 {
-  "approved": false,
-  "items": []
+  "note": "Written from the app's real screens and messages (mobile/lib/l10n/app_en.arb). Review before publishing; keep answers in step with the app. A category with a \"feature\" shows a notice while that feature is still in development (src/content/features.json).",
+  "approved": true,
+  "categories": [
+    {
+      "id": "account",
+      "title": "Account & login",
+      "intro": "Signing up, verifying your email and managing your account.",
+      "items": [
+        {
+          "question": "How do I create an account?",
+          "answer": "Open the app, tap Sign up, enter your full name, email address and a password, then create your account. A password needs at least 8 characters, with an uppercase letter, a lowercase letter and a number."
+        },
+        {
+          "question": "I did not receive the verification email.",
+          "answer": "After you sign up we send a verification link to your email address. Open it to activate your account, then log in. If you cannot find it, check your spam folder. On the verification screen you can tap Resend verification email; there is a short wait between resends."
+        },
+        {
+          "question": "The app says my email is not verified.",
+          "answer": "Your account is activated only after you open the verification link we emailed you. Open the link, return to the app and log in. If the email has gone missing, resend it from the verification screen."
+        },
+        {
+          "question": "I cannot log in.",
+          "answer": "Check that your email address and password are correct. If you see \"Too many attempts\", wait a moment and try again. If it still does not work, email us from the address you registered with and tell us what the app shows."
+        },
+        {
+          "question": "I forgot my password.",
+          "answer": "The app does not have a \"forgot password\" screen yet. Email us from the address you registered with and we will help you get back into your account."
+        },
+        {
+          "question": "How do I change my password or my email address?",
+          "answer": "Open Settings, then Account security. To change your password, enter your current password and a new one. To change your email, enter the new address and your password. We send a confirmation link to the new address and to your current one, and your email changes only after you open the link."
+        },
+        {
+          "question": "How do I edit my profile or add a photo?",
+          "answer": "Open Settings, then Profile. You can change your name and add an optional phone number, date of birth and profile photo."
+        },
+        {
+          "question": "How do I delete my account?",
+          "answer": "Open Settings, then Privacy & account, then Delete account, and enter your password to confirm. Deleting your account permanently removes your profile, photo, preferences, referrals, subscription records and notifications, and it cannot be undone. It does not cancel billing: if you have an active subscription, cancel it in Google Play or the App Store first, or you may still be charged."
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "title": "Camera & photos",
+      "intro": "Using the camera, saving photos and opening pictures from your gallery.",
+      "items": [
+        {
+          "question": "Why does the app ask for camera access?",
+          "answer": "The camera needs your permission to show the live preview and to use filters. Photos stay on your device. If you declined, allow Camera for the app in your device settings; the permission screen has an Open settings button."
+        },
+        {
+          "question": "How do I take a photo?",
+          "answer": "Tap Open camera on the home screen. Use the buttons to switch between the front and back camera, change the flash (off, auto or on; not every camera has a flash) and take the photo."
+        },
+        {
+          "question": "Where are my photos saved?",
+          "answer": "Photos you take are saved to the \"New Looks\" album in your phone's gallery. Allow photo access when the app asks, or in your device settings, so it can save them. If you see \"Not enough free storage\", free some space and try again."
+        },
+        {
+          "question": "Can I save a photo with a filter applied?",
+          "answer": "Not yet. Saving photos with a filter applied will arrive together with the filters; see the Features page. Photos taken without a filter save normally."
+        },
+        {
+          "question": "How do I open a picture from my gallery?",
+          "answer": "Tap Gallery on the home screen, then Choose from gallery. JPEG, PNG, WebP and GIF pictures are supported. If the app says photo access is off, allow it in your device settings."
+        }
+      ]
+    },
+    {
+      "id": "filters",
+      "title": "Filters & face tracking",
+      "intro": "How filters and face tracking work.",
+      "feature": "filters",
+      "items": [
+        {
+          "question": "Why can't I see any filters?",
+          "answer": "If the filter list is empty, or the app says filters are not available yet, the AR filters are still in development. The Features page shows the current status of each feature."
+        },
+        {
+          "question": "What does \"Looking for a face…\" mean?",
+          "answer": "Face tracking is searching for your face in the camera preview. Face the camera in good light. \"Face tracked\" means your face is being followed and \"Face lost\" means it moved out of view. If face tracking is not available on your device, the app tells you."
+        },
+        {
+          "question": "A filter will not download or load.",
+          "answer": "Check your internet connection and try again. If the app says the filter is no longer available, it has been removed."
+        }
+      ]
+    },
+    {
+      "id": "subscription",
+      "title": "Subscriptions & purchases",
+      "intro": "Plans, restoring a purchase and cancelling.",
+      "feature": "subscriptions",
+      "items": [
+        {
+          "question": "How do I subscribe?",
+          "answer": "Open Settings, then Subscription, choose a plan and tap Subscribe. Payment is handled by Google Play or the App Store. Prices come from the store, so they can differ by country."
+        },
+        {
+          "question": "I was charged but my subscription is not active.",
+          "answer": "Open Settings, then Subscription, and tap Restore purchases. If a purchase is pending, it is activated once the store confirms payment. If it still does not appear, email us with the order number from your store receipt."
+        },
+        {
+          "question": "How do I cancel or change my subscription?",
+          "answer": "Cancel or change it in your Google Play or App Store subscription settings; the Subscription screen has a shortcut called Manage in the store. Deleting your account does not cancel billing."
+        },
+        {
+          "question": "I changed phones. How do I get my subscription back?",
+          "answer": "Log in to the same account on the new phone, make sure you are signed in to the same Google Play or App Store account, then open Settings, Subscription and tap Restore purchases."
+        }
+      ]
+    },
+    {
+      "id": "preferences",
+      "title": "Language & appearance",
+      "intro": "Make the app look and read the way you like.",
+      "items": [
+        {
+          "question": "How do I change the language?",
+          "answer": "Open Settings, then Language, and choose English, Hindi or System default. System default follows your device language when the app supports it."
+        },
+        {
+          "question": "How do I switch between light and dark mode?",
+          "answer": "Open Settings, then Appearance, and choose Light, Dark or System default. System default follows your device setting."
+        }
+      ]
+    },
+    {
+      "id": "referrals",
+      "title": "Referrals & invites",
+      "intro": "Inviting friends with your referral code.",
+      "feature": "referral",
+      "items": [
+        {
+          "question": "Where do I find my referral code?",
+          "answer": "Open Settings, then Refer & invite. You can copy your code or share an invite from there. Your code is also shown on your profile."
+        },
+        {
+          "question": "How do I use a friend's code?",
+          "answer": "Open Settings, then Refer & invite, and enter the code under \"Have a referral code?\". You can do this only once, and you cannot use your own code. If the app says the code is not valid, check it for typing mistakes."
+        },
+        {
+          "question": "Why don't I see my friends' names?",
+          "answer": "For privacy, the referral history shows friends without names (Friend 1, Friend 2 and so on) and the date they joined."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "intro": "Messages from the app.",
+      "items": [
+        {
+          "question": "How do I turn push notifications on or off?",
+          "answer": "Open Settings, then Notifications, and use the Push notifications switch. If notifications are blocked for the app, enable them in your device settings first."
+        },
+        {
+          "question": "I turned push notifications off. Will I still get messages?",
+          "answer": "Yes. With push notifications off, messages still appear in your notification inbox inside the app."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy & legal",
+      "intro": "Where to find the rules and your choices.",
+      "items": [
+        {
+          "question": "Where can I read the Terms and the Privacy Policy?",
+          "answer": "Open Settings, then Terms & Conditions or Privacy Policy in the app, or use the Terms & Conditions and Privacy Policy pages of this website."
+        },
+        {
+          "question": "What information does the app store about me?",
+          "answer": "The app stores your account details (name, email, an optional phone number and date of birth, and a profile photo), your language and appearance choices, subscriptions and referrals. Photos you take stay on your device. See the Privacy Policy for the full details."
+        },
+        {
+          "question": "How do I change my ad privacy choices?",
+          "answer": "Open Settings, then Privacy & account, then Ad privacy choices to review how ads are personalised for you."
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "Something is not working",
+      "intro": "Quick checks for common problems.",
+      "items": [
+        {
+          "question": "The app says it cannot reach the server.",
+          "answer": "Check your internet connection and tap Try again. If the problem continues, wait a few minutes and try again, then email us."
+        },
+        {
+          "question": "The app asks me to log in again.",
+          "answer": "Your session has expired. Log in again with your email and password. Your profile and settings are kept."
+        },
+        {
+          "question": "I found a bug or have an idea.",
+          "answer": "Please tell us. Use the Contact Us page and include what you were doing, what happened, and your phone model and Android or iOS version."
+        }
+      ]
+    }
+  ]
 }

@@ -17,6 +17,10 @@ class FeedbackRepository(Repository):
              values.get("platform"), values.get("app_version")],
         )  # fmt: skip
 
+    def clear_contact_email(self, user_id: UUID) -> int:
+        """Account deletion: the entries stay (anonymised) but no longer carry the person's email."""
+        return self.run("update public.feedback set contact_email = null where user_id = %s", [user_id])
+
     def count_recent(self, user_id: UUID, hours: int = 1) -> int:
         return int(
             self.scalar(

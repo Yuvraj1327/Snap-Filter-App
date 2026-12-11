@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import { ActiveBadge, Badge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -106,8 +107,10 @@ function UserDetail({ userId, selfId, onClose, onChanged }) {
 
 export default function UsersPage() {
   const { admin } = useAuth()
-  const [state, setState] = useState({ page: 1, q: '', role: '', status: '' })
-  const [search, setSearch] = useState('')
+  const [params] = useSearchParams()
+  const initialQuery = (params.get('q') ?? '').slice(0, 100) // e.g. from the top-bar search
+  const [state, setState] = useState({ page: 1, q: initialQuery, role: '', status: '' })
+  const [search, setSearch] = useState(initialQuery)
   const [selected, setSelected] = useState(null)
 
   useEffect(() => {

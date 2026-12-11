@@ -62,7 +62,11 @@ class ApiClient {
       _send('PUT', path, body: body);
 
   /// POST whose success response has no body (204).
-  Future<void> postEmpty(String path) => _send('POST', path, allowEmpty: true);
+  Future<void> postEmpty(String path, {Map<String, dynamic>? body}) =>
+      _send('POST', path, body: body, allowEmpty: true);
+
+  /// DELETE that answers with a JSON body (e.g. the updated profile).
+  Future<Map<String, dynamic>> deleteJson(String path) => _send('DELETE', path);
 
   /// DELETE whose success response has no body (204).
   Future<void> deleteEmpty(String path) => _send('DELETE', path, allowEmpty: true);

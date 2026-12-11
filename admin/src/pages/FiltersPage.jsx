@@ -122,12 +122,21 @@ function FilterForm({ filter: initial, categories, onClose, onSaved }) {
 
 export default function FiltersPage() {
   const [params, setParams] = useSearchParams()
-  const [state, setState] = useState({ page: 1, q: '', category_id: params.get('category_id') ?? '', status: '', files: params.get('files') ?? '' })
-  const [search, setSearch] = useState('')
-  const [editing, setEditing] = useState(null) // null | 'new' | filter
+  const [state, setState] = useState({ page: 1, q: (params.get('q') ?? '').slice(0, 100), category_id: params.get('category_id') ?? '', status: '', files: params.get('files') ?? '' })
+  const [search, setSearch] = useState((params.get('q') ?? '').slice(0, 100))
+  const [editing, setEditing] = useState(params.get('new') === '1' ? 'new' : null) // null | 'new' | filter (?new=1 comes from Quick Actions)
   const [deleting, setDeleting] = useState(null)
   const [managing, setManaging] = useState(null)
   const { run, busy } = useAction()
+
+  useEffect(() => {
+    if (params.get('new') === '1') {
+      const next = new URLSearchParams(params)
+      next.delete('new')
+      setParams(next, { replace: true })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Debounce the search box so we do not query on every keystroke.
   useEffect(() => {

@@ -44,8 +44,16 @@ Required: a Supabase project created by you, in the region closest to your users
    Known gap: the `filter-assets` bucket has **no file-size or MIME limit** because the AR asset format
    is not chosen yet. Set `file_size_limit` and `allowed_mime_types` once the AR SDK decides the format
    (the backend validates uploads independently).
+   The `profile-photos` bucket (customer profile pictures; private, 2 MiB, images only) is created by
+   migration `20261211130000_customer_settings.sql` together with the new `profiles` columns and the
+   `user_preferences` table. It has not been applied to any hosted project: dry-run it first.
 7. **Keys**: the anon/publishable key goes in the admin and mobile builds. The **service-role key and DB
-   URL are server-only** and go only in the backend host's secret store.
+   URL are server-only** and go only in the backend host's secret store. Customer account deletion also
+   needs `SUPABASE_ANON_KEY` **and** the service-role key on the backend (password re-check + auth-user
+   delete); without them the endpoint answers 503.
+   In the Supabase dashboard (Auth > Sign In / Providers > Email) turn on **"Require current password when
+   updating"** to match `supabase/config.jsonc` (`require_current_password`), so a password change cannot
+   be done with only a stolen session.
 8. Re-run the schema/RLS audit against the new project (read-only queries; see `docs/DATABASE.md`).
 
 ## 2. FastAPI backend

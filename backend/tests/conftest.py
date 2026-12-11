@@ -170,9 +170,39 @@ class FakePush:
         ]
 
 
+class FakeAuthAdmin:
+    """Stand-in for Supabase Auth's password check and admin delete.
+
+    `delete_user` removes the row from the real `auth.users` table of the throwaway database, so
+    the schema's ON DELETE CASCADE / SET NULL rules are what the tests observe.
+    """
+
+    def __init__(self, db) -> None:
+        self._db = db
+        self.passwords: dict[str, str] = {}
+        self.deleted: list[uuid.UUID] = []
+        self.fail = False
+
+    def verify_password(self, email: str, password: str) -> bool:
+        if self.fail:
+            raise BadGatewayError("The sign-in service is unavailable.", code="auth_error")
+        return self.passwords.get(email) == password
+
+    def delete_user(self, user_id: uuid.UUID) -> None:
+        if self.fail:
+            raise BadGatewayError("The account service is unavailable.", code="auth_error")
+        self.deleted.append(user_id)
+        self._db.execute("delete from auth.users where id = %s", [user_id])
+
+
 @pytest.fixture
 def storage() -> FakeStorage:
     return FakeStorage()
+
+
+@pytest.fixture
+def auth_admin(db) -> FakeAuthAdmin:
+    return FakeAuthAdmin(db)
 
 
 @pytest.fixture
@@ -198,8 +228,8 @@ def settings(database_url) -> Settings:
 
 
 @pytest.fixture
-def client(settings, storage, push, db):
-    app = create_app(settings, storage=storage, push_provider=push)
+def client(settings, storage, push, db, auth_admin):
+    app = create_app(settings, storage=storage, push_provider=push, auth_admin=auth_admin)
     with TestClient(app) as c:
         yield c
 

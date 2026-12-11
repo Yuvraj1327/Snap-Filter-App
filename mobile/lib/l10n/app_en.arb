@@ -127,7 +127,7 @@
   "settingsReferral": "Refer & invite",
   "settingsNotifications": "Notifications",
   "settingsHelp": "Help & Support",
-  "settingsAbout": "About Us",
+  "settingsAbout": "About the app",
   "settingsTerms": "Terms & Conditions",
   "settingsPrivacy": "Privacy Policy",
   "languageTitle": "Language",
@@ -424,7 +424,7 @@
     }
   },
   "linkOpenFailed": "The link could not be opened.",
-  "aboutTitle": "About Us",
+  "aboutTitle": "About the app",
   "aboutTagline": "Snapchat-style camera filters for your photos.",
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
@@ -458,5 +458,110 @@
   "legalReadOnline": "Read online",
   "legalDocTerms": "Terms & Conditions",
   "legalDocPrivacy": "Privacy Policy",
-  "notifView": "View"
+  "notifView": "View",
+  "settingsMyProfile": "My profile",
+  "settingsSecurity": "Account security",
+  "settingsAppearance": "Appearance",
+  "settingsPrivacyAccount": "Privacy & account",
+  "settingsAboutApp": "About the app",
+  "settingsNotificationSettings": "Notification settings",
+  "commonRemove": "Remove",
+  "commonSave": "Save",
+  "profileEmail": "Email",
+  "profilePhone": "Phone number",
+  "profilePhoneHint": "Optional, e.g. +91 98765 43210",
+  "profileDob": "Date of birth",
+  "profileDobHint": "Optional",
+  "profileDobPick": "Choose a date",
+  "profileDobClear": "Clear date",
+  "profileChangeEmail": "Change email",
+  "profilePersonalDetails": "Personal details",
+  "profilePhotoAdd": "Add photo",
+  "profilePhotoChange": "Change photo",
+  "profilePhotoRemove": "Remove photo",
+  "profilePhotoGallery": "Choose from gallery",
+  "profilePhotoCamera": "Take a photo",
+  "profilePhotoUpdated": "Profile photo updated.",
+  "profilePhotoRemoved": "Profile photo removed.",
+  "profilePhotoRemoveTitle": "Remove your profile photo?",
+  "profilePhotoAccess": "Allow camera or photo access in Settings to choose a picture.",
+  "validationPhoneInvalid": "Enter a valid phone number.",
+  "securityTitle": "Account security",
+  "securityChangePassword": "Change password",
+  "securityChangePasswordSub": "Choose a new password for your account.",
+  "securityChangeEmail": "Change email",
+  "securityChangeEmailSub": "Your current email: {email}",
+  "@securityChangeEmailSub": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "securityCurrentPassword": "Current password",
+  "securityNewPassword": "New password",
+  "securityConfirmNewPassword": "Confirm new password",
+  "securityUpdatePassword": "Update password",
+  "securityPasswordChanged": "Your password was changed.",
+  "securityCurrentPasswordWrong": "The current password is not correct.",
+  "securityNewEmail": "New email address",
+  "securityEmailInfo": "We send a confirmation link to the new address, and to your current one. Your email changes only after you open the link.",
+  "securityConfirmItsYou": "Enter your password to confirm it is you.",
+  "securitySendLink": "Send confirmation link",
+  "securityEmailRequested": "Check your inbox: we sent a confirmation link to {email}. Your email changes after you confirm.",
+  "@securityEmailRequested": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "validationEmailSame": "That is already your email address.",
+  "appearanceTitle": "Appearance",
+  "appearanceLight": "Light",
+  "appearanceDark": "Dark",
+  "appearanceSystem": "System default",
+  "appearanceSystemHint": "Follows your device's light or dark setting.",
+  "appearanceSyncFailed": "Appearance changed on this device. It could not be saved to your account.",
+  "notifSettingsPush": "Push notifications",
+  "notifSettingsPushSub": "Get messages about new filters and offers on your phone.",
+  "notifSettingsPushOffHint": "With this off, messages still appear in your notification inbox.",
+  "notifSettingsThisDevice": "This device",
+  "notifSettingsInbox": "Notification inbox",
+  "notifSettingsLoadFailed": "Your notification settings could not be loaded.",
+  "privacyTitle": "Privacy & account",
+  "privacyDataHeading": "Your information",
+  "privacyDataBody": "{appName} stores your account details (name, email, optional phone number and date of birth, profile photo), your language and appearance choices, subscriptions and referrals. Photos you take with filters stay on your device.",
+  "@privacyDataBody": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAdChoices": "Ad privacy choices",
+  "privacyAdChoicesSub": "Review how ads are personalised for you.",
+  "privacyDeleteAccount": "Delete account",
+  "privacyDeleteAccountSub": "Permanently delete your account and its data.",
+  "deleteWarnTitle": "This cannot be undone",
+  "deleteWarnBody": "Deleting your account permanently removes your profile, photo, preferences, referrals, subscription records and notifications from {appName}.",
+  "@deleteWarnBody": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteSubscriptionWarning": "You have an active subscription. Deleting your account does not cancel billing. Cancel it in Google Play or the App Store first, or you may still be charged.",
+  "deleteEnterPassword": "Enter your password to confirm",
+  "deleteUnderstand": "I understand my account will be deleted permanently.",
+  "deleteButton": "Delete my account permanently",
+  "deleteConfirmTitle": "Delete your account?",
+  "deleteConfirmBody": "This is your last chance to cancel.",
+  "noticeAccountDeleted": "Your account has been deleted.",
+  "errorSamePassword": "Choose a password different from your current one.",
+  "errorReauthNeeded": "Please log in again to make this change.",
+  "errorWrongPassword": "That password is not correct.",
+  "errorAdminCannotDelete": "Administrator accounts cannot be deleted here. Ask another administrator to change your role first.",
+  "errorPhotoUpload": "The photo could not be uploaded. Please try again."
 }

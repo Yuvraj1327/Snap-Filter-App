@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Single place to configure branding. No logo or brand assets exist yet: the
-/// client supplies them later. To rebrand, change [seedColor] and, once a logo
-/// asset is available, set [logoAsset] (declared under `flutter: assets:`).
+/// Single place to configure branding: the colour seed and the logo asset
+/// (declared under `flutter: assets:` in pubspec.yaml). The launcher icons and the
+/// launch screens are generated from the same logo; see docs/brand/.
 abstract final class AppBranding {
   /// Placeholder seed colour; the full colour scheme derives from it.
   static const Color seedColor = Color(0xFF6C4DFF);
 
-  /// e.g. 'assets/images/logo.png'. Null shows a monogram placeholder.
-  static const String? logoAsset = null;
+  /// The New Looks logo (transparent background).
+  static const String logoAsset = 'assets/images/logo.png';
 }

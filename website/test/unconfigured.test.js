@@ -16,7 +16,7 @@ describe('every page', () => {
   test('all pages and the 404 page are generated', () => {
     for (const p of PAGE_PATHS) assert.ok(site.exists(fileFor(p)), p)
     assert.ok(site.exists('404.html'))
-    assert.ok(site.exists('favicon.svg'))
+    assert.ok(site.exists('favicon.png') && site.exists('logo.png') && site.exists('apple-touch-icon.png'))
   })
 
   test('unique titles and meta descriptions, one h1, no skipped heading levels', () => {
@@ -39,7 +39,7 @@ describe('every page', () => {
     assert.equal(descriptions.size, PAGE_PATHS.length)
   })
 
-  test('basic structure: lang, viewport, landmarks, skip link, favicon, Open Graph', () => {
+  test('basic structure: lang, viewport, landmarks, skip link, favicon, Open Graph, logo in the header', () => {
     for (const p of PAGE_PATHS) {
       const html = site.page(p)
       assert.match(html, /<html lang="en">/, p)
@@ -48,7 +48,8 @@ describe('every page', () => {
       assert.equal((html.match(/<main /g) ?? []).length, 1, p)
       assert.match(html, /<header /, p)
       assert.match(html, /<footer /, p)
-      assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon.svg">/, p)
+      assert.match(html, /<img class="logo__img" src="\/logo.png"/, `${p} shows the logo`)
+      assert.match(html, /<link rel="icon" type="image\/png" href="\/favicon.png">/, p)
       for (const key of ['og:title', 'og:description', 'og:type', 'og:site_name', 'twitter:title']) assert.ok(meta(html, key), `${p} ${key}`)
       assert.equal(meta(html, 'og:title'), title(html), p)
       assert.equal(meta(html, 'og:image'), undefined, 'no OG image is invented')
@@ -60,6 +61,68 @@ describe('every page', () => {
     assert.match(html, /Page not found/)
     assert.match(html, /noindex/)
     assert.ok(hrefs(html).includes('/'))
+  })
+})
+
+describe('redesigned header, footer and home page', () => {
+  test('the header has a "Get the app" button that jumps to the download section on every page', () => {
+    for (const p of PAGE_PATHS) {
+      const header = site.page(p).match(/<header[\s\S]*?<\/header>/)[0]
+      assert.match(header, /<a class="button button--small site-header__cta" href="\/#download">Get the app<\/a>/, p)
+    }
+    const home = site.page('/')
+    assert.match(home, /<section class="cta-band" id="download"/)
+    assert.ok(ids(home).has('download'))
+  })
+
+  test('the footer groups its links (Explore / Legal) and ends with a copyright line and back-to-top', () => {
+    const footer = site.page('/').match(/<footer[\s\S]*?<\/footer>/)[0]
+    const group = (label) => footer.match(new RegExp(`aria-label="${label}"[\\s\\S]*?</nav>`))?.[0] ?? ''
+    assert.deepEqual(hrefs(group('Footer')), ['/', '/features/', '/about/', '/contact/', '/support/'])
+    assert.deepEqual(hrefs(group('Legal')), ['/terms/', '/privacy/'])
+    assert.match(footer, /© \d{4} New Looks\. All rights reserved\./)
+    assert.ok(hrefs(footer).includes('#main'))
+    assert.match(footer, /<img src="\/logo.png" alt=""/)
+  })
+
+  test('the hero shows the supplied illustration with real dimensions, honest alt text and an existing file', () => {
+    const home = site.page('/')
+    const img = home.match(/<img src="\/hero-phones.jpg"[^>]*>/)?.[0]
+    assert.ok(img, 'hero image')
+    assert.match(img, /width="1082" height="724"/)
+    assert.match(img, /alt="Illustration of the New Looks app/)
+    assert.doesNotMatch(img, /screenshot/i, 'it is artwork, not a screenshot')
+    assert.ok(site.exists('hero-phones.jpg'))
+  })
+
+  test('"Where the app is today" is built from features.json and links every feature to its card', async () => {
+    const { default: data } = await import('../src/content/features.json', { with: { type: 'json' } })
+    const home = site.page('/')
+    const section = home.match(/<section class="section section--alt" aria-labelledby="today">[\s\S]*?<\/section>/)[0]
+    const lists = [...section.matchAll(/<ul class="status-list">([\s\S]*?)<\/ul>/g)].map((m) => [...m[1].matchAll(/href="\/features\/#([^"]+)"/g)].map((x) => x[1]))
+    assert.deepEqual(lists[0], data.features.filter((f) => f.status === 'available').map((f) => f.id))
+    assert.deepEqual(lists[1], data.features.filter((f) => f.status !== 'available').map((f) => f.id))
+    const features = site.page('/features/')
+    for (const f of data.features) assert.ok(ids(features).has(f.id), `${f.id} anchor exists`)
+    const available = data.features.filter((f) => f.status === 'available').length
+    assert.match(text(home), new RegExp(`${available} features available now`))
+  })
+
+  test('the Features page groups cards under "Available now" and "In development"', async () => {
+    const { default: data } = await import('../src/content/features.json', { with: { type: 'json' } })
+    const html = site.page('/features/')
+    const [available, rest] = html.split('id="group-in-development"')
+    assert.match(available, /id="group-available"/)
+    for (const f of data.features) {
+      const inRest = rest.includes(`id="${f.id}"`)
+      assert.equal(inRest, f.status !== 'available', `${f.id} is in the ${f.status} group`)
+    }
+  })
+
+  test('contact, support and about pages keep their honest empty states with the new layout', () => {
+    assert.match(text(site.page('/contact/')), /Contact details have not been published yet/)
+    assert.match(text(site.page('/support/')), /Support contact details have not been published yet/)
+    assert.match(text(site.page('/about/')), /Company information has not been published yet/)
   })
 })
 
@@ -82,7 +145,8 @@ describe('navigation and footer', () => {
     const html = site.page('/')
     assert.match(html, /<details class="nav-mobile" id="mobile-nav">\s*<summary aria-label="Menu">/)
     const mobile = html.match(/<details class="nav-mobile"[\s\S]*?<\/details>/)[0]
-    assert.equal(hrefs(mobile).length, PAGE_PATHS.length)
+    // every page, plus the "Get the app" shortcut to the download section
+    assert.deepEqual([...hrefs(mobile)].sort(), [...PAGE_PATHS, '/#download'].sort())
   })
 
   test('no broken internal links or anchors, and every asset exists', () => {
@@ -135,18 +199,66 @@ describe('honesty: nothing is invented', () => {
     assert.match(text(site.page('/about/')), /Company information has not been published yet/)
   })
 
-  test('legal pages say "will be published" and contain no legal text, and are noindex', () => {
-    for (const p of ['/terms/', '/privacy/']) {
-      const html = site.page(p)
-      assert.match(text(html), /will be published here once it has been approved/)
-      assert.match(html, /noindex/)
-      assert.equal((html.match(/<h2/g) ?? []).length, 0, `${p} must not contain document sections`)
+  test('a legal document that is not approved says "will be published", contains no legal text, and is noindex', () => {
+    const none = buildSite({ files: { 'src/content/legal/terms.md': '---\napproved: false\n---\n', 'src/content/legal/privacy.md': '---\napproved: false\n---\n' } })
+    try {
+      for (const p of ['/terms/', '/privacy/']) {
+        const html = none.page(p)
+        assert.match(text(html), /will be published here once it has been approved/)
+        assert.match(html, /noindex/)
+        assert.equal((html.match(/<h2/g) ?? []).length, 0, `${p} must not contain document sections`)
+        assert.doesNotMatch(html, /On this page/)
+      }
+    } finally {
+      none.cleanup()
     }
   })
 
-  test('support page has no FAQ until approved FAQ content exists', () => {
+  test('help content is shown only while it is marked approved', () => {
+    const unapproved = buildSite({ files: { 'src/content/faq.json': JSON.stringify({ approved: false, categories: [{ id: 'x', title: 'Hidden', items: [{ question: 'Q?', answer: 'A.' }] }] }) } })
+    try {
+      const html = unapproved.page('/support/')
+      assert.doesNotMatch(html, /class="faq"|Hidden|Browse help by topic/)
+    } finally {
+      unapproved.cleanup()
+    }
+  })
+
+  test('the written help covers the app\'s real features, grouped by topic with working anchors', async () => {
+    const { default: faq } = await import('../src/content/faq.json', { with: { type: 'json' } })
     const html = site.page('/support/')
-    assert.doesNotMatch(html, /Frequently asked questions|class="faq"/)
+    assert.equal(faq.approved, true)
+    const topics = faq.categories.map((c) => c.id)
+    assert.deepEqual(topics, ['account', 'camera', 'filters', 'subscription', 'preferences', 'referrals', 'notifications', 'privacy', 'problems'])
+    for (const c of faq.categories) {
+      assert.ok(ids(html).has(`help-${c.id}`), `${c.id} section`)
+      assert.ok(hrefs(html).includes(`#help-${c.id}`), `${c.id} topic link`)
+      assert.match(html, new RegExp(`<h2>${c.title.replace(/&/g, '&amp;')}</h2>`), c.title)
+      for (const item of c.items) assert.ok(html.includes(`<summary>${item.question.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}</summary>`), item.question)
+    }
+    assert.equal((html.match(/<details class="faq">/g) ?? []).length, faq.categories.reduce((n, c) => n + c.items.length, 0))
+  })
+
+  test('help never promises what the app cannot do yet, and features still in development carry a notice', async () => {
+    const { default: faq } = await import('../src/content/faq.json', { with: { type: 'json' } })
+    const { default: features } = await import('../src/content/features.json', { with: { type: 'json' } })
+    const html = site.page('/support/')
+    const body = text(html)
+    // The app has no password-reset screen: the help must say so instead of describing one.
+    assert.match(body, /does not have a "forgot password" screen yet/)
+    assert.doesNotMatch(body, /reset (your )?password (link|email)|click.*forgot password/i)
+    // No invented service levels or hours.
+    assert.doesNotMatch(body, /within \d+ (hours?|days?)|24\/7|business hours|response time/i)
+    for (const c of faq.categories.filter((x) => x.feature)) {
+      const f = features.features.find((x) => x.id === c.feature)
+      const section = html.match(new RegExp(`id="help-${c.id}"[\\s\\S]*?(?=<div class="faq-block"|<article class="card still-need"|<p class="muted status-note")`))[0]
+      assert.equal(section.includes('is still in development'), f.status !== 'available', `${c.id} notice follows the feature status`)
+    }
+    const others = faq.categories.filter((x) => !x.feature)
+    for (const c of others) {
+      const section = html.match(new RegExp(`id="help-${c.id}"[\\s\\S]*?(?=<div class="faq-block"|<article class="card still-need"|<p class="muted status-note")`))[0]
+      assert.ok(!section.includes('is still in development'), `${c.id} has no notice`)
+    }
   })
 
   test('feature statuses match the content file and in-development features are not advertised as available', async () => {
@@ -154,7 +266,7 @@ describe('honesty: nothing is invented', () => {
     const html = site.page('/features/')
     assert.equal(data.features.length, 9)
     for (const f of data.features) {
-      const card = html.match(new RegExp(`<article class="card" id="${f.id}">[\\s\\S]*?</article>`))?.[0]
+      const card = html.match(new RegExp(`<article class="card[^"]*" id="${f.id}">[\\s\\S]*?</article>`))?.[0]
       assert.ok(card, `${f.id} card`)
       assert.match(card, f.status === 'available' ? /badge--available">Available</ : /badge--in-development">In development</, f.id)
     }
@@ -207,5 +319,43 @@ describe('performance and browser compatibility', () => {
     }
     assert.match(css, /@view-transition/) // optional: ignored by browsers that do not support it
     assert.match(css, /rgb\(255 255 255 \/ 94%\)/) // header background stays readable without backdrop-filter
+  })
+})
+
+describe('mobile friendliness of the built pages', () => {
+  test('the viewport is set and nothing zooms or locks the page', () => {
+    for (const p of [...PAGE_PATHS, '/404.html']) {
+      const html = p === '/404.html' ? site.read('404.html') : site.page(p)
+      assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/, p)
+      assert.doesNotMatch(html, /user-scalable=no|maximum-scale/, `${p}: pinch-zoom stays available`)
+    }
+  })
+
+  test('every image has explicit dimensions (no layout jump while it loads) and alt text', () => {
+    for (const p of PAGE_PATHS) {
+      for (const tag of site.page(p).match(/<img [^>]*>/g) ?? []) {
+        assert.match(tag, /\swidth="\d+"/, `${p}: ${tag}`)
+        assert.match(tag, /\sheight="\d+"/, `${p}: ${tag}`)
+        assert.match(tag, /\salt="/, `${p}: ${tag}`)
+      }
+    }
+  })
+
+  test('the only inline styles are the progress bar width; layout comes from the stylesheet', () => {
+    for (const p of PAGE_PATHS) {
+      for (const style of site.page(p).match(/ style="[^"]*"/g) ?? []) assert.match(style, /^ style="width: \d+%"$/, `${p}: ${style}`)
+    }
+  })
+
+  test('pages use no tables or embedded frames that would overflow a phone', () => {
+    for (const p of PAGE_PATHS) assert.doesNotMatch(site.page(p), /<table|<iframe|<embed|<object/, p)
+  })
+
+  test('long unbroken text (emails, URLs) can wrap instead of widening the page', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8')
+    for (const selector of ['.contact-list p', '.support-contact__actions .button', '.site-footer li a', '.legal-contact__list', '.prose', 'address']) {
+      assert.match(css, new RegExp(`${selector.replace(/[.[\]()]/g, '\\$&')}[^{]*\\{[^}]*overflow-wrap:\\s*(anywhere|break-word)`), selector)
+    }
   })
 })

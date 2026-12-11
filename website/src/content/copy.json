@@ -3,13 +3,101 @@
   "intro": "Open the camera, pick a filter, take a photo and share it. The app is built for Android and iOS.",
   "statusNote": "The app and its filter library are still in development. Features marked \"In development\" are not available yet.",
   "highlights": [
-    { "title": "Live camera", "text": "A real-time camera with front and back cameras, flash and photo capture." },
-    { "title": "Made for AR filters", "text": "Face detection and tracking is the foundation for the planned library of 150 custom AR filters." },
-    { "title": "Android and iOS", "text": "One app for both platforms, available in English and Hindi." },
-    { "title": "Share with friends", "text": "A personal referral code lets you invite friends to join." }
+    {
+      "title": "Live camera",
+      "text": "A real-time camera with front and back cameras, flash and photo capture."
+    },
+    {
+      "title": "Made for AR filters",
+      "text": "Face detection and tracking is the foundation for the planned library of 150 custom AR filters."
+    },
+    {
+      "title": "Android and iOS",
+      "text": "One app for both platforms, available in English and Hindi."
+    },
+    {
+      "title": "Share with friends",
+      "text": "A personal referral code lets you invite friends to join."
+    }
   ],
   "about": {
     "intro": "The app is a camera with real-time AR face filters. It detects faces on the camera preview so filters can follow them, and lets you capture photos and save them to your gallery.",
-    "project": "The app is being built for Android and iOS, with a library of 150 custom AR filters planned. Features are released as they are finished and tested; the Features page shows the current status of each one."
+    "project": "The app is being built for Android and iOS, with a library of 150 custom AR filters planned. Features are released as they are finished and tested; the Features page shows the current status of each one.",
+    "lead": "New Looks is a camera app built around real-time AR face filters, made for Android and iOS.",
+    "mission": "We are building a camera app where you can try AR face filters live, take a photo and keep it on your own phone. We want it to be fun to use, easy to understand and respectful of your privacy.",
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Open the camera",
+        "text": "Switch between the front and back camera, use the flash if your phone has one, and see yourself in a live preview.",
+        "features": [
+          "camera"
+        ]
+      },
+      {
+        "title": "Try a filter",
+        "text": "The app finds your face in the preview, on your phone, so a filter can follow you as you move.",
+        "features": [
+          "face-tracking",
+          "live-preview",
+          "filters"
+        ]
+      },
+      {
+        "title": "Take a photo and keep it",
+        "text": "Photos are saved to the \"New Looks\" album in your own gallery. Share them whenever you like, using your phone's own sharing tools.",
+        "features": [
+          "photo-capture"
+        ]
+      }
+    ],
+    "principlesTitle": "What we stand for",
+    "principles": [
+      {
+        "icon": "image",
+        "title": "Your photos stay yours",
+        "text": "Photos you take stay on your device. The app never uploads them automatically.",
+        "link": {
+          "href": "/privacy/",
+          "label": "Read the Privacy Policy"
+        }
+      },
+      {
+        "icon": "face",
+        "title": "Face detection on your phone",
+        "text": "Your face is analysed on your device while the camera is open. We do not store it or send it to our servers.",
+        "link": {
+          "href": "/privacy/",
+          "label": "How we handle information"
+        }
+      },
+      {
+        "icon": "check",
+        "title": "Honest about progress",
+        "text": "We show what works today and what is still being built. A feature is listed as available only when it really works.",
+        "link": {
+          "href": "/features/",
+          "label": "See every feature's status"
+        }
+      },
+      {
+        "icon": "shield",
+        "title": "You are in control",
+        "text": "Edit your details, switch notifications off, change your ad choices or delete your account at any time, inside the app.",
+        "link": {
+          "href": "/support/",
+          "label": "How to do it"
+        }
+      },
+      {
+        "icon": "globe",
+        "title": "English and Hindi",
+        "text": "Use the app in English or Hindi, or follow your phone's language.",
+        "link": {
+          "href": "/support/#help-preferences",
+          "label": "Change the language"
+        }
+      }
+    ]
   }
 }

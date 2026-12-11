@@ -32,6 +32,18 @@ String errorText(AppLocalizations l10n, AppException e) {
       return l10n.errorAuthFailed;
     case 'session_expired':
       return l10n.errorSessionExpired;
+    case 'same_password':
+      return l10n.errorSamePassword;
+    case 'reauthentication_needed':
+      return l10n.errorReauthNeeded;
+    case 'invalid_password':
+      return l10n.errorWrongPassword;
+    case 'admin_account_cannot_be_deleted':
+      return l10n.errorAdminCannotDelete;
+    case 'upload_failed':
+      return l10n.errorPhotoUpload;
+    case 'account_deleted':
+      return l10n.noticeAccountDeleted;
     case 'asset_download_failed':
       return l10n.errorAssetDownload;
     case 'invalid_referral_code':

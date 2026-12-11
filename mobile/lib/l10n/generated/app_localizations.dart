@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAbout.
   ///
   /// In en, this message translates to:
-  /// **'About Us'**
+  /// **'About the app'**
   String get settingsAbout;
 
   /// No description provided for @settingsTerms.
@@ -1511,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About Us'**
+  /// **'About the app'**
   String get aboutTitle;
 
   /// No description provided for @aboutTagline.
@@ -1591,6 +1591,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get notifView;
+
+  /// No description provided for @settingsMyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get settingsMyProfile;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsPrivacyAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & account'**
+  String get settingsPrivacyAccount;
+
+  /// No description provided for @settingsAboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get settingsAboutApp;
+
+  /// No description provided for @settingsNotificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get settingsNotificationSettings;
+
+  /// No description provided for @commonRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get commonRemove;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmail;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get profilePhone;
+
+  /// No description provided for @profilePhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, e.g. +91 98765 43210'**
+  String get profilePhoneHint;
+
+  /// No description provided for @profileDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileDob;
+
+  /// No description provided for @profileDobHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get profileDobHint;
+
+  /// No description provided for @profileDobPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get profileDobPick;
+
+  /// No description provided for @profileDobClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get profileDobClear;
+
+  /// No description provided for @profileChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get profileChangeEmail;
+
+  /// No description provided for @profilePersonalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get profilePersonalDetails;
+
+  /// No description provided for @profilePhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get profilePhotoAdd;
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get profilePhotoGallery;
+
+  /// No description provided for @profilePhotoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get profilePhotoCamera;
+
+  /// No description provided for @profilePhotoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated.'**
+  String get profilePhotoUpdated;
+
+  /// No description provided for @profilePhotoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo removed.'**
+  String get profilePhotoRemoved;
+
+  /// No description provided for @profilePhotoRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your profile photo?'**
+  String get profilePhotoRemoveTitle;
+
+  /// No description provided for @profilePhotoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera or photo access in Settings to choose a picture.'**
+  String get profilePhotoAccess;
+
+  /// No description provided for @validationPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number.'**
+  String get validationPhoneInvalid;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account security'**
+  String get securityTitle;
+
+  /// No description provided for @securityChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get securityChangePassword;
+
+  /// No description provided for @securityChangePasswordSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password for your account.'**
+  String get securityChangePasswordSub;
+
+  /// No description provided for @securityChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get securityChangeEmail;
+
+  /// No description provided for @securityChangeEmailSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current email: {email}'**
+  String securityChangeEmailSub(String email);
+
+  /// No description provided for @securityCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get securityCurrentPassword;
+
+  /// No description provided for @securityNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get securityNewPassword;
+
+  /// No description provided for @securityConfirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get securityConfirmNewPassword;
+
+  /// No description provided for @securityUpdatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get securityUpdatePassword;
+
+  /// No description provided for @securityPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password was changed.'**
+  String get securityPasswordChanged;
+
+  /// No description provided for @securityCurrentPasswordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password is not correct.'**
+  String get securityCurrentPasswordWrong;
+
+  /// No description provided for @securityNewEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'New email address'**
+  String get securityNewEmail;
+
+  /// No description provided for @securityEmailInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'We send a confirmation link to the new address, and to your current one. Your email changes only after you open the link.'**
+  String get securityEmailInfo;
+
+  /// No description provided for @securityConfirmItsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm it is you.'**
+  String get securityConfirmItsYou;
+
+  /// No description provided for @securitySendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send confirmation link'**
+  String get securitySendLink;
+
+  /// No description provided for @securityEmailRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox: we sent a confirmation link to {email}. Your email changes after you confirm.'**
+  String securityEmailRequested(String email);
+
+  /// No description provided for @validationEmailSame.
+  ///
+  /// In en, this message translates to:
+  /// **'That is already your email address.'**
+  String get validationEmailSame;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// No description provided for @appearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get appearanceSystem;
+
+  /// No description provided for @appearanceSystemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your device\'s light or dark setting.'**
+  String get appearanceSystemHint;
+
+  /// No description provided for @appearanceSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance changed on this device. It could not be saved to your account.'**
+  String get appearanceSyncFailed;
+
+  /// No description provided for @notifSettingsPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifSettingsPush;
+
+  /// No description provided for @notifSettingsPushSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get messages about new filters and offers on your phone.'**
+  String get notifSettingsPushSub;
+
+  /// No description provided for @notifSettingsPushOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With this off, messages still appear in your notification inbox.'**
+  String get notifSettingsPushOffHint;
+
+  /// No description provided for @notifSettingsThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get notifSettingsThisDevice;
+
+  /// No description provided for @notifSettingsInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification inbox'**
+  String get notifSettingsInbox;
+
+  /// No description provided for @notifSettingsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notification settings could not be loaded.'**
+  String get notifSettingsLoadFailed;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & account'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyDataHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your information'**
+  String get privacyDataHeading;
+
+  /// No description provided for @privacyDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} stores your account details (name, email, optional phone number and date of birth, profile photo), your language and appearance choices, subscriptions and referrals. Photos you take with filters stay on your device.'**
+  String privacyDataBody(String appName);
+
+  /// No description provided for @privacyAdChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get privacyAdChoices;
+
+  /// No description provided for @privacyAdChoicesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Review how ads are personalised for you.'**
+  String get privacyAdChoicesSub;
+
+  /// No description provided for @privacyDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get privacyDeleteAccount;
+
+  /// No description provided for @privacyDeleteAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete your account and its data.'**
+  String get privacyDeleteAccountSub;
+
+  /// No description provided for @deleteWarnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone'**
+  String get deleteWarnTitle;
+
+  /// No description provided for @deleteWarnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account permanently removes your profile, photo, preferences, referrals, subscription records and notifications from {appName}.'**
+  String deleteWarnBody(String appName);
+
+  /// No description provided for @deleteSubscriptionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an active subscription. Deleting your account does not cancel billing. Cancel it in Google Play or the App Store first, or you may still be charged.'**
+  String get deleteSubscriptionWarning;
+
+  /// No description provided for @deleteEnterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm'**
+  String get deleteEnterPassword;
+
+  /// No description provided for @deleteUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand my account will be deleted permanently.'**
+  String get deleteUnderstand;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account permanently'**
+  String get deleteButton;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your last chance to cancel.'**
+  String get deleteConfirmBody;
+
+  /// No description provided for @noticeAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get noticeAccountDeleted;
+
+  /// No description provided for @errorSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password different from your current one.'**
+  String get errorSamePassword;
+
+  /// No description provided for @errorReauthNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in again to make this change.'**
+  String get errorReauthNeeded;
+
+  /// No description provided for @errorWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is not correct.'**
+  String get errorWrongPassword;
+
+  /// No description provided for @errorAdminCannotDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator accounts cannot be deleted here. Ask another administrator to change your role first.'**
+  String get errorAdminCannotDelete;
+
+  /// No description provided for @errorPhotoUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be uploaded. Please try again.'**
+  String get errorPhotoUpload;
 }
 
 class _AppLocalizationsDelegate

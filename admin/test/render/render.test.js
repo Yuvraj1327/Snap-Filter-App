@@ -73,7 +73,7 @@ test('login page: unauthorized and session-expired notices', async () => {
 })
 
 // ---------------------------------------------------------------- layout / navigation
-test('admin layout: every module in the sidebar, profile menu, logout, mobile menu button', async () => {
+test('admin layout: every module in the sidebar, icons, search, notifications, profile menu, menu toggle', async () => {
   const { default: AdminLayout } = await load('/src/layouts/AdminLayout.jsx')
   const html = await withAuth(signedIn, h(AdminLayout), '/filters')
   for (const label of ['Dashboard', 'Filter Management', 'Categories', 'Featured Filters', 'App Configuration', 'Users', 'Referrals', 'Subscriptions', 'Notifications', 'Feedback &amp; Support', 'Reports', 'Settings']) {
@@ -90,8 +90,14 @@ test('admin layout: every module in the sidebar, profile menu, logout, mobile me
   assert.ok(at('Feedback &amp; Support') > positions[3] && at('Feedback &amp; Support') < positions[4], 'Feedback sits under Engagement')
   assert.match(html, /href="\/filters"[^>]*class="nav-link active"|class="nav-link active"[^>]*href="\/filters"/)
   assert.match(html, /ada@example\.test/)
-  assert.match(html, /aria-label="Open navigation"/)
+  assert.match(html, /aria-label="Toggle navigation"/)
+  assert.match(html, /<input class="search__input"[^>]*placeholder="Search users, filters, categories..."/)
+  assert.match(html, /aria-label="Notifications: nothing needs attention"/)
+  assert.equal((html.match(/<svg[^>]*class="nav-link__icon"/g) ?? []).length, 13, 'every sidebar item has an icon')
+  assert.match(html, />Filter Analytics</)
+  assert.match(html, /<img class="sidebar__logo"/)
   assert.match(html, /<aside class="sidebar"/)
+  assert.match(html, /<img class="sidebar__logo" src="\/logo.png"/)
 })
 
 // ---------------------------------------------------------------- shared components
@@ -142,6 +148,40 @@ test('charts draw only the values they are given', async () => {
   assert.match(bars, /width:100%/)
 })
 
+test('Settings is pinned in the sidebar footer, below the scrolling menu', async () => {
+  const { default: AdminLayout } = await load('/src/layouts/AdminLayout.jsx')
+  const html = await withAuth(signedIn, h(AdminLayout), '/settings')
+  const nav = html.indexOf('<nav class="sidebar__nav"')
+  const navEnd = html.indexOf('</nav>', nav)
+  const footer = html.indexOf('<div class="sidebar__footer">')
+  assert.ok(nav > 0 && footer > navEnd, 'the footer comes after (outside) the scrolling nav')
+  const inNav = html.slice(nav, navEnd)
+  const inFooter = html.slice(footer, html.indexOf('</aside>', footer))
+  assert.doesNotMatch(inNav, />Settings</, 'Settings is not in the scrolling part')
+  assert.match(inFooter, /<a class="nav-link active" aria-current="page" href="\/settings"[^>]*>.*Settings<\/a>/)
+  assert.match(inFooter, /nav-group__label">System</)
+  for (const label of ['Dashboard', 'Reports', 'Filter Analytics', 'Feedback &amp; Support']) assert.match(inNav, new RegExp(`>${label}<`), label)
+  assert.match(css, /\.sidebar__nav \{[^}]*flex: 1 1 auto; min-height: 0;[^}]*overflow-y: auto/, 'only the menu scrolls')
+  assert.match(css, /\.sidebar__footer \{ flex: none;/)
+})
+
+test('sign out is two clicks: the menu item only opens a dialog, and only the dialog\'s button signs out', async () => {
+  const { default: SignOutDialog } = await load('/src/components/SignOutDialog.jsx')
+  const html = render(h(SignOutDialog, { onCancel() {}, onSignOut() {} }))
+  assert.match(html, /role="dialog"[^>]*aria-modal="true"/)
+  assert.match(html, />Sign out\?</)
+  assert.match(html, />Cancel</)
+  assert.match(html, /<button[^>]*class="btn btn--danger"[^>]*>Sign out<\/button>/)
+
+  // The layout renders no dialog until the profile menu item is used, and the menu item is not wired to logout itself.
+  const { default: AdminLayout } = await load('/src/layouts/AdminLayout.jsx')
+  const layout = await withAuth(signedIn, h(AdminLayout), '/')
+  assert.doesNotMatch(layout, /role="dialog"/)
+  const source = readFileSync(new URL('../../src/layouts/AdminLayout.jsx', import.meta.url), 'utf8')
+  assert.doesNotMatch(source, /onClick=\{logout\}/, 'the profile menu must not call logout directly')
+  assert.match(source, /<SignOutDialog onCancel=\{\(\) => setSigningOut\(false\)\} onSignOut=\{logout\}/)
+})
+
 test('Tabs expose tab roles with the active one selected; Toggle is a labelled checkbox', async () => {
   const { default: Tabs } = await load('/src/components/ui/Tabs.jsx')
   const { default: Toggle } = await load('/src/components/ui/Toggle.jsx')
@@ -154,6 +194,27 @@ test('Tabs expose tab roles with the active one selected; Toggle is a labelled c
   assert.match(on, /type="checkbox"[^>]*checked=""/)
   assert.match(on, /aria-describedby/)
   assert.match(render(h(Toggle, { label: 'X', checked: false, disabled: true, onChange() {} })), /disabled=""/)
+})
+
+test('branding: the New Looks logo is on the login page, in the head, and every referenced file exists', async () => {
+  const { default: LoginPage } = await load('/src/pages/LoginPage.jsx')
+  assert.match(await withAuth(signedOut, h(LoginPage), '/login'), /<img class="login__logo" src="\/logo.png" alt="New Looks"/)
+  const index = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  for (const file of ['favicon.png', 'apple-touch-icon.png', 'logo.png']) {
+    readFileSync(new URL(`../../public/${file}`, import.meta.url)) // throws if missing
+    if (file !== 'logo.png') assert.ok(index.includes(`/${file}`), file)
+  }
+  assert.doesNotMatch(index, /favicon\.svg/)
+})
+
+test('login page: the supplied background, the card scaled and placed from the artwork\'s own ratios, always light', () => {
+  readFileSync(new URL('../../public/login-bg.jpg', import.meta.url)) // throws if the artwork is missing
+  const login = css.slice(css.indexOf('.login {'), css.indexOf('.login__card {'))
+  assert.match(login, /url\('\/login-bg.jpg'\) center \/ cover no-repeat/)
+  assert.match(login, /--login-w: min\(max\(30\.53vw, 56\.74vh\), 94vw, 620px\)/, '522px of the 1710x920 picture, scaled like background-size: cover')
+  assert.match(login, /--surface: #fff; --text: var\(--light-text\)[^}]*color-scheme: light/, 'the page stays light even when the admin uses the dark theme')
+  assert.match(css, /\.login__card \{[^}]*width: var\(--login-w\)[^}]*font-size: clamp\(13px, calc\(var\(--login-w\) \/ 32\), 24px\)/, 'contents scale with the card')
+  assert.match(css, /@media \(max-width: 700px\) \{ \.login__card \{ transform: none;/, 'phones get a plain centred card')
 })
 
 test('login page offers password recovery', async () => {
@@ -177,6 +238,102 @@ test('filter asset manager shows each file slot with its real status', async () 
   assert.match(html, /asset-1-lens\.bin/)
   assert.match(html, /Still needed before it can be enabled: Thumbnail/)
   assert.match(html, />Missing</)
+})
+
+// ---------------------------------------------------------------- dashboard (reference design)
+const insightsData = {
+  generated_at: '2026-12-11T18:00:00Z', days: 30,
+  popular_filters: [{ filter_id: 'f1', filter_name: 'Cat Ears', events: 6, unique_users: 2 }],
+  recent_filters: [{ id: 'f1', name: 'Cat Ears', category_name: 'Animals', is_active: true, created_at: '2026-12-10T00:00:00Z' }],
+  filter_usage: { views_last_7_days: 9, applied_last_7_days: 8, captured_last_7_days: 1, views_last_30_days: 20, applied_last_30_days: 8, captured_last_30_days: 2 },
+  registrations: [{ day: '2026-12-10', count: 2 }, { day: '2026-12-11', count: 1 }],
+  activity: [], subscriptions: [], referrals: { total: 1, last_7_days: 1, last_30_days: 1, series: [] },
+  alerts: [{ kind: 'feedback', severity: 'info', message: '3 open feedback / support request(s) waiting.', count: 3 }],
+}
+async function withInsights(value, element) {
+  const { InsightsContext } = await load('/src/context/insightsContext.js')
+  return withAuth(signedIn, h(InsightsContext.Provider, { value }, element))
+}
+const loaded = { data: insightsData, error: null, loading: false, reload() {} }
+
+test('dashboard panels show the backend figures: donut total and legend, top filter, growth chart, quick actions', async () => {
+  const P = await load('/src/components/dashboard/Panels.jsx')
+  const usage = await withInsights(loaded, h(P.FilterUsageCard, { insights: loaded }))
+  assert.match(usage, /role="img" aria-label="Filters applied in the last 30 days: 8"/)
+  assert.match(usage, /<strong>8<\/strong><span>Total Uses<\/span>/)
+  assert.match(usage, /Top Filter<\/span><strong>75%<\/strong>/)
+  assert.match(usage, /Others<\/span><strong>25%<\/strong>/)
+
+  const top = await withInsights(loaded, h(P.TopFiltersCard, { insights: loaded }))
+  assert.match(top, /Top Filters \(Last 30 Days\)/)
+  assert.match(top, /Cat Ears/)
+  assert.match(top, /href="\/reports\?tab=filter-analytics"/)
+
+  const growth = await withInsights(loaded, h(P.UserGrowthCard, { insights: loaded }))
+  assert.match(growth, /3 new user\(s\) in this period/)
+  assert.match(growth, /<option value="7"[^>]*>Last 7 Days/)
+  assert.match(growth, /role="img" aria-label="New registrations per day, last 7 days"/)
+
+  const quick = render(h(MemoryRouter, null, h(P.QuickActions)))
+  for (const [label, href] of [['Upload Filter', '/filters?new=1'], ['Add Category', '/categories?new=1'], ['Feature Filter', '/featured'], ['Send Notification', '/notifications?new=1']]) {
+    assert.match(quick, new RegExp(`href="${href.replace(/[?]/g, '\\?')}"[^>]*>.*?${label}`), label)
+  }
+})
+
+test('dashboard panels with no usage: empty donut at 0 and the reference empty message, nothing invented', async () => {
+  const P = await load('/src/components/dashboard/Panels.jsx')
+  const empty = { ...loaded, data: { ...insightsData, popular_filters: [], filter_usage: { ...insightsData.filter_usage, applied_last_30_days: 0 }, registrations: [] } }
+  const usage = await withInsights(empty, h(P.FilterUsageCard, { insights: empty }))
+  assert.match(usage, /<strong>0<\/strong><span>Total Uses<\/span>/)
+  assert.match(usage, /Top Filter<\/span><strong>—<\/strong>/)
+  assert.doesNotMatch(usage, /stroke-dasharray/, 'no segment is drawn for 0 uses')
+  const top = await withInsights(empty, h(P.TopFiltersCard, { insights: empty }))
+  assert.match(top, /No filter data yet/)
+  assert.match(top, /Filter usage will appear here once users start using them/)
+})
+
+test('dashboard panels: loading and failure are shown, not blank or fake', async () => {
+  const P = await load('/src/components/dashboard/Panels.jsx')
+  const loading = { data: null, error: null, loading: true, reload() {} }
+  assert.match(await withInsights(loading, h(P.FilterUsageCard, { insights: loading })), /aria-label="Loading"/)
+  const failed = { data: null, error: new ApiError({ code: 'x', message: 'Insights are down', status: 500 }), loading: false, reload() {} }
+  const html = await withInsights(failed, h(P.TopFiltersCard, { insights: failed }))
+  assert.match(html, /Insights are down/)
+  assert.match(html, /Try again/)
+})
+
+test('attention card lists real alerts with links and respects notification preferences', async () => {
+  const P = await load('/src/components/dashboard/Panels.jsx')
+  const { ProfileContext } = await load('/src/context/profileContext.js')
+  const html = await withAuth(signedIn, h(ProfileContext.Provider, { value: { profile: null, preferences: null, reload() {}, setPreferences() {} } }, h(P.AttentionCard, { insights: loaded })))
+  assert.match(html, /3 open feedback/)
+  assert.match(html, /href="\/feedback"/)
+  const muted = await withAuth(signedIn, h(ProfileContext.Provider, { value: { profile: null, preferences: { in_app_feedback: false }, reload() {}, setPreferences() {} } }, h(P.AttentionCard, { insights: { ...loaded, data: { ...insightsData, registrations: [], referrals: { ...insightsData.referrals, last_7_days: 0 } } } })))
+  assert.doesNotMatch(muted, /open feedback/)
+})
+
+test('metric card: icon tile, value, hint, and a trend badge only when one is given', async () => {
+  const { default: MetricCard } = await load('/src/components/dashboard/MetricCard.jsx')
+  const up = render(h(MetricCard, { icon: 'users', tone: 'blue', label: 'Total Users', value: '12', hint: '3 active', trend: { percent: 25 } }))
+  assert.match(up, /metric__icon--blue/)
+  assert.match(up, /Total Users/)
+  assert.match(up, /metric__trend--up[^>]*>.*\+25%/)
+  assert.match(render(h(MetricCard, { icon: 'users', label: 'x', value: '1', trend: { percent: -10 } })), /metric__trend--down[^>]*>.*-10%/)
+  assert.doesNotMatch(render(h(MetricCard, { icon: 'users', label: 'x', value: '1', trend: null })), /metric__trend/)
+})
+
+test('banner: shows the supplied artwork from /dashboard-banner.jpg with a descriptive alt', async () => {
+  const { default: HeroBanner, BANNER_SRC } = await load('/src/components/dashboard/HeroBanner.jsx')
+  assert.equal(BANNER_SRC, '/dashboard-banner.jpg')
+  const html = render(h(MemoryRouter, null, h(HeroBanner)))
+  assert.match(html, /<img class="hero__image" src="\/dashboard-banner.jpg" alt="New Looks: AR filters and effects platform/)
+})
+
+test('top-bar search shows nothing until there is something to search for', async () => {
+  const { default: GlobalSearch } = await load('/src/components/GlobalSearch.jsx')
+  const html = render(h(MemoryRouter, null, h(GlobalSearch)))
+  assert.match(html, /role="search"/)
+  assert.doesNotMatch(html, /search__panel/)
 })
 
 // ---------------------------------------------------------------- every page: loading state first
@@ -238,6 +395,14 @@ test('dark theme: defined once in theme.css with the same blue palette; no raw c
   const theme = readFileSync(new URL('../../src/styles/theme.css', import.meta.url), 'utf8')
   assert.match(theme, /:root\[data-theme='dark'\]/)
   assert.match(theme, /color-scheme: dark/)
+  // Light theme: the original solid blue sidebar. Dark theme: a deeper navy. Both with white text.
+  const light = theme.slice(0, theme.indexOf("[data-theme='dark']"))
+  const dark = theme.slice(theme.indexOf("[data-theme='dark']"))
+  assert.match(light, /--sidebar-1: var\(--blue-900\)/)
+  assert.match(light, /--bg: #f4f7fb/)
+  assert.match(light, /--sidebar-fg: #ffffff/)
+  assert.match(dark, /--sidebar-1: #0c2a7a/)
+  assert.match(dark, /--sidebar-fg: #ffffff/)
   for (const token of ['--bg', '--surface', '--text', '--border', '--blue-600', '--input-bg']) {
     const dark = theme.slice(theme.indexOf("[data-theme='dark']"))
     assert.ok(dark.includes(`${token}:`), `dark theme overrides ${token}`)
@@ -254,7 +419,13 @@ test('responsive: viewport meta, scrolling tables, collapsing grids', () => {
   const tablet = block('@media (max-width: 900px)')
   assert.match(tablet, /\.shell \{ grid-template-columns: 1fr/)
   assert.match(tablet, /\.sidebar \{[^}]*translateX\(-100%\)/)
-  assert.match(tablet, /\.menu-button \{ display: inline-flex/)
+  const desktop = block('@media (min-width: 901px)')
+  assert.match(desktop, /\.shell--collapsed \{ grid-template-columns: 0 1fr; \}/, 'the desktop toggle slides the column shut (animated), it never hides the mobile drawer')
+  assert.match(desktop, /\.shell--collapsed \.sidebar \{ visibility: hidden; transition: visibility 0s linear 0\.28s; \}/)
+  assert.match(css, /\.shell \{[^}]*transition: grid-template-columns 0\.28s/)
+  assert.match(tablet, /\.scrim \{[^}]*opacity: 0[^}]*transition: opacity/, 'the scrim fades instead of popping')
+  assert.match(tablet, /\.sidebar \{[^}]*transition: transform 0\.28s/)
+  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.sidebar, \.scrim, \.shell/, 'motion is switched off for people who ask for that')
   const phone = block('@media (max-width: 640px)')
   assert.match(phone, /\.form__grid \{ grid-template-columns: 1fr/)
   assert.match(phone, /\.grid--2/)

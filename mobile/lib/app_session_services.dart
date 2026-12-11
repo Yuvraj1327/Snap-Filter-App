@@ -7,6 +7,7 @@ import 'features/ads/application/ad_controller.dart';
 import 'features/auth/application/auth_state.dart';
 import 'features/localization/application/locale_controller.dart';
 import 'features/notifications/application/push_controller.dart';
+import 'features/settings/application/theme_controller.dart';
 import 'features/subscription/application/purchase_controller.dart';
 import 'features/subscription/application/subscription_providers.dart';
 import 'routing/app_router.dart';
@@ -62,6 +63,7 @@ class _AppSessionServicesState extends ConsumerState<AppSessionServices>
     if (profile != null) {
       ref.read(localeControllerProvider.notifier).reconcileWithAccount(profile.languageCode);
     }
+    ref.read(themeControllerProvider.notifier).reconcileWithAccount();
     ref.read(pushControllerProvider.notifier).start();
     // Reading it starts the purchase-stream listener.
     ref.read(purchaseControllerProvider);

@@ -1,48 +1,104 @@
 ---
+import Icon from '../components/Icon.astro'
 import Notice from '../components/Notice.astro'
 import StoreButtons from '../components/StoreButtons.astro'
+import { HIGHLIGHT_ICONS } from '../config/featureIcons.js'
 import { site } from '../config/site.js'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import copy from '../content/copy.json'
+import featureData from '../content/features.json'
+
+// "Where the app is today" is built from the same feature statuses as the Features page,
+// so the two can never disagree.
+const available = featureData.features.filter((f) => f.status === 'available')
+const inDevelopment = featureData.features.filter((f) => f.status !== 'available')
 ---
 <BaseLayout pageKey="home">
   <section class="hero">
-    <div class="container">
-      <h1>{site.appName}</h1>
-      <p class="lead">{copy.tagline}</p>
-      <p>{copy.intro}</p>
-      <StoreButtons place="hero" />
-      <div class="cta-row">
-        <a class="button button--ghost" href="/features/">See what the app can do</a>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">AR face filters for your phone</p>
+        <h1>{site.appName}</h1>
+        <p class="lead">{copy.tagline}</p>
+        <p class="hero__intro">{copy.intro}</p>
+        <StoreButtons place="hero" />
+        <div class="cta-row">
+          <a class="button button--ghost" href="/features/">See what the app can do <Icon name="arrow-right" size={18} /></a>
+        </div>
+        <ul class="chips" aria-label="At a glance">
+          <li class="chip"><Icon name="phone" size={16} /> Android and iOS</li>
+          <li class="chip"><Icon name="globe" size={16} /> English and Hindi</li>
+          <li class="chip"><Icon name="check" size={16} /> {available.length} features available now</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <img src="/hero-phones.jpg" width="1082" height="724" fetchpriority="high" decoding="async" alt={`Illustration of the ${site.appName} app: three phones showing AR face filters on the camera.`} />
       </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="highlights">
     <div class="container">
-      <h2 id="highlights">App highlights</h2>
+      <div class="section-head">
+        <p class="eyebrow">Why {site.appName}</p>
+        <h2 id="highlights">App highlights</h2>
+      </div>
       <div class="grid grid--2">
-        {copy.highlights.map((h) => (
-          <article class="card">
-            <h3>{h.title}</h3>
-            <p>{h.text}</p>
+        {copy.highlights.map((h, i) => (
+          <article class="card card--icon">
+            <span class="icon-tile"><Icon name={HIGHLIGHT_ICONS[i] ?? 'sparkles'} /></span>
+            <div>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </div>
           </article>
         ))}
       </div>
-      <p class="muted" style="margin-top:1.5rem">{copy.statusNote}</p>
+      <p class="muted status-note">{copy.statusNote}</p>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="download">
+  <section class="section section--alt" aria-labelledby="today">
     <div class="container">
-      <h2 id="download">Get the app</h2>
-      <p>Download {site.appName} for Android or iOS.</p>
-      <StoreButtons place="hero" />
-      {!site.stores.googlePlay && !site.stores.appStore && (
-        <div style="margin-top:1.25rem">
+      <div class="section-head">
+        <p class="eyebrow">Honest progress</p>
+        <h2 id="today">Where the app is today</h2>
+        <p class="lead">Every feature and its real status. Nothing is listed as working until it works.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card status-card">
+          <h3><span class="badge badge--available">Available</span> Works in the app now</h3>
+          <ul class="status-list">
+            {available.map((f) => (
+              <li><span class="status-list__icon status-list__icon--ok"><Icon name="check" size={16} /></span><a href={`/features/#${f.id}`}>{f.title}</a></li>
+            ))}
+          </ul>
+        </article>
+        <article class="card status-card">
+          <h3><span class="badge badge--in-development">In development</span> Being built and tested</h3>
+          <ul class="status-list">
+            {inDevelopment.map((f) => (
+              <li><span class="status-list__icon status-list__icon--soon"><Icon name="clock" size={16} /></span><a href={`/features/#${f.id}`}>{f.title}</a></li>
+            ))}
+          </ul>
+        </article>
+      </div>
+      <p class="cta-row"><a class="button button--ghost" href="/features/">All features in detail <Icon name="arrow-right" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section class="cta-band" id="download" aria-labelledby="download-title">
+    <div class="container cta-band__inner">
+      <div class="cta-band__text">
+        <h2 id="download-title">Get the app</h2>
+        <p>Download {site.appName} for Android or iOS.</p>
+      </div>
+      <div class="cta-band__actions">
+        <StoreButtons place="hero" />
+        {!site.stores.googlePlay && !site.stores.appStore && (
           <Notice>The app is not in the stores yet. The download buttons will become links as soon as the store pages are live.</Notice>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   </section>
 </BaseLayout>

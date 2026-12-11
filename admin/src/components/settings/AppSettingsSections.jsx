@@ -95,7 +95,7 @@ export function BrandingSection({ settings, onSaved }) {
       <hr style={{ border: 0, borderTop: '1px solid var(--border)', margin: 'var(--space-5) 0' }} />
       <div className="stack" style={{ gap: 'var(--space-3)' }}>
         <strong>Logo</strong>
-        {settings.logo_url ? <img className="logo-preview" src={settings.logo_url} alt={`${settings.app_name} logo`} /> : <span className="muted">{settings.logo_path ? 'The logo could not be loaded right now.' : 'No logo uploaded yet.'}</span>}
+        {settings.logo_url ? <img className="logo-preview" src={settings.logo_url} alt={`${settings.app_name} logo`} /> : <span className="muted">{settings.logo_path ? 'The logo could not be loaded right now.' : 'No custom logo uploaded. The app uses its built-in New Looks logo.'}</span>}
         <Field label="Upload a new logo" hint="PNG, JPEG, WebP or SVG, up to 2 MB." error={fileError}>
           {(a11y) => <input ref={fileRef} className="input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => (setFile(e.target.files?.[0] ?? null), setFileError(null))} {...a11y} />}
         </Field>

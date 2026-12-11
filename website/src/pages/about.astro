@@ -1,38 +1,146 @@
 ---
+import Icon from '../components/Icon.astro'
 import Notice from '../components/Notice.astro'
 import PageHero from '../components/PageHero.astro'
 import StoreButtons from '../components/StoreButtons.astro'
 import { site } from '../config/site.js'
 import copy from '../content/copy.json'
+import featureData from '../content/features.json'
 import BaseLayout from '../layouts/BaseLayout.astro'
 
 const { company } = site
 const hasCompany = Boolean(company.name || company.description || company.address)
+const { supportEmail, contactEmail, phone, phoneHref } = site.contact
+const email = supportEmail || contactEmail
+
+// Everything about progress comes from the same feature statuses as the Features page.
+const features = Object.fromEntries(featureData.features.map((f) => [f.id, f]))
+const total = featureData.features.length
+const available = featureData.features.filter((f) => f.status === 'available').length
+const percent = total ? Math.round((available / total) * 100) : 0
+const labels = { available: 'Available', 'in-development': 'In development' }
+// A step is "available" only when all the features it relies on are.
+const stepStatus = (step) => (step.features.every((id) => features[id]?.status === 'available') ? 'available' : 'in-development')
 ---
 <BaseLayout pageKey="about">
-  <PageHero title="About Us" lead={`About ${site.appName} and the team behind it.`} />
+  <PageHero eyebrow="Who we are" title="About Us" lead={copy.about.lead} />
+
   <section class="section">
-    <div class="container prose">
-      <h2>The app</h2>
-      <p>{copy.about.intro}</p>
+    <div class="container">
+      <div class="about-intro">
+        <div>
+          <p class="eyebrow">Our aim</p>
+          <h2>{site.appName}</h2>
+          <p class="lead">{copy.about.mission}</p>
+        </div>
+        <div class="card card--icon">
+          <span class="icon-tile"><Icon name="camera" /></span>
+          <div>
+            <h3>The app</h3>
+            <p>{copy.about.intro}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <h2>The project</h2>
-      <p>{copy.about.project}</p>
+  <section class="section section--alt" aria-labelledby="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Simple by design</p>
+        <h2 id="how-it-works">{copy.about.stepsTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.about.steps.map((s, i) => (
+          <li class="card step">
+            <span class="step__number" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class={`badge badge--${stepStatus(s)}`}>{labels[stepStatus(s)]}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-      <h2>The company</h2>
-      {hasCompany ? (
-        <>
-          {company.name && <p><strong>{company.name}</strong></p>}
-          {company.description && <p>{company.description}</p>}
-          {company.address && <address>{company.address}</address>}
-        </>
-      ) : (
-        <Notice>Company information has not been published yet.</Notice>
+  <section class="section" aria-labelledby="stand-for">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our promises</p>
+        <h2 id="stand-for">{copy.about.principlesTitle}</h2>
+      </div>
+      <div class="grid grid--3">
+        {copy.about.principles.map((p) => (
+          <article class="card card--feature">
+            <span class="icon-tile"><Icon name={p.icon} /></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <a class="card__link" href={p.link.href}>{p.link.label} <Icon name="arrow-right" size={16} /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="today-progress">
+    <div class="container">
+      <div class="progress-card card">
+        <div class="progress-card__text">
+          <p class="eyebrow">The project</p>
+          <h2 id="today-progress">Where we are today</h2>
+          <p>{copy.about.project}</p>
+          <p class="progress-card__count"><strong>{available} of {total}</strong> features are available now.</p>
+          <div class="progress" role="img" aria-label={`${available} of ${total} features available`}>
+            <span class="progress__bar" style={`width: ${percent}%`}></span>
+          </div>
+          <p class="cta-row"><a class="button button--ghost" href="/features/">See every feature <Icon name="arrow-right" size={18} /></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="the-company">
+    <div class="container">
+      <article class="card card--icon company">
+        <span class="icon-tile"><Icon name="shield" /></span>
+        <div>
+          <h2 id="the-company">The company</h2>
+          {hasCompany ? (
+            <>
+              {company.name && <p><strong>{company.name}</strong></p>}
+              {company.description && <p>{company.description}</p>}
+              {company.address && <address>{company.address}</address>}
+            </>
+          ) : (
+            <Notice>Company information has not been published yet.</Notice>
+          )}
+          <p class="company__more">Questions? Visit the <a href="/contact/">Contact Us</a> page.</p>
+        </div>
+      </article>
+
+      {(email || phone) && (
+        <article class="card card--icon about-contact">
+          <span class="icon-tile"><Icon name="mail" /></span>
+          <div>
+            <h2>Talk to us</h2>
+            <p>We would like to hear your questions, ideas and feedback.</p>
+            <div class="cta-row">
+              {email && <a class="button" href={`mailto:${email}?subject=${encodeURIComponent(`${site.appName}: hello`)}`}><Icon name="mail" size={18} /> {email}</a>}
+              {phone && <a class="button button--ghost" href={`tel:${phoneHref}`}><Icon name="call" size={18} /> {phone}</a>}
+            </div>
+          </div>
+        </article>
       )}
-      <p style="margin-top:1.5rem">Questions? Visit the <a href="/contact/">Contact Us</a> page.</p>
+    </div>
+  </section>
 
-      <h2>Download</h2>
-      <StoreButtons place="hero" />
+  <section class="cta-band" aria-labelledby="about-download">
+    <div class="container cta-band__inner">
+      <div class="cta-band__text">
+        <h2 id="about-download">Download</h2>
+        <p>Get {site.appName} for Android or iOS.</p>
+      </div>
+      <div class="cta-band__actions"><StoreButtons place="hero" /></div>
     </div>
   </section>
 </BaseLayout>

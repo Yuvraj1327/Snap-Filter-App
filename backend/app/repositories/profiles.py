@@ -4,7 +4,9 @@ from uuid import UUID
 from app.repositories.base import Repository, Row, Where, like_pattern
 
 PROFILE_COLUMNS = "id, email, full_name, language_code, role, is_active, referral_code, created_at, updated_at"
-SELF_EDITABLE = frozenset({"full_name", "language_code"})
+# What a customer sees of their own row (adds the optional details and photo path).
+SELF_COLUMNS = PROFILE_COLUMNS + ", phone_number, date_of_birth, photo_path"
+SELF_EDITABLE = frozenset({"full_name", "language_code", "phone_number", "date_of_birth"})
 ADMIN_EDITABLE = frozenset({"full_name", "language_code", "role", "is_active"})
 
 
@@ -15,8 +17,16 @@ class ProfileRepository(Repository):
     def get_by_referral_code(self, code: str) -> Row | None:
         return self.one(f"select {PROFILE_COLUMNS} from public.profiles where referral_code = %s", [code])
 
+    def get_self(self, user_id: UUID) -> Row | None:
+        return self.one(f"select {SELF_COLUMNS} from public.profiles where id = %s", [user_id])
+
     def update_self(self, user_id: UUID, values: dict[str, Any]) -> Row | None:
-        return self.update_by_id("profiles", user_id, values, SELF_EDITABLE, PROFILE_COLUMNS)
+        return self.update_by_id("profiles", user_id, values, SELF_EDITABLE, SELF_COLUMNS)
+
+    def set_photo_path(self, user_id: UUID, path: str | None) -> Row | None:
+        return self.one(
+            f"update public.profiles set photo_path = %s where id = %s returning {SELF_COLUMNS}", [path, user_id]
+        )
 
     def update_admin(self, user_id: UUID, values: dict[str, Any]) -> Row | None:
         return self.update_by_id("profiles", user_id, values, ADMIN_EDITABLE, PROFILE_COLUMNS)

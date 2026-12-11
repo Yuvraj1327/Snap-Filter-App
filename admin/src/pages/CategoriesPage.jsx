@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import { ActiveBadge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -62,10 +62,15 @@ function CategoryForm({ category, onClose, onSaved }) {
 
 export default function CategoriesPage() {
   const [state, setState] = useState({ page: 1, status: '' })
-  const [editing, setEditing] = useState(null) // null | 'new' | category
+  const [params, setParams] = useSearchParams()
+  const [editing, setEditing] = useState(params.get('new') === '1' ? 'new' : null) // null | 'new' | category (?new=1 comes from Quick Actions)
   const [deleting, setDeleting] = useState(null)
   const [blocked, setBlocked] = useState(null)
   const { run, busy } = useAction()
+  useEffect(() => {
+    if (params.get('new') === '1') setParams({}, { replace: true }) // consumed: a reload must not reopen it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const { data, error, loading, reload } = useResource(
     (signal) => categoriesService.list({ page: state.page, page_size: PAGE_SIZE, is_active: boolFilter(state.status) }, { signal }),

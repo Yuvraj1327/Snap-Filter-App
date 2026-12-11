@@ -263,7 +263,10 @@
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
-      // "require_current_password": true,
+      // The customer app's Settings > Account security sends the current password with a password
+      // change; this makes Supabase itself refuse a change without it (a stolen session alone is not enough).
+      // Mirror it in the dashboard for the hosted project (Authentication > Sign In / Providers > Email).
+      "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
       "max_frequency": "1s",
       // Number of characters used in the email OTP.

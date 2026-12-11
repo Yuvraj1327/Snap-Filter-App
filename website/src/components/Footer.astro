@@ -1,29 +1,37 @@
 ---
 import { PAGES } from '../config/pages.js'
 import { site } from '../config/site.js'
+import Icon from './Icon.astro'
 import StoreButtons from './StoreButtons.astro'
 
-const links = PAGES.filter((p) => p.key !== 'home')
+const explore = PAGES.filter((p) => ['features', 'about', 'contact', 'support'].includes(p.key))
+const legal = PAGES.filter((p) => ['terms', 'privacy'].includes(p.key))
 const owner = site.company.name || site.appName
 const { supportEmail, instagramUrl } = site.contact
 ---
 <footer class="site-footer">
   <div class="container site-footer__grid">
-    <div>
-      <p class="site-footer__title">{site.appName}</p>
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="/" aria-label={`${site.appName}, home`}>
+        <span class="site-footer__tile"><img src="/logo.png" alt="" width="40" height="40" /></span>
+        <span>{site.appName}</span>
+      </a>
       <p class="muted">A camera app built around real-time AR face filters.</p>
+      <StoreButtons place="footer" />
     </div>
     <nav aria-label="Footer">
       <p class="site-footer__title">Explore</p>
       <ul class="plain">
         <li><a href="/">Home</a></li>
-        {links.map((p) => <li><a href={p.path}>{p.label}</a></li>)}
+        {explore.map((p) => <li><a href={p.path}>{p.label}</a></li>)}
       </ul>
     </nav>
-    <div>
-      <p class="site-footer__title">Download</p>
-      <StoreButtons place="footer" />
-    </div>
+    <nav aria-label="Legal">
+      <p class="site-footer__title">Legal</p>
+      <ul class="plain">
+        {legal.map((p) => <li><a href={p.path}>{p.label}</a></li>)}
+      </ul>
+    </nav>
     {(supportEmail || instagramUrl) && (
       <div>
         <p class="site-footer__title">Contact</p>
@@ -36,5 +44,6 @@ const { supportEmail, instagramUrl } = site.contact
   </div>
   <div class="container site-footer__legal">
     <p>© {new Date().getFullYear()} {owner}. All rights reserved.</p>
+    <a class="site-footer__top" href="#main">Back to top <Icon name="arrow-up" size={16} /></a>
   </div>
 </footer>

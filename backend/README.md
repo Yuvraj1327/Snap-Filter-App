@@ -22,13 +22,13 @@ All configuration is read from the environment (or `.env`) in `app/config/settin
 | `APP_ENV` | no (`dev`) | `dev` / `staging` / `prod`. `prod` disables `/docs`, `/redoc`, `/openapi.json` |
 | `CORS_ORIGINS` | no | Comma-separated browser origins (admin panel, website) |
 | `SUPABASE_URL` | yes | Project URL; also derives JWT issuer and JWKS URL |
-| `SUPABASE_ANON_KEY` | no | Not used by the API itself; kept for reference |
-| `SUPABASE_SERVICE_ROLE_KEY` | for storage | **Server-only.** Signs download URLs, issues upload URLs |
+| `SUPABASE_ANON_KEY` | for account deletion | Used only to re-check a customer's password against Supabase Auth before an account is deleted (without it, `POST /users/me/account-deletion` returns 503) |
+| `SUPABASE_SERVICE_ROLE_KEY` | for storage and account deletion | **Server-only.** Signs download URLs, issues upload URLs, deletes the auth user on account deletion |
 | `SUPABASE_DB_URL` | yes | **Server-only.** Postgres connection string (Dashboard -> Connect) |
 | `SUPABASE_JWT_SECRET` | HS256 projects | Verifies access tokens. Leave empty for asymmetric keys (JWKS is used) |
 | `SUPABASE_JWT_ISSUER` / `SUPABASE_JWT_AUDIENCE` | no | Default `{SUPABASE_URL}/auth/v1` / `authenticated` |
 | `DB_POOL_MIN_SIZE`, `DB_POOL_MAX_SIZE`, `DB_POOL_TIMEOUT_SECONDS` | no | Connection pool tuning |
-| `SUPABASE_BUCKET_FILTER_ASSETS`, `SUPABASE_BUCKET_FILTER_PREVIEWS` | no | Private bucket names |
+| `SUPABASE_BUCKET_FILTER_ASSETS`, `SUPABASE_BUCKET_FILTER_PREVIEWS`, `SUPABASE_BUCKET_PROFILE_PHOTOS` | no | Private bucket names |
 | `SIGNED_URL_TTL_SECONDS` | no (3600) | Signed URL lifetime, 60..86400 |
 | `PUSH_PROVIDER` | no (`none`) | `none` or `fcm` (Firebase Cloud Messaging); see "Push, purchases" below |
 | `FCM_SERVICE_ACCOUNT_FILE` / `FCM_SERVICE_ACCOUNT_JSON`, `FCM_PROJECT_ID` | for `fcm` | Firebase service account (**server-only**) |
@@ -70,7 +70,7 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 | Area | Endpoints |
 |---|---|
 | Auth | `GET /auth/verify`, `GET /auth/permissions` |
-| Users | `GET /users/me`, `GET`/`PATCH /users/me/profile`, `GET`/`PUT /users/me/language` |
+| Users | `GET /users/me`, `GET`/`PATCH /users/me/profile`, `GET`/`PUT /users/me/language`; customer settings: `PATCH /users/me/profile` also takes `phone_number` / `date_of_birth`, `POST /users/me/photo/upload-url`, `PATCH`/`DELETE /users/me/photo`, `GET`/`PATCH /users/me/preferences`, `POST /users/me/account-deletion` (password + `confirm: true`; 403 on a wrong password, 409 for admins) |
 | Categories | `GET /categories`, `/categories/{id}`, `/categories/{id}/filters` |
 | Filters | `GET /filters` (pagination, category, sort), `/filters/search`, `/filters/{id}`, `/filters/{id}/preview`, `/filters/{id}/asset` |
 | Subscriptions | `GET /subscription-plans`, `/subscriptions/me`, `/subscriptions/me/status`, `/subscriptions/me/{id}`; `POST /subscriptions/verify-purchase` (store-verified; 501 until credentials are set) |

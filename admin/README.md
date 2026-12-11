@@ -118,6 +118,47 @@ the panel asks FastAPI for a one-time signed upload URL (`POST /admin/filters/{i
 `PUT`s the file to it as `multipart/form-data` (field `file`), then saves the returned path on the
 filter. The backend removes the replaced object once the new path is saved.
 
+## Dashboard layout and top bar
+
+The dashboard follows the reference design: banner, nine headline tiles (with coloured icons), **User Growth**
+(7/14/30 days), **Filter Usage** donut, **Quick Actions**, **Recent Users**, **Top Filters (30 days)**, then the
+trend charts and subscription/event cards. Every figure comes from `/admin/dashboard` and
+`/admin/dashboard/insights`.
+
+- **Trend badges** (the green "+25%") appear only when the backend data allows a real comparison: new users
+  vs the previous 7 days, total users vs before this week. In the first week, with nothing to compare against,
+  there is no badge rather than a made-up "+100%".
+- **Filter Usage donut:** top filter vs all other `filter_applied` events in the last 30 days. With no usage it
+  shows an empty ring and "0 Total Uses".
+- **Search** (top bar) looks up users, filters and categories as you type and opens the matching page.
+- **Bell** lists what needs attention (open feedback, maintenance/forced update on, filters missing files,
+  subscriptions about to expire, new users/referrals), filtered by your Notifications settings. The red dot
+  and the badge on *Feedback & Support* are real counts, hidden when there is nothing to show.
+- **Menu button** hides/shows the sidebar on large screens (remembered) and opens the drawer on small ones.
+- **Quick Actions** open the Add filter / Add category / New notification dialogs directly (`?new=1`).
+
+### Banner image
+
+The banner shows `public/dashboard-banner.jpg` (an optimized copy of the supplied artwork; the original PNG is in `../docs/brand/dashboard-banner.png`) as is: the artwork carries the name, tagline and feature tiles
+(recommended size 2172 x 724, ratio 3:1; it scales to the page width). If that file is missing, a built-in
+banner with the logo, name and a *Manage Filters* button is shown instead, so nothing breaks.
+
+## Branding
+
+The New Looks logo is bundled with the panel (`public/logo.png`, `favicon.png`, `apple-touch-icon.png`):
+sidebar, login and reset-password pages, and the browser tab. It sits on a white tile because the logo's
+navy would disappear on the dark sidebar. The *Application -> Logo* upload in Settings is separate: it is
+the logo the customer app reads from `GET /app/config`. The original artwork is in `../docs/brand/`.
+
+### Sign-in page
+
+The sign-in and reset-password pages use the supplied artwork (`public/login-bg.jpg`, 1710x920). The artwork
+shows a login card in its centre; that baked-in card was painted out (see `../docs/brand/login-design-original.png`
+for the untouched design) and the real form takes its place. The card is sized from the artwork's own ratios
+(522px of 1710px, scaled like `background-size: cover`) and placed slightly above centre as in the design, so it
+lines up at any screen size up to a 620px cap; its text scales with it. On phones it is a plain centred card.
+The page always uses the light palette, even when the admin picked the dark theme.
+
 ## Account security (Supabase Auth)
 
 Email and password changes go straight to Supabase Auth with the anon key; FastAPI never sees a
@@ -173,7 +214,7 @@ the host's origin to the backend's `CORS_ORIGINS`. (Deployment itself is not par
 
 ## Testing
 
-- `npm test`: 105 tests: API client, auth controller, utilities, theme logic, settings/password/email
+- `npm test`: 124 tests: API client, auth controller, utilities, theme logic, settings/password/email
   validation, the security service (password and email change order of operations, reset token handling,
   session scopes), Supabase Auth calls, upload flows (signed URL -> storage -> save), dashboard alert
   rules, and server-rendered components (sidebar groups and order, every page's loading state, the

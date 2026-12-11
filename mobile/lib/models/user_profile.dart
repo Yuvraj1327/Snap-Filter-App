@@ -8,6 +8,9 @@ class UserProfile {
     required this.languageCode,
     required this.referralCode,
     required this.createdAt,
+    this.phoneNumber,
+    this.dateOfBirth,
+    this.photoUrl,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
@@ -17,7 +20,16 @@ class UserProfile {
         languageCode: json['language_code'] as String? ?? 'en',
         referralCode: json['referral_code'] as String? ?? '',
         createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+        phoneNumber: json['phone_number'] as String?,
+        dateOfBirth: _dateOnly(json['date_of_birth'] as String?),
+        photoUrl: json['photo_url'] as String?,
       );
+
+  /// `yyyy-MM-dd` from the backend; kept as a calendar date (no time zone shifting).
+  static DateTime? _dateOnly(String? value) {
+    final parsed = value == null ? null : DateTime.tryParse(value);
+    return parsed == null ? null : DateTime(parsed.year, parsed.month, parsed.day);
+  }
 
   final String id;
   final String? email;
@@ -25,6 +37,13 @@ class UserProfile {
   final String languageCode;
   final String referralCode;
   final DateTime? createdAt;
+
+  /// Optional personal details the user chose to add.
+  final String? phoneNumber;
+  final DateTime? dateOfBirth;
+
+  /// Short-lived signed URL of the profile photo; null when there is none.
+  final String? photoUrl;
 
   /// Name to show in the UI; falls back to the email's local part.
   String get displayName => displayNameOrNull ?? 'there';

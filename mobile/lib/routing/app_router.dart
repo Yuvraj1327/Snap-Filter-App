@@ -21,6 +21,13 @@ import '../features/referral/presentation/referral_screen.dart';
 import '../features/subscription/presentation/subscription_screen.dart';
 import '../features/support/presentation/about_screen.dart';
 import '../features/support/presentation/support_screen.dart';
+import '../features/settings/presentation/account_security_screen.dart';
+import '../features/settings/presentation/appearance_screen.dart';
+import '../features/settings/presentation/change_email_screen.dart';
+import '../features/settings/presentation/change_password_screen.dart';
+import '../features/settings/presentation/delete_account_screen.dart';
+import '../features/settings/presentation/notification_settings_screen.dart';
+import '../features/settings/presentation/privacy_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import 'app_routes.dart';
 
@@ -75,7 +82,29 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: AppRoutes.camera, builder: (_, _) => const CameraScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (_, _) => const GalleryScreen()),
-      GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (_, _) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'security',
+            builder: (_, _) => const AccountSecurityScreen(),
+            routes: [
+              GoRoute(path: 'password', builder: (_, _) => const ChangePasswordScreen()),
+              GoRoute(path: 'email', builder: (_, _) => const ChangeEmailScreen()),
+            ],
+          ),
+          GoRoute(path: 'appearance', builder: (_, _) => const AppearanceScreen()),
+          GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
+          GoRoute(
+            path: 'privacy',
+            builder: (_, _) => const PrivacyScreen(),
+            routes: [
+              GoRoute(path: 'delete-account', builder: (_, _) => const DeleteAccountScreen()),
+            ],
+          ),
+        ],
+      ),
       GoRoute(path: AppRoutes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(path: AppRoutes.referral, builder: (_, _) => const ReferralScreen()),
       GoRoute(path: AppRoutes.subscription, builder: (_, _) => const SubscriptionScreen()),

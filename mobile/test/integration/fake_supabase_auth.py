@@ -1,13 +1,14 @@
 """A minimal stand-in for Supabase Auth (GoTrue) for on-device testing ONLY.
 
 It is NOT Supabase: it implements just the endpoints the app uses (signup, resend,
-password + refresh-token grants, logout) and mints HS256 tokens that the real
+password + refresh-token grants, logout, admin delete-user) and mints HS256 tokens that the real
 FastAPI backend accepts. Users are written to `auth.users` of the throwaway
 database, so the real `handle_new_user()` trigger creates profiles.
 Test hooks: GET /_confirm?email=...   GET /_revoke_refresh_tokens
 """
 
 import json
+import re
 import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -19,7 +20,9 @@ import psycopg
 
 
 class FakeSupabaseAuth:
-    def __init__(self, dsn: str, jwt_secret: str, issuer: str, port: int, access_ttl: int = 3600):
+    def __init__(self, dsn: str, jwt_secret: str, issuer: str, port: int, access_ttl: int = 3600,
+                 service_key: str = "test-only-service-role-key"):
+        self.service_key = service_key
         self.dsn, self.secret, self.issuer, self.port, self.ttl = dsn, jwt_secret, issuer, port, access_ttl
         self.users: dict[str, dict] = {}  # email -> {id, password, confirmed}
         self.refresh: dict[str, str] = {}  # refresh token -> email
@@ -71,6 +74,16 @@ class FakeSupabaseAuth:
                     return self._send(500, {"msg": f"fake auth error: {e}"})
                 self._send(404, {"msg": "not found"})
 
+            def do_DELETE(self):
+                m = re.fullmatch(r"/auth/v1/admin/users/([0-9a-f-]+)", urlparse(self.path).path)
+                self._body()
+                if not m:
+                    return self._send(404, {"msg": "not found"})
+                if self.headers.get("Authorization") != f"Bearer {outer.service_key}":
+                    return outer._err(self, 401, "not_admin", "A service role key is required")
+                outer.delete_user(m.group(1))
+                self._send(200, {})
+
         self.server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
 
     # -- helpers -----------------------------------------------------------
@@ -92,6 +105,15 @@ class FakeSupabaseAuth:
         self.refresh[refresh] = email
         return {"access_token": access, "refresh_token": refresh, "expires_in": self.ttl,
                 "token_type": "bearer", "user": self._user_json(email)}
+
+    def delete_user(self, uid: str) -> None:
+        # Like GoTrue: removing the auth user cascades (via the real FKs) to the profile and its data.
+        with psycopg.connect(self.dsn, autocommit=True) as c:
+            c.execute("delete from auth.users where id = %s", [uid])
+        for email in [e for e, u in self.users.items() if u["id"] == uid]:
+            del self.users[email]
+            for r in [r for r, e in self.refresh.items() if e == email]:
+                del self.refresh[r]
 
     # -- endpoints -----------------------------------------------------------
     def signup(self, h, b):

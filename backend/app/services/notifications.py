@@ -22,6 +22,7 @@ from app.integrations.push import TOKEN_INVALID, PushMessage, PushProvider
 from app.models.user import CurrentUser
 from app.repositories.base import Row
 from app.repositories.notifications import DeviceRepository, NotificationRepository
+from app.repositories.user_preferences import UserPreferencesRepository
 from app.schemas.common import Page
 from app.schemas.notifications import (
     AdminNotificationOut,
@@ -47,6 +48,7 @@ class NotificationService:
         self.conn = conn
         self.devices = DeviceRepository(conn)
         self.notifications = NotificationRepository(conn)
+        self.preferences = UserPreferencesRepository(conn)
         self.push = push
 
     # ================= customer =================
@@ -158,13 +160,18 @@ class NotificationService:
             batch = self.notifications.pending_deliveries(notification["id"], _BATCH)
             if not batch:
                 return
+            user_ids = [d["user_id"] for d in batch]
+            # Customers who turned push off in Settings get no push; the message stays in their inbox.
+            opted_out = self.preferences.push_disabled_among(user_ids)
             tokens_by_user: dict[UUID, list[Row]] = defaultdict(list)
-            for device in self.notifications.devices_for_users([d["user_id"] for d in batch]):
+            for device in self.notifications.devices_for_users([u for u in user_ids if u not in opted_out]):
                 tokens_by_user[device["user_id"]].append(device)
 
             messages: list[PushMessage] = []
             owners: list[UUID] = []
             for delivery in batch:
+                if delivery["user_id"] in opted_out:
+                    continue
                 for device in tokens_by_user.get(delivery["user_id"], []):
                     messages.append(
                         PushMessage(
@@ -191,7 +198,11 @@ class NotificationService:
 
             for delivery in batch:
                 uid = delivery["user_id"]
-                if uid in ok:
+                if uid in opted_out:
+                    self.notifications.set_delivery_result(
+                        delivery["id"], "failed", "recipient turned off push notifications"
+                    )
+                elif uid in ok:
                     self.notifications.set_delivery_result(delivery["id"], "sent", None)
                 else:
                     reason = errors.get(uid, "no registered devices")

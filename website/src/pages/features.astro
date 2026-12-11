@@ -1,27 +1,42 @@
 ---
+import Icon from '../components/Icon.astro'
 import Notice from '../components/Notice.astro'
 import PageHero from '../components/PageHero.astro'
+import { featureIcon } from '../config/featureIcons.js'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import featureData from '../content/features.json'
 
 const labels = { available: 'Available', 'in-development': 'In development' }
+const groups = [
+  { id: 'available', title: 'Available now', note: 'These work in the app today.', items: featureData.features.filter((f) => f.status === 'available') },
+  { id: 'in-development', title: 'In development', note: 'Being built or tested. Not available yet.', items: featureData.features.filter((f) => f.status !== 'available') },
+].filter((g) => g.items.length > 0)
 ---
 <BaseLayout pageKey="features">
-  <PageHero title="Features" lead="What the app offers, and how far along each feature is." />
+  <PageHero eyebrow="What the app offers" title="Features" lead="What the app offers, and how far along each feature is." />
   <section class="section">
     <div class="container">
       <Notice tone="warn">
         <p>The app is still in development. Each feature below shows its real status: <strong>Available</strong> works in the app today, <strong>In development</strong> is being built or tested and is not available yet.</p>
       </Notice>
-      <div class="grid grid--3" style="margin-top:1.5rem">
-        {featureData.features.map((f) => (
-          <article class="card" id={f.id}>
-            <span class={`badge badge--${f.status}`}>{labels[f.status] ?? f.status}</span>
-            <h2 style="font-size:1.2rem">{f.title}</h2>
-            <p>{f.summary}</p>
-          </article>
-        ))}
-      </div>
+      {groups.map((g) => (
+        <div class="feature-group" aria-labelledby={`group-${g.id}`}>
+          <div class="section-head section-head--inline">
+            <h2 id={`group-${g.id}`}>{g.title}</h2>
+            <p class="muted">{g.note}</p>
+          </div>
+          <div class="grid grid--3">
+            {g.items.map((f) => (
+              <article class="card card--feature" id={f.id}>
+                <span class="icon-tile"><Icon name={featureIcon(f.id)} /></span>
+                <span class={`badge badge--${f.status}`}>{labels[f.status] ?? f.status}</span>
+                <h3>{f.title}</h3>
+                <p>{f.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>

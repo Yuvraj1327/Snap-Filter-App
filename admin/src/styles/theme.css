@@ -38,11 +38,40 @@
   --danger-solid: var(--danger);
   --success-solid: var(--success);
   --toast-bg: var(--text);
+  /* Sidebar: the original solid blue (the dark theme below uses a deeper navy). */
+  --sidebar-1: var(--blue-900);
+  --sidebar-fg: #ffffff;
+  --sidebar-text: #cbd5f5;
+  --sidebar-label: #8fa6d6;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-hover: rgb(255 255 255 / 8%);
+  --nav-active-1: var(--blue-600);
+  --alert-red: #ef4444;
+  --login-blue: #1555f0;
+  --login-navy: #10296b;
+  --login-bg: #dce9fb;
+  --login-subtitle: #475569;
+  /* light-palette values the sign-in page keeps in every theme (not overridden below) */
+  --light-text: #0f172a;
+  --light-muted: #64748b;
+  --light-border: #e2e8f0;
+  --light-input-border: #cbd5e1;
+  --hero-bg: linear-gradient(110deg, #e6f0ff 0%, #f3efff 55%, #e1ecff 100%);
+  --donut-1: #6d4aff;
+  --donut-2: #3b82f6;
+  --tone-blue-bg: #e0edff;   --tone-blue-fg: #2563eb;
+  --tone-purple-bg: #ede9fe; --tone-purple-fg: #7c3aed;
+  --tone-indigo-bg: #e0e7ff; --tone-indigo-fg: #4f46e5;
+  --tone-green-bg: #dcfce7;  --tone-green-fg: #16a34a;
+  --tone-pink-bg: #fce7f3;   --tone-pink-fg: #db2777;
+  --tone-amber-bg: #fef3c7;  --tone-amber-fg: #d97706;
+  --tone-sky-bg: #e0f2fe;    --tone-sky-fg: #0284c7;
+  --tone-violet-bg: #f3e8ff; --tone-violet-fg: #9333ea;
   --skeleton-a: #e8edf4;
   --skeleton-b: #f3f6fa;
 
-  --radius: 10px;
-  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-sm: 8px;
   --shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 8%);
   --shadow-lg: 0 10px 30px rgb(15 23 42 / 18%);
 
@@ -99,6 +128,23 @@
   --danger-solid: #dc2626;
   --success-solid: #15803d;
   --toast-bg: #1f2c47;
+  --sidebar-1: #0c2a7a;
+  --sidebar-fg: #ffffff;
+  --sidebar-text: #d3dcf7;
+  --sidebar-label: #93abdf;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-hover: rgb(255 255 255 / 9%);
+  --hero-bg: linear-gradient(110deg, #14244a 0%, #1b1f4d 55%, #12254f 100%);
+  --donut-1: #9b82ff;
+  --donut-2: #5b9bf8;
+  --tone-blue-bg: #1b2f57;   --tone-blue-fg: #7db4fb;
+  --tone-purple-bg: #2a2350; --tone-purple-fg: #b79bff;
+  --tone-indigo-bg: #232a57; --tone-indigo-fg: #9ba4ff;
+  --tone-green-bg: #123524;  --tone-green-fg: #4ade80;
+  --tone-pink-bg: #3b1a2c;   --tone-pink-fg: #f472b6;
+  --tone-amber-bg: #3a2a0a;  --tone-amber-fg: #fbbf24;
+  --tone-sky-bg: #123049;    --tone-sky-fg: #38bdf8;
+  --tone-violet-bg: #2e1f4d; --tone-violet-fg: #c084fc;
   --skeleton-a: #1c2842;
   --skeleton-b: #243453;
 

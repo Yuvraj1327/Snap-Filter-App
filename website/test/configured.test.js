@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { after, before, describe, test } from 'node:test'
 
-import { PAGE_PATHS, buildSite, canonical, hrefs, meta, text, title } from './helpers.js'
+import { PAGE_PATHS, buildSite, canonical, hrefs, ids, meta, text, title } from './helpers.js'
 
 const PLAY = 'https://play.google.com/store/apps/details?id=com.acme.snap'
 const STORE = 'https://apps.apple.com/in/app/snap/id123456789'
@@ -26,6 +26,7 @@ const env = {
 }
 
 const files = {
+  'src/content/legal/privacy.md': '---\napproved: false\n---\n',
   'src/content/legal/terms.md': '---\napproved: true\nlastUpdated: "1 January 2027"\n---\n\n## 1. Using the app\n\nApproved terms body for tests.\n',
   'src/content/faq.json': JSON.stringify({ approved: true, items: [{ question: 'How do I log in?', answer: 'Use your email and password.' }] }),
 }
@@ -93,6 +94,54 @@ describe('contact links', () => {
   })
 })
 
+describe('contact and help pages with real details', () => {
+  const one = {
+    PUBLIC_SUPPORT_EMAIL: 'owner@example.test',
+    PUBLIC_CONTACT_EMAIL: 'owner@example.test',
+    PUBLIC_CONTACT_PHONE: '+91 72359 66955',
+  }
+  let single
+  before(() => { single = buildSite({ env: one }) })
+  after(() => single?.cleanup())
+
+  test('the same address for support and general enquiries is shown once, with a phone card', () => {
+    const page = single.page('/contact/')
+    const html = page.match(/<main[\s\S]*<\/main>/)[0] // the footer also lists the address
+    assert.equal((html.match(/class="contact-list__title">Email</g) ?? []).length, 1)
+    assert.doesNotMatch(html, /Support email|General enquiries/)
+    assert.equal((html.match(/>owner@example\.test</g) ?? []).length, 1)
+    assert.ok(hrefs(html).includes('tel:+917235966955'))
+    assert.match(text(html), /\+91 72359 66955/)
+  })
+
+  test('the contact page offers ready-made emails for each topic, with an encoded subject and a bug-report template', () => {
+    const links = hrefs(single.page('/contact/')).filter((h) => h.startsWith('mailto:owner@example.test?subject='))
+    const subjects = links.map((h) => decodeURIComponent(h.match(/subject=([^&]*)/)[1]))
+    assert.deepEqual(subjects, ['New Looks support', 'New Looks feedback', 'New Looks problem report', 'New Looks account question'])
+    const report = decodeURIComponent(links[2].split('&body=')[1])
+    assert.match(report, /Phone model and Android or iOS version/)
+    assert.match(report, /App version/)
+    assert.doesNotMatch(report, /password/i, 'the template never asks for a password')
+  })
+
+  test('the support page has email and phone buttons, and its topic links reach every section', () => {
+    const html = single.page('/support/')
+    assert.ok(hrefs(html).includes('mailto:owner@example.test?subject=New%20Looks%20support'))
+    assert.ok(hrefs(html).includes('tel:+917235966955'))
+    assert.match(html, /Still need help\?/)
+    for (const href of hrefs(html).filter((h) => h.startsWith('#help-'))) assert.ok(ids(html).has(href.slice(1)), href)
+  })
+
+  test('a flat FAQ list (the old format) still renders', () => {
+    const flat = buildSite({ files: { 'src/content/faq.json': JSON.stringify({ approved: true, items: [{ question: 'How do I log in?', answer: 'Use your email and password.' }] }) } })
+    try {
+      assert.match(flat.page('/support/'), /<details class="faq">\s*<summary>How do I log in\?<\/summary>/)
+    } finally {
+      flat.cleanup()
+    }
+  })
+})
+
 describe('approved content', () => {
   test('approved Terms render as a readable document with its date; the page is indexable', () => {
     const html = site.page('/terms/')
@@ -139,7 +188,7 @@ describe('SEO when configured', () => {
   })
 
   test('sitemap leaves out a legal page that has neither approved text nor a URL', () => {
-    const partial = buildSite({ env: { PUBLIC_SITE_URL: SITE } })
+    const partial = buildSite({ env: { PUBLIC_SITE_URL: SITE }, files: { 'src/content/legal/terms.md': '---\napproved: false\n---\n', 'src/content/legal/privacy.md': '---\napproved: false\n---\n' } })
     try {
       const locs = [...partial.read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
       assert.equal(locs.length, 5)

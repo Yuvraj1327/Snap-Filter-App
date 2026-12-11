@@ -9,6 +9,8 @@ import '../../../theme/app_spacing.dart';
 import '../../ads/presentation/ad_banner.dart';
 import '../../localization/application/locale_controller.dart';
 import '../../localization/supported_languages.dart';
+import '../../profile/presentation/profile_avatar.dart';
+import '../application/theme_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -41,11 +43,17 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final profile = ref.watch(authControllerProvider.select((s) => s.profile));
     final locale = ref.watch(localeControllerProvider);
+    final themeMode = ref.watch(themeControllerProvider);
     final theme = Theme.of(context);
 
     // The language shown is the one in effect: the chosen one, or the device's.
     final effective = languageForCode(locale?.languageCode ?? Localizations.localeOf(context).languageCode);
     final languageName = locale == null ? l10n.languageSystem : (effective?.nativeName ?? '');
+    final appearanceName = switch (themeMode) {
+      ThemeMode.light => l10n.appearanceLight,
+      ThemeMode.dark => l10n.appearanceDark,
+      ThemeMode.system => l10n.appearanceSystem,
+    };
 
     Widget tile(IconData icon, String title, String route, {String? subtitle, Key? key}) =>
         ListTile(
@@ -77,17 +85,22 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           section(l10n.settingsAccount, [
             ListTile(
-              leading: const Icon(Icons.account_circle_outlined),
+              key: const Key('settings-profile'),
+              leading: ProfileAvatar(profile: profile, radius: 22),
               title: Text(profile?.displayNameOrNull ?? l10n.settingsAccount),
-              subtitle: Text(profile?.email ?? ''),
+              subtitle: Text(profile?.email?.isNotEmpty == true ? profile!.email! : l10n.settingsMyProfile),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.profile),
             ),
-            tile(Icons.person_outline, l10n.settingsProfile, AppRoutes.profile,
-                key: const Key('settings-profile')),
+            tile(Icons.lock_outline, l10n.settingsSecurity, AppRoutes.settingsSecurity,
+                key: const Key('settings-security')),
           ]),
           section(l10n.settingsPreferences, [
+            tile(Icons.brightness_6_outlined, l10n.settingsAppearance, AppRoutes.appearance,
+                subtitle: appearanceName, key: const Key('settings-appearance')),
             tile(Icons.language, l10n.settingsLanguage, AppRoutes.language,
                 subtitle: languageName, key: const Key('settings-language')),
-            tile(Icons.notifications_none, l10n.settingsNotifications, AppRoutes.notifications,
+            tile(Icons.notifications_none, l10n.settingsNotifications, AppRoutes.notificationSettings,
                 key: const Key('settings-notifications')),
           ]),
           section(l10n.settingsMembership, [
@@ -97,14 +110,12 @@ class SettingsScreen extends ConsumerWidget {
                 key: const Key('settings-referral')),
           ]),
           section(l10n.settingsHelpAbout, [
+            tile(Icons.privacy_tip_outlined, l10n.settingsPrivacyAccount, AppRoutes.privacySettings,
+                key: const Key('settings-privacy')),
             tile(Icons.help_outline, l10n.settingsHelp, AppRoutes.support,
                 key: const Key('settings-help')),
-            tile(Icons.info_outline, l10n.settingsAbout, AppRoutes.about,
+            tile(Icons.info_outline, l10n.settingsAboutApp, AppRoutes.about,
                 key: const Key('settings-about')),
-            tile(Icons.description_outlined, l10n.settingsTerms, AppRoutes.terms,
-                key: const Key('settings-terms')),
-            tile(Icons.privacy_tip_outlined, l10n.settingsPrivacy, AppRoutes.privacy,
-                key: const Key('settings-privacy')),
           ]),
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(

@@ -46,6 +46,7 @@ export default function ResetPasswordPage() {
     <main className="login">
       <form className="card login__card form" onSubmit={submit} noValidate>
         <div className="login__title">
+          <img className="login__logo" src="/logo.png" alt="New Looks" width="72" height="72" />
           <h1>Reset password</h1>
           <p className="muted">Choose a new password for your administrator account</p>
         </div>

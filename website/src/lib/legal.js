@@ -13,9 +13,11 @@ export function getLegal(kind) {
   const externalUrl = URLS[kind] || ''
   const hasBody = Boolean(mod && mod.frontmatter?.approved === true && mod.rawContent().trim().length > 0)
   if (hasBody) {
-    return { state: 'content', Content: mod.Content, updated: mod.frontmatter.lastUpdated ?? '', externalUrl }
+    // Section headings (## in the markdown) become the "On this page" list; Astro gives each one an id.
+    const sections = (mod.getHeadings?.() ?? []).filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }))
+    return { state: 'content', Content: mod.Content, updated: mod.frontmatter.lastUpdated ?? '', externalUrl, sections }
   }
-  return { state: externalUrl ? 'link' : 'pending', Content: null, updated: '', externalUrl }
+  return { state: externalUrl ? 'link' : 'pending', Content: null, updated: '', externalUrl, sections: [] }
 }
 
 // Placeholder pages ("will be published") carry no information, so they are kept out of search.

@@ -78,6 +78,28 @@ class SupabaseAuthRepository implements AuthRepository {
       });
 
   @override
+  Future<void> verifyPassword({required String email, required String password}) =>
+      _guard(() async {
+        await _auth.signInWithPassword(email: email.trim(), password: password);
+      });
+
+  @override
+  Future<void> changePassword({required String currentPassword, required String newPassword}) =>
+      _guard(() async {
+        await _auth.updateUser(
+          UserAttributes(password: newPassword, currentPassword: currentPassword),
+        );
+      });
+
+  @override
+  Future<void> changeEmail(String newEmail) => _guard(() async {
+        await _auth.updateUser(
+          UserAttributes(email: newEmail.trim()),
+          emailRedirectTo: _redirect,
+        );
+      });
+
+  @override
   Future<void> signOut() async {
     try {
       await _auth.signOut();
@@ -147,6 +169,16 @@ AppException mapAuthException(AuthException e) {
       return make('rate_limited',
           'Too many attempts. Please wait a moment and try again.');
     case 'validation_failed':
+      return make('invalid_input', 'Please check the details you entered.');
+    case 'same_password':
+      return make('same_password', 'Choose a password different from your current one.');
+    case 'current_password_mismatch':
+    case 'current_password_required':
+      return make('invalid_credentials', 'Incorrect email or password.');
+    case 'reauthentication_needed':
+    case 'reauthentication_not_valid':
+      return make('reauthentication_needed', 'Please log in again to make this change.');
+    case 'email_address_invalid':
       return make('invalid_input', 'Please check the details you entered.');
   }
   // Older/self-hosted GoTrue versions may omit `code`; fall back on the text.

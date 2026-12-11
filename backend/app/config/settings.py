@@ -56,6 +56,7 @@ class Settings(BaseSettings):
     supabase_bucket_filter_previews: str = "filter-previews"
     supabase_bucket_app_branding: str = "app-branding"
     supabase_bucket_admin_avatars: str = "admin-avatars"
+    supabase_bucket_profile_photos: str = "profile-photos"
     signed_url_ttl_seconds: int = Field(default=3600, ge=60, le=86400)
 
     # --- Push notifications ------------------------------------------------

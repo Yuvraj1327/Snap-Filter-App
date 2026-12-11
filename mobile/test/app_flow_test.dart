@@ -183,7 +183,7 @@ void main() {
     await tester.tap(find.byTooltip('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Asha Rao'), findsWidgets);
-    expect(find.text('asha@example.com'), findsOneWidget);
+    expect(find.text('asha@example.com'), findsWidgets); // header and the details card
     expect(find.text('ABCD1234'), findsOneWidget);
 
     await tester.tap(find.text('Edit profile'));
@@ -192,12 +192,12 @@ void main() {
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     expect(find.text('Enter your name.'), findsOneWidget);
-    expect(profiles.updates, isEmpty);
+    expect(profiles.detailSaves, isEmpty);
 
     await tester.enterText(field('Full name'), 'Asha K Rao');
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
-    expect(profiles.updates.single['full_name'], 'Asha K Rao');
+    expect(profiles.detailSaves.single['full_name'], 'Asha K Rao');
     expect(find.text('Asha K Rao'), findsWidgets);
   });
 
@@ -223,15 +223,15 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     for (final label in [
-      'Profile settings',
+      'Account security',
+      'Appearance',
       'Language',
       'Notifications',
       'Subscription',
       'Refer & invite',
+      'Privacy & account',
       'Help & Support',
-      'Terms & Conditions',
-      'Privacy Policy',
-      'About Us',
+      'About the app',
     ]) {
       await tester.ensureVisible(find.text(label));
       expect(find.text(label), findsOneWidget, reason: label);
@@ -240,6 +240,7 @@ void main() {
 
     // Help & Support is a real screen now (no contact details are configured in tests).
     await tester.ensureVisible(find.text('Help & Support'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Help & Support'));
     await tester.pumpAndSettle();
     expect(find.text('Contact details have not been provided yet.'), findsOneWidget);

@@ -42,6 +42,8 @@ void main() {
       'GET /subscriptions/me': (_) => jsonResponse(200, _page(const [])),
       'GET /notifications': (_) => jsonResponse(
           200, {..._page(const []), 'unread_count': 0}),
+      'GET /users/me/preferences': (_) =>
+          jsonResponse(200, {'theme': 'system', 'push_enabled': true}),
       'GET /categories': (_) => jsonResponse(200, _page(const [])),
       'GET /filters': (_) => jsonResponse(200, _page(const [])),
     });
@@ -78,14 +80,15 @@ void main() {
       await openSettings(tester);
       for (final key in [
         'settings-profile',
+        'settings-security',
+        'settings-appearance',
         'settings-language',
         'settings-notifications',
         'settings-subscription',
         'settings-referral',
+        'settings-privacy',
         'settings-help',
         'settings-about',
-        'settings-terms',
-        'settings-privacy',
         'settings-logout',
       ]) {
         expect(find.byKey(Key(key)), findsOneWidget, reason: key);
@@ -96,14 +99,15 @@ void main() {
     testWidgets('each entry opens its own screen', (tester) async {
       await pumpApp(tester);
       final cases = <String, String>{
+        'settings-security': 'Account security',
+        'settings-appearance': 'Appearance',
         'settings-language': 'Language',
-        'settings-notifications': 'Notifications',
+        'settings-notifications': 'Notification settings',
         'settings-subscription': 'Subscription',
         'settings-referral': 'Refer & invite',
         'settings-help': 'Help & Support',
-        'settings-about': 'About Us',
-        'settings-terms': 'Terms & Conditions',
-        'settings-privacy': 'Privacy Policy',
+        'settings-about': 'About the app',
+        'settings-privacy': 'Privacy & account',
         'settings-profile': 'Profile',
       };
       for (final e in cases.entries) {

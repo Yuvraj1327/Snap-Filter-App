@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import { Card, PageHeader, StatCard } from '../components/ui/Card.jsx'
 import { LineChart } from '../components/ui/Charts.jsx'
@@ -232,7 +233,10 @@ function DownloadsReport({ range }) {
 }
 
 export default function ReportsPage() {
-  const [tab, setTab] = useState('users')
+  const [params, setParams] = useSearchParams()
+  const requested = params.get('tab')
+  const tab = TABS.some((t) => t.id === requested) ? requested : 'users' // the sidebar links straight to a tab
+  const setTab = (id) => setParams({ tab: id }, { replace: true })
   const [range, setRange] = useState(() => defaultRange())
   return (
     <div className="stack">

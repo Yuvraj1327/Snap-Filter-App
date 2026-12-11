@@ -16,6 +16,7 @@ from psycopg_pool import ConnectionPool
 from app.config import Settings, get_settings
 from app.core.exceptions import ForbiddenError, ServiceUnavailableError, UnauthorizedError
 from app.core.security import TokenClaims, TokenVerifier
+from app.integrations.auth_admin import AuthAdminClient
 from app.integrations.purchases import PurchaseVerifier
 from app.integrations.push import PushProvider
 from app.integrations.storage import StorageClient
@@ -80,6 +81,10 @@ def get_purchase_verifier(request: Request) -> PurchaseVerifier:
     return request.app.state.purchase_verifier
 
 
+def get_auth_admin(request: Request) -> AuthAdminClient:
+    return request.app.state.auth_admin
+
+
 def get_token_verifier(request: Request) -> TokenVerifier:
     return request.app.state.token_verifier
 
@@ -133,8 +138,13 @@ AdminDep = Annotated[CurrentUser, Depends(require_admin)]
 
 
 # ---------------------------------------------------------------- service factories
-def get_user_service(conn: ConnDep) -> UserService:
-    return UserService(conn)
+def get_user_service(
+    conn: ConnDep,
+    storage: StorageDep,
+    settings: AppSettingsDep,
+    auth_admin: Annotated[AuthAdminClient, Depends(get_auth_admin)],
+) -> UserService:
+    return UserService(conn, storage, settings, auth_admin)
 
 
 def get_catalog_service(conn: ConnDep, storage: StorageDep, settings: AppSettingsDep) -> CatalogService:

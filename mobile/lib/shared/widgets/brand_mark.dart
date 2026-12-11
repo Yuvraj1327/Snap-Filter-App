@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../constants/app_constants.dart';
 import '../../theme/app_branding.dart';
 
-/// App mark. Shows the configured logo asset, or a monogram placeholder until
-/// the client supplies branding (no brand assets are invented).
+/// App mark: the New Looks logo ([AppBranding.logoAsset]).
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 88});
 
@@ -12,29 +11,16 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final asset = AppBranding.logoAsset;
     return Semantics(
       label: AppConstants.appName,
-      child: asset != null
-          ? Image.asset(asset, width: size, height: size)
-          : Container(
-              width: size,
-              height: size,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: scheme.primary,
-                borderRadius: BorderRadius.circular(size * 0.28),
-              ),
-              child: Text(
-                AppConstants.appName.characters.first.toUpperCase(),
-                style: TextStyle(
-                  color: scheme.onPrimary,
-                  fontSize: size * 0.5,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
+      child: Image.asset(
+        AppBranding.logoAsset,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        // The label above already names the image for screen readers.
+        excludeFromSemantics: true,
+      ),
     );
   }
 }

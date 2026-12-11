@@ -59,6 +59,7 @@ export default function LoginPage() {
     <main className="login">
       <form className="card login__card form" onSubmit={submit} noValidate>
         <div className="login__title">
+          <img className="login__logo" src="/logo.png" alt="New Looks" width="72" height="72" />
           <h1>New Looks Admin</h1>
           <p className="muted">Sign in with your administrator account</p>
         </div>

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../constants/app_constants.dart';
@@ -7,6 +8,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/providers/providers.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../core/services/open_link.dart';
+import '../../../routing/app_routes.dart';
 import '../../../shared/widgets/brand_mark.dart';
 import '../../../theme/app_spacing.dart';
 
@@ -57,6 +59,27 @@ class AboutScreen extends ConsumerWidget {
                 style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
           ],
           const SizedBox(height: AppSpacing.lg),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  key: const Key('about-terms'),
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(l10n.settingsTerms),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(AppRoutes.terms),
+                ),
+                ListTile(
+                  key: const Key('about-privacy'),
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(l10n.settingsPrivacy),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(AppRoutes.privacy),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
           if (email.isNotEmpty || website != null || instagram != null)
             Card(
               child: Column(

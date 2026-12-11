@@ -1,6 +1,7 @@
 ---
 import { PAGES } from '../config/pages.js'
 import { site } from '../config/site.js'
+import Icon from './Icon.astro'
 import Logo from './Logo.astro'
 
 const { current } = Astro.props
@@ -17,6 +18,7 @@ const nav = PAGES.filter((p) => p.key !== 'home')
         ))}
       </ul>
     </nav>
+    <a class="button button--small site-header__cta" href="/#download">Get the app</a>
 
     <!-- Mobile menu: a native <details>, so it works without JavaScript. -->
     <details class="nav-mobile" id="mobile-nav">
@@ -28,6 +30,7 @@ const nav = PAGES.filter((p) => p.key !== 'home')
             <li><a href={p.path} aria-current={current === p.key ? 'page' : undefined}>{p.label}</a></li>
           ))}
         </ul>
+        <a class="button nav-mobile__cta" href="/#download">Get the app <Icon name="arrow-right" size={18} /></a>
       </nav>
     </details>
   </div>

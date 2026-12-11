@@ -26,6 +26,13 @@ abstract interface class AdService {
 
   Future<void> loadInterstitial();
 
+  /// True when the user's region requires an "ad privacy choices" entry in the app's
+  /// settings (EEA/UK/some US states). False if ads are off or nothing is required.
+  Future<bool> privacyOptionsRequired();
+
+  /// Opens the ad privacy choices form (see [privacyOptionsRequired]).
+  Future<void> showPrivacyOptions();
+
   /// Shows a preloaded interstitial. Returns false if none was ready.
   Future<bool> showInterstitial();
 }
@@ -48,6 +55,12 @@ class NoAdService implements AdService {
 
   @override
   Future<bool> showInterstitial() async => false;
+
+  @override
+  Future<bool> privacyOptionsRequired() async => false;
+
+  @override
+  Future<void> showPrivacyOptions() async {}
 }
 
 class AdMobAdService implements AdService {
@@ -123,6 +136,29 @@ class AdMobAdService implements AdService {
     );
     await ad.load();
     return loaded.future;
+  }
+
+  @override
+  Future<bool> privacyOptionsRequired() async {
+    if (!_ready) return false;
+    try {
+      return await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
+          PrivacyOptionsRequirementStatus.required;
+    } on Object catch (e) {
+      AppLogger.error('Could not read the ad privacy options status', e);
+      return false;
+    }
+  }
+
+  @override
+  Future<void> showPrivacyOptions() async {
+    try {
+      await ConsentForm.showPrivacyOptionsForm((FormError? e) {
+        if (e != null) AppLogger.error('Privacy options form: ${e.message}');
+      });
+    } on Object catch (e) {
+      AppLogger.error('Could not open the ad privacy options', e);
+    }
   }
 
   @override

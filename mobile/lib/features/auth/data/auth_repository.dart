@@ -30,4 +30,16 @@ abstract interface class AuthRepository implements AccessTokenProvider {
   Future<void> resendVerification(String email);
 
   Future<void> signOut();
+
+  /// Checks [password] against the signed-in account's login without changing anything
+  /// the user can see. Throws `invalid_credentials` when it is wrong.
+  Future<void> verifyPassword({required String email, required String password});
+
+  /// Changes the password. Supabase needs the current one as well (so a stolen session
+  /// alone cannot take the account over).
+  Future<void> changePassword({required String currentPassword, required String newPassword});
+
+  /// Starts an email change: Supabase sends confirmation links and switches the address
+  /// only after they are opened. Nothing changes immediately.
+  Future<void> changeEmail(String newEmail);
 }

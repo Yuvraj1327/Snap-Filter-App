@@ -9,6 +9,7 @@ import '../../../core/errors/error_text.dart';
 import '../../../core/providers/providers.dart';
 import '../../../models/user_profile.dart';
 import '../../localization/supported_languages.dart';
+import 'profile_avatar.dart';
 import '../../../routing/app_routes.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/messages.dart';
@@ -56,15 +57,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     MessageBanner(message: errorText(l10n, _error!)),
                     const SizedBox(height: AppSpacing.md),
                   ],
-                  Center(
-                    child: CircleAvatar(
-                      radius: 44,
-                      backgroundColor: theme.colorScheme.primaryContainer,
-                      child: Text(profile.initials,
-                          style: theme.textTheme.headlineMedium?.copyWith(
-                              color: theme.colorScheme.onPrimaryContainer)),
-                    ),
-                  ),
+                  Center(child: ProfileAvatar(profile: profile, radius: 44)),
                   const SizedBox(height: AppSpacing.md),
                   Text(profile.displayName,
                       style: theme.textTheme.headlineSmall,
@@ -75,12 +68,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             color: theme.colorScheme.onSurfaceVariant),
                         textAlign: TextAlign.center),
                   const SizedBox(height: AppSpacing.lg),
-                  _DetailsCard(profile: profile),
-                  const SizedBox(height: AppSpacing.lg),
+                  // Above the details so it stays reachable without scrolling on small phones.
                   AppButton(
                     label: l10n.profileEdit,
                     onPressed: () => context.push(AppRoutes.editProfile),
                   ),
+                  const SizedBox(height: AppSpacing.lg),
+                  _DetailsCard(profile: profile),
                 ],
               ),
             ),
@@ -106,6 +100,31 @@ class _DetailsCard extends StatelessWidget {
             subtitle: Text(profile.fullName?.trim().isNotEmpty == true
                 ? profile.fullName!
                 : l10n.commonNotSet),
+          ),
+          ListTile(
+            key: const Key('profile-email'),
+            leading: const Icon(Icons.alternate_email),
+            title: Text(l10n.profileEmail),
+            subtitle: Text(profile.email?.isNotEmpty == true ? profile.email! : l10n.commonNotSet),
+            trailing: TextButton(
+              key: const Key('profile-change-email'),
+              onPressed: () => context.push(AppRoutes.changeEmail),
+              child: Text(l10n.profileChangeEmail),
+            ),
+          ),
+          ListTile(
+            key: const Key('profile-phone'),
+            leading: const Icon(Icons.phone_outlined),
+            title: Text(l10n.profilePhone),
+            subtitle: Text(profile.phoneNumber?.isNotEmpty == true ? profile.phoneNumber! : l10n.commonNotSet),
+          ),
+          ListTile(
+            key: const Key('profile-dob'),
+            leading: const Icon(Icons.cake_outlined),
+            title: Text(l10n.profileDob),
+            subtitle: Text(profile.dateOfBirth == null
+                ? l10n.commonNotSet
+                : MaterialLocalizations.of(context).formatShortDate(profile.dateOfBirth!)),
           ),
           ListTile(
             leading: const Icon(Icons.language),

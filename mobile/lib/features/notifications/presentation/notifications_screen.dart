@@ -62,7 +62,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         child: ListView(
           padding: AppSpacing.screenPadding,
           children: [
-            const _PushCard(),
+            const PushStatusCard(),
             const SizedBox(height: AppSpacing.md),
             inbox.when(
               loading: () => const Padding(
@@ -169,8 +169,10 @@ class _InboxTile extends StatelessWidget {
   }
 }
 
-class _PushCard extends ConsumerWidget {
-  const _PushCard();
+/// This device's push status (turn on, blocked in system settings, ...). Also used by the
+/// notification settings screen.
+class PushStatusCard extends ConsumerWidget {
+  const PushStatusCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

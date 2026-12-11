@@ -183,6 +183,32 @@ Not verified: filtered capture and any real filter (none exist); iOS (no Xcode o
 | Google Ads | `features/ads/` | `google_mobile_ads` with UMP consent. Banner on Home and Settings; interstitial only after leaving the camera and paced (default: 3 saved photos and 3 minutes apart). Never on the camera screen or during capture. **Development and staging always use Google's public test ad units** |
 | Help, About, Terms, Privacy | `features/support/`, `features/legal/` | Contact details and URLs come from configuration. No mail app / browser is handled with a message |
 
+## Customer Settings (`features/settings/`, `features/profile/`)
+
+Settings is a hub (`/settings`); every row opens a screen of its own. Customer settings are separate
+from the admin panel's settings (`user_preferences` vs `admin_preferences`, `profile-photos` vs `admin-avatars`).
+
+| Area | Behaviour |
+|---|---|
+| My Profile | View/edit name, optional phone number and date of birth (`PATCH /users/me/profile`); email is shown and changed under Account security |
+| Profile photo | Gallery or camera, cropped square 512 px, re-encoded to JPEG (drops EXIF/location); uploaded through a backend-issued signed URL; remove supported |
+| Account security | Change password (current password re-checked, then Supabase Auth `updateUser`); change email (password re-check, then a confirmation link; the address only changes after confirmation) |
+| Appearance | Light / Dark / System. Stored on the device (applied before the first frame, so no flash) and mirrored to the account (`PUT`/`PATCH /users/me/preferences`); the account value is applied after sign-in on a new device |
+| Language | Existing language picker (English, Hindi) |
+| Notifications | Push on/off stored on the account and enforced by the backend (messages still appear in the inbox); device permission status and inbox shortcut |
+| Privacy | What data is kept, Privacy Policy, ad choices (only where the consent form says one is required), delete account (password + confirmation; see `docs/DATABASE.md` for what is removed) |
+| Help & Support / About | Support email and contact info; version, Terms and Privacy Policy (URLs from configuration) |
+| Logout | Existing secure logout (removes the device's push token, clears the session) |
+
+Not included on purpose: a usage-analytics toggle (the app records no usage events) and notification
+categories (notifications have none). New personal data (phone number, date of birth, photo) must be
+declared in the Play Data safety form and App Privacy questionnaire.
+
+Tested: unit/widget tests plus an integration run against the real backend and database
+(`test/integration/run_against_local_backend.py`, with stand-ins for Supabase Auth and Storage).
+Not verified: real Supabase Auth behaviour for password/email change, real Storage uploads, gallery/camera
+on a physical device, iOS, and the look of the dark theme on a screen.
+
 ### Step 7: required external setup
 
 Nothing below is available in this repository; each item is needed before that feature can work for real.

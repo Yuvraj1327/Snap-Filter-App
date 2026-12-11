@@ -524,6 +524,56 @@ select test.become('authenticated', :adm);
 select test.assert(test.count($$select 1 from storage.objects where bucket_id in ('app-branding', 'admin-avatars')$$) = 2, 'admins can read branding and avatar files');
 select test.assert(test.affected($$insert into storage.objects (bucket_id, name) values ('app-branding', 'logo2.png')$$) = 1, 'admins can upload branding files');
 
+-- ---------------------------------------------------------------------------
+-- 12. Customer settings: personal details, profile photo, preferences
+-- ---------------------------------------------------------------------------
+select test.become('postgres');
+insert into auth.users (id, email) values ('a0000000-0000-0000-0000-0000000000b9', 'prefs-b@example.test');
+select test.assert(test.affected($$insert into public.user_preferences (user_id) values ('a0000000-0000-0000-0000-000000000001'), ('a0000000-0000-0000-0000-0000000000b9')$$) = 2, 'service owner can create preferences rows');
+
+-- profile columns: customers cannot write them from a client session, only the backend can
+select test.become('authenticated', :a);
+select test.assert(test.throws($$update public.profiles set phone_number = '+91 98765 43210' where id = 'a0000000-0000-0000-0000-000000000001'$$, '42501'), 'customer cannot write phone_number directly');
+select test.assert(test.throws($$update public.profiles set date_of_birth = '1990-01-01' where id = 'a0000000-0000-0000-0000-000000000001'$$, '42501'), 'customer cannot write date_of_birth directly');
+select test.assert(test.throws($$update public.profiles set photo_path = 'x' where id = 'a0000000-0000-0000-0000-000000000001'$$, '42501'), 'customer cannot set photo_path directly');
+select test.assert(test.count($$select 1 from public.profiles where id = 'a0000000-0000-0000-0000-000000000001' and phone_number is null$$) = 1, 'customer can read their own new columns');
+
+select test.become('service_role');
+select test.assert(test.affected($$update public.profiles set phone_number = '+91 98765 43210', date_of_birth = '1990-01-01', photo_path = 'a0000000-0000-0000-0000-000000000001/p.jpg' where id = 'a0000000-0000-0000-0000-000000000001'$$) = 1, 'backend can save the details and photo path');
+select test.assert(test.throws($$update public.profiles set phone_number = 'call me' where id = 'a0000000-0000-0000-0000-000000000001'$$, '23514'), 'phone_number format is constrained');
+select test.assert(test.throws($$update public.profiles set date_of_birth = '1800-01-01' where id = 'a0000000-0000-0000-0000-000000000001'$$, '23514'), 'date_of_birth cannot be before 1900');
+select test.assert(test.throws($$update public.profiles set photo_path = 'a0000000-0000-0000-0000-000000000002/p.jpg' where id = 'a0000000-0000-0000-0000-000000000001'$$, '23514'), 'photo_path must be inside the owner''s folder');
+select test.assert(test.throws($$update public.profiles set photo_path = 'a0000000-0000-0000-0000-000000000001/' where id = 'a0000000-0000-0000-0000-000000000001'$$, '23514'), 'photo_path needs a file name');
+
+-- user_preferences: own row readable, never writable from a client session
+select test.become('authenticated', :a);
+select test.assert(test.count('select 1 from public.user_preferences') = 1, 'customer reads only their own preferences');
+select test.assert(test.throws($$update public.user_preferences set theme = 'dark'$$, '42501'), 'customer cannot write preferences directly');
+select test.assert(test.throws($$insert into public.user_preferences (user_id) values ('a0000000-0000-0000-0000-000000000003')$$, '42501'), 'customer cannot create a preferences row');
+select test.assert(test.throws($$delete from public.user_preferences$$, '42501'), 'customer cannot delete preferences');
+select test.become('authenticated', :adm);
+select test.assert(test.count('select 1 from public.user_preferences') = 0, 'an admin does not read customer preferences through the API role');
+select test.become('anon');
+select test.assert(test.throws('select 1 from public.user_preferences', '42501'), 'anon has no access to preferences');
+select test.become('service_role');
+select test.assert(test.throws($$update public.user_preferences set theme = 'neon'$$, '23514'), 'theme is constrained');
+select test.assert(test.affected($$update public.user_preferences set theme = 'dark', push_enabled = false where user_id = 'a0000000-0000-0000-0000-000000000001'$$) = 1, 'backend can save preferences');
+
+-- storage: the profile-photos bucket is private, image-only and not directly reachable
+select test.become('postgres');
+select test.assert(test.count($$select 1 from storage.buckets where id = 'profile-photos' and not public and file_size_limit = 2097152 and allowed_mime_types = array['image/png','image/jpeg','image/webp']$$) = 1, 'profile-photos is private, 2 MiB, images only');
+insert into storage.objects (bucket_id, name) values ('profile-photos', 'a0000000-0000-0000-0000-000000000001/p.jpg');
+select test.become('authenticated', :a);
+select test.assert(test.count($$select 1 from storage.objects where bucket_id = 'profile-photos'$$) = 0, 'a customer cannot read profile photo files directly');
+select test.assert(test.throws($$insert into storage.objects (bucket_id, name) values ('profile-photos', 'a0000000-0000-0000-0000-000000000001/own.jpg')$$, '42501'), 'a customer cannot upload to profile-photos directly');
+select test.become('authenticated', :adm);
+select test.assert(test.count($$select 1 from storage.objects where bucket_id = 'profile-photos'$$) = 0, 'an admin session has no direct access either (the backend signs URLs)');
+
+-- deleting the profile removes the preferences with it
+select test.become('postgres');
+select test.assert(test.affected($$delete from auth.users where id = 'a0000000-0000-0000-0000-0000000000b9'$$) = 1, 'deleting an auth user succeeds');
+select test.assert(test.count($$select 1 from public.user_preferences where user_id = 'a0000000-0000-0000-0000-0000000000b9'$$) = 0, 'preferences are deleted with the account');
+
 \echo ''
 \echo 'ALL RLS TESTS PASSED'
 rollback;

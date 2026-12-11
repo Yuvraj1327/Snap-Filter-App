@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro'
+import Notice from './Notice.astro'
+import { site } from '../config/site.js'
+
+// One legal document in its three states (see src/lib/legal.js): approved text, a link to a
+// document hosted elsewhere, or a "will be published" notice. Used by the Terms and Privacy pages.
+const { doc, name } = Astro.props
+const { Content } = doc
+const { supportEmail, contactEmail, phone, phoneHref } = site.contact
+const email = supportEmail || contactEmail
+const subject = encodeURIComponent(`${site.appName}: ${name}`)
+---
+{doc.state === 'content' && (
+  <div class="legal-layout">
+    {doc.sections.length > 0 && (
+      <nav class="legal-toc" aria-label="On this page">
+        <p class="legal-toc__title">On this page</p>
+        <ol>
+          {doc.sections.map((s) => <li><a href={`#${s.slug}`}>{s.text.replace(/^\d+\.\s*/, '')}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <div class="legal-main">
+      <article class="prose legal">
+        <Content />
+        {doc.externalUrl && <p class="muted">Also available at <a href={doc.externalUrl} target="_blank" rel="noopener noreferrer">{doc.externalUrl}<span class="sr-only"> (opens in a new tab)</span></a>.</p>}
+      </article>
+      <aside class="card card--icon legal-contact" aria-label="Contact us">
+        <span class="icon-tile"><Icon name="mail" /></span>
+        <div>
+          <p class="legal-contact__title">Contact us</p>
+          {email || phone ? (
+            <>
+              <p>Questions about the {name}? Write to us or call.</p>
+              <ul class="plain legal-contact__list">
+                {email && <li><a href={`mailto:${email}?subject=${subject}`}>{email}</a></li>}
+                {phone && <li><a href={`tel:${phoneHref}`}>{phone}</a></li>}
+              </ul>
+            </>
+          ) : (
+            <p>See our <a href="/contact/">Contact Us</a> page for how to reach us.</p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+)}
+{doc.state === 'link' && (
+  <div class="prose">
+    <p>The {name} is published at:</p>
+    <p><a class="button" href={doc.externalUrl} target="_blank" rel="noopener noreferrer">Read the {name}<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+)}
+{doc.state === 'pending' && (
+  <div class="prose">
+    <Notice>The {name} will be published here once it has been approved.</Notice>
+  </div>
+)}

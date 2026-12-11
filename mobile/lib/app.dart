@@ -5,6 +5,7 @@ import 'app_session_services.dart';
 import 'core/l10n/l10n.dart';
 import 'core/providers/providers.dart';
 import 'features/localization/application/locale_controller.dart';
+import 'features/settings/application/theme_controller.dart';
 import 'constants/app_constants.dart';
 import 'routing/app_router.dart';
 import 'theme/app_theme.dart';
@@ -22,6 +23,7 @@ class SnapFilterApp extends ConsumerWidget {
       debugShowCheckedModeBanner: !config.isProduction,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeControllerProvider),
       locale: ref.watch(localeControllerProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

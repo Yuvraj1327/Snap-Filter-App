@@ -13,6 +13,8 @@ enum ValidationError {
   nameRequired,
   nameTooLong,
   referralRequired,
+  phoneInvalid,
+  emailSame,
 }
 
 /// Localized message for a [ValidationError] (null = valid).
@@ -28,6 +30,8 @@ String? validationText(AppLocalizations l10n, ValidationError? error) => switch 
       ValidationError.nameRequired => l10n.validationNameRequired,
       ValidationError.nameTooLong => l10n.validationNameTooLong,
       ValidationError.referralRequired => l10n.validationReferralRequired,
+      ValidationError.phoneInvalid => l10n.validationPhoneInvalid,
+      ValidationError.emailSame => l10n.validationEmailSame,
     };
 
 /// Form validators. Each returns a [ValidationError] or null when valid.
@@ -70,6 +74,25 @@ abstract final class Validators {
     if (v.length > 100) return ValidationError.nameTooLong;
     return null;
   }
+
+  /// Optional: empty is fine. Mirrors the backend (7 to 15 digits, only digits, space, + ( ) -).
+  static ValidationError? optionalPhone(String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return null;
+    final digits = RegExp('[0-9]').allMatches(v).length;
+    if (!RegExp(r'^\+?[0-9][0-9 ()-]{4,19}$').hasMatch(v) || digits < 7 || digits > 15) {
+      return ValidationError.phoneInvalid;
+    }
+    return null;
+  }
+
+  /// A valid email that differs from [current].
+  static ValidationError? Function(String?) newEmail(String? Function() current) => (value) {
+        final invalid = email(value);
+        if (invalid != null) return invalid;
+        final now = current()?.trim().toLowerCase();
+        return value!.trim().toLowerCase() == now ? ValidationError.emailSame : null;
+      };
 
   static ValidationError? referralCode(String? value) =>
       (value?.trim().isEmpty ?? true) ? ValidationError.referralRequired : null;

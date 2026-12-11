@@ -7,7 +7,7 @@ import 'package:snap_filter_app/config/app_config.dart';
 import 'package:snap_filter_app/core/errors/app_exception.dart';
 import 'package:snap_filter_app/features/auth/data/auth_repository.dart';
 import 'package:snap_filter_app/features/localization/data/locale_store.dart';
-import 'package:snap_filter_app/features/profile/data/profile_repository.dart';
+import 'package:snap_filter_app/features/profile/data/profile_repository.dart' show ProfileRepository, formatDate;
 import 'package:snap_filter_app/models/user_profile.dart';
 
 const testConfig = AppConfig(
@@ -23,12 +23,18 @@ const testConfig = AppConfig(
 Map<String, dynamic> profileJson({
   String? name = 'Asha Rao',
   String lang = 'en',
+  String? phone,
+  String? dateOfBirth,
+  String? photoUrl,
 }) => {
   'id': '11111111-1111-1111-1111-111111111111',
   'email': 'asha@example.com',
   'full_name': name,
   'language_code': lang,
   'referral_code': 'ABCD1234',
+  'phone_number': phone,
+  'date_of_birth': dateOfBirth,
+  'photo_url': photoUrl,
   'created_at': '2026-12-01T10:00:00Z',
   'updated_at': '2026-12-01T10:00:00Z',
 };
@@ -102,6 +108,35 @@ class FakeAuthRepository implements AuthRepository {
     calls.add('signOut');
     hasSession = false;
   }
+
+  AppException? verifyPasswordError;
+  AppException? changePasswordError;
+  AppException? changeEmailError;
+
+  /// The password the fake account accepts; anything else is `invalid_credentials`.
+  String accountPassword = 'Correct-Horse-1';
+
+  @override
+  Future<void> verifyPassword({required String email, required String password}) async {
+    calls.add('verifyPassword:$email');
+    if (verifyPasswordError != null) throw verifyPasswordError!;
+    if (password != accountPassword) {
+      throw const AppException(code: 'invalid_credentials', message: 'Incorrect email or password.');
+    }
+  }
+
+  @override
+  Future<void> changePassword({required String currentPassword, required String newPassword}) async {
+    calls.add('changePassword:$currentPassword>$newPassword');
+    if (changePasswordError != null) throw changePasswordError!;
+    accountPassword = newPassword;
+  }
+
+  @override
+  Future<void> changeEmail(String newEmail) async {
+    calls.add('changeEmail:$newEmail');
+    if (changeEmailError != null) throw changeEmailError!;
+  }
 }
 
 /// Profile repository stand-in with scriptable results.
@@ -129,12 +164,79 @@ class FakeProfileRepository implements ProfileRepository {
   }) async {
     updates.add({'full_name': fullName, 'language_code': languageCode});
     if (updateError != null) throw updateError!;
-    profile = UserProfile.fromJson({
-      ...profileJson(),
-      'full_name': fullName ?? profile.fullName,
-      'language_code': languageCode ?? profile.languageCode,
-    });
+    profile = _with(
+      fullName: fullName ?? profile.fullName,
+      languageCode: languageCode ?? profile.languageCode,
+    );
     return profile;
+  }
+
+  /// A copy of [profile] with some fields replaced (explicit nulls clear phone/date/photo).
+  UserProfile _with({
+    String? fullName,
+    String? languageCode,
+    String? phone,
+    DateTime? dateOfBirth,
+    String? photoUrl,
+  }) =>
+      UserProfile.fromJson({
+        ...profileJson(
+          name: fullName ?? profile.fullName,
+          lang: languageCode ?? profile.languageCode,
+          phone: phone,
+          dateOfBirth: dateOfBirth == null ? null : formatDate(dateOfBirth),
+          photoUrl: photoUrl,
+        ),
+      });
+
+  final detailSaves = <Map<String, Object?>>[];
+  final uploadedPhotos = <Uint8List>[];
+  int photoRemovals = 0;
+  final deletions = <String>[];
+  Object? photoError;
+  Object? deleteError;
+
+  @override
+  Future<UserProfile> updateDetails({
+    required String fullName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+  }) async {
+    detailSaves.add({'full_name': fullName, 'phone': phoneNumber, 'dob': dateOfBirth});
+    if (updateError != null) throw updateError!;
+    profile = _with(
+      fullName: fullName,
+      phone: phoneNumber,
+      dateOfBirth: dateOfBirth,
+      photoUrl: profile.photoUrl,
+    );
+    return profile;
+  }
+
+  @override
+  Future<UserProfile> uploadPhoto(Uint8List jpegBytes) async {
+    if (photoError != null) throw photoError!;
+    uploadedPhotos.add(jpegBytes);
+    profile = _with(
+      phone: profile.phoneNumber,
+      dateOfBirth: profile.dateOfBirth,
+      photoUrl: 'https://photos.test/me.jpg',
+    );
+    return profile;
+  }
+
+  @override
+  Future<UserProfile> removePhoto() async {
+    if (photoError != null) throw photoError!;
+    photoRemovals++;
+    profile = _with(phone: profile.phoneNumber, dateOfBirth: profile.dateOfBirth);
+    return profile;
+  }
+
+  @override
+  Future<void> deleteAccount({required String password}) async {
+    if (deleteError != null) throw deleteError!;
+    deletions.add(password);
   }
 }
 

@@ -215,6 +215,18 @@ class PushController extends Notifier<PushState> {
     if (_push.isConfigured) state = const PushState();
   }
 
+  /// After the account was deleted on the server: forget this device locally. The server rows
+  /// are already gone, so nothing here may call the API.
+  Future<void> forgetDevice() async {
+    await _devices.writeDeviceId(null);
+    try {
+      if (_push.isConfigured) await _push.deleteToken();
+    } on Object catch (e) {
+      AppLogger.error('Could not delete the push token', e);
+    }
+    if (_push.isConfigured) state = const PushState();
+  }
+
   void clearIncoming() => state = state.copyWith(clearIncoming: true);
 
   void clearOpened() => state = state.copyWith(clearOpened: true);

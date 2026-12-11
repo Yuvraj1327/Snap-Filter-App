@@ -12,6 +12,7 @@ from app.core.error_handlers import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.security import TokenVerifier
 from app.database import create_pool
+from app.integrations.auth_admin import AuthAdminClient, create_auth_admin
 from app.integrations.purchases import PurchaseVerifier, create_purchase_verifier
 from app.integrations.push import PushProvider, create_push_provider
 from app.integrations.storage import StorageClient, create_storage_client
@@ -36,6 +37,7 @@ def create_app(
     push_provider: PushProvider | None = None,
     purchase_verifier: PurchaseVerifier | None = None,
     token_verifier: TokenVerifier | None = None,
+    auth_admin: AuthAdminClient | None = None,
 ) -> FastAPI:
     """Application factory. The keyword arguments let tests substitute external services."""
     settings = settings or get_settings()
@@ -51,9 +53,10 @@ def create_app(
         finally:
             if app.state.pool is not None:
                 app.state.pool.close()
-            close = getattr(app.state.storage, "close", None)
-            if close:
-                close()
+            for service in (app.state.storage, app.state.auth_admin):
+                close = getattr(service, "close", None)
+                if close:
+                    close()
 
     app = FastAPI(
         title=settings.app_name,
@@ -74,6 +77,7 @@ def create_app(
     app.state.storage = storage if storage is not None else create_storage_client(settings)
     app.state.push_provider = push_provider if push_provider is not None else create_push_provider(settings)
     app.state.purchase_verifier = purchase_verifier or create_purchase_verifier(settings)
+    app.state.auth_admin = auth_admin if auth_admin is not None else create_auth_admin(settings)
 
     app.add_middleware(
         CORSMiddleware,

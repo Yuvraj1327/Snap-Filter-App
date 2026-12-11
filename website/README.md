@@ -32,7 +32,7 @@ npm run dev                 # http://localhost:4321
 | `npm run dev` | Dev server with hot reload |
 | `npm run build` | Production build into `dist/` (static files) |
 | `npm run preview` | Serve `dist/` locally |
-| `npm test` | 42 tests: config validation, every page's HTML (built for real), SEO, links, store links, contact links, legal pages, a11y colour contrast, responsive CSS |
+| `npm test` | 95 tests: config validation, every page's HTML (built for real), SEO, links, store links, contact links, legal pages, a11y colour contrast, responsive CSS |
 
 ## Configuration (environment variables)
 
@@ -60,14 +60,25 @@ require downloading it from them (add it in `src/components/StoreButtons.astro` 
 
 ### Legal pages (Terms, Privacy Policy)
 
-The website never writes legal text. For each document it shows, in order:
+The code of the website adds no legal text of its own. The documents live in `src/content/legal/terms.md` and
+`privacy.md`. For each one the page shows, in order:
 
-1. **Approved text** from `src/content/legal/terms.md` / `privacy.md`, only when the file has `approved: true` in its front matter
-   and a body. Use `##` and smaller headings (the page title is the H1). Optionally set `lastUpdated`.
+1. **Approved text** from the markdown file, only when it has `approved: true` in its front matter and a body. Use `##`
+   headings (the page title is the H1); every `##` becomes an entry in the "On this page" list. Set `lastUpdated`.
 2. Otherwise a **link** to `PUBLIC_TERMS_URL` / `PUBLIC_PRIVACY_URL`.
 3. Otherwise a notice that the document will be published once approved. These placeholder pages are `noindex` and left out of the sitemap.
 
-If both approved text and a URL exist, the text is shown with an "Also available at" link.
+If both approved text and a URL exist, the text is shown with an "Also available at" link. Below an approved document
+a **Contact us** box shows the email and phone from `PUBLIC_SUPPORT_EMAIL` / `PUBLIC_CONTACT_EMAIL` / `PUBLIC_CONTACT_PHONE`
+(or a link to the Contact page if none is set), so the contact details are never typed into the legal text.
+
+**The current Terms and Privacy Policy were drafted from the app itself** (its permissions, SDKs, screens and what the
+backend stores) and published at the owner's request. They are a good-faith draft, **not legal advice**: have a
+lawyer review them, especially the choices listed in `docs/LEGAL_REVIEW.md`, before relying on them.
+
+`test/legal.test.js` keeps them honest: it fails if the mobile app gets a new SDK or permission that the Privacy Policy
+does not cover, if the account-deletion description stops matching the backend, if a cross-reference points at a section
+that does not exist, or if an invented figure or company name appears.
 
 ### Other editable content (`src/content/`)
 
@@ -92,8 +103,33 @@ Settings → Refer & invite). No support policy, response time or refund claim i
 | `src/pages/` | `index`, `features`, `about`, `contact`, `support`, `terms`, `privacy`, `404`, `robots.txt.js`, `sitemap.xml.js` |
 | `src/content/`, `src/lib/legal.js` | Editable content and the approved-legal-content gate |
 | `src/styles/global.css` | One stylesheet: brand colours, mobile-first layout, breakpoints at 640px and 900px |
-| `public/favicon.svg` | **Placeholder** monogram (see below) |
+| `public/logo.png`, `favicon.png`, `apple-touch-icon.png` | The New Looks logo (header, browser tab, home-screen icon); source in `../docs/brand/` |
 | `test/` | `node --test` suites (they build the site in a temp copy with different configuration) |
+
+## Design
+
+- **Header:** logo, page links with the current page marked, and a *Get the app* button that jumps to the download
+  section (`/#download`). On phones the same links live in a native `<details>` menu (works without JavaScript).
+- **Home:** hero (title, tagline, store buttons, at-a-glance chips, illustration), app highlights, *Where the app is
+  today* (built from `src/content/features.json`, so it always agrees with the Features page) and a download band.
+- **Features:** cards grouped under *Available now* and *In development*, each with its real status badge.
+- **About Us:** the aim, *How it works* (three steps, each with a status that follows the features it relies on),
+  *What we stand for* (five promises, each backed by the app or the Privacy Policy), *Where we are today* (a progress
+  bar computed from `features.json`), the company card (from `PUBLIC_COMPANY_*`, or "not published yet"), a *Talk to us*
+  card when contact details are configured, and a download band. The wording lives in `src/content/copy.json`
+  (`about`). It states no founding year, team size, user numbers or company name, because none exist in the project.
+- **Contact / Support:** icon cards; the honest "not published yet" notices are unchanged.
+- **Footer:** brand and store buttons, *Explore* and *Legal* link groups, contact links (only when configured),
+  copyright and back-to-top.
+- **Responsive (mobile first).** The base styles are the phone layout; blocks add to it at 480, 640, 768, 900 (full
+  navigation), 1200 and 1600px, plus a 320px tweak. Touch-friendly details: 44px tap targets, full-width stacked
+  buttons on phones, hover "lift" effects only for real pointers, a scrollable menu on short screens, a swipeable
+  "On this page" row on the legal pages, a non-sticky header when a phone is held sideways, and a print stylesheet.
+  `test/design.test.js` pins these rules down.
+- **Colours** come from `:root` in `src/styles/global.css`: the mobile app's purple (`#6C4DFF`, kept so the site and
+  app match) with the logo's blue as the gradient partner. Contrast of every text/background pair is tested.
+- The hero illustration (`public/hero-phones.jpg`) is the supplied artwork (see `../docs/brand/`), **not a real app
+  screenshot**; its alt text says "Illustration". Replace it with real screenshots when they exist.
 
 ## SEO
 
@@ -121,8 +157,7 @@ Requirements (deployment itself is not part of this step):
 ## What the client must supply
 
 - **Store URLs** (Google Play and App Store pages) once the app is published.
-- **Real logo and brand assets** (a placeholder "S" monogram in the mobile app's `#6C4DFF` is used, also as favicon), plus optionally an Open Graph image,
-  app screenshots and the official store badges. The site has no screenshots or mockups because none exist.
+- **Optionally** an Open Graph sharing image (1200x630), app screenshots and the official store badges. (The New Looks logo is already in place.) The site has no screenshots or mockups because none exist.
 - **Contact details**: support email (at least), and any phone/address/support site/Instagram. **Company information** for About.
 - **Approved Terms and Privacy Policy** (text or public URLs). **Approved FAQ** if wanted.
 - **Confirmation of the feature statuses** in `features.json`.

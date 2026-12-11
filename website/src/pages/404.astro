@@ -1,11 +1,17 @@
 ---
+import Icon from '../components/Icon.astro'
 import { site } from '../config/site.js'
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 <BaseLayout pageKey="home" noindex>
   <section class="container error-page">
+    <img class="error-page__logo" src="/logo.png" alt="" width="96" height="96" />
+    <p class="eyebrow">Error 404</p>
     <h1>Page not found</h1>
     <p class="lead">We couldn't find the page you were looking for.</p>
-    <p><a class="button" href="/">Back to {site.appName}</a></p>
+    <div class="cta-row cta-row--center">
+      <a class="button" href="/">Back to {site.appName}</a>
+      <a class="button button--ghost" href="/features/">See the features <Icon name="arrow-right" size={18} /></a>
+    </div>
   </section>
 </BaseLayout>

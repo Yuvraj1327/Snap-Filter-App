@@ -312,7 +312,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsHelp => 'सहायता और सपोर्ट';
 
   @override
-  String get settingsAbout => 'हमारे बारे में';
+  String get settingsAbout => 'ऐप के बारे में';
 
   @override
   String get settingsTerms => 'नियम और शर्तें';
@@ -819,7 +819,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get linkOpenFailed => 'लिंक नहीं खोला जा सका।';
 
   @override
-  String get aboutTitle => 'हमारे बारे में';
+  String get aboutTitle => 'ऐप के बारे में';
 
   @override
   String get aboutTagline =>
@@ -866,4 +866,256 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifView => 'देखें';
+
+  @override
+  String get settingsMyProfile => 'मेरी प्रोफ़ाइल';
+
+  @override
+  String get settingsSecurity => 'खाता सुरक्षा';
+
+  @override
+  String get settingsAppearance => 'दिखावट';
+
+  @override
+  String get settingsPrivacyAccount => 'गोपनीयता और खाता';
+
+  @override
+  String get settingsAboutApp => 'ऐप के बारे में';
+
+  @override
+  String get settingsNotificationSettings => 'सूचना सेटिंग';
+
+  @override
+  String get commonRemove => 'हटाएँ';
+
+  @override
+  String get commonSave => 'सहेजें';
+
+  @override
+  String get profileEmail => 'ईमेल';
+
+  @override
+  String get profilePhone => 'फ़ोन नंबर';
+
+  @override
+  String get profilePhoneHint => 'वैकल्पिक, जैसे +91 98765 43210';
+
+  @override
+  String get profileDob => 'जन्मतिथि';
+
+  @override
+  String get profileDobHint => 'वैकल्पिक';
+
+  @override
+  String get profileDobPick => 'तारीख़ चुनें';
+
+  @override
+  String get profileDobClear => 'तारीख़ हटाएँ';
+
+  @override
+  String get profileChangeEmail => 'ईमेल बदलें';
+
+  @override
+  String get profilePersonalDetails => 'व्यक्तिगत विवरण';
+
+  @override
+  String get profilePhotoAdd => 'फ़ोटो जोड़ें';
+
+  @override
+  String get profilePhotoChange => 'फ़ोटो बदलें';
+
+  @override
+  String get profilePhotoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get profilePhotoGallery => 'गैलरी से चुनें';
+
+  @override
+  String get profilePhotoCamera => 'फ़ोटो लें';
+
+  @override
+  String get profilePhotoUpdated => 'प्रोफ़ाइल फ़ोटो अपडेट हो गई।';
+
+  @override
+  String get profilePhotoRemoved => 'प्रोफ़ाइल फ़ोटो हटा दी गई।';
+
+  @override
+  String get profilePhotoRemoveTitle => 'अपनी प्रोफ़ाइल फ़ोटो हटाएँ?';
+
+  @override
+  String get profilePhotoAccess =>
+      'तस्वीर चुनने के लिए सेटिंग में कैमरा या फ़ोटो की अनुमति दें।';
+
+  @override
+  String get validationPhoneInvalid => 'मान्य फ़ोन नंबर दर्ज करें।';
+
+  @override
+  String get securityTitle => 'खाता सुरक्षा';
+
+  @override
+  String get securityChangePassword => 'पासवर्ड बदलें';
+
+  @override
+  String get securityChangePasswordSub => 'अपने खाते के लिए नया पासवर्ड चुनें।';
+
+  @override
+  String get securityChangeEmail => 'ईमेल बदलें';
+
+  @override
+  String securityChangeEmailSub(String email) {
+    return 'आपका वर्तमान ईमेल: $email';
+  }
+
+  @override
+  String get securityCurrentPassword => 'वर्तमान पासवर्ड';
+
+  @override
+  String get securityNewPassword => 'नया पासवर्ड';
+
+  @override
+  String get securityConfirmNewPassword => 'नया पासवर्ड दोबारा लिखें';
+
+  @override
+  String get securityUpdatePassword => 'पासवर्ड अपडेट करें';
+
+  @override
+  String get securityPasswordChanged => 'आपका पासवर्ड बदल दिया गया है।';
+
+  @override
+  String get securityCurrentPasswordWrong => 'वर्तमान पासवर्ड सही नहीं है।';
+
+  @override
+  String get securityNewEmail => 'नया ईमेल पता';
+
+  @override
+  String get securityEmailInfo =>
+      'हम नए पते पर और आपके वर्तमान पते पर पुष्टि लिंक भेजते हैं। लिंक खोलने के बाद ही आपका ईमेल बदलता है।';
+
+  @override
+  String get securityConfirmItsYou => 'पुष्टि के लिए अपना पासवर्ड दर्ज करें।';
+
+  @override
+  String get securitySendLink => 'पुष्टि लिंक भेजें';
+
+  @override
+  String securityEmailRequested(String email) {
+    return 'अपना इनबॉक्स देखें: हमने $email पर पुष्टि लिंक भेजा है। पुष्टि करने के बाद आपका ईमेल बदल जाएगा।';
+  }
+
+  @override
+  String get validationEmailSame => 'यही आपका वर्तमान ईमेल पता है।';
+
+  @override
+  String get appearanceTitle => 'दिखावट';
+
+  @override
+  String get appearanceLight => 'लाइट';
+
+  @override
+  String get appearanceDark => 'डार्क';
+
+  @override
+  String get appearanceSystem => 'सिस्टम डिफ़ॉल्ट';
+
+  @override
+  String get appearanceSystemHint =>
+      'आपके डिवाइस की लाइट या डार्क सेटिंग का पालन करता है।';
+
+  @override
+  String get appearanceSyncFailed =>
+      'इस डिवाइस पर दिखावट बदल गई। इसे आपके खाते में सहेजा नहीं जा सका।';
+
+  @override
+  String get notifSettingsPush => 'पुश सूचनाएँ';
+
+  @override
+  String get notifSettingsPushSub =>
+      'नए फ़िल्टर और ऑफ़र की जानकारी अपने फ़ोन पर पाएँ।';
+
+  @override
+  String get notifSettingsPushOffHint =>
+      'इसे बंद करने पर भी संदेश आपके सूचना इनबॉक्स में दिखते रहेंगे।';
+
+  @override
+  String get notifSettingsThisDevice => 'यह डिवाइस';
+
+  @override
+  String get notifSettingsInbox => 'सूचना इनबॉक्स';
+
+  @override
+  String get notifSettingsLoadFailed => 'आपकी सूचना सेटिंग लोड नहीं हो सकीं।';
+
+  @override
+  String get privacyTitle => 'गोपनीयता और खाता';
+
+  @override
+  String get privacyDataHeading => 'आपकी जानकारी';
+
+  @override
+  String privacyDataBody(String appName) {
+    return '$appName आपके खाते का विवरण (नाम, ईमेल, वैकल्पिक फ़ोन नंबर और जन्मतिथि, प्रोफ़ाइल फ़ोटो), आपकी भाषा और दिखावट की पसंद, सब्सक्रिप्शन और रेफ़रल सहेजता है। फ़िल्टर से ली गई फ़ोटो आपके डिवाइस पर ही रहती हैं।';
+  }
+
+  @override
+  String get privacyAdChoices => 'विज्ञापन गोपनीयता विकल्प';
+
+  @override
+  String get privacyAdChoicesSub =>
+      'देखें कि आपके लिए विज्ञापन कैसे वैयक्तिकृत किए जाते हैं।';
+
+  @override
+  String get privacyDeleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get privacyDeleteAccountSub =>
+      'अपना खाता और उसका डेटा स्थायी रूप से हटाएँ।';
+
+  @override
+  String get deleteWarnTitle => 'इसे वापस नहीं किया जा सकता';
+
+  @override
+  String deleteWarnBody(String appName) {
+    return 'खाता हटाने पर आपकी प्रोफ़ाइल, फ़ोटो, पसंद, रेफ़रल, सब्सक्रिप्शन रिकॉर्ड और सूचनाएँ $appName से स्थायी रूप से हट जाती हैं।';
+  }
+
+  @override
+  String get deleteSubscriptionWarning =>
+      'आपका एक सक्रिय सब्सक्रिप्शन है। खाता हटाने से बिलिंग रद्द नहीं होती। पहले उसे Google Play या App Store में रद्द करें, वरना शुल्क लग सकता है।';
+
+  @override
+  String get deleteEnterPassword => 'पुष्टि के लिए अपना पासवर्ड दर्ज करें';
+
+  @override
+  String get deleteUnderstand =>
+      'मैं समझता/समझती हूँ कि मेरा खाता स्थायी रूप से हट जाएगा।';
+
+  @override
+  String get deleteButton => 'मेरा खाता स्थायी रूप से हटाएँ';
+
+  @override
+  String get deleteConfirmTitle => 'अपना खाता हटाएँ?';
+
+  @override
+  String get deleteConfirmBody => 'रद्द करने का यह आख़िरी मौक़ा है।';
+
+  @override
+  String get noticeAccountDeleted => 'आपका खाता हटा दिया गया है।';
+
+  @override
+  String get errorSamePassword => 'अपने वर्तमान पासवर्ड से अलग पासवर्ड चुनें।';
+
+  @override
+  String get errorReauthNeeded =>
+      'यह बदलाव करने के लिए कृपया दोबारा लॉग इन करें।';
+
+  @override
+  String get errorWrongPassword => 'वह पासवर्ड सही नहीं है।';
+
+  @override
+  String get errorAdminCannotDelete =>
+      'एडमिन खाते यहाँ से नहीं हटाए जा सकते। पहले किसी दूसरे एडमिन से अपनी भूमिका बदलवाएँ।';
+
+  @override
+  String get errorPhotoUpload =>
+      'फ़ोटो अपलोड नहीं हो सकी। कृपया फिर कोशिश करें।';
 }

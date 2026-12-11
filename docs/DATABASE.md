@@ -32,9 +32,13 @@ supabase/
 | `app_languages` | Languages offered in the app picker; exactly one default (always active) | admins (via backend) |
 | `feedback` | Customer feedback / support requests with admin status and note | customers (own, via backend), admins |
 | `admin_preferences` | One row per admin: saved theme and notification choices | the admin (via backend) |
+| `user_preferences` | One row per customer who changed a setting: `theme` (`light`/`dark`/`system`) and `push_enabled`. Separate from `admin_preferences`; no row means defaults (`system`, push on) | the customer (via backend) |
 
 `filters` also carries `is_featured` / `featured_order` / `featured_at` (featured filters), and
 `profiles.avatar_path` holds an admin's profile picture (`<user_id>/<file>` in `admin-avatars`).
+Customer settings add `profiles.phone_number` (optional, format-checked), `profiles.date_of_birth`
+(optional, not before 1900) and `profiles.photo_path` (`<user_id>/<file>` in `profile-photos`; kept
+separate from the admin `avatar_path`).
 
 ### Relationships
 
@@ -121,7 +125,7 @@ active profile with `role = 'admin'`.
 
 | Table | Customer (authenticated) | Admin |
 |---|---|---|
-| `profiles` | read own row; update own `full_name`, `language_code` | read all (writes via service role) |
+| `profiles` | read own row; update own `full_name`, `language_code` (phone, date of birth and photo are written by the backend) | read all (writes via service role) |
 | `filter_categories` | read active | full CRUD |
 | `filters` | read active filters whose category is active | full CRUD |
 | `subscription_plans` | read active | full CRUD |
@@ -135,6 +139,7 @@ active profile with `role = 'admin'`.
 | `app_languages` | read active | full CRUD |
 | `feedback` | insert and read own (always `open`, no admin note) | read all, update, delete |
 | `admin_preferences` | none | read/write own row only |
+| `user_preferences` | read own row (writes via backend) | read own row |
 
 Customers have **no** write policy on subscriptions, referrals, deliveries or usage events, so
 nothing a client sends can grant a subscription, fake a referral or alter reports. A deactivated
@@ -151,6 +156,7 @@ that holds even if a key leaks or an endpoint has a bug.
 | `filter-previews` | thumbnails and preview images | private | `image/png`, `image/jpeg`, `image/webp`; 2 MiB |
 | `app-branding` | the app logo | private | PNG, JPEG, WebP, SVG; 2 MiB; admins only |
 | `admin-avatars` | admin profile pictures, `<user_id>/<file>` | private | PNG, JPEG, WebP; 2 MiB; admins only |
+| `profile-photos` | customer profile pictures, `<user_id>/<file>` | private | PNG, JPEG, WebP; 2 MiB; **no** client storage policy: uploads go through backend-issued one-time signed URLs and reads through signed URLs |
 
 - Object key: `<filter_id>/<file name>`; the matching `filters.asset_path / thumbnail_path /
   preview_path` store the same relative path.
@@ -160,6 +166,11 @@ that holds even if a key leaks or an endpoint has a bug.
 - **Write:** only admins can upload, replace or delete.
 - **Secure delivery mechanism:** the backend issues short-lived **signed URLs** (Step 3/6),
   or a client may download with its own JWT, which the policies above authorise.
+- **Account deletion** (customer Settings > Privacy): the backend re-checks the password, then deletes the
+  auth user, which cascades to `profiles` and from there to `user_subscriptions`, `referrals`,
+  `user_devices`, `notification_deliveries` and `user_preferences`. `usage_events.user_id` and
+  `feedback.user_id` are set to NULL (the backend also clears `feedback.contact_email`) and the profile
+  photo file is removed. Store billing is not cancelled. Admin accounts cannot use this endpoint.
 - Captured user photos are **not** stored in Supabase; they are saved to the device gallery.
 
 ## Environment variables

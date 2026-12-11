@@ -43,3 +43,7 @@ final appPlatformProvider = Provider<String>(
 /// this device's push token so it stops receiving the account's notifications).
 /// Best effort: a failure here never blocks logging out. Wired in `main()`.
 final beforeSignOutProvider = Provider<Future<void> Function()>((ref) => () async {});
+
+/// Local-only cleanup after the server deleted the account (the device's push token and its
+/// stored id). Nothing here may call the API: the account no longer exists. Wired in `main()`.
+final afterAccountDeletedProvider = Provider<Future<void> Function()>((ref) => () async {});

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'dart:typed_data';
+
 import '../../../core/errors/app_exception.dart';
 import '../../../core/providers/providers.dart';
 import '../../../models/user_profile.dart';
@@ -13,6 +15,11 @@ const _sessionExpiredNotice = AppException(
   code: 'session_expired',
   message: 'Your session has expired. Please log in again.',
   statusCode: 401,
+);
+
+const _accountDeletedNotice = AppException(
+  code: 'account_deleted',
+  message: 'Your account has been deleted.',
 );
 
 /// Owns the authentication state: Supabase session + the FastAPI-verified profile.
@@ -98,6 +105,69 @@ class AuthController extends Notifier<AuthState> {
         .updateProfile(fullName: fullName, languageCode: languageCode);
     state = state.copyWith(profile: profile);
     return profile;
+  }
+
+  /// Saves the name and the optional personal details; a null phone/date clears it.
+  Future<UserProfile> saveDetails({
+    required String fullName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+  }) async {
+    final profile = await ref.read(profileRepositoryProvider).updateDetails(
+          fullName: fullName,
+          phoneNumber: phoneNumber,
+          dateOfBirth: dateOfBirth,
+        );
+    state = state.copyWith(profile: profile);
+    return profile;
+  }
+
+  /// Confirms the current password (a wrong one throws `invalid_credentials`) and sets a new one.
+  Future<void> changePassword({required String currentPassword, required String newPassword}) async {
+    final email = state.profile?.email;
+    if (email == null) throw const AppException.unknown();
+    await _auth.verifyPassword(email: email, password: currentPassword);
+    await _auth.changePassword(currentPassword: currentPassword, newPassword: newPassword);
+  }
+
+  /// Confirms the password, then asks Supabase to move the account to [newEmail]. The address
+  /// only changes once the confirmation link(s) are opened, so the profile is not touched here.
+  Future<void> requestEmailChange({required String newEmail, required String password}) async {
+    final email = state.profile?.email;
+    if (email == null) throw const AppException.unknown();
+    await _auth.verifyPassword(email: email, password: password);
+    await _auth.changeEmail(newEmail);
+  }
+
+  Future<UserProfile> changePhoto(Uint8List jpegBytes) async {
+    final profile = await ref.read(profileRepositoryProvider).uploadPhoto(jpegBytes);
+    state = state.copyWith(profile: profile);
+    return profile;
+  }
+
+  Future<UserProfile> removePhoto() async {
+    final profile = await ref.read(profileRepositoryProvider).removePhoto();
+    state = state.copyWith(profile: profile);
+    return profile;
+  }
+
+  /// Permanently deletes the account on the server (password required), then ends the local
+  /// session. The router then shows the login screen with a short confirmation.
+  Future<void> deleteAccount({required String password}) async {
+    await ref.read(profileRepositoryProvider).deleteAccount(password: password);
+    try {
+      await ref.read(afterAccountDeletedProvider)().timeout(const Duration(seconds: 5));
+    } on Object catch (e) {
+      AppLogger.error('Cleanup after account deletion failed', e);
+    }
+    _signingOut = true;
+    try {
+      // The user no longer exists remotely; the repository falls back to clearing the local session.
+      await _auth.signOut();
+    } finally {
+      _signingOut = false;
+    }
+    _clear(notice: _accountDeletedNotice);
   }
 
   /// Called by the API client when a token is rejected even after refreshing.

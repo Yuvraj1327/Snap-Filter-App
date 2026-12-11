@@ -310,7 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsHelp => 'Help & Support';
 
   @override
-  String get settingsAbout => 'About Us';
+  String get settingsAbout => 'About the app';
 
   @override
   String get settingsTerms => 'Terms & Conditions';
@@ -818,7 +818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkOpenFailed => 'The link could not be opened.';
 
   @override
-  String get aboutTitle => 'About Us';
+  String get aboutTitle => 'About the app';
 
   @override
   String get aboutTagline => 'Snapchat-style camera filters for your photos.';
@@ -864,4 +864,259 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifView => 'View';
+
+  @override
+  String get settingsMyProfile => 'My profile';
+
+  @override
+  String get settingsSecurity => 'Account security';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsPrivacyAccount => 'Privacy & account';
+
+  @override
+  String get settingsAboutApp => 'About the app';
+
+  @override
+  String get settingsNotificationSettings => 'Notification settings';
+
+  @override
+  String get commonRemove => 'Remove';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profilePhone => 'Phone number';
+
+  @override
+  String get profilePhoneHint => 'Optional, e.g. +91 98765 43210';
+
+  @override
+  String get profileDob => 'Date of birth';
+
+  @override
+  String get profileDobHint => 'Optional';
+
+  @override
+  String get profileDobPick => 'Choose a date';
+
+  @override
+  String get profileDobClear => 'Clear date';
+
+  @override
+  String get profileChangeEmail => 'Change email';
+
+  @override
+  String get profilePersonalDetails => 'Personal details';
+
+  @override
+  String get profilePhotoAdd => 'Add photo';
+
+  @override
+  String get profilePhotoChange => 'Change photo';
+
+  @override
+  String get profilePhotoRemove => 'Remove photo';
+
+  @override
+  String get profilePhotoGallery => 'Choose from gallery';
+
+  @override
+  String get profilePhotoCamera => 'Take a photo';
+
+  @override
+  String get profilePhotoUpdated => 'Profile photo updated.';
+
+  @override
+  String get profilePhotoRemoved => 'Profile photo removed.';
+
+  @override
+  String get profilePhotoRemoveTitle => 'Remove your profile photo?';
+
+  @override
+  String get profilePhotoAccess =>
+      'Allow camera or photo access in Settings to choose a picture.';
+
+  @override
+  String get validationPhoneInvalid => 'Enter a valid phone number.';
+
+  @override
+  String get securityTitle => 'Account security';
+
+  @override
+  String get securityChangePassword => 'Change password';
+
+  @override
+  String get securityChangePasswordSub =>
+      'Choose a new password for your account.';
+
+  @override
+  String get securityChangeEmail => 'Change email';
+
+  @override
+  String securityChangeEmailSub(String email) {
+    return 'Your current email: $email';
+  }
+
+  @override
+  String get securityCurrentPassword => 'Current password';
+
+  @override
+  String get securityNewPassword => 'New password';
+
+  @override
+  String get securityConfirmNewPassword => 'Confirm new password';
+
+  @override
+  String get securityUpdatePassword => 'Update password';
+
+  @override
+  String get securityPasswordChanged => 'Your password was changed.';
+
+  @override
+  String get securityCurrentPasswordWrong =>
+      'The current password is not correct.';
+
+  @override
+  String get securityNewEmail => 'New email address';
+
+  @override
+  String get securityEmailInfo =>
+      'We send a confirmation link to the new address, and to your current one. Your email changes only after you open the link.';
+
+  @override
+  String get securityConfirmItsYou =>
+      'Enter your password to confirm it is you.';
+
+  @override
+  String get securitySendLink => 'Send confirmation link';
+
+  @override
+  String securityEmailRequested(String email) {
+    return 'Check your inbox: we sent a confirmation link to $email. Your email changes after you confirm.';
+  }
+
+  @override
+  String get validationEmailSame => 'That is already your email address.';
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get appearanceSystem => 'System default';
+
+  @override
+  String get appearanceSystemHint =>
+      'Follows your device\'s light or dark setting.';
+
+  @override
+  String get appearanceSyncFailed =>
+      'Appearance changed on this device. It could not be saved to your account.';
+
+  @override
+  String get notifSettingsPush => 'Push notifications';
+
+  @override
+  String get notifSettingsPushSub =>
+      'Get messages about new filters and offers on your phone.';
+
+  @override
+  String get notifSettingsPushOffHint =>
+      'With this off, messages still appear in your notification inbox.';
+
+  @override
+  String get notifSettingsThisDevice => 'This device';
+
+  @override
+  String get notifSettingsInbox => 'Notification inbox';
+
+  @override
+  String get notifSettingsLoadFailed =>
+      'Your notification settings could not be loaded.';
+
+  @override
+  String get privacyTitle => 'Privacy & account';
+
+  @override
+  String get privacyDataHeading => 'Your information';
+
+  @override
+  String privacyDataBody(String appName) {
+    return '$appName stores your account details (name, email, optional phone number and date of birth, profile photo), your language and appearance choices, subscriptions and referrals. Photos you take with filters stay on your device.';
+  }
+
+  @override
+  String get privacyAdChoices => 'Ad privacy choices';
+
+  @override
+  String get privacyAdChoicesSub => 'Review how ads are personalised for you.';
+
+  @override
+  String get privacyDeleteAccount => 'Delete account';
+
+  @override
+  String get privacyDeleteAccountSub =>
+      'Permanently delete your account and its data.';
+
+  @override
+  String get deleteWarnTitle => 'This cannot be undone';
+
+  @override
+  String deleteWarnBody(String appName) {
+    return 'Deleting your account permanently removes your profile, photo, preferences, referrals, subscription records and notifications from $appName.';
+  }
+
+  @override
+  String get deleteSubscriptionWarning =>
+      'You have an active subscription. Deleting your account does not cancel billing. Cancel it in Google Play or the App Store first, or you may still be charged.';
+
+  @override
+  String get deleteEnterPassword => 'Enter your password to confirm';
+
+  @override
+  String get deleteUnderstand =>
+      'I understand my account will be deleted permanently.';
+
+  @override
+  String get deleteButton => 'Delete my account permanently';
+
+  @override
+  String get deleteConfirmTitle => 'Delete your account?';
+
+  @override
+  String get deleteConfirmBody => 'This is your last chance to cancel.';
+
+  @override
+  String get noticeAccountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get errorSamePassword =>
+      'Choose a password different from your current one.';
+
+  @override
+  String get errorReauthNeeded => 'Please log in again to make this change.';
+
+  @override
+  String get errorWrongPassword => 'That password is not correct.';
+
+  @override
+  String get errorAdminCannotDelete =>
+      'Administrator accounts cannot be deleted here. Ask another administrator to change your role first.';
+
+  @override
+  String get errorPhotoUpload =>
+      'The photo could not be uploaded. Please try again.';
 }
