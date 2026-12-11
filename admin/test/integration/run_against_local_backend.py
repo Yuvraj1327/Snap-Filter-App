@@ -133,7 +133,12 @@ def main() -> int:
             "E2E_STORE_SUBSCRIPTION_ID": str(store_sub),
             "E2E_STORE_PLAN_ID": str(plan),
         }
-        return subprocess.run(["node", "--test", "--test-concurrency=1", "test/integration/admin_flow.integration.test.js"], cwd=ADMIN, env=node_env).returncode
+        # Separate runs, in order: the second file starts from the state the first one leaves behind.
+        codes = [
+            subprocess.run(["node", "--test", "--test-concurrency=1", f"test/integration/{name}.integration.test.js"], cwd=ADMIN, env=node_env).returncode
+            for name in ("admin_flow", "admin_enhancements")
+        ]
+        return max(codes)
     finally:
         if server:
             server.terminate()

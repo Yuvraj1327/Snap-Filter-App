@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
+import FilterAssetManager from '../components/FilterAssetManager.jsx'
 import { ActiveBadge, Badge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
 import { Card, PageHeader } from '../components/ui/Card.jsx'
@@ -121,10 +122,11 @@ function FilterForm({ filter: initial, categories, onClose, onSaved }) {
 
 export default function FiltersPage() {
   const [params, setParams] = useSearchParams()
-  const [state, setState] = useState({ page: 1, q: '', category_id: params.get('category_id') ?? '', status: '' })
+  const [state, setState] = useState({ page: 1, q: '', category_id: params.get('category_id') ?? '', status: '', files: params.get('files') ?? '' })
   const [search, setSearch] = useState('')
   const [editing, setEditing] = useState(null) // null | 'new' | filter
   const [deleting, setDeleting] = useState(null)
+  const [managing, setManaging] = useState(null)
   const { run, busy } = useAction()
 
   // Debounce the search box so we do not query on every keystroke.
@@ -137,11 +139,13 @@ export default function FiltersPage() {
   const { data, error, loading, reload } = useResource(
     (signal) =>
       filtersService.list(
-        { page: state.page, page_size: PAGE_SIZE, q: state.q, category_id: state.category_id, is_active: boolFilter(state.status) },
+        { page: state.page, page_size: PAGE_SIZE, q: state.q, category_id: state.category_id, is_active: boolFilter(state.status), missing_files: state.files === 'missing' ? true : undefined },
         { signal },
       ),
-    [state.page, state.q, state.category_id, state.status],
+    [state.page, state.q, state.category_id, state.status, state.files],
   )
+  // How many filters still lack a file: a real count from the backend, not an estimate.
+  const incomplete = useResource((signal) => filtersService.list({ page: 1, page_size: 1, missing_files: true }, { signal }), [])
 
   function changeCategory(value) {
     setState(withFilter(state, 'category_id', value))
@@ -171,6 +175,12 @@ export default function FiltersPage() {
         actions={<Button variant="primary" onClick={() => setEditing('new')} disabled={categoryList.length === 0}>Add filter</Button>}
       />
       {categories.data && categoryList.length === 0 && <Notice tone="warning">Create a category first: every filter belongs to one.</Notice>}
+      {incomplete.data?.total > 0 && (
+        <Notice tone="warning">
+          {incomplete.data.total} filter(s) are missing an asset, thumbnail or preview.{' '}
+          {state.files !== 'missing' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => setState(withFilter(state, 'files', 'missing'))}>Show them</button>}
+        </Notice>
+      )}
       <Card flush>
         <div className="toolbar">
           <input className="input" type="search" placeholder="Search filters by name" aria-label="Search filters" value={search} onChange={(e) => setSearch(e.target.value)} maxLength={100} />
@@ -179,6 +189,10 @@ export default function FiltersPage() {
             {categoryList.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
+          </select>
+          <select className="select" aria-label="Filter by files" value={state.files} onChange={(e) => setState(withFilter(state, 'files', e.target.value))}>
+            <option value="">All files</option>
+            <option value="missing">Missing files</option>
           </select>
           <select className="select" aria-label="Filter by status" value={state.status} onChange={(e) => setState(withFilter(state, 'status', e.target.value))}>
             <option value="">All statuses</option>
@@ -192,22 +206,24 @@ export default function FiltersPage() {
           loading={loading}
           error={error}
           onRetry={reload}
-          emptyTitle={state.q || state.category_id || state.status ? 'No filters match' : 'No filters yet'}
-          emptyText={state.q || state.category_id || state.status ? 'Try changing or clearing the search and filters.' : 'Add the first filter to get started.'}
+          emptyTitle={state.q || state.category_id || state.status || state.files ? 'No filters match' : 'No filters yet'}
+          emptyText={state.q || state.category_id || state.status || state.files ? 'Try changing or clearing the search and filters.' : 'Add the first filter to get started.'}
           columns={[
             { key: 'thumb', header: 'Preview', render: (f) => (f.thumbnail_url ? <img className="thumb" src={f.thumbnail_url} alt="" loading="lazy" /> : <div className="thumb" aria-label="No thumbnail" />) },
-            { key: 'name', header: 'Name', render: (f) => <strong>{f.name}</strong> },
+            { key: 'name', header: 'Name', render: (f) => <><strong>{f.name}</strong>{f.is_featured && <> <Badge tone="info">Featured</Badge></>}</> },
             { key: 'category_name', header: 'Category' },
             { key: 'assets', header: 'Files', render: (f) => (
               <div className="row" style={{ gap: 4 }}>
                 <Badge tone={f.asset_path ? 'success' : 'warning'}>{f.asset_path ? 'Asset' : 'No asset'}</Badge>
                 <Badge tone={f.thumbnail_path ? 'success' : 'warning'}>{f.thumbnail_path ? 'Thumbnail' : 'No thumbnail'}</Badge>
+                <Badge tone={f.preview_path ? 'success' : 'neutral'}>{f.preview_path ? 'Preview' : 'No preview'}</Badge>
               </div>
             ) },
             { key: 'is_active', header: 'Status', render: (f) => <ActiveBadge active={f.is_active} /> },
             { key: 'actions', header: <span className="sr-only">Actions</span>, render: (f) => (
               <div className="actions">
                 <Button size="sm" onClick={() => setEditing(f)}>Edit</Button>
+                <Button size="sm" onClick={() => setManaging(f)}>Files</Button>
                 <Button size="sm" onClick={() => toggle(f)} disabled={busy}>{f.is_active ? 'Disable' : 'Enable'}</Button>
                 <Button size="sm" variant="danger" onClick={() => setDeleting(f)}>Delete</Button>
               </div>
@@ -218,6 +234,7 @@ export default function FiltersPage() {
       </Card>
 
       {editing && <FilterForm filter={editing === 'new' ? null : editing} categories={categoryList} onClose={() => setEditing(null)} onSaved={() => (setEditing(null), reload())} />}
+      {managing && <FilterAssetManager filter={managing} onClose={() => setManaging(null)} onChanged={() => (reload(), incomplete.reload())} />}
       {deleting && (
         <ConfirmDialog title="Delete filter?" onCancel={() => setDeleting(null)} onConfirm={confirmDelete} busy={busy}>
           <p>

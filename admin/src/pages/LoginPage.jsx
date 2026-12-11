@@ -6,7 +6,12 @@ import { TextField } from '../components/ui/Form.jsx'
 import { Notice } from '../components/ui/States.jsx'
 import { missingEnvKeys } from '../config/env.js'
 import { useAuth } from '../context/authContext.js'
+import { createSecurityService } from '../services/securityService.js'
+import { supabaseAuth } from '../services/supabaseAuth.js'
 import { errorMessage } from '../utils/errors.js'
+import { isEmail } from '../utils/validation.js'
+
+const security = createSecurityService({ auth: supabaseAuth, getEmail: () => null, getAccessToken: async () => null })
 
 export default function LoginPage() {
   const { status, notice, login } = useAuth()
@@ -15,6 +20,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [resetNote, setResetNote] = useState(null)
 
   if (status === 'signedIn') return <Navigate to={location.state?.from ?? '/'} replace />
 
@@ -25,6 +31,21 @@ export default function LoginPage() {
     setError(null)
     try {
       await login(email, password)
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function forgotPassword() {
+    setError(null)
+    setResetNote(null)
+    if (!isEmail(email)) return setError('Enter your email address above first, then choose "Forgot password?".')
+    setBusy(true)
+    try {
+      await security.sendPasswordReset(email.trim())
+      setResetNote('If that address belongs to an account, a reset link is on its way.')
     } catch (e) {
       setError(errorMessage(e))
     } finally {
@@ -45,8 +66,12 @@ export default function LoginPage() {
         {message && <Notice tone={error || notice?.kind === 'forbidden' ? 'danger' : 'warning'}>{message}</Notice>}
         <TextField label="Email" type="email" autoComplete="username" value={email} onChange={setEmail} />
         <TextField label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
+        {resetNote && <Notice tone="success">{resetNote}</Notice>}
         <Button type="submit" variant="primary" loading={busy} disabled={missingEnvKeys.length > 0}>
           Sign in
+        </Button>
+        <Button variant="ghost" size="sm" onClick={forgotPassword} disabled={busy || missingEnvKeys.length > 0}>
+          Forgot password?
         </Button>
       </form>
     </main>

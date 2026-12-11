@@ -15,7 +15,8 @@ _CUSTOMER_COLUMNS = """
 """
 _ADMIN_COLUMNS = """
     f.id, f.category_id, c.name as category_name, f.name, f.description, f.asset_path,
-    f.thumbnail_path, f.preview_path, f.sort_order, f.is_active, f.created_at, f.updated_at
+    f.thumbnail_path, f.preview_path, f.sort_order, f.is_active, f.is_featured, f.featured_order,
+    f.created_at, f.updated_at
 """
 
 
@@ -53,9 +54,7 @@ class CategoryRepository(Repository):
         )
 
     def get(self, category_id: UUID) -> Row | None:
-        return self.one(
-            f"select {self._ADMIN_SELECT} from public.filter_categories c where c.id = %s", [category_id]
-        )
+        return self.one(f"select {self._ADMIN_SELECT} from public.filter_categories c where c.id = %s", [category_id])
 
     def name_taken(self, name: str, exclude_id: UUID | None = None) -> bool:
         return bool(
@@ -119,12 +118,18 @@ class FilterRepository(Repository):
         q: str | None,
         limit: int,
         offset: int,
+        is_featured: bool | None = None,
+        missing_files: bool = False,
     ) -> tuple[list[Row], int]:
         w = Where()
         if category_id:
             w.add("f.category_id = %s", category_id)
         if is_active is not None:
             w.add("f.is_active = %s", is_active)
+        if is_featured is not None:
+            w.add("f.is_featured = %s", is_featured)
+        if missing_files:
+            w.add("(f.asset_path is null or f.thumbnail_path is null or f.preview_path is null)")
         if q:
             pattern = like_pattern(q)
             w.add("(f.name ilike %s or f.description ilike %s)", pattern, pattern)
@@ -150,3 +155,32 @@ class FilterRepository(Repository):
 
     def delete(self, filter_id: UUID) -> int:
         return self.run("delete from public.filters where id = %s", [filter_id])
+
+    # ---- featured ----
+    def list_featured(self) -> list[Row]:
+        return self.all(
+            f"""select f.id, f.name, c.name as category_name, f.thumbnail_path, f.is_active,
+                       f.featured_order, f.featured_at
+                from {_FILTER_JOIN} where f.is_featured order by f.featured_order, f.featured_at, f.name"""
+        )
+
+    def list_featured_active(self, limit: int) -> list[Row]:
+        return self.all(
+            f"""select {_CUSTOMER_COLUMNS} from {_FILTER_JOIN}
+                where f.is_featured and f.is_active and c.is_active
+                order by f.featured_order, f.featured_at, f.name limit %s""",
+            [limit],
+        )
+
+    def set_featured(self, filter_id: UUID, featured: bool, order: int = 0) -> None:
+        if featured:
+            self.run(
+                """update public.filters set is_featured = true, featured_order = %s,
+                          featured_at = coalesce(featured_at, now()) where id = %s""",
+                [order, filter_id],
+            )
+        else:
+            self.run(
+                "update public.filters set is_featured = false, featured_order = 0, featured_at = null where id = %s",
+                [filter_id],
+            )

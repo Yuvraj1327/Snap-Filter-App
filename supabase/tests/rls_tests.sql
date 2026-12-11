@@ -446,6 +446,84 @@ select test.assert((select count(*) from public.user_subscriptions where user_id
 select test.assert((select count(*) from public.usage_events where event_type = 'filter_applied' and user_id is null) = 1,
   'usage events are kept (user_id nulled) when the user is deleted');
 
+
+-- ===========================================================================
+-- 11. Admin enhancements: settings, languages, feedback, preferences, avatars
+-- ===========================================================================
+\echo '== admin enhancements =='
+-- app_settings: a single row, admin-only
+select test.become('authenticated', :a);
+select test.assert(test.count('select 1 from public.app_settings') = 0, 'customer cannot read app settings');
+select test.assert(test.affected('update public.app_settings set maintenance_mode = true') = 0, 'customer cannot change app settings');
+select test.become('authenticated', :adm);
+select test.assert(test.count('select 1 from public.app_settings') = 1, 'admin can read app settings');
+select test.assert(test.affected('update public.app_settings set maintenance_mode = true') = 1, 'admin can change app settings');
+select test.assert(test.throws('insert into public.app_settings (id) values (2)'), 'app_settings accepts no second row');
+select test.assert(test.throws($$update public.app_settings set support_email = 'nope'$$, '23514'), 'app settings reject a malformed email');
+select test.assert(test.throws($$update public.app_settings set website_url = 'javascript:alert(1)'$$, '23514'), 'app settings reject a non-http URL');
+select test.assert(test.throws($$update public.app_settings set latest_version_ios = '1.2'$$, '23514'), 'app settings reject a malformed version');
+
+-- languages: customers see only active ones; one default only
+select test.become('postgres');
+insert into public.app_languages (code, name, is_active) values ('fr', 'French', false);
+select test.become('authenticated', :a);
+select test.assert(test.count('select 1 from public.app_languages') = 1, 'customer sees only active languages');
+select test.assert(test.throws($$insert into public.app_languages (code, name) values ('de', 'German')$$, '42501'), 'customer cannot add a language');
+select test.become('authenticated', :adm);
+select test.assert(test.count('select 1 from public.app_languages') = 2, 'admin sees every language');
+select test.assert(test.throws($$update public.app_languages set is_default = true where code = 'fr'$$, '23514'), 'a disabled language cannot be the default');
+select test.assert(test.throws($$insert into public.app_languages (code, name, is_default) values ('es', 'Spanish', true)$$, '23505'), 'only one default language is allowed');
+
+-- feedback: customers file and read their own; admins manage
+select test.become('authenticated', :a);
+select test.assert(test.affected($$insert into public.feedback (user_id, message) values ('a0000000-0000-0000-0000-000000000001', 'Great app')$$) = 1, 'customer can file feedback as themselves');
+select test.assert(test.throws($$insert into public.feedback (user_id, message) values ('a0000000-0000-0000-0000-000000000003', 'Pretending')$$, '42501'), 'customer cannot file feedback as someone else');
+select test.assert(test.throws($$insert into public.feedback (user_id, message, status) values ('a0000000-0000-0000-0000-000000000001', 'x', 'resolved')$$, '42501'), 'customer cannot file feedback as already resolved');
+select test.assert(test.throws($$insert into public.feedback (user_id, message, admin_note) values ('a0000000-0000-0000-0000-000000000001', 'x', 'note')$$, '42501'), 'customer cannot write an admin note');
+select test.assert(test.count('select 1 from public.feedback') = 1, 'customer reads their own feedback');
+select test.assert(test.affected($$update public.feedback set status = 'closed'$$) = 0, 'customer cannot change feedback status');
+select test.assert(test.affected('delete from public.feedback') = 0, 'customer cannot delete feedback');
+select test.become('authenticated', :c);
+select test.assert(test.count('select 1 from public.feedback') = 0, 'another customer cannot read it');
+select test.become('authenticated', :adm);
+select test.assert(test.count('select 1 from public.feedback') = 1, 'admin reads all feedback');
+select test.assert(test.affected($$update public.feedback set status = 'in_progress'$$) = 1, 'admin can change feedback status');
+select test.assert(test.throws($$update public.feedback set status = 'whatever'$$, '23514'), 'feedback status is constrained');
+select test.become('postgres');
+select test.assert(test.throws($$insert into public.feedback (message) values ('   ')$$, '23514'), 'feedback message cannot be blank');
+
+-- admin_preferences: own row, admins only
+select test.become('authenticated', :adm);
+select test.assert(test.affected($$insert into public.admin_preferences (user_id, theme) values ('a0000000-0000-0000-0000-0000000000ad', 'dark')$$) = 1, 'admin can save their preferences');
+select test.assert(test.throws($$update public.admin_preferences set theme = 'neon'$$, '23514'), 'theme is constrained');
+select test.assert(test.throws($$insert into public.admin_preferences (user_id) values ('a0000000-0000-0000-0000-000000000003')$$, '42501'), 'admin cannot write another admin''s preferences');
+select test.become('authenticated', :a);
+select test.assert(test.count('select 1 from public.admin_preferences') = 0, 'customer cannot read admin preferences');
+select test.assert(test.throws($$insert into public.admin_preferences (user_id) values ('a0000000-0000-0000-0000-000000000001')$$, '42501'), 'customer cannot create admin preferences');
+
+-- avatar_path: not editable by the user, and must live in the user's own folder
+select test.become('authenticated', :a);
+select test.assert(test.throws($$update public.profiles set avatar_path = 'x' where id = 'a0000000-0000-0000-0000-000000000001'$$, '42501'), 'user cannot set avatar_path');
+select test.become('postgres');
+select test.assert(test.throws($$update public.profiles set avatar_path = 'a0000000-0000-0000-0000-000000000003/p.png' where id = 'a0000000-0000-0000-0000-000000000001'$$, '23514'), 'avatar_path must be inside the owner''s folder');
+
+-- featured filters: flag and timestamp move together
+select test.become('postgres');
+insert into public.filter_categories (id, name) values ('f0000000-0000-0000-0000-0000000000f1', 'Featured test');
+insert into public.filters (id, category_id, name) values ('f0000000-0000-0000-0000-0000000000f2', 'f0000000-0000-0000-0000-0000000000f1', 'F');
+select test.assert(test.throws($$update public.filters set is_featured = true where id = 'f0000000-0000-0000-0000-0000000000f2'$$, '23514'), 'featuring requires featured_at');
+select test.assert(test.affected($$update public.filters set is_featured = true, featured_at = now() where id = 'f0000000-0000-0000-0000-0000000000f2'$$) = 1, 'a filter can be featured with a timestamp');
+
+-- storage: branding and avatars are admin-only
+select test.become('postgres');
+insert into storage.objects (bucket_id, name) values ('app-branding', 'logo.png'), ('admin-avatars', 'a0000000-0000-0000-0000-0000000000ad/me.png');
+select test.become('authenticated', :a);
+select test.assert(test.count($$select 1 from storage.objects where bucket_id in ('app-branding', 'admin-avatars')$$) = 0, 'customers cannot read branding or avatar files');
+select test.assert(test.throws($$insert into storage.objects (bucket_id, name) values ('app-branding', 'evil.png')$$, '42501'), 'customers cannot upload branding files');
+select test.become('authenticated', :adm);
+select test.assert(test.count($$select 1 from storage.objects where bucket_id in ('app-branding', 'admin-avatars')$$) = 2, 'admins can read branding and avatar files');
+select test.assert(test.affected($$insert into storage.objects (bucket_id, name) values ('app-branding', 'logo2.png')$$) = 1, 'admins can upload branding files');
+
 \echo ''
 \echo 'ALL RLS TESTS PASSED'
 rollback;

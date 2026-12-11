@@ -87,6 +87,8 @@ class AdminFilterOut(BaseModel):
     thumbnail_url: str | None
     sort_order: int
     is_active: bool
+    is_featured: bool
+    featured_order: int
     created_at: datetime
     updated_at: datetime
 

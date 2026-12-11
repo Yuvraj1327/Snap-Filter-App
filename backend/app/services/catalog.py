@@ -40,6 +40,9 @@ class CatalogService:
         rows, total = self.filters.list_active(category_id=category_id, q=q, limit=page.page_size, offset=page.offset)
         return Page(items=self._summaries(rows), total=total, page=page.page, page_size=page.page_size)
 
+    def featured(self, limit: int = 20) -> list[FilterSummary]:
+        return self._summaries(self.filters.list_featured_active(limit))
+
     def _active_filter(self, filter_id: UUID) -> Row:
         row = self.filters.get_active(filter_id)
         if row is None:

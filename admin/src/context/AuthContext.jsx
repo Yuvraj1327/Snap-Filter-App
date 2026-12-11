@@ -20,6 +20,7 @@ export function AuthProvider({ children }) {
     ...state,
     login: controller.login,
     logout: controller.logout,
+    getAccessToken: controller.getAccessToken,
   }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Query, Response
 
 from app.api.deps import AdminCatalogServiceDep
+from app.schemas.admin_extra import FeaturedFilterOut, FeaturedUpdate
 from app.schemas.catalog import (
     AdminCategoryOut,
     AdminFilterOut,
@@ -73,8 +74,12 @@ def list_filters(
     category_id: UUID | None = None,
     is_active: bool | None = None,
     q: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+    is_featured: bool | None = None,
+    missing_files: Annotated[bool, Query(description="Only filters lacking an asset, thumbnail or preview")] = False,
 ):
-    return service.list_filters(page, category_id=category_id, is_active=is_active, q=q)
+    return service.list_filters(
+        page, category_id=category_id, is_active=is_active, q=q, is_featured=is_featured, missing_files=missing_files
+    )
 
 
 @router.post(
@@ -112,7 +117,9 @@ def enable_filter(filter_id: UUID, service: AdminCatalogServiceDep):
     return service.set_filter_active(filter_id, True)
 
 
-@router.post("/filters/{filter_id}/disable", response_model=AdminFilterOut, summary="Hide a filter from the customer app")
+@router.post(
+    "/filters/{filter_id}/disable", response_model=AdminFilterOut, summary="Hide a filter from the customer app"
+)
 def disable_filter(filter_id: UUID, service: AdminCatalogServiceDep):
     return service.set_filter_active(filter_id, False)
 
@@ -132,3 +139,26 @@ def delete_filter(filter_id: UUID, service: AdminCatalogServiceDep) -> Response:
 )
 def create_upload_url(filter_id: UUID, body: UploadUrlRequest, service: AdminCatalogServiceDep):
     return service.create_upload_url(filter_id, body)
+
+
+# ----------------------------------------------------------------- featured
+
+
+@router.get("/featured-filters", response_model=list[FeaturedFilterOut], summary="Featured filters in display order")
+def list_featured(service: AdminCatalogServiceDep):
+    return service.list_featured()
+
+
+@router.put(
+    "/featured-filters/{filter_id}",
+    response_model=AdminFilterOut,
+    summary="Feature a filter, or change its position",
+    responses={422: {"description": "Only active filters can be featured"}},
+)
+def feature_filter(filter_id: UUID, body: FeaturedUpdate, service: AdminCatalogServiceDep):
+    return service.feature_filter(filter_id, body)
+
+
+@router.delete("/featured-filters/{filter_id}", response_model=AdminFilterOut, summary="Stop featuring a filter")
+def unfeature_filter(filter_id: UUID, service: AdminCatalogServiceDep):
+    return service.unfeature_filter(filter_id)

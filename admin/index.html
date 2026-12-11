@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snap Filter Admin</title>
+    <script>
+      // Apply the saved theme before the first paint so a dark-mode admin never sees a light flash.
+      // Mirrors src/utils/theme.js (the React app takes over once it loads).
+      try {
+        var saved = localStorage.getItem('snapfilter.admin.theme')
+        var dark = saved === 'dark' || ((saved !== 'light') && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

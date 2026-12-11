@@ -2,12 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 
 import Button from '../components/ui/Button.jsx'
+import { ProfileProvider } from '../context/ProfileProvider.jsx'
 import { useAuth } from '../context/authContext.js'
-import { NAV_ITEMS } from './navItems.js'
+import { useProfile } from '../context/profileContext.js'
+import { NAV_GROUPS, NAV_ITEMS } from './navItems.js'
 
 function ProfileMenu() {
   const { email, logout } = useAuth()
+  const { profile } = useProfile()
   const navigate = useNavigate()
+  const name = profile?.full_name || email || 'Admin'
+  const avatar = profile?.avatar_url
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -27,13 +32,13 @@ function ProfileMenu() {
   return (
     <div className="profile" ref={ref}>
       <button type="button" className="profile__button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span className="avatar">{(email ?? 'A')[0].toUpperCase()}</span>
-        <span className="profile__name">{email ?? 'Admin'}</span>
+        {avatar ? <img className="avatar" src={avatar} alt="" /> : <span className="avatar">{name[0].toUpperCase()}</span>}
+        <span className="profile__name">{name}</span>
       </button>
       {open && (
         <div className="menu" role="menu">
           <div className="menu__meta">
-            <strong>Administrator</strong>
+            <strong>{profile?.full_name || 'Administrator'}</strong>
             <div className="muted">{email}</div>
           </div>
           <button type="button" role="menuitem" className="menu__item" onClick={() => (setOpen(false), navigate('/settings'))}>
@@ -50,6 +55,14 @@ function ProfileMenu() {
 
 // Shell for all authenticated admin pages: sidebar, top bar, content.
 export default function AdminLayout() {
+  return (
+    <ProfileProvider>
+      <Shell />
+    </ProfileProvider>
+  )
+}
+
+function Shell() {
   const [navOpen, setNavOpen] = useState(false)
   const location = useLocation()
 
@@ -63,13 +76,18 @@ export default function AdminLayout() {
           Snap Filter Admin
         </div>
         <nav className="sidebar__nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setNavOpen(false)} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-              <span className="nav-link__icon" aria-hidden="true">
-                {item.icon}
-              </span>
-              {item.label}
-            </NavLink>
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label} className="nav-group" role="group" aria-label={group.label}>
+              <div className="nav-group__label">{group.label}</div>
+              {group.items.map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setNavOpen(false)} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                  <span className="nav-link__icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
       </aside>

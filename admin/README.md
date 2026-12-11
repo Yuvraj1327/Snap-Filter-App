@@ -1,7 +1,9 @@
 # Snap Filter Admin (React)
 
-Admin panel for the Snap Filter app: dashboard, filters, categories, users, subscriptions,
-push notifications and reports. React 19 + Vite + react-router-dom, plain JavaScript.
+
+Admin panel for the Snap Filter app: dashboard, filters (with files, featured and trending), categories,
+users, referrals, subscriptions, push notifications, feedback & support, reports, app configuration
+(versions, maintenance, languages) and account settings. React 19 + Vite + react-router-dom, plain JavaScript.
 
 > **Status (Step 8):** all modules below are implemented against the FastAPI admin API and
 > tested (unit, server-rendered components, and an integration suite against the real backend
@@ -69,18 +71,32 @@ admin** (done by another admin) or with SQL in the first-setup case:
 update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');
 ```
 
-## Modules
+## Sidebar and modules
 
-| Module | What it does | Backend |
-|---|---|---|
-| **Dashboard** | Users, filters (total/active/inactive), subscribers by plan, usage and download notes. Real figures only. | `GET /admin/dashboard` |
-| **Filter Management** | Search, filter by category/status, paginate; add, edit, move category, replace thumbnail/asset/preview, enable/disable, delete (with confirmation; stored files are deleted too). | `/admin/filters` |
-| **Categories** | List, add, edit, enable/disable, view a category's filters, delete (blocked with an explanation while it still has filters). | `/admin/categories` |
-| **Users** | Search, role/status filters, details (registration, referrals, devices, current subscription), disable/enable and role change (never on your own account). No passwords or secrets are shown. | `/admin/users` |
-| **Subscriptions** | *Plans*: add, edit, enable/disable, price, duration, store product IDs. *Subscribers*: filter by status/plan/user, details, per-user history, manual grant, cancel. | `/admin/subscription-plans`, `/admin/subscriptions` |
-| **Notifications** | Save a draft, send to all active users or specific user IDs, history with delivery counts. | `/admin/notifications` |
-| **Reports** | Registered users, app usage, filter usage, downloads, with date range (UTC), event/platform filters, charts and tables. | `/admin/reports/*` |
-| **Settings** | Read-only account info and sign out. | `/auth/permissions` |
+| Group | Module | What it does | Backend |
+|---|---|---|---|
+| Overview | **Dashboard** | Users, filters, subscribers, usage, plus: needs-attention alerts, most popular and recently added filters, filter views/applies/photos, new registrations, user activity, subscription and referral trends. Real figures only; an empty period shows "no data", never a placeholder. | `/admin/dashboard`, `/admin/dashboard/insights` |
+| App Management | **Filter Management** | Search, filter by category/status/**missing files**; add, edit, enable/disable, delete. **Files** button = asset management: per-slot upload, replace, remove (thumbnail, AR asset, preview), with a live count of filters that still lack files. | `/admin/filters` |
+| | **Categories** | List, add, edit, enable/disable, view a category's filters, delete (blocked while it has filters). | `/admin/categories` |
+| | **Featured Filters** | Feature/unfeature active filters, set their position, see which are hidden because inactive, and promote **trending** filters (ranked by real `filter_applied` events vs the previous window). | `/admin/featured-filters`, `/admin/reports/trending` |
+| | **App Configuration** | Overview, **versions & forced update** (min supported / latest per platform, store links), **maintenance mode**, **languages** (add, edit, enable/disable, default, delete). | `/admin/app-settings`, `/admin/languages` |
+| Users & Growth | **Users** | Search, role/status filters, details, disable/enable and role change (never on your own account). | `/admin/users` |
+| | **Referrals** | Totals, 7/30-day activity, top referrers, daily trend, searchable list, revoke (with confirmation). No rewards are modelled. | `/admin/referrals` |
+| | **Subscriptions** | *Plans* and *Subscribers* (manual grant, cancel). | `/admin/subscription-plans`, `/admin/subscriptions` |
+| Engagement | **Notifications** | Draft, send to all or chosen users, history with honest delivery states. | `/admin/notifications` |
+| | **Feedback & Support** | Messages from the app: filter by status/type/search, open, set status, internal note, delete (with confirmation). | `/admin/feedback` |
+| Analytics | **Reports** | Registered users, app usage, filter usage, **filter analytics** (views, applied, photos, apply rate per filter), **trending filters**, downloads. | `/admin/reports/*` |
+| System | **Settings** | Five sections, below. | `/admin/me/*`, `/admin/app-settings`, Supabase Auth |
+
+### Settings
+
+| Section | Contents |
+|---|---|
+| **Admin Profile** | Profile picture (upload / remove), display name, account details, **change email** through Supabase's confirmation link. |
+| **Appearance** | Light, Dark, System default. Applied instantly, remembered in this browser and saved to your account. |
+| **Notifications** | In-panel highlights (important alerts, new users, feedback, subscriptions, referrals; they really control the dashboard's "Needs your attention" list) and email preferences. |
+| **Application** | App name and logo, support email, website and social links, Terms and Privacy URLs, maintenance mode, minimum supported version and forced update. (The same maintenance and version sections also appear under App Configuration: one record, one set of components.) |
+| **Security** | Change password (re-checks the current one), email a reset link, sign out other sessions. |
 
 ### Rules the panel enforces
 
@@ -101,6 +117,31 @@ Uploading never sends files through the panel's own server and never uses a Supa
 the panel asks FastAPI for a one-time signed upload URL (`POST /admin/filters/{id}/uploads`),
 `PUT`s the file to it as `multipart/form-data` (field `file`), then saves the returned path on the
 filter. The backend removes the replaced object once the new path is saved.
+
+## Account security (Supabase Auth)
+
+Email and password changes go straight to Supabase Auth with the anon key; FastAPI never sees a
+password. Changing either first signs in again with the **current password** (it must be correct, and
+the fresh token also satisfies Supabase's "secure password change" rule); the extra session is closed
+again with `scope=local`, so you are never signed out elsewhere by accident. Changing the email sends
+a confirmation link and the address changes only once it is opened; the database copy
+(`profiles.email`) follows through the existing trigger.
+
+**Password reset** emails a link that returns to `/reset-password` on this panel. For that to work, add
+`<panel origin>/reset-password` (for example `http://localhost:5173/reset-password` and the production
+URL) to **Authentication -> URL Configuration -> Redirect URLs** in the Supabase dashboard.
+
+Session management is limited to what Supabase offers: end every other session, or end this one.
+Supabase does not list individual devices.
+
+## Settings that reach the customer app
+
+The app reads `GET /api/v1/app/config` (no sign-in): app name, logo, support/links, maintenance mode and
+message, per-platform `min_supported` / `latest` versions with store links, `force_update`, and the active
+languages. **Meaning of the version fields:** a client below `min_supported` must update; with
+`force_update` on, a client below `latest` must update too, otherwise it is only offered the update.
+The backend does **not** itself block customer requests during maintenance or for old versions; the app
+has to honour these values (see "Known limits").
 
 ## Project layout
 
@@ -132,12 +173,17 @@ the host's origin to the backend's `CORS_ORIGINS`. (Deployment itself is not par
 
 ## Testing
 
-- `npm test`: 56 tests: API client (token, 401 refresh, 403, errors), auth controller (login,
-  invalid credentials, customer rejection, persistence, expiry, logout), utilities, and server-rendered
-  components (guard, login notices, navigation, loading/empty/error states, responsive CSS).
-- `npm run test:integration`: 25 tests of the **real services and auth controller against the real
-  FastAPI backend and PostgreSQL** (every module, uploads, validation, 403/401/409/503 paths, reports
-  from real usage events). Supabase Auth and Storage are local stand-ins (`test/integration/`), not Supabase.
+- `npm test`: 105 tests: API client, auth controller, utilities, theme logic, settings/password/email
+  validation, the security service (password and email change order of operations, reset token handling,
+  session scopes), Supabase Auth calls, upload flows (signed URL -> storage -> save), dashboard alert
+  rules, and server-rendered components (sidebar groups and order, every page's loading state, the
+  five Settings sections, tabs, toggles, dark-theme tokens, responsive CSS).
+- `npm run test:integration`: 37 tests of the **real services and auth controller against the real
+  FastAPI backend and PostgreSQL**, in two files: `admin_flow` (25, the original modules) and
+  `admin_enhancements` (12: settings, public config, logo and avatar uploads through the signed-URL
+  flow, languages, asset management, featured, analytics/trending/insights from real events, feedback,
+  referrals, admin account and preferences, and 403 for customers on every new route).
+  Supabase Auth and Storage are local stand-ins (`test/integration/`), not Supabase.
 
 ## Known limits
 
@@ -150,4 +196,16 @@ the host's origin to the backend's `CORS_ORIGINS`. (Deployment itself is not par
   or on devices.
 - **Downloads** are only first-open events recorded by the app. Store download counts live in Play
   Console / App Store Connect and are not available here.
-- Password / email changes are done through Supabase Auth, not in this panel.
+- **Supabase Auth account flows are tested only against a mocked client.** Password change, email change,
+  reset email and "sign out other sessions" call Supabase's documented endpoints (`PUT /user`, `POST
+  /recover`, `POST /logout?scope=`), but they have never run against a real Supabase project (the local
+  Auth stand-in does not implement them). Verify them once against the real project. Email change and
+  reset also depend on the project's email templates/SMTP and the redirect URL above.
+- **Email notification preferences are saved but nothing is emailed:** the backend has no email provider.
+  The Notifications section says so.
+- **The customer app does not use the new settings yet.** `GET /app/config`, `GET /filters/featured` and
+  `POST /feedback` exist and are tested, but the Flutter app has not been changed to call them, so
+  maintenance mode, forced update, languages, featured filters and feedback have no effect in the app
+  until it does.
+- **Feedback has no reply channel.** Admins set a status and an internal note; customers are not emailed.
+- **Theme:** the saved account theme is applied on sign-in and overrides a different local choice.

@@ -10,7 +10,17 @@ and rejects anyone whose role is not `admin` (or whose account is disabled).
 from fastapi import APIRouter, Depends
 
 from app.api.deps import require_admin
-from app.api.v1.endpoints.admin import catalog, notifications, reports, subscriptions, users
+from app.api.v1.endpoints.admin import (
+    account,
+    app_config,
+    catalog,
+    feedback,
+    notifications,
+    referrals,
+    reports,
+    subscriptions,
+    users,
+)
 
 router = APIRouter(
     prefix="/admin",
@@ -22,3 +32,7 @@ router.include_router(users.router)
 router.include_router(subscriptions.router)
 router.include_router(notifications.router)
 router.include_router(reports.router)
+router.include_router(app_config.router)
+router.include_router(feedback.router)
+router.include_router(referrals.router)
+router.include_router(account.router)

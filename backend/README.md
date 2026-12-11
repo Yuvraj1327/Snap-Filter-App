@@ -77,11 +77,19 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 | Referrals | `GET /referrals/me`, `/referrals/me/history`; `POST /referrals/validate`, `/referrals/apply` |
 | Notifications | `GET /notifications`, `POST /notifications/{id}/read`; devices: `POST /devices`, `PUT`/`DELETE /devices/{id}` |
 | Usage | `POST /usage/events` |
+| App config (public) | `GET /app/config`: no sign-in; maintenance mode, version policy, links, active languages. Only customer-facing fields |
+| Feedback | `POST /feedback` (10 per user per hour, then `429 feedback_rate_limited`) |
+| Featured (customer) | `GET /filters/featured` |
 | Admin: catalog | CRUD + `enable`/`disable` for `/admin/categories` and `/admin/filters`; `POST /admin/filters/{id}/uploads` (signed upload URLs) |
 | Admin: users | `GET /admin/users`, `GET`/`PATCH /admin/users/{id}` |
 | Admin: subscriptions | `/admin/subscription-plans` (CRUD without delete, enable/disable), `/admin/subscriptions` (list, manual grant, get, patch; a store purchase can only be cancelled, never extended or reactivated: `store_subscription_locked`) |
 | Admin: notifications | `POST`/`GET /admin/notifications`, `GET /admin/notifications/{id}`, `POST /admin/notifications/{id}/send` |
-| Admin: reports | `GET /admin/dashboard`, `/admin/reports/usage`, `/filters`, `/users`, `/downloads` |
+| Admin: reports | `GET /admin/dashboard`, `/admin/dashboard/insights`, `/admin/reports/usage`, `/filters`, `/users`, `/downloads`, `/filter-analytics`, `/trending` |
+| Admin: app configuration | `GET`/`PATCH /admin/app-settings`, `POST /admin/app-settings/logo-upload`; languages: `GET`/`POST /admin/languages`, `PATCH`/`DELETE /admin/languages/{code}`, `POST /admin/languages/{code}/default` |
+| Admin: featured | `GET /admin/featured-filters`, `PUT`/`DELETE /admin/featured-filters/{filter_id}`; `GET /admin/filters` also takes `is_featured` and `missing_files` |
+| Admin: feedback | `GET /admin/feedback`, `/summary`, `GET`/`PATCH`/`DELETE /admin/feedback/{id}` |
+| Admin: referrals | `GET /admin/referrals`, `/summary`; `DELETE /admin/referrals/{id}` (revoke) |
+| Admin: my account | `GET`/`PATCH /admin/me/profile`, `POST /admin/me/avatar-upload`, `GET`/`PUT /admin/me/preferences` |
 | Health | `GET /health`, `GET /health/ready` (outside `/api/v1`) |
 
 Full request/response schemas are in Swagger.
@@ -112,7 +120,7 @@ pass through the API.
 ## Tests
 
 ```bash
-pytest                                   # 227 tests
+pytest                                   # 247 tests
 ruff check .                             # lint (backend/ruff.toml)
 python scripts/smoke_production.py       # boots real uvicorn with APP_ENV=prod against a throwaway DB
 python scripts/check_client_contracts.py # every Flutter/admin API call exists in the OpenAPI schema

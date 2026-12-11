@@ -11,8 +11,10 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     admin,
+    app_config,
     auth,
     categories,
+    feedback,
     filters,
     notifications,
     referrals,
@@ -30,4 +32,6 @@ api_router.include_router(subscriptions.router)
 api_router.include_router(referrals.router)
 api_router.include_router(notifications.router)
 api_router.include_router(usage.router)
+api_router.include_router(app_config.router)
+api_router.include_router(feedback.router)
 api_router.include_router(admin.router)

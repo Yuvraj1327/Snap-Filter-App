@@ -11,6 +11,7 @@ from app.schemas.admin import (
     UsageReport,
     UserGrowthReport,
 )
+from app.schemas.admin_extra import DashboardInsights, FilterAnalyticsReport, TrendingReport
 from app.schemas.common import Platform
 
 router = APIRouter(tags=["admin: dashboard & reports"])
@@ -58,3 +59,35 @@ def user_growth_report(service: ReportServiceDep, date_from: DateFrom = None, da
 )
 def downloads_report(service: ReportServiceDep, date_from: DateFrom = None, date_to: DateTo = None):
     return service.downloads(date_from, date_to)
+
+
+@router.get(
+    "/dashboard/insights",
+    response_model=DashboardInsights,
+    summary="Dashboard trends: popular and new filters, registrations, activity, subscriptions, referrals, alerts",
+)
+def dashboard_insights(service: ReportServiceDep, days: Annotated[int, Query(ge=7, le=90)] = 30):
+    return service.insights(days)
+
+
+@router.get(
+    "/reports/filter-analytics",
+    response_model=FilterAnalyticsReport,
+    summary="Views, applications and photos per filter",
+)
+def filter_analytics_report(service: ReportServiceDep, date_from: DateFrom = None, date_to: DateTo = None):
+    return service.filter_analytics(date_from, date_to)
+
+
+@router.get(
+    "/reports/trending",
+    response_model=TrendingReport,
+    summary="Trending filters: most applied in the last N days, compared with the N days before",
+)
+def trending_filters(
+    service: ReportServiceDep,
+    window_days: Annotated[int, Query(ge=1, le=90)] = 7,
+    active_only: bool = True,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
+):
+    return service.trending(window_days, active_only, limit)

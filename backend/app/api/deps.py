@@ -22,9 +22,13 @@ from app.integrations.storage import StorageClient
 from app.models.user import CurrentUser
 from app.repositories.base import Row
 from app.repositories.profiles import ProfileRepository
+from app.services.admin_account import AdminAccountService
 from app.services.admin_catalog import AdminCatalogService
+from app.services.admin_referrals import AdminReferralService
 from app.services.admin_users import AdminUserService
+from app.services.app_config import AppConfigService
 from app.services.catalog import CatalogService
+from app.services.feedback import FeedbackService
 from app.services.notifications import NotificationService
 from app.services.referrals import ReferralService
 from app.services.reports import ReportService
@@ -165,8 +169,25 @@ def get_admin_user_service(conn: ConnDep) -> AdminUserService:
     return AdminUserService(conn)
 
 
-def get_report_service(conn: ConnDep) -> ReportService:
-    return ReportService(conn)
+def get_report_service(conn: ConnDep, storage: StorageDep, settings: AppSettingsDep) -> ReportService:
+    return ReportService(conn, storage, settings)
+
+
+def get_app_config_service(conn: ConnDep, storage: StorageDep, settings: AppSettingsDep) -> AppConfigService:
+    return AppConfigService(conn, storage, settings)
+
+
+def get_feedback_service(conn: ConnDep) -> FeedbackService:
+    return FeedbackService(conn)
+
+
+def get_admin_referral_service(conn: ConnDep) -> AdminReferralService:
+    return AdminReferralService(conn)
+
+
+def get_admin_account_service(conn: ConnDep, storage: StorageDep, settings: AppSettingsDep) -> AdminAccountService:
+    # No email provider exists yet, so saved email preferences cannot be acted on.
+    return AdminAccountService(conn, storage, settings, email_configured=False)
 
 
 UserServiceDep = Annotated[UserService, Depends(get_user_service)]
@@ -178,3 +199,7 @@ NotificationServiceDep = Annotated[NotificationService, Depends(get_notification
 UsageServiceDep = Annotated[UsageService, Depends(get_usage_service)]
 AdminUserServiceDep = Annotated[AdminUserService, Depends(get_admin_user_service)]
 ReportServiceDep = Annotated[ReportService, Depends(get_report_service)]
+AppConfigServiceDep = Annotated[AppConfigService, Depends(get_app_config_service)]
+FeedbackServiceDep = Annotated[FeedbackService, Depends(get_feedback_service)]
+AdminReferralServiceDep = Annotated[AdminReferralService, Depends(get_admin_referral_service)]
+AdminAccountServiceDep = Annotated[AdminAccountService, Depends(get_admin_account_service)]

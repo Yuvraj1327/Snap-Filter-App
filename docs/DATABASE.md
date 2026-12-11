@@ -28,6 +28,13 @@ supabase/
 | `notification_deliveries` | One row per recipient of a notification (status, error) | backend / admins |
 | `user_devices` | Push tokens per user and platform | the user (own rows) |
 | `usage_events` | Append-only usage log for reports | backend |
+| `app_settings` | The single row (`id = 1`) of app configuration: name, logo, support/links, maintenance mode, per-platform version policy, forced update | admins (via backend) |
+| `app_languages` | Languages offered in the app picker; exactly one default (always active) | admins (via backend) |
+| `feedback` | Customer feedback / support requests with admin status and note | customers (own, via backend), admins |
+| `admin_preferences` | One row per admin: saved theme and notification choices | the admin (via backend) |
+
+`filters` also carries `is_featured` / `featured_order` / `featured_at` (featured filters), and
+`profiles.avatar_path` holds an admin's profile picture (`<user_id>/<file>` in `admin-avatars`).
 
 ### Relationships
 
@@ -124,6 +131,10 @@ active profile with `role = 'admin'`.
 | `notification_deliveries` | read own | full CRUD |
 | `user_devices` | read/insert/delete own; update own `platform`/`push_token` (cannot reassign `user_id`) | none (backend uses service role) |
 | `usage_events` | none | read |
+| `app_settings` | none | read, update (the row cannot be inserted or deleted) |
+| `app_languages` | read active | full CRUD |
+| `feedback` | insert and read own (always `open`, no admin note) | read all, update, delete |
+| `admin_preferences` | none | read/write own row only |
 
 Customers have **no** write policy on subscriptions, referrals, deliveries or usage events, so
 nothing a client sends can grant a subscription, fake a referral or alter reports. A deactivated
@@ -138,6 +149,8 @@ that holds even if a key leaks or an endpoint has a bug.
 |---|---|---|---|
 | `filter-assets` | AR filter asset files | private | no MIME restriction (format undecided), global size limit applies |
 | `filter-previews` | thumbnails and preview images | private | `image/png`, `image/jpeg`, `image/webp`; 2 MiB |
+| `app-branding` | the app logo | private | PNG, JPEG, WebP, SVG; 2 MiB; admins only |
+| `admin-avatars` | admin profile pictures, `<user_id>/<file>` | private | PNG, JPEG, WebP; 2 MiB; admins only |
 
 - Object key: `<filter_id>/<file name>`; the matching `filters.asset_path / thumbnail_path /
   preview_path` store the same relative path.

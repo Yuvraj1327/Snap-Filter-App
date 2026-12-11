@@ -7,7 +7,8 @@ declare
   expected_tables text[] := array[
     'profiles', 'filter_categories', 'filters', 'subscription_plans',
     'user_subscriptions', 'referrals', 'notifications',
-    'notification_deliveries', 'user_devices', 'usage_events'
+    'notification_deliveries', 'user_devices', 'usage_events',
+    'app_settings', 'app_languages', 'feedback', 'admin_preferences'
   ];
   t text;
 begin

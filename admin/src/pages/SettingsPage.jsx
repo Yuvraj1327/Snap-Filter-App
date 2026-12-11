@@ -1,42 +1,41 @@
-import { Card, PageHeader } from '../components/ui/Card.jsx'
-import { Badge } from '../components/ui/Badge.jsx'
-import Button from '../components/ui/Button.jsx'
-import { Notice } from '../components/ui/States.jsx'
-import { env } from '../config/env.js'
-import { useAuth } from '../context/authContext.js'
+import { useSearchParams } from 'react-router-dom'
 
-// Basic, read-only account information. Passwords and profile data are managed in
-// Supabase Auth, and the backend exposes no admin-self-service endpoints, so nothing
-// here is editable.
+import { PageHeader } from '../components/ui/Card.jsx'
+import Tabs from '../components/ui/Tabs.jsx'
+import { env } from '../config/env.js'
+
+import AppearanceSection from './settings/AppearanceSection.jsx'
+import ApplicationSection from './settings/ApplicationSection.jsx'
+import NotificationsSection from './settings/NotificationsSection.jsx'
+import ProfileSection from './settings/ProfileSection.jsx'
+import SecuritySection from './settings/SecuritySection.jsx'
+
+const sections = {
+  profile: ProfileSection,
+  appearance: AppearanceSection,
+  notifications: NotificationsSection,
+  application: ApplicationSection,
+  security: SecuritySection,
+}
+
+const SETTINGS_TABS = [
+  { id: 'profile', label: 'Admin Profile' },
+  { id: 'appearance', label: 'Appearance' },
+  { id: 'notifications', label: 'Notifications' },
+  { id: 'application', label: 'Application' },
+  { id: 'security', label: 'Security' },
+]
+
 export default function SettingsPage() {
-  const { email, admin, logout } = useAuth()
+  const [params, setParams] = useSearchParams()
+  const requested = params.get('tab')
+  const tab = SETTINGS_TABS.some((t) => t.id === requested) ? requested : 'profile'
+  const Section = sections[tab]
   return (
     <div className="stack">
-      <PageHeader title="Settings" description="Your administrator account" />
-      <Card title="Account">
-        <dl style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '10px 24px', margin: 0 }}>
-          <dt className="muted">Email</dt>
-          <dd style={{ margin: 0 }}>{email ?? '—'}</dd>
-          <dt className="muted">Role</dt>
-          <dd style={{ margin: 0 }}>
-            <Badge tone="info">{admin?.role ?? '—'}</Badge>
-          </dd>
-          <dt className="muted">User ID</dt>
-          <dd style={{ margin: 0 }}>
-            <code>{admin?.user_id ?? '—'}</code>
-          </dd>
-          <dt className="muted">Environment</dt>
-          <dd style={{ margin: 0 }}>{env.appEnv}</dd>
-          <dt className="muted">API</dt>
-          <dd style={{ margin: 0 }}>
-            <code>{env.apiBaseUrl}</code>
-          </dd>
-        </dl>
-      </Card>
-      <Notice>To change your password or email, use the Supabase Auth account flow. This panel does not edit credentials.</Notice>
-      <div>
-        <Button onClick={logout}>Sign out</Button>
-      </div>
+      <PageHeader title="Settings" description={`Environment: ${env.appEnv}`} />
+      <Tabs label="Settings sections" tabs={SETTINGS_TABS} value={tab} onChange={(id) => setParams({ tab: id }, { replace: true })} />
+      <Section />
     </div>
   )
 }

@@ -57,6 +57,12 @@ class ConflictError(AppError):
     message = "The request conflicts with the current state of the resource."
 
 
+class TooManyRequestsError(AppError):
+    status_code = 429
+    code = "rate_limited"
+    message = "Too many requests. Please try again later."
+
+
 class UnprocessableError(AppError):
     status_code = 422
     code = "unprocessable"

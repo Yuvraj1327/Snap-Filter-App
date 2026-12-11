@@ -108,7 +108,13 @@ def db(database_url):
     with psycopg.connect(database_url, autocommit=True, row_factory=dict_row) as conn:
         conn.execute(
             "truncate auth.users, public.filter_categories, public.subscription_plans, "
-            "public.notifications restart identity cascade"
+            "public.notifications, public.app_settings, public.app_languages restart identity cascade"
+        )
+        # The migration seeds these defaults; restore them so every test starts from a fresh install.
+        conn.execute("insert into public.app_settings (id) values (1)")
+        conn.execute(
+            "insert into public.app_languages (code, name, native_name, is_default, sort_order) "
+            "values ('en', 'English', 'English', true, 0)"
         )
         yield conn
 

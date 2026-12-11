@@ -16,6 +16,7 @@ from app.core.exceptions import AppError, ConflictError, NotFoundError, Unproces
 from app.integrations.storage import StorageClient
 from app.repositories.base import Row
 from app.repositories.catalog import CategoryRepository, FilterRepository
+from app.schemas.admin_extra import FeaturedFilterOut, FeaturedUpdate
 from app.schemas.catalog import (
     AdminCategoryOut,
     AdminFilterOut,
@@ -54,9 +55,7 @@ class AdminCatalogService:
     # ======================= categories =======================
     def list_categories(self, page: PageParams, is_active: bool | None) -> Page[AdminCategoryOut]:
         rows, total = self.categories.list_all(is_active, page.page_size, page.offset)
-        return Page(
-            items=[AdminCategoryOut(**r) for r in rows], total=total, page=page.page, page_size=page.page_size
-        )
+        return Page(items=[AdminCategoryOut(**r) for r in rows], total=total, page=page.page, page_size=page.page_size)
 
     def get_category(self, category_id: UUID) -> AdminCategoryOut:
         row = self.categories.get(category_id)
@@ -91,9 +90,7 @@ class AdminCatalogService:
     def delete_category(self, category_id: UUID) -> None:
         self.get_category(category_id)
         if self.categories.filter_count(category_id) > 0:
-            raise ConflictError(
-                "Move or delete this category's filters first.", code="category_not_empty"
-            )
+            raise ConflictError("Move or delete this category's filters first.", code="category_not_empty")
         self.categories.delete(category_id)
 
     # ======================= filters =======================
@@ -113,9 +110,17 @@ class AdminCatalogService:
         category_id: UUID | None,
         is_active: bool | None,
         q: str | None,
+        is_featured: bool | None = None,
+        missing_files: bool = False,
     ) -> Page[AdminFilterOut]:
         rows, total = self.filters.list_all(
-            category_id=category_id, is_active=is_active, q=q, limit=page.page_size, offset=page.offset
+            category_id=category_id,
+            is_active=is_active,
+            q=q,
+            limit=page.page_size,
+            offset=page.offset,
+            is_featured=is_featured,
+            missing_files=missing_files,
         )
         return Page(items=self._to_out(rows), total=total, page=page.page, page_size=page.page_size)
 
@@ -139,10 +144,8 @@ class AdminCatalogService:
 
     def _validate_path(self, filter_id: UUID, field: str, path: str) -> None:
         prefix = f"{filter_id}/"
-        if not path.startswith(prefix) or not _FILE_RE.match(path[len(prefix):]):
-            raise UnprocessableError(
-                f"{field} must look like '{prefix}<file name>'.", code="invalid_asset_path"
-            )
+        if not path.startswith(prefix) or not _FILE_RE.match(path[len(prefix) :]):
+            raise UnprocessableError(f"{field} must look like '{prefix}<file name>'.", code="invalid_asset_path")
         if not self.storage.exists(self._bucket_for(field), path):
             raise UnprocessableError(
                 f"No uploaded file found at {field} '{path}'. Upload it first.", code="asset_not_uploaded"
@@ -166,9 +169,7 @@ class AdminCatalogService:
         if current["is_active"]:
             for field in ("asset_path", "thumbnail_path"):
                 if field in values and values[field] is None:
-                    raise UnprocessableError(
-                        f"Disable the filter before clearing {field}.", code="filter_not_ready"
-                    )
+                    raise UnprocessableError(f"Disable the filter before clearing {field}.", code="filter_not_ready")
 
         if values:
             self.filters.update(filter_id, values)
@@ -196,6 +197,31 @@ class AdminCatalogService:
         for field in _PATH_FIELDS:
             if row[field]:
                 self._remove_quietly(self._bucket_for(field), [row[field]])
+
+    # ======================= featured =======================
+    def list_featured(self) -> list[FeaturedFilterOut]:
+        rows = self.filters.list_featured()
+        urls = sign_many(
+            self.storage,
+            self.settings.supabase_bucket_filter_previews,
+            (r["thumbnail_path"] for r in rows),
+            self.settings.signed_url_ttl_seconds,
+        )
+        return [FeaturedFilterOut(**r, thumbnail_url=urls.get(r["thumbnail_path"])) for r in rows]
+
+    def feature_filter(self, filter_id: UUID, body: FeaturedUpdate) -> AdminFilterOut:
+        row = self._row(filter_id)
+        if not row["is_active"]:
+            raise UnprocessableError(
+                "Only an active filter can be featured. Enable it first.", code="filter_not_active"
+            )
+        self.filters.set_featured(filter_id, True, body.featured_order)
+        return self.get_filter(filter_id)
+
+    def unfeature_filter(self, filter_id: UUID) -> AdminFilterOut:
+        self._row(filter_id)
+        self.filters.set_featured(filter_id, False)
+        return self.get_filter(filter_id)
 
     def create_upload_url(self, filter_id: UUID, body: UploadUrlRequest) -> UploadUrlOut:
         self._row(filter_id)

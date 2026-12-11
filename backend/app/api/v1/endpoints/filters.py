@@ -23,9 +23,21 @@ def list_filters(
     service: CatalogServiceDep,
     page: PageDep,
     category_id: UUID | None = None,
-    q: Annotated[str | None, Query(min_length=1, max_length=100, description="Search name/description/category")] = None,
+    q: Annotated[
+        str | None, Query(min_length=1, max_length=100, description="Search name/description/category")
+    ] = None,
 ) -> Page[FilterSummary]:
     return service.list_filters(page, category_id=category_id, q=q)
+
+
+@router.get(
+    "/featured",
+    response_model=list[FilterSummary],
+    summary="Featured filters",
+    description="Active, featured filters in active categories, in the order the admin chose.",
+)
+def featured_filters(_: CurrentUserDep, service: CatalogServiceDep) -> list[FilterSummary]:
+    return service.featured()
 
 
 @router.get("/search", response_model=Page[FilterSummary], summary="Search filters")

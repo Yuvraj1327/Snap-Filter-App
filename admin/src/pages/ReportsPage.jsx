@@ -15,6 +15,8 @@ const TABS = [
   { id: 'users', label: 'Registered users' },
   { id: 'usage', label: 'App usage' },
   { id: 'filters', label: 'Filter usage' },
+  { id: 'filter-analytics', label: 'Filter analytics' },
+  { id: 'trending', label: 'Trending filters' },
   { id: 'downloads', label: 'Downloads' },
 ]
 
@@ -124,6 +126,83 @@ function FiltersReport({ range }) {
   )
 }
 
+const percent = (rate) => (rate === null ? '—' : `${(rate * 100).toFixed(1)}%`)
+
+function FilterAnalyticsReport({ range }) {
+  const [search, setSearch] = useState('')
+  const r = useResource((signal) => reportsService.filterAnalytics(rangeParams(range), { signal }), [range.from, range.to])
+  const rows = (r.data?.rows ?? []).filter((x) => x.filter_name.toLowerCase().includes(search.trim().toLowerCase()))
+  return (
+    <div className="stack">
+      <ReportBody {...r}>
+        {r.data && (
+          <div className="stack">
+            <div className="grid grid--stats">
+              <StatCard label="Filter views" value={formatNumber(r.data.totals.views)} />
+              <StatCard label="Filters applied" value={formatNumber(r.data.totals.applied)} />
+              <StatCard label="Photos captured" value={formatNumber(r.data.totals.captured)} />
+            </div>
+            <Notice>Apply rate = times applied ÷ times viewed. It shows "—" for a filter nobody has viewed in this range.</Notice>
+            <input className="input" style={{ maxWidth: 280 }} type="search" placeholder="Search filters" aria-label="Search filters" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Card title="Usage per filter" flush>
+              <DataTable
+                caption="Filter analytics"
+                rows={rows}
+                rowKey={(x) => x.filter_id}
+                emptyTitle={search ? 'No filters match your search' : 'No filters yet'}
+                columns={[
+                  { key: 'filter_name', header: 'Filter', render: (x) => <strong>{x.filter_name}</strong> },
+                  { key: 'category_name', header: 'Category' },
+                  { key: 'views', header: 'Views', align: 'num', render: (x) => formatNumber(x.views) },
+                  { key: 'applied', header: 'Applied', align: 'num', render: (x) => formatNumber(x.applied) },
+                  { key: 'captured', header: 'Photos', align: 'num', render: (x) => formatNumber(x.captured) },
+                  { key: 'unique_users', header: 'Users', align: 'num', render: (x) => formatNumber(x.unique_users) },
+                  { key: 'apply_rate', header: 'Apply rate', align: 'num', render: (x) => percent(x.apply_rate) },
+                ]}
+              />
+            </Card>
+          </div>
+        )}
+      </ReportBody>
+    </div>
+  )
+}
+
+function TrendingReport() {
+  const [windowDays, setWindowDays] = useState('7')
+  const r = useResource((signal) => reportsService.trending({ window_days: windowDays, limit: 25, active_only: true }, { signal }), [windowDays])
+  return (
+    <div className="stack">
+      <select className="select" style={{ width: 'auto', maxWidth: 200 }} aria-label="Trending window" value={windowDays} onChange={(e) => setWindowDays(e.target.value)}>
+        <option value="7">Last 7 days</option>
+        <option value="14">Last 14 days</option>
+        <option value="30">Last 30 days</option>
+      </select>
+      <Notice>Trending ignores the date range above: it compares the last N days with the N days before, using filter_applied events on active filters.</Notice>
+      <ReportBody {...r}>
+        {r.data && (
+          <Card title="Trending filters" flush>
+            <DataTable
+              caption="Trending filters"
+              rows={r.data.rows}
+              rowKey={(x) => x.filter_id}
+              emptyTitle="No filter usage in this window"
+              columns={[
+                { key: 'filter_name', header: 'Filter', render: (x) => <strong>{x.filter_name}</strong> },
+                { key: 'category_name', header: 'Category' },
+                { key: 'events', header: 'Applied', align: 'num', render: (x) => formatNumber(x.events) },
+                { key: 'previous_events', header: 'Previous period', align: 'num', render: (x) => formatNumber(x.previous_events) },
+                { key: 'change', header: 'Change', align: 'num', render: (x) => <span className={x.events >= x.previous_events ? 'delta--up' : 'delta--down'}>{x.events >= x.previous_events ? '+' : '−'}{formatNumber(Math.abs(x.events - x.previous_events))}</span> },
+                { key: 'unique_users', header: 'Users', align: 'num', render: (x) => formatNumber(x.unique_users) },
+              ]}
+            />
+          </Card>
+        )}
+      </ReportBody>
+    </div>
+  )
+}
+
 function DownloadsReport({ range }) {
   const r = useResource((signal) => reportsService.downloads(rangeParams(range), { signal }), [range.from, range.to])
   const perDay = useMemo(() => {
@@ -171,6 +250,8 @@ export default function ReportsPage() {
       {tab === 'users' && <UsersReport range={range} />}
       {tab === 'usage' && <UsageReport range={range} />}
       {tab === 'filters' && <FiltersReport range={range} />}
+      {tab === 'filter-analytics' && <FilterAnalyticsReport range={range} />}
+      {tab === 'trending' && <TrendingReport />}
       {tab === 'downloads' && <DownloadsReport range={range} />}
     </div>
   )

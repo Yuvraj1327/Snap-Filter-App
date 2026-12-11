@@ -1,3 +1,4 @@
+import DashboardInsights from '../components/DashboardInsights.jsx'
 import { Card, PageHeader, StatCard } from '../components/ui/Card.jsx'
 import { BarList } from '../components/ui/Charts.jsx'
 import DataTable from '../components/ui/DataTable.jsx'
@@ -38,6 +39,8 @@ export default function DashboardPage() {
         <StatCard label="Events (7 days)" value={formatNumber(usage.events_last_7_days)} hint={`${formatNumber(usage.events_last_30_days)} in 30 days`} />
         <StatCard label="Active app users (7 days)" value={formatNumber(usage.active_users_last_7_days)} hint={`${formatNumber(usage.active_users_last_30_days)} in 30 days`} />
       </div>
+
+      <DashboardInsights usersLast7Days={users.new_last_7_days} />
 
       <div className="grid grid--2">
         <Card title="Active subscribers by plan">
