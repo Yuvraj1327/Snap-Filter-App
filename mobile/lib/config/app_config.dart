@@ -1,7 +1,8 @@
 /// Centralised, build-time application configuration.
 ///
 /// Values are injected with `--dart-define-from-file=.env` (see `.env.example`)
-/// and read through `String.fromEnvironment`. Nothing here is a secret:
+/// and read through `String.fromEnvironment`. For local development a plain `flutter run` also works:
+/// a debug run falls back to the linked `.env` (see `env_file.dart`). Nothing here is a secret:
 /// only the Supabase **anon** key may ever be present in the app. The Supabase
 /// service-role key must never be added to the mobile client.
 library;
@@ -45,35 +46,41 @@ class AppConfig {
   });
 
   /// Reads the compile-time `--dart-define` values.
-  factory AppConfig.fromEnvironment() => AppConfig(
-        environment: AppEnvironment.parse(
-          const String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
-        ),
-        apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
-        supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
-        supabaseAnonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
-        supportEmail: const String.fromEnvironment('SUPPORT_EMAIL'),
-        websiteUrl: const String.fromEnvironment('WEBSITE_URL'),
-        instagramUrl: const String.fromEnvironment('INSTAGRAM_URL'),
-        authRedirectUrl: const String.fromEnvironment('AUTH_REDIRECT_URL'),
-        companyName: const String.fromEnvironment('COMPANY_NAME', defaultValue: 'UC App Studio'),
-        supportUrl: const String.fromEnvironment('SUPPORT_URL'),
-        termsUrl: const String.fromEnvironment('TERMS_URL'),
-        privacyUrl: const String.fromEnvironment('PRIVACY_URL'),
-        referralLinkBase: const String.fromEnvironment('REFERRAL_LINK_BASE'),
-        firebaseApiKey: const String.fromEnvironment('FIREBASE_API_KEY'),
-        firebaseAppId: const String.fromEnvironment('FIREBASE_APP_ID'),
-        firebaseMessagingSenderId: const String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID'),
-        firebaseProjectId: const String.fromEnvironment('FIREBASE_PROJECT_ID'),
-        admobBannerAndroid: const String.fromEnvironment('ADMOB_BANNER_ANDROID'),
-        admobBannerIos: const String.fromEnvironment('ADMOB_BANNER_IOS'),
-        admobInterstitialAndroid: const String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID'),
-        admobInterstitialIos: const String.fromEnvironment('ADMOB_INTERSTITIAL_IOS'),
-        interstitialEveryPhotos:
-            const int.fromEnvironment('ADS_INTERSTITIAL_EVERY_PHOTOS', defaultValue: 3),
-        interstitialMinMinutes:
-            const int.fromEnvironment('ADS_INTERSTITIAL_MIN_MINUTES', defaultValue: 3),
-      );
+  ///
+  /// [fallback] holds values from a local `.env` (see `env_file.dart`). A `--dart-define` always wins;
+  /// the fallback only fills in what no define provided, so a plain `flutter run` works in development.
+  factory AppConfig.fromEnvironment({Map<String, String> fallback = const {}}) {
+    String pick(String define, String key, [String orElse = '']) =>
+        define.isNotEmpty ? define : (fallback[key] ?? orElse);
+    int pickInt(String define, String key, int orElse) =>
+        int.tryParse(define) ?? int.tryParse(fallback[key] ?? '') ?? orElse;
+
+    return AppConfig(
+      environment: AppEnvironment.parse(pick(const String.fromEnvironment('APP_ENV'), 'APP_ENV', 'dev')),
+      apiBaseUrl: pick(const String.fromEnvironment('API_BASE_URL'), 'API_BASE_URL'),
+      supabaseUrl: pick(const String.fromEnvironment('SUPABASE_URL'), 'SUPABASE_URL'),
+      supabaseAnonKey: pick(const String.fromEnvironment('SUPABASE_ANON_KEY'), 'SUPABASE_ANON_KEY'),
+      supportEmail: pick(const String.fromEnvironment('SUPPORT_EMAIL'), 'SUPPORT_EMAIL'),
+      websiteUrl: pick(const String.fromEnvironment('WEBSITE_URL'), 'WEBSITE_URL'),
+      instagramUrl: pick(const String.fromEnvironment('INSTAGRAM_URL'), 'INSTAGRAM_URL'),
+      authRedirectUrl: pick(const String.fromEnvironment('AUTH_REDIRECT_URL'), 'AUTH_REDIRECT_URL'),
+      companyName: pick(const String.fromEnvironment('COMPANY_NAME'), 'COMPANY_NAME', 'UC App Studio'),
+      supportUrl: pick(const String.fromEnvironment('SUPPORT_URL'), 'SUPPORT_URL'),
+      termsUrl: pick(const String.fromEnvironment('TERMS_URL'), 'TERMS_URL'),
+      privacyUrl: pick(const String.fromEnvironment('PRIVACY_URL'), 'PRIVACY_URL'),
+      referralLinkBase: pick(const String.fromEnvironment('REFERRAL_LINK_BASE'), 'REFERRAL_LINK_BASE'),
+      firebaseApiKey: pick(const String.fromEnvironment('FIREBASE_API_KEY'), 'FIREBASE_API_KEY'),
+      firebaseAppId: pick(const String.fromEnvironment('FIREBASE_APP_ID'), 'FIREBASE_APP_ID'),
+      firebaseMessagingSenderId: pick(const String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID'), 'FIREBASE_MESSAGING_SENDER_ID'),
+      firebaseProjectId: pick(const String.fromEnvironment('FIREBASE_PROJECT_ID'), 'FIREBASE_PROJECT_ID'),
+      admobBannerAndroid: pick(const String.fromEnvironment('ADMOB_BANNER_ANDROID'), 'ADMOB_BANNER_ANDROID'),
+      admobBannerIos: pick(const String.fromEnvironment('ADMOB_BANNER_IOS'), 'ADMOB_BANNER_IOS'),
+      admobInterstitialAndroid: pick(const String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID'), 'ADMOB_INTERSTITIAL_ANDROID'),
+      admobInterstitialIos: pick(const String.fromEnvironment('ADMOB_INTERSTITIAL_IOS'), 'ADMOB_INTERSTITIAL_IOS'),
+      interstitialEveryPhotos: pickInt(const String.fromEnvironment('ADS_INTERSTITIAL_EVERY_PHOTOS'), 'ADS_INTERSTITIAL_EVERY_PHOTOS', 3),
+      interstitialMinMinutes: pickInt(const String.fromEnvironment('ADS_INTERSTITIAL_MIN_MINUTES'), 'ADS_INTERSTITIAL_MIN_MINUTES', 3),
+    );
+  }
 
   final AppEnvironment environment;
 

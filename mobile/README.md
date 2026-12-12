@@ -22,9 +22,17 @@ Requirements: Flutter 3.38+ (Dart 3.10+).
 ```bash
 cd mobile
 cp .env.example .env            # fill in real values; .env is git-ignored
+ln -s ../../.env assets/env/app.env   # once: lets a plain `flutter run` read .env (debug only)
 flutter pub get
-flutter run --dart-define-from-file=.env
+flutter run                     # pick a device; no extra flag needed
 ```
+
+**How the settings reach the app.** They are read at build time. `--dart-define-from-file=.env` always works and
+always wins. For local development, `assets/env/app.env` (a git-ignored link to your `.env`, see
+`assets/env/README.md`) is bundled in **debug/profile** builds and fills in any setting that was not defined, so a
+plain `flutter run` (or the IDE Run button) works. **Release builds never read it**: build them with
+`--dart-define-from-file=.env` (or CI secrets). Without the link (fresh clone, CI) the app simply reports
+"App configuration is missing".
 
 ### Environment variables
 
@@ -83,7 +91,8 @@ configured with the same Supabase project (see `backend/README.md`).
 ## Run, test, build
 
 ```bash
-flutter run --dart-define-from-file=.env     # run
+flutter run                                  # run (needs the assets/env/app.env link, see above)
+flutter run --dart-define-from-file=.env     # run, passing the settings explicitly
 flutter analyze                              # lints
 flutter test                                 # unit + widget tests (no network)
 flutter build apk --debug --dart-define-from-file=.env

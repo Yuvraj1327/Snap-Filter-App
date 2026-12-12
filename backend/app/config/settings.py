@@ -32,6 +32,10 @@ class Settings(BaseSettings):
     # Comma-separated list of allowed browser origins (React admin, website).
     # The Flutter mobile app is not a browser and is not subject to CORS.
     cors_origins: str = "http://localhost:5173"
+    # Development convenience: also allow `http(s)://localhost`, `127.0.0.1` and `[::1]` on ANY port, because
+    # `flutter run -d chrome` picks a random port for the mobile app. It is ignored in production
+    # (APP_ENV=prod), where only CORS_ORIGINS applies. Set to false to turn it off in dev too.
+    cors_allow_local_dev_origins: bool = True
 
     # --- Supabase ----------------------------------------------------------
     supabase_url: str = ""
@@ -92,6 +96,13 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def cors_origin_regex(self) -> str | None:
+        """Extra origins accepted by CORS: local development only, never in production."""
+        if self.is_production or not self.cors_allow_local_dev_origins:
+            return None
+        return r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$"
 
     @property
     def is_production(self) -> bool:

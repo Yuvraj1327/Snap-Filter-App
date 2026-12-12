@@ -84,6 +84,9 @@ flutter:
 
   assets:
     - assets/images/logo.png
+    # Local development only: a link to .env so a plain `flutter run` works (see assets/env/README.md).
+    # Empty in a fresh clone / CI; never read by release builds.
+    - assets/env/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

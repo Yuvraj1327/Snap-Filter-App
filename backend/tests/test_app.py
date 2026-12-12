@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from app.core.error_handlers import register_error_handlers
 from app.core.exceptions import ForbiddenError, NotFoundError
-from app.main import app
+from app.main import app, create_app
 
 
 @pytest.fixture
@@ -34,6 +34,57 @@ def test_cors_allows_configured_origin(client: TestClient) -> None:
 def test_cors_rejects_other_origin(client: TestClient) -> None:
     res = client.get("/health", headers={"Origin": "http://evil.example"})
     assert "access-control-allow-origin" not in res.headers
+
+
+def _preflight(client: TestClient, origin: str):
+    return client.options(
+        "/api/v1/auth/permissions",
+        headers={"Origin": origin, "Access-Control-Request-Method": "GET", "Access-Control-Request-Headers": "authorization"},
+    )
+
+
+def test_cors_in_development_accepts_localhost_on_any_port(client: TestClient) -> None:
+    # `flutter run -d chrome` serves the app on a random port.
+    for origin in ("http://localhost:54894", "http://localhost:5173", "http://127.0.0.1:3000", "http://localhost", "http://[::1]:8080"):
+        res = _preflight(client, origin)
+        assert res.status_code == 200, origin
+        assert res.headers["access-control-allow-origin"] == origin
+
+
+def test_cors_local_rule_does_not_match_lookalike_or_remote_origins(client: TestClient) -> None:
+    for origin in (
+        "http://localhost.evil.example",
+        "http://evil.example:5173",
+        "http://localhost:abc",
+        "http://localhost:123456",
+        "https://localhost.evil.example:3000",
+        "http://notlocalhost:3000",
+        "http://127.0.0.1.evil.example",
+        "ftp://localhost:3000",
+    ):
+        res = _preflight(client, origin)
+        assert "access-control-allow-origin" not in res.headers, origin
+
+
+def test_cors_local_rule_is_off_in_production_and_can_be_switched_off(settings, storage, push, db) -> None:
+    prod = settings.model_copy(
+        update={
+            "app_env": "prod",
+            "supabase_url": "https://abc.supabase.co",
+            "cors_origins": "https://admin.example.test",
+            "debug": False,
+        }
+    )
+    assert prod.cors_origin_regex is None
+    off = settings.model_copy(update={"cors_allow_local_dev_origins": False})
+    assert off.cors_origin_regex is None
+    assert settings.cors_origin_regex is not None
+    with TestClient(create_app(off, storage=storage, push_provider=push)) as c:
+        assert "access-control-allow-origin" not in _preflight(c, "http://localhost:54894").headers
+        assert _preflight(c, "http://localhost:5173").headers["access-control-allow-origin"] == "http://localhost:5173"
+    with TestClient(create_app(prod, storage=storage, push_provider=push)) as c:
+        assert "access-control-allow-origin" not in _preflight(c, "http://localhost:54894").headers
+        assert _preflight(c, "https://admin.example.test").headers["access-control-allow-origin"] == "https://admin.example.test"
 
 
 def test_error_handlers_cover_app_validation_and_unhandled_errors() -> None:

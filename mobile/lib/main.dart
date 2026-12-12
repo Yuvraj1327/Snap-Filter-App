@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'config/app_config.dart';
+import 'config/env_file.dart';
 import 'core/providers/providers.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/ads/application/ad_controller.dart';
@@ -23,11 +24,13 @@ import 'utils/app_logger.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final config = AppConfig.fromEnvironment();
+  // --dart-define values win. In a local debug run the linked .env (assets/env/app.env) fills the rest,
+  // so a plain `flutter run` works without any flag. Release builds never read it.
+  final config = AppConfig.fromEnvironment(fallback: await loadDevEnvFile());
   if (!config.isConfigured) {
     AppLogger.error(
-      'Missing build-time config: ${config.missingRequiredKeys.join(', ')}. '
-      'Run with --dart-define-from-file=.env (see .env.example).',
+      'Missing config: ${config.missingRequiredKeys.join(', ')}. Create mobile/.env from .env.example and link it '
+      'with: ln -s ../../.env assets/env/app.env (or run with --dart-define-from-file=.env).',
     );
     // Show a clear on-screen message instead of crashing in Supabase.initialize.
     runApp(_MissingConfigApp(missing: config.missingRequiredKeys));
