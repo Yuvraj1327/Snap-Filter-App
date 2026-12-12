@@ -1,17 +1,20 @@
 # New Looks brand assets
 
-`logo-original.png`: the supplied logo (1254x1254, transparent background). Everything else is generated from it
-by cropping to the artwork and fitting it into each size:
+`logo-original.png`: the supplied logo (1254x1254, a blue rounded square with a white camera, on a white background).
+`logo-transparent.png`: the same logo cut out with a transparent background (1024x1024). Everything else is generated
+from `logo-original.png`:
 
 | Where | Files |
 |---|---|
-| Mobile in-app logo | `mobile/assets/images/logo.png` (via `AppBranding.logoAsset`) |
-| Android launcher icons | `mobile/android/app/src/main/res/mipmap-*/ic_launcher.png` (logo on white) |
+| Mobile in-app logo | `mobile/assets/images/logo.png` (via `AppBranding.logoAsset`), transparent |
+| Android launcher icons | `mobile/android/app/src/main/res/mipmap-*/ic_launcher.png`, the rounded square on transparent |
 | Android launch screen | `mobile/android/app/src/main/res/drawable/launch_logo.png` |
-| iOS app icons | `mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/*` (opaque, as the App Store requires) |
+| iOS app icons | `mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/*`, full-bleed blue and opaque (iOS adds the rounded corners; the App Store forbids transparency) |
 | iOS launch screen | `mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/*` |
-| Admin panel | `admin/public/logo.png`, `favicon.png`, `apple-touch-icon.png`, `dashboard-banner.jpg` (JPEG of `dashboard-banner.png`, 2172x724), `login-bg.jpg` (the sign-in artwork from `login-design-original.png` with its baked-in card painted out) |
+| Admin panel | `admin/public/logo.png`, `favicon.png`, `apple-touch-icon.png` |
 | Website | `website/public/logo.png`, `favicon.png`, `apple-touch-icon.png` |
+| Admin banner and sign-in artwork | `dashboard-banner.png` (-> `admin/public/dashboard-banner.jpg`) and `login-design-original.png` (-> `login-bg.jpg`) are separate supplied artwork. The banner still shows the **earlier** logo inside its picture |
 
-To change the logo, replace `logo-original.png` and regenerate these files (any image tool; keep the transparent
-background for the `logo.png` files and a white, alpha-free background for the app icons).
+To change the logo, replace `logo-original.png` and regenerate these files: cut the white margin away (the margin is the
+near-white area connected to the image border), crop to the square, and resize. For the iOS icons, extend the blue into
+the rounded corners smoothly so the result is a full square.

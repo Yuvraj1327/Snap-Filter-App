@@ -15,7 +15,7 @@ code { font-size: 12px; background: var(--neutral-bg); padding: 1px 5px; border-
 .shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100%; transition: grid-template-columns 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); }
 .sidebar { background: var(--sidebar-1); color: var(--sidebar-fg); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .sidebar__brand { height: var(--topbar-height); display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-5); font-weight: 700; font-size: 17px; border-bottom: 1px solid var(--sidebar-border); flex: none; }
-.sidebar__logo { width: 32px; height: 32px; border-radius: 8px; background: #fff; padding: 2px; box-shadow: 0 1px 3px rgb(15 42 92 / 18%); object-fit: contain; flex: none; } /* white tile: the logo's navy would vanish on the dark sidebar */
+.sidebar__logo { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgb(255 255 255 / 22%); object-fit: contain; flex: none; } /* the logo is itself a rounded blue square; a faint ring keeps it distinct on the blue sidebar */
 .sidebar__nav { flex: 1 1 auto; min-height: 0; padding: var(--space-4) var(--space-3); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; position: relative; z-index: 1; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 28%) transparent; }
 .sidebar__footer { flex: none; padding: var(--space-3) var(--space-3) var(--space-4); border-top: 1px solid var(--sidebar-border); }
 .sidebar__footer .nav-group { margin: 0; padding: 0; border-top: 0; }

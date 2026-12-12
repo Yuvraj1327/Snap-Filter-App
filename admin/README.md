@@ -146,8 +146,8 @@ banner with the logo, name and a *Manage Filters* button is shown instead, so no
 ## Branding
 
 The New Looks logo is bundled with the panel (`public/logo.png`, `favicon.png`, `apple-touch-icon.png`):
-sidebar, login and reset-password pages, and the browser tab. It sits on a white tile because the logo's
-navy would disappear on the dark sidebar. The *Application -> Logo* upload in Settings is separate: it is
+sidebar, login and reset-password pages, and the browser tab. The logo is a rounded blue square on a
+transparent background (a faint ring keeps it visible on the blue sidebar). The *Application -> Logo* upload in Settings is separate: it is
 the logo the customer app reads from `GET /app/config`. The original artwork is in `../docs/brand/`.
 
 ### Sign-in page
