@@ -1,10 +1,11 @@
-/// A filter that an [ArEngine] can apply. The concrete asset format is
-/// decided together with the AR SDK; until then nothing implements loading.
+/// A filter that an [ArEngine] can apply. The asset format belongs to the engine
+/// (the 2D overlay engine reads transparent PNG/WebP pictures).
 class ArFilter {
   const ArFilter({
     required this.id,
     required this.name,
     this.categoryId,
+    this.categoryName,
     this.thumbnailUrl,
   });
 
@@ -12,6 +13,9 @@ class ArFilter {
   final String id;
   final String name;
   final String? categoryId;
+
+  /// Used to decide where on the face the filter sits (see `overlayAnchorFor`).
+  final String? categoryName;
   final String? thumbnailUrl;
 }
 

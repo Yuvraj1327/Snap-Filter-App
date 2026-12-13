@@ -14,7 +14,7 @@ import '../../gallery/domain/photo_models.dart';
 import '../ar/adaptive_throttle.dart';
 import '../ar/ar_engine.dart';
 import '../ar/face_tracking_stabilizer.dart';
-import '../ar/unconfigured_ar_engine.dart';
+import '../ar/overlay_ar_engine.dart';
 import '../data/camera_plugin_service.dart';
 import '../data/camera_service.dart';
 import '../data/face_tracker.dart';
@@ -39,9 +39,9 @@ final faceTrackerProvider = Provider.autoDispose<FaceTracker>((ref) {
   return tracker;
 });
 
-/// Swap this for the real implementation once an AR SDK is approved.
+/// The free 2D overlay engine. A vendor AR SDK (3D effects) can replace it behind the same interface.
 final arEngineProvider = Provider.autoDispose<ArEngine>((ref) {
-  const engine = UnconfiguredArEngine();
+  final engine = OverlayArEngine(normalize: ref.read(photoProcessorProvider).normalize);
   ref.onDispose(() => unawaited(engine.dispose()));
   return engine;
 });

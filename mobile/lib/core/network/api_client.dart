@@ -43,6 +43,16 @@ class ApiClient {
   }) =>
       _send('GET', path, query: query);
 
+  /// GET for endpoints that answer with a JSON array (e.g. `/filters/featured`).
+  Future<List<dynamic>> getJsonList(
+    String path, {
+    Map<String, dynamic>? query,
+  }) async {
+    final data = await _sendRaw('GET', path, query: query);
+    if (data is List<dynamic>) return data;
+    throw const AppException.unknown();
+  }
+
   Future<Map<String, dynamic>> patchJson(
     String path, {
     required Map<String, dynamic> body,
@@ -78,6 +88,21 @@ class ApiClient {
     Map<String, dynamic>? query,
     bool allowEmpty = false,
   }) async {
+    final data = await _sendRaw(method, path, body: body, query: query, allowEmpty: allowEmpty);
+    if (data is Map<String, dynamic>) return data;
+    if (allowEmpty && (data == null || data == '')) return const <String, dynamic>{};
+    throw const AppException.unknown();
+  }
+
+  /// Sends the request (with the 401 -> refresh -> retry handling) and returns the decoded body of
+  /// a 2xx response as is; non-2xx answers throw the mapped [AppException].
+  Future<Object?> _sendRaw(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? query,
+    bool allowEmpty = false,
+  }) async {
     var response = await _request(method, path, body, _tokens.accessToken, query);
 
     if (response.statusCode == 401) {
@@ -95,7 +120,8 @@ class ApiClient {
     if (status >= 200 && status < 300) {
       final data = response.data;
       if (data is Map<String, dynamic>) return data;
-      if (allowEmpty && (data == null || data == '')) return const <String, dynamic>{};
+      if (data is List<dynamic>) return data;
+      if (allowEmpty && (data == null || data == '')) return data;
       throw AppException.unknown(status);
     }
     throw AppException.fromResponseBody(response.data, statusCode: status);

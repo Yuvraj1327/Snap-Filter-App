@@ -2053,6 +2053,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The photo could not be uploaded. Please try again.'**
   String get errorPhotoUpload;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingStartExploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Exploring'**
+  String get onboardingStartExploring;
+
+  /// No description provided for @onboardingPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String onboardingPageOf(int current, int total);
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Your *New Look*'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingSubtitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Try amazing hairstyles and beard styles with AI filters.'**
+  String get onboardingSubtitle1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Hair.\n*Your Style.*'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingSubtitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore 100+ hairstyle options from classic cuts to modern trends.'**
+  String get onboardingSubtitle2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Your *Look*.'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingSubtitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Try different beard styles and find the perfect match for your face.'**
+  String get onboardingSubtitle3;
+
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'See It. *Try It.* Love It.'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingSubtitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your camera to preview hairstyles and beard looks in real time.'**
+  String get onboardingSubtitle4;
+
+  /// No description provided for @authTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Your New Look'**
+  String get authTagline;
+
+  /// No description provided for @authSignUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started and explore new styles'**
+  String get authSignUpSubtitle;
+
+  /// No description provided for @settingsSecuritySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Password and email'**
+  String get settingsSecuritySubtitle;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage alerts & updates'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @settingsSubscriptionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your plan'**
+  String get settingsSubscriptionSubtitle;
+
+  /// No description provided for @settingsReferralSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends & earn rewards'**
+  String get settingsReferralSubtitle;
+
+  /// No description provided for @settingsPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data, privacy and account control'**
+  String get settingsPrivacySubtitle;
+
+  /// No description provided for @settingsHelpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help or contact us'**
+  String get settingsHelpSubtitle;
+
+  /// No description provided for @settingsAboutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App version, terms & more'**
+  String get settingsAboutSubtitle;
+
+  /// No description provided for @homeNavHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeNavHome;
+
+  /// No description provided for @homeNavExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get homeNavExplore;
+
+  /// No description provided for @homeHairStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair Styles'**
+  String get homeHairStyles;
+
+  /// No description provided for @homeBeardStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard Styles'**
+  String get homeBeardStyles;
+
+  /// No description provided for @homeFaceFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Face Filters'**
+  String get homeFaceFilters;
+
+  /// No description provided for @homeCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get homeCategories;
+
+  /// No description provided for @homeTrending.
+  ///
+  /// In en, this message translates to:
+  /// **'Trending Looks'**
+  String get homeTrending;
+
+  /// No description provided for @homePopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Collections'**
+  String get homePopular;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeLooksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Look} other{{count} Looks}}'**
+  String homeLooksCount(int count);
+
+  /// No description provided for @homeTryNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Your Look Now'**
+  String get homeTryNow;
+
+  /// No description provided for @homeAddFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get homeAddFavourite;
+
+  /// No description provided for @homeRemoveFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get homeRemoveFavourite;
+
+  /// No description provided for @homeSectionLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load looks right now.'**
+  String get homeSectionLoadFailed;
+
+  /// No description provided for @homeNoLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'No looks available yet.'**
+  String get homeNoLooks;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get exploreTitle;
 }
 
 class _AppLocalizationsDelegate

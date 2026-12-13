@@ -1119,4 +1119,135 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorPhotoUpload =>
       'The photo could not be uploaded. Please try again.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingGetStarted => 'Get Started';
+
+  @override
+  String get onboardingStartExploring => 'Start Exploring';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get onboardingTitle1 => 'Find Your *New Look*';
+
+  @override
+  String get onboardingSubtitle1 =>
+      'Try amazing hairstyles and beard styles with AI filters.';
+
+  @override
+  String get onboardingTitle2 => 'Your Hair.\n*Your Style.*';
+
+  @override
+  String get onboardingSubtitle2 =>
+      'Explore 100+ hairstyle options from classic cuts to modern trends.';
+
+  @override
+  String get onboardingTitle3 => 'Complete Your *Look*.';
+
+  @override
+  String get onboardingSubtitle3 =>
+      'Try different beard styles and find the perfect match for your face.';
+
+  @override
+  String get onboardingTitle4 => 'See It. *Try It.* Love It.';
+
+  @override
+  String get onboardingSubtitle4 =>
+      'Use your camera to preview hairstyles and beard looks in real time.';
+
+  @override
+  String get authTagline => 'Find Your New Look';
+
+  @override
+  String get authSignUpSubtitle => 'Get started and explore new styles';
+
+  @override
+  String get settingsSecuritySubtitle => 'Password and email';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Manage alerts & updates';
+
+  @override
+  String get settingsSubscriptionSubtitle => 'Manage your plan';
+
+  @override
+  String get settingsReferralSubtitle => 'Invite friends & earn rewards';
+
+  @override
+  String get settingsPrivacySubtitle => 'Data, privacy and account control';
+
+  @override
+  String get settingsHelpSubtitle => 'Get help or contact us';
+
+  @override
+  String get settingsAboutSubtitle => 'App version, terms & more';
+
+  @override
+  String get homeNavHome => 'Home';
+
+  @override
+  String get homeNavExplore => 'Explore';
+
+  @override
+  String get homeHairStyles => 'Hair Styles';
+
+  @override
+  String get homeBeardStyles => 'Beard Styles';
+
+  @override
+  String get homeFaceFilters => 'Face Filters';
+
+  @override
+  String get homeCategories => 'Categories';
+
+  @override
+  String get homeTrending => 'Trending Looks';
+
+  @override
+  String get homePopular => 'Popular Collections';
+
+  @override
+  String get homeSeeAll => 'See All';
+
+  @override
+  String homeLooksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Looks',
+      one: '1 Look',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTryNow => 'Try Your Look Now';
+
+  @override
+  String get homeAddFavourite => 'Add to favourites';
+
+  @override
+  String get homeRemoveFavourite => 'Remove from favourites';
+
+  @override
+  String get homeSectionLoadFailed => 'Couldn\'t load looks right now.';
+
+  @override
+  String get homeNoLooks => 'No looks available yet.';
+
+  @override
+  String get exploreTitle => 'Explore';
 }

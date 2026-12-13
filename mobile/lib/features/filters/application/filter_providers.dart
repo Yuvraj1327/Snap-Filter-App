@@ -62,3 +62,23 @@ final filterListProvider =
       .watch(filterRepositoryProvider)
       .filters(categoryId: category, refresh: revision > 0);
 });
+
+/// Every available filter (all categories), cached by the repository. The home screen uses it for
+/// the artwork of the collections.
+final allFiltersProvider = FutureProvider.autoDispose<List<FilterSummary>>((ref) {
+  final revision = ref.watch(filtersRevisionProvider);
+  return ref.watch(filterRepositoryProvider).filters(refresh: revision > 0);
+});
+
+/// The filters one category contains (null = all), for the Explore / See all screen.
+final filtersByCategoryProvider =
+    FutureProvider.autoDispose.family<List<FilterSummary>, String?>((ref, categoryId) {
+  final revision = ref.watch(filtersRevisionProvider);
+  return ref.watch(filterRepositoryProvider).filters(categoryId: categoryId, refresh: revision > 0);
+});
+
+/// The admin-featured filters shown as "Trending Looks".
+final featuredFiltersProvider = FutureProvider.autoDispose<List<FilterSummary>>((ref) {
+  final revision = ref.watch(filtersRevisionProvider);
+  return ref.watch(filterRepositoryProvider).featured(refresh: revision > 0);
+});

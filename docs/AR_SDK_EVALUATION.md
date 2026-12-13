@@ -1,6 +1,13 @@
 # AR SDK Evaluation (Step 5)
 
-**Status: decision pending. No AR SDK has been selected, purchased or integrated.**
+**Status: vendor SDK decision pending. No vendor AR SDK has been selected, purchased or integrated.**
+
+**Interim engine (built):** `OverlayArEngine` (`mobile/lib/features/camera/ar/overlay_ar_engine.dart`)
+draws a filter as a flat 2D picture (PNG/WebP with a transparent background) on the live preview and
+into the saved photo, placed from the ML Kit face box, landmarks and eye line. It is free and suits
+hair, beards, glasses and caps. It is not a 3D mesh engine: no masks that bend with the face, depth or
+animated lenses, so a vendor SDK is still the route for Snapchat-style lenses. Placement constants
+(`overlay_placement.dart`) were set from face geometry and unit tests, and need tuning on real faces.
 The camera, face-tracking and engine-abstraction foundation is built (free tooling only), so the
 SDK can be dropped in behind one interface once approved.
 

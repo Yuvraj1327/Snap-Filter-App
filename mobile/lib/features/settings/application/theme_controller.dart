@@ -13,6 +13,9 @@ final preferencesRepositoryProvider = Provider<PreferencesRepository>(
   (ref) => PreferencesRepository(ref.watch(apiClientProvider)),
 );
 
+/// What the app looks like until the user chooses otherwise: light, not the phone's setting.
+const defaultThemeMode = ThemeMode.light;
+
 /// Result of changing the appearance, so the UI can say whether the account was updated.
 enum ThemeChange { saved, savedLocallyOnly }
 
@@ -25,7 +28,7 @@ class ThemeController extends Notifier<ThemeMode> {
   ThemeStore get _store => ref.read(themeStoreProvider);
 
   @override
-  ThemeMode build() => _store.read() ?? ThemeMode.system;
+  ThemeMode build() => _store.read() ?? defaultThemeMode;
 
   Future<ThemeChange> select(ThemeMode mode) async {
     state = mode;
@@ -34,14 +37,15 @@ class ThemeController extends Notifier<ThemeMode> {
   }
 
   /// After sign-in: a choice already made on this device wins and is pushed to the account;
-  /// a device with no choice adopts the account's.
+  /// a device with no choice adopts the account's. An account value of `system` is every new
+  /// account's default, so it says nothing about preference and does not override the light default.
   Future<void> reconcileWithAccount() async {
     if (!ref.read(authControllerProvider).isAuthenticated) return;
     try {
       final account = themeModeFromName((await ref.read(preferencesRepositoryProvider).fetch()).theme);
       final local = _store.read();
       if (local == null) {
-        if (account != null && account != state) state = account;
+        if (account != null && account != ThemeMode.system && account != state) state = account;
       } else if (local != account) {
         await _syncToAccount(local);
       }

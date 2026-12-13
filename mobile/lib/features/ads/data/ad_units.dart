@@ -24,6 +24,7 @@ class AdUnits {
   bool get hasAny => banner != null || interstitial != null;
 
   factory AdUnits.forConfig(AppConfig config, {required bool isIos}) {
+    if (!config.adsEnabled) return const AdUnits(banner: null, interstitial: null, isTest: false);
     if (!config.isProduction) {
       return AdUnits(
         banner: isIos ? testBannerIos : testBannerAndroid,

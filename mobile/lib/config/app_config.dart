@@ -37,6 +37,7 @@ class AppConfig {
     this.firebaseAppId = '',
     this.firebaseMessagingSenderId = '',
     this.firebaseProjectId = '',
+    this.adsEnabled = true,
     this.admobBannerAndroid = '',
     this.admobBannerIos = '',
     this.admobInterstitialAndroid = '',
@@ -73,6 +74,7 @@ class AppConfig {
       firebaseAppId: pick(const String.fromEnvironment('FIREBASE_APP_ID'), 'FIREBASE_APP_ID'),
       firebaseMessagingSenderId: pick(const String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID'), 'FIREBASE_MESSAGING_SENDER_ID'),
       firebaseProjectId: pick(const String.fromEnvironment('FIREBASE_PROJECT_ID'), 'FIREBASE_PROJECT_ID'),
+      adsEnabled: pick(const String.fromEnvironment('ADS_ENABLED'), 'ADS_ENABLED', 'true').toLowerCase() != 'false',
       admobBannerAndroid: pick(const String.fromEnvironment('ADMOB_BANNER_ANDROID'), 'ADMOB_BANNER_ANDROID'),
       admobBannerIos: pick(const String.fromEnvironment('ADMOB_BANNER_IOS'), 'ADMOB_BANNER_IOS'),
       admobInterstitialAndroid: pick(const String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID'), 'ADMOB_INTERSTITIAL_ANDROID'),
@@ -117,6 +119,10 @@ class AppConfig {
   final String firebaseAppId;
   final String firebaseMessagingSenderId;
   final String firebaseProjectId;
+
+  /// Master switch for ads. `ADS_ENABLED=false` turns every ad off in any environment (also the
+  /// test ads of dev/staging builds). Defaults to on.
+  final bool adsEnabled;
 
   /// PRODUCTION AdMob ad unit ids. Only ever used when [isProduction]; every other
   /// environment uses Google's public test units.

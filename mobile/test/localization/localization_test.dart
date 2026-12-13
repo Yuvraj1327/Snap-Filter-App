@@ -171,7 +171,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Home in English.
-      expect(find.text('Open camera'), findsOneWidget);
+      expect(find.text('Explore'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
@@ -189,8 +189,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      expect(find.text(hi.homeOpenCamera), findsOneWidget);
-      expect(find.text('Open camera'), findsNothing);
+      expect(find.text(hi.homeNavExplore), findsOneWidget);
+      expect(find.text('Explore'), findsNothing);
     });
 
     testWidgets('a saved language is used when the app starts', (tester) async {

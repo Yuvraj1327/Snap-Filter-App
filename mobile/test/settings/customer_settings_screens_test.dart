@@ -117,9 +117,9 @@ void main() {
 
   // ------------------------------------------------------------------ appearance
   group('Appearance', () {
-    testWidgets('follows the system by default; Dark and Light apply at once and are saved', (tester) async {
+    testWidgets('is Light by default; Dark and Light apply at once and are saved', (tester) async {
       await pumpApp(tester);
-      expect(appThemeMode(tester), ThemeMode.system);
+      expect(appThemeMode(tester), ThemeMode.light);
 
       await openSettingsEntry(tester, 'settings-appearance');
       expect(find.text('System default'), findsOneWidget);

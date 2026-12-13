@@ -25,6 +25,8 @@ class FilterRepository {
   List<FilterCategory>? _categories;
   DateTime? _categoriesAt;
   final _filters = <String, ({List<FilterSummary> items, DateTime at})>{};
+  List<FilterSummary>? _featured;
+  DateTime? _featuredAt;
 
   bool _fresh(DateTime? at) => at != null && _now().difference(at) < cacheTtl;
 
@@ -53,6 +55,26 @@ class FilterRepository {
     return items;
   }
 
+  /// The filters the admin highlighted ("featured"), in the admin's order. Short list, one request.
+  Future<List<FilterSummary>> featured({bool refresh = false}) async {
+    final cached = _featured;
+    if (!refresh && cached != null && _fresh(_featuredAt)) return cached;
+    final raw = await _api.getJsonList('/filters/featured');
+    final items = <FilterSummary>[];
+    for (final item in raw) {
+      if (item is Map<String, dynamic>) {
+        try {
+          items.add(FilterSummary.fromJson(item));
+        } on Object {
+          // Skip a malformed item rather than failing the whole list.
+        }
+      }
+    }
+    _featured = items;
+    _featuredAt = _now();
+    return items;
+  }
+
   /// Signed URL + version for a filter's AR asset. A 404 means the filter was
   /// disabled or removed since the list was loaded.
   Future<FilterAssetAccess> assetAccess(String filterId) async =>
@@ -63,6 +85,8 @@ class FilterRepository {
     _categories = null;
     _categoriesAt = null;
     _filters.clear();
+    _featured = null;
+    _featuredAt = null;
   }
 
   Future<List<T>> _allPages<T>(

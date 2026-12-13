@@ -10,13 +10,17 @@ import '../features/auth/presentation/sign_up_screen.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/auth/presentation/verify_email_screen.dart';
 import '../features/camera/presentation/camera_screen.dart';
+import '../features/filters/presentation/explore_screen.dart';
 import '../features/gallery/presentation/gallery_screen.dart';
+import '../features/home/presentation/app_shell.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/edit_profile_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/legal/presentation/legal_screen.dart';
 import '../features/localization/presentation/language_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
+import '../features/onboarding/application/onboarding_controller.dart';
+import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/referral/presentation/referral_screen.dart';
 import '../features/subscription/presentation/subscription_screen.dart';
 import '../features/support/presentation/about_screen.dart';
@@ -34,20 +38,25 @@ import 'app_routes.dart';
 /// Pure redirect rule, separated from GoRouter so it can be unit tested.
 ///
 /// - While the session is being restored / verified: stay on the splash.
-/// - Signed out: only login, sign-up and verify-email are reachable.
-/// - Signed in: login / sign-up / splash bounce to home.
-String? authRedirect(AuthStatus status, String location) {
+/// - Signed out: only login, sign-up and verify-email are reachable. On the very first launch
+///   ([onboardingPending]) the onboarding comes first.
+/// - Signed in: login / sign-up / splash / onboarding bounce to home.
+String? authRedirect(AuthStatus status, String location, {bool onboardingPending = false}) {
   final path = Uri.parse(location).path;
   switch (status) {
     case AuthStatus.initializing:
     case AuthStatus.bootstrapFailed:
       return path == AppRoutes.splash ? null : AppRoutes.splash;
     case AuthStatus.unauthenticated:
+      if (onboardingPending) return path == AppRoutes.onboarding ? null : AppRoutes.onboarding;
+      if (path == AppRoutes.onboarding) return AppRoutes.login;
       return (AppRoutes.public.contains(path) || AppRoutes.shared.contains(path))
           ? null
           : AppRoutes.login;
     case AuthStatus.authenticated:
-      return (path == AppRoutes.splash || AppRoutes.public.contains(path))
+      return (path == AppRoutes.splash ||
+              path == AppRoutes.onboarding ||
+              AppRoutes.public.contains(path))
           ? AppRoutes.home
           : null;
   }
@@ -60,67 +69,97 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen<AuthState>(authControllerProvider, (_, next) => status.value = next.status);
   ref.onDispose(status.dispose);
 
+  // True until the first-launch onboarding is finished or skipped.
+  final onboardingPending = ValueNotifier<bool>(!ref.read(onboardingControllerProvider));
+  ref.listen<bool>(onboardingControllerProvider, (_, completed) => onboardingPending.value = !completed);
+  ref.onDispose(onboardingPending.dispose);
+
+  final rootKey = GlobalKey<NavigatorState>();
+  final shellKey = GlobalKey<NavigatorState>();
+
   final router = GoRouter(
+    navigatorKey: rootKey,
     initialLocation: AppRoutes.splash,
-    refreshListenable: status,
-    redirect: (context, state) => authRedirect(status.value, state.uri.toString()),
+    refreshListenable: Listenable.merge([status, onboardingPending]),
+    redirect: (context, state) => authRedirect(
+      status.value,
+      state.uri.toString(),
+      onboardingPending: onboardingPending.value,
+    ),
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: AppRoutes.onboarding, builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpScreen()),
       GoRoute(
         path: AppRoutes.verifyEmail,
         builder: (_, state) => VerifyEmailScreen(email: state.extra as String?),
       ),
-      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+      // The camera is full screen: it opens on the root navigator, above the shell and its bar.
       GoRoute(
-        path: AppRoutes.profile,
-        builder: (_, _) => const ProfileScreen(),
-        routes: [
-          GoRoute(path: 'edit', builder: (_, _) => const EditProfileScreen()),
-        ],
+        path: AppRoutes.camera,
+        parentNavigatorKey: rootKey,
+        builder: (_, _) => const CameraScreen(),
       ),
-      GoRoute(path: AppRoutes.camera, builder: (_, _) => const CameraScreen()),
-      GoRoute(path: AppRoutes.gallery, builder: (_, _) => const GalleryScreen()),
-      GoRoute(
-        path: AppRoutes.settings,
-        builder: (_, _) => const SettingsScreen(),
+      // Every signed-in page lives in the shell, so the bottom bar stays while pages change.
+      ShellRoute(
+        navigatorKey: shellKey,
+        builder: (_, state, child) => AppShell(location: state.uri.path, child: child),
         routes: [
+          GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
           GoRoute(
-            path: 'security',
-            builder: (_, _) => const AccountSecurityScreen(),
+            path: AppRoutes.profile,
+            builder: (_, _) => const ProfileScreen(),
             routes: [
-              GoRoute(path: 'password', builder: (_, _) => const ChangePasswordScreen()),
-              GoRoute(path: 'email', builder: (_, _) => const ChangeEmailScreen()),
+              GoRoute(path: 'edit', builder: (_, _) => const EditProfileScreen()),
             ],
           ),
-          GoRoute(path: 'appearance', builder: (_, _) => const AppearanceScreen()),
-          GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
+          GoRoute(path: AppRoutes.gallery, builder: (_, _) => const GalleryScreen()),
           GoRoute(
-            path: 'privacy',
-            builder: (_, _) => const PrivacyScreen(),
+            path: AppRoutes.explore,
+            builder: (_, state) => ExploreScreen(initialCategoryId: state.uri.queryParameters['category']),
+          ),
+          GoRoute(
+            path: AppRoutes.settings,
+            builder: (_, _) => const SettingsScreen(),
             routes: [
-              GoRoute(path: 'delete-account', builder: (_, _) => const DeleteAccountScreen()),
+              GoRoute(
+                path: 'security',
+                builder: (_, _) => const AccountSecurityScreen(),
+                routes: [
+                  GoRoute(path: 'password', builder: (_, _) => const ChangePasswordScreen()),
+                  GoRoute(path: 'email', builder: (_, _) => const ChangeEmailScreen()),
+                ],
+              ),
+              GoRoute(path: 'appearance', builder: (_, _) => const AppearanceScreen()),
+              GoRoute(path: 'notifications', builder: (_, _) => const NotificationSettingsScreen()),
+              GoRoute(
+                path: 'privacy',
+                builder: (_, _) => const PrivacyScreen(),
+                routes: [
+                  GoRoute(path: 'delete-account', builder: (_, _) => const DeleteAccountScreen()),
+                ],
+              ),
             ],
           ),
+          GoRoute(path: AppRoutes.language, builder: (_, _) => const LanguageScreen()),
+          GoRoute(path: AppRoutes.referral, builder: (_, _) => const ReferralScreen()),
+          GoRoute(path: AppRoutes.subscription, builder: (_, _) => const SubscriptionScreen()),
+          GoRoute(
+            path: AppRoutes.notifications,
+            builder: (_, state) => NotificationsScreen(openId: state.uri.queryParameters['id']),
+          ),
+          GoRoute(path: AppRoutes.support, builder: (_, _) => const SupportScreen()),
+          GoRoute(path: AppRoutes.about, builder: (_, _) => const AboutScreen()),
+          GoRoute(
+            path: AppRoutes.terms,
+            builder: (_, _) => const LegalScreen(document: LegalDocument.terms),
+          ),
+          GoRoute(
+            path: AppRoutes.privacy,
+            builder: (_, _) => const LegalScreen(document: LegalDocument.privacy),
+          ),
         ],
-      ),
-      GoRoute(path: AppRoutes.language, builder: (_, _) => const LanguageScreen()),
-      GoRoute(path: AppRoutes.referral, builder: (_, _) => const ReferralScreen()),
-      GoRoute(path: AppRoutes.subscription, builder: (_, _) => const SubscriptionScreen()),
-      GoRoute(
-        path: AppRoutes.notifications,
-        builder: (_, state) => NotificationsScreen(openId: state.uri.queryParameters['id']),
-      ),
-      GoRoute(path: AppRoutes.support, builder: (_, _) => const SupportScreen()),
-      GoRoute(path: AppRoutes.about, builder: (_, _) => const AboutScreen()),
-      GoRoute(
-        path: AppRoutes.terms,
-        builder: (_, _) => const LegalScreen(document: LegalDocument.terms),
-      ),
-      GoRoute(
-        path: AppRoutes.privacy,
-        builder: (_, _) => const LegalScreen(document: LegalDocument.privacy),
       ),
     ],
   );

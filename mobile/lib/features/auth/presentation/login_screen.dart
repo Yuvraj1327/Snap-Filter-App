@@ -8,13 +8,13 @@ import '../../../core/errors/error_text.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers/providers.dart';
 import '../../../routing/app_routes.dart';
-import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/app_text_field.dart';
-import '../../../shared/widgets/brand_mark.dart';
-import '../../../shared/widgets/form_scaffold.dart';
 import '../../../shared/widgets/messages.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../utils/validators.dart';
+import 'widgets/auth_controls.dart';
+import 'widgets/auth_scaffold.dart';
+import 'widgets/auth_theme.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -61,24 +61,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final theme = Theme.of(context);
     final l10n = context.l10n;
 
-    return FormScaffold(
+    return AuthScaffold(
       child: Form(
         key: _formKey,
         child: AutofillGroup(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: BrandMark(size: 72)),
-              const SizedBox(height: AppSpacing.lg),
-              Text(l10n.authWelcomeBack,
-                  style: theme.textTheme.headlineMedium,
-                  textAlign: TextAlign.center),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(l10n.authWelcomeBack, style: theme.textTheme.headlineMedium),
+                  const ExcludeSemantics(child: Text('👋', style: TextStyle(fontSize: 22))),
+                ],
+              ),
               const SizedBox(height: AppSpacing.xs),
               Text(l10n.authLoginSubtitle(AppConstants.appName),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: AuthPalette.body, fontSize: 14),
                   textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.lg),
               if (_error != null) ...[
                 MessageBanner(message: errorText(l10n, _error!)),
                 if (_error!.code == 'email_not_confirmed')
@@ -115,18 +119,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 enabled: !_busy,
               ),
               const SizedBox(height: AppSpacing.lg),
-              AppButton(label: l10n.authLogIn, loading: _busy, onPressed: _submit),
+              AuthButton(label: l10n.authLogIn, loading: _busy, onPressed: _submit),
               const SizedBox(height: AppSpacing.md),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(l10n.authNoAccount),
-                  TextButton(
-                    onPressed: _busy ? null : () => context.go(AppRoutes.signUp),
-                    child: Text(l10n.authSignUp),
-                  ),
-                ],
+              AuthSwitchRow(
+                prompt: l10n.authNoAccount,
+                action: l10n.authSignUp,
+                onPressed: _busy ? null : () => context.go(AppRoutes.signUp),
               ),
               Center(
                 child: TextButton.icon(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers/providers.dart';
 import '../../../routing/app_routes.dart';
+import '../../../shared/widgets/wave_page.dart';
 import '../../../theme/app_spacing.dart';
 import '../../ads/presentation/ad_banner.dart';
 import '../../localization/application/locale_controller.dart';
@@ -55,74 +56,76 @@ class SettingsScreen extends ConsumerWidget {
       ThemeMode.system => l10n.appearanceSystem,
     };
 
+    final style = WaveStyle.of(context);
+
     Widget tile(IconData icon, String title, String route, {String? subtitle, Key? key}) =>
         ListTile(
           key: key,
-          leading: Icon(icon),
+          leading: Icon(icon, size: 28),
           title: Text(title),
           subtitle: subtitle == null ? null : Text(subtitle),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: Icon(Icons.chevron_right, color: style.navy),
           onTap: () => context.push(route),
         );
 
-    Widget section(String title, List<Widget> children) => Column(
+    Widget section(IconData icon, String title, List<Widget> children) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(
-                  left: AppSpacing.sm, bottom: AppSpacing.sm, top: AppSpacing.md),
-              child: Text(title,
-                  style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
-            ),
-            Card(child: Column(children: children)),
+            SectionTitle(icon: icon, text: title),
+            GlassCard(children: children),
           ],
         );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+    return WavePage(
+      title: l10n.settingsTitle,
       body: ListView(
-        padding: AppSpacing.screenPadding,
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         children: [
-          section(l10n.settingsAccount, [
+          section(Icons.person_outline, l10n.settingsAccount, [
             ListTile(
               key: const Key('settings-profile'),
-              leading: ProfileAvatar(profile: profile, radius: 22),
+              leading: ProfileAvatar(profile: profile, radius: 24),
               title: Text(profile?.displayNameOrNull ?? l10n.settingsAccount),
               subtitle: Text(profile?.email?.isNotEmpty == true ? profile!.email! : l10n.settingsMyProfile),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: Icon(Icons.chevron_right, color: style.navy),
               onTap: () => context.push(AppRoutes.profile),
             ),
-            tile(Icons.lock_outline, l10n.settingsSecurity, AppRoutes.settingsSecurity,
-                key: const Key('settings-security')),
+            tile(Icons.verified_user_outlined, l10n.settingsSecurity, AppRoutes.settingsSecurity,
+                subtitle: l10n.settingsSecuritySubtitle, key: const Key('settings-security')),
           ]),
-          section(l10n.settingsPreferences, [
+          section(Icons.settings, l10n.settingsPreferences, [
             tile(Icons.brightness_6_outlined, l10n.settingsAppearance, AppRoutes.appearance,
                 subtitle: appearanceName, key: const Key('settings-appearance')),
             tile(Icons.language, l10n.settingsLanguage, AppRoutes.language,
                 subtitle: languageName, key: const Key('settings-language')),
             tile(Icons.notifications_none, l10n.settingsNotifications, AppRoutes.notificationSettings,
-                key: const Key('settings-notifications')),
+                subtitle: l10n.settingsNotificationsSubtitle, key: const Key('settings-notifications')),
           ]),
-          section(l10n.settingsMembership, [
+          section(Icons.workspace_premium_outlined, l10n.settingsMembership, [
             tile(Icons.workspace_premium_outlined, l10n.settingsSubscription, AppRoutes.subscription,
-                key: const Key('settings-subscription')),
-            tile(Icons.card_giftcard_outlined, l10n.settingsReferral, AppRoutes.referral,
-                key: const Key('settings-referral')),
+                subtitle: l10n.settingsSubscriptionSubtitle, key: const Key('settings-subscription')),
+            tile(Icons.group_add_outlined, l10n.settingsReferral, AppRoutes.referral,
+                subtitle: l10n.settingsReferralSubtitle, key: const Key('settings-referral')),
           ]),
-          section(l10n.settingsHelpAbout, [
-            tile(Icons.privacy_tip_outlined, l10n.settingsPrivacyAccount, AppRoutes.privacySettings,
-                key: const Key('settings-privacy')),
-            tile(Icons.help_outline, l10n.settingsHelp, AppRoutes.support,
-                key: const Key('settings-help')),
+          section(Icons.info_outline, l10n.settingsHelpAbout, [
+            tile(Icons.shield_outlined, l10n.settingsPrivacyAccount, AppRoutes.privacySettings,
+                subtitle: l10n.settingsPrivacySubtitle, key: const Key('settings-privacy')),
+            tile(Icons.support_agent_outlined, l10n.settingsHelp, AppRoutes.support,
+                subtitle: l10n.settingsHelpSubtitle, key: const Key('settings-help')),
             tile(Icons.info_outline, l10n.settingsAboutApp, AppRoutes.about,
-                key: const Key('settings-about')),
+                subtitle: l10n.settingsAboutSubtitle, key: const Key('settings-about')),
           ]),
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(
             key: const Key('settings-logout'),
             icon: const Icon(Icons.logout),
             label: Text(l10n.authLogOut),
-            style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: theme.colorScheme.error,
+              backgroundColor: style.light ? const Color(0xFFFFF1F1) : null,
+              side: BorderSide(color: theme.colorScheme.error.withValues(alpha: 0.8)),
+              shape: const StadiumBorder(),
+            ),
             onPressed: () => _confirmLogout(context, ref),
           ),
         ],

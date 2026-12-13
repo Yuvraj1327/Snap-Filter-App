@@ -96,6 +96,12 @@ flutter run --dart-define-from-file=.env     # run, passing the settings explici
 flutter analyze                              # lints
 flutter test                                 # unit + widget tests (no network)
 flutter build apk --debug --dart-define-from-file=.env
+
+# Release-mode APK to install and test on a phone (Google's TEST AdMob id, debug-signed). A plain
+# `flutter build apk` stops on purpose: a release build must never ship the test AdMob id by accident.
+flutter build apk --release --dart-define-from-file=.env \
+  -P ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713 -P DEBUG_SIGNED_RELEASE=true
+# Store release: use your real AdMob app id and android/key.properties instead (docs/DEPLOYMENT.md).
 ```
 
 Extra verification scripts (use the backend virtualenv; need `brew install postgresql@16`):

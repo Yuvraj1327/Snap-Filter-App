@@ -146,4 +146,33 @@ void main() {
       throwsA(isA<AppException>().having((e) => e.statusCode, 'status', 404)),
     );
   });
+
+  group('featured', () {
+    test('reads the JSON array from /filters/featured and caches it', () async {
+      adapter.handler = (_) => jsonResponse(200, [filterJson('a'), filterJson('b')]);
+      final first = await repo.featured();
+      expect(first.map((f) => f.id), ['a', 'b']);
+      expect(adapter.requests.single.uri.path, '/api/v1/filters/featured');
+
+      await repo.featured();
+      expect(adapter.requests, hasLength(1), reason: 'second call served from the cache');
+
+      await repo.featured(refresh: true);
+      expect(adapter.requests, hasLength(2));
+    });
+
+    test('skips malformed items and fails on a non-array answer', () async {
+      adapter.handler = (_) => jsonResponse(200, [filterJson('a'), {'id': 5}]);
+      expect((await repo.featured()).map((f) => f.id), ['a']);
+
+      repo.invalidate();
+      adapter.handler = (_) => jsonResponse(200, {'items': []});
+      await expectLater(repo.featured(), throwsA(isA<AppException>()));
+    });
+
+    test('an empty list is a valid answer', () async {
+      adapter.handler = (_) => jsonResponse(200, <Object>[]);
+      expect(await repo.featured(), isEmpty);
+    });
+  });
 }

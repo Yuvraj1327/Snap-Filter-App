@@ -83,7 +83,7 @@ function FilterForm({ filter: initial, categories, onClose, onSaved }) {
         <TextField label="Sort order" type="number" value={values.sort_order} onChange={set('sort_order')} error={errors.sort_order} hint="Lower numbers appear first within the category." />
 
         <Notice tone="warning">
-          No AR SDK has been selected yet, so there is no defined AR asset format. The asset file is stored exactly as uploaded and is not validated here; its compatibility with the AR engine must be confirmed once the SDK is chosen.
+          The app draws the AR asset as a 2D picture on the face, so upload a PNG or WebP with a transparent background, cropped tightly around the item and facing front. Where it sits follows the words in the category and filter name (beard, glasses; anything else is treated as hair). The file is stored exactly as uploaded and is not validated here; other formats cannot be drawn by the app.
         </Notice>
 
         <div className="form__grid">

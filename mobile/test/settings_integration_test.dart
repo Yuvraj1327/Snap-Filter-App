@@ -91,6 +91,7 @@ void main() {
         'settings-about',
         'settings-logout',
       ]) {
+        await tester.scrollUntilVisible(find.byKey(Key(key)), 200);
         expect(find.byKey(Key(key)), findsOneWidget, reason: key);
       }
       expect(find.text('Account'), findsOneWidget);
@@ -127,7 +128,7 @@ void main() {
         (tester) async {
       await pumpApp(tester);
       await openSettings(tester);
-      await tester.ensureVisible(find.byKey(const Key('settings-logout')));
+      await tester.scrollUntilVisible(find.byKey(const Key('settings-logout')), 200);
       await tester.tap(find.byKey(const Key('settings-logout')));
       await tester.pumpAndSettle();
       expect(find.text('Log out?'), findsOneWidget);
@@ -139,13 +140,13 @@ void main() {
 
     testWidgets('the existing screens are untouched: home still opens the camera and returns', (tester) async {
       await pumpApp(tester);
-      await tester.tap(find.text('Open camera'));
+      await tester.tap(find.byKey(const Key('home-camera')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const Key('fake-preview')), findsOneWidget);
       await tester.tap(find.byTooltip('Close camera'));
       await tester.pumpAndSettle();
-      expect(find.text('Open camera'), findsOneWidget);
+      expect(find.byKey(const Key('home-camera')), findsOneWidget);
     });
   });
 
@@ -199,7 +200,7 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
           .read(adControllerProvider.notifier)
           .recordPhotoSaved();
-      await tester.tap(find.text('Open camera'));
+      await tester.tap(find.byKey(const Key('home-camera')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(ads.interstitialShows, 0, reason: 'never while the camera is open');

@@ -10,11 +10,15 @@ import 'config/env_file.dart';
 import 'core/providers/providers.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/ads/application/ad_controller.dart';
+import 'features/filters/application/favorites_controller.dart';
+import 'features/filters/data/favorites_store.dart';
 import 'features/localization/application/locale_controller.dart';
 import 'features/localization/data/locale_store.dart';
 import 'features/notifications/application/push_controller.dart';
 import 'features/notifications/data/device_store.dart';
 import 'features/notifications/data/push_service.dart';
+import 'features/onboarding/application/onboarding_controller.dart';
+import 'features/onboarding/data/onboarding_store.dart';
 import 'features/settings/application/theme_controller.dart';
 import 'features/settings/data/theme_store.dart';
 import 'features/subscription/application/subscription_providers.dart';
@@ -56,6 +60,8 @@ Future<void> main() async {
         localeStoreProvider.overrideWithValue(SharedPreferencesLocaleStore(prefs)),
         themeStoreProvider.overrideWithValue(SharedPreferencesThemeStore(prefs)),
         deviceStoreProvider.overrideWithValue(SharedPreferencesDeviceStore(prefs)),
+        onboardingStoreProvider.overrideWithValue(SharedPreferencesOnboardingStore(prefs)),
+        favoritesStoreProvider.overrideWithValue(SharedPreferencesFavoritesStore(prefs)),
         pushServiceProvider.overrideWithValue(push),
         purchaseServiceProvider.overrideWithValue(InAppPurchaseService()),
         adServiceProvider.overrideWithValue(

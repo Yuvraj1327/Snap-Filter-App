@@ -193,6 +193,7 @@ class _FilterTile extends ConsumerWidget {
               id: filter.id,
               name: filter.name,
               categoryId: filter.categoryId,
+              categoryName: filter.categoryName,
               thumbnailUrl: url,
             ),
           ),

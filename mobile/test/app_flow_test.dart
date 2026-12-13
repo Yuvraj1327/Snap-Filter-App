@@ -59,7 +59,7 @@ void main() {
   testWidgets('cold start with a stored session goes straight to home (persistence)', (tester) async {
     auth.hasSession = true;
     await pumpApp(tester);
-    expect(find.text('Hi, Asha Rao!'), findsOneWidget);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
     expect(find.text('Welcome back'), findsNothing);
   });
 
@@ -75,7 +75,7 @@ void main() {
   testWidgets('successful login shows the home screen', (tester) async {
     await pumpApp(tester);
     await logIn(tester);
-    expect(find.text('Hi, Asha Rao!'), findsOneWidget);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
   });
 
   testWidgets('invalid credentials show an error and stay on login', (tester) async {
@@ -174,7 +174,7 @@ void main() {
     profiles.fetchError = null;
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(find.text('Hi, Asha Rao!'), findsOneWidget);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
   });
 
   testWidgets('profile screen shows details and saves edits through the API', (tester) async {
@@ -222,6 +222,7 @@ void main() {
     await pumpApp(tester);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    expect(find.text('asha@example.com'), findsOneWidget);
     for (final label in [
       'Account security',
       'Appearance',
@@ -233,10 +234,9 @@ void main() {
       'Help & Support',
       'About the app',
     ]) {
-      await tester.ensureVisible(find.text(label));
+      await tester.scrollUntilVisible(find.text(label), 200);
       expect(find.text(label), findsOneWidget, reason: label);
     }
-    expect(find.text('asha@example.com'), findsOneWidget);
 
     // Help & Support is a real screen now (no contact details are configured in tests).
     await tester.ensureVisible(find.text('Help & Support'));
@@ -276,7 +276,7 @@ void main() {
   testWidgets('an expired session while using the app returns to login with a notice', (tester) async {
     auth.hasSession = true;
     await pumpApp(tester);
-    expect(find.text('Hi, Asha Rao!'), findsOneWidget);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
 
     auth.emit(AuthSessionEvent.signedOut);
     await tester.pumpAndSettle();
@@ -287,14 +287,14 @@ void main() {
   testWidgets('home opens the camera, and closing it returns to home with the session intact', (tester) async {
     auth.hasSession = true;
     await pumpApp(tester);
-    await tester.tap(find.text('Open camera'));
+    await tester.tap(find.byKey(const Key('home-camera')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('fake-preview')), findsOneWidget);
 
     await tester.tap(find.byTooltip('Close camera'));
     await tester.pumpAndSettle();
-    expect(find.text('Hi, Asha Rao!'), findsOneWidget);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
     expect(camera.liveCameras, 0, reason: 'camera released on leaving the screen');
     expect(auth.hasSession, isTrue);
   });

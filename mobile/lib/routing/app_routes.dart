@@ -4,6 +4,7 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String signUp = '/signup';
   static const String verifyEmail = '/verify-email';
+  static const String onboarding = '/onboarding';
 
   static const String home = '/home';
   static const String profile = '/profile';
@@ -11,6 +12,7 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String camera = '/camera';
   static const String gallery = '/gallery';
+  static const String explore = '/explore';
 
   // Settings sub-screens (children of /settings).
   static const String settingsSecurity = '/settings/security';

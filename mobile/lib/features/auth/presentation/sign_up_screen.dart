@@ -7,13 +7,14 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/errors/error_text.dart';
 import '../../../core/providers/providers.dart';
 import '../../../routing/app_routes.dart';
-import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/app_text_field.dart';
-import '../../../shared/widgets/form_scaffold.dart';
 import '../../../shared/widgets/messages.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../utils/validators.dart';
 import '../application/auth_state.dart';
+import 'widgets/auth_controls.dart';
+import 'widgets/auth_scaffold.dart';
+import 'widgets/auth_theme.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
@@ -68,20 +69,22 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    return FormScaffold(
-      appBar: AppBar(
-        leading: BackButton(onPressed: () => context.go(AppRoutes.login)),
-      ),
+    return AuthScaffold(
+      onBack: () => context.go(AppRoutes.login),
       child: Form(
         key: _formKey,
         child: AutofillGroup(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l10n.authCreateAccount,
-                  style: theme.textTheme.headlineMedium,
+                  style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.authSignUpSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: AuthPalette.body, fontSize: 14),
                   textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.lg),
               if (_error != null) ...[
                 MessageBanner(message: errorText(l10n, _error!)),
                 const SizedBox(height: AppSpacing.md),
@@ -131,18 +134,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 enabled: !_busy,
               ),
               const SizedBox(height: AppSpacing.lg),
-              AppButton(label: l10n.authSignUp, loading: _busy, onPressed: _submit),
+              AuthButton(label: l10n.authSignUp, loading: _busy, onPressed: _submit),
               const SizedBox(height: AppSpacing.md),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(l10n.authHaveAccount),
-                  TextButton(
-                    onPressed: _busy ? null : () => context.go(AppRoutes.login),
-                    child: Text(l10n.authLogIn),
-                  ),
-                ],
+              AuthSwitchRow(
+                prompt: l10n.authHaveAccount,
+                action: l10n.authLogIn,
+                onPressed: _busy ? null : () => context.go(AppRoutes.login),
               ),
             ],
           ),

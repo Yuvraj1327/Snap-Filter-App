@@ -84,6 +84,9 @@ flutter:
 
   assets:
     - assets/images/logo.png
+    - assets/images/onboarding/
+    - assets/images/auth/
+    - assets/images/home/
     # Local development only: a link to .env so a plain `flutter run` works (see assets/env/README.md).
     # Empty in a fresh clone / CI; never read by release builds.
     - assets/env/

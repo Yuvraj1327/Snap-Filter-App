@@ -36,6 +36,26 @@ AppConfig config(AppEnvironment env, {
     );
 
 void main() {
+  test('ADS_ENABLED=false turns every ad off, also the test ads of dev builds', () {
+    for (final env in AppEnvironment.values) {
+      final base = config(env, bannerA: 'ca-app-pub-REAL/1');
+      final c = AppConfig(
+        environment: env,
+        apiBaseUrl: base.apiBaseUrl,
+        supabaseUrl: base.supabaseUrl,
+        supabaseAnonKey: base.supabaseAnonKey,
+        supportEmail: '',
+        websiteUrl: '',
+        instagramUrl: '',
+        adsEnabled: false,
+        admobBannerAndroid: 'ca-app-pub-REAL/1',
+      );
+      final u = AdUnits.forConfig(c, isIos: false);
+      expect(u.hasAny, isFalse);
+      expect(createAdService(c, isIos: false), isA<NoAdService>());
+    }
+  });
+
   group('AdUnits: test ads outside production, real ones only in production', () {
     test('dev and staging always use Google test units, even if production ids are set', () {
       for (final env in [AppEnvironment.dev, AppEnvironment.staging]) {

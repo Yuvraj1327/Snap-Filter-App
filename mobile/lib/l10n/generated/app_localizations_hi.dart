@@ -1118,4 +1118,136 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get errorPhotoUpload =>
       'फ़ोटो अपलोड नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingBack => 'वापस';
+
+  @override
+  String get onboardingNext => 'आगे';
+
+  @override
+  String get onboardingGetStarted => 'शुरू करें';
+
+  @override
+  String get onboardingStartExploring => 'एक्सप्लोर करना शुरू करें';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'पेज $current / $total';
+  }
+
+  @override
+  String get onboardingTitle1 => 'अपना *नया लुक* खोजें';
+
+  @override
+  String get onboardingSubtitle1 =>
+      'AI फ़िल्टर के साथ शानदार हेयरस्टाइल और बीयर्ड स्टाइल आज़माएँ।';
+
+  @override
+  String get onboardingTitle2 => 'आपके बाल।\n*आपका स्टाइल।*';
+
+  @override
+  String get onboardingSubtitle2 =>
+      'क्लासिक कट से लेकर मॉडर्न ट्रेंड तक, 100+ हेयरस्टाइल विकल्प देखें।';
+
+  @override
+  String get onboardingTitle3 => 'अपना *लुक* पूरा करें।';
+
+  @override
+  String get onboardingSubtitle3 =>
+      'अलग-अलग बीयर्ड स्टाइल आज़माएँ और अपने चेहरे के लिए सबसे सही चुनें।';
+
+  @override
+  String get onboardingTitle4 => 'देखें। *आज़माएँ।* पसंद करें।';
+
+  @override
+  String get onboardingSubtitle4 =>
+      'अपने कैमरे से हेयरस्टाइल और बीयर्ड लुक को रीयल टाइम में देखें।';
+
+  @override
+  String get authTagline => 'अपना नया लुक खोजें';
+
+  @override
+  String get authSignUpSubtitle => 'शुरू करें और नए स्टाइल एक्सप्लोर करें';
+
+  @override
+  String get settingsSecuritySubtitle => 'पासवर्ड और ईमेल';
+
+  @override
+  String get settingsNotificationsSubtitle => 'अलर्ट और अपडेट प्रबंधित करें';
+
+  @override
+  String get settingsSubscriptionSubtitle => 'अपना प्लान प्रबंधित करें';
+
+  @override
+  String get settingsReferralSubtitle =>
+      'दोस्तों को आमंत्रित करें और रिवॉर्ड पाएँ';
+
+  @override
+  String get settingsPrivacySubtitle => 'डेटा, गोपनीयता और खाता नियंत्रण';
+
+  @override
+  String get settingsHelpSubtitle => 'सहायता पाएँ या हमसे संपर्क करें';
+
+  @override
+  String get settingsAboutSubtitle => 'ऐप संस्करण, शर्तें और अधिक';
+
+  @override
+  String get homeNavHome => 'होम';
+
+  @override
+  String get homeNavExplore => 'एक्सप्लोर';
+
+  @override
+  String get homeHairStyles => 'हेयर स्टाइल';
+
+  @override
+  String get homeBeardStyles => 'बीयर्ड स्टाइल';
+
+  @override
+  String get homeFaceFilters => 'फ़ेस फ़िल्टर';
+
+  @override
+  String get homeCategories => 'श्रेणियाँ';
+
+  @override
+  String get homeTrending => 'ट्रेंडिंग लुक';
+
+  @override
+  String get homePopular => 'लोकप्रिय कलेक्शन';
+
+  @override
+  String get homeSeeAll => 'सभी देखें';
+
+  @override
+  String homeLooksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लुक',
+      one: '1 लुक',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTryNow => 'अपना लुक अभी आज़माएँ';
+
+  @override
+  String get homeAddFavourite => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get homeRemoveFavourite => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get homeSectionLoadFailed => 'अभी लुक लोड नहीं हो सके।';
+
+  @override
+  String get homeNoLooks => 'अभी कोई लुक उपलब्ध नहीं है।';
+
+  @override
+  String get exploreTitle => 'एक्सप्लोर';
 }

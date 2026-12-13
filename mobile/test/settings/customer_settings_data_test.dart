@@ -166,7 +166,7 @@ void main() {
           ];
 
       final first = ProviderContainer(overrides: overridesFor(store));
-      expect(first.read(themeControllerProvider), ThemeMode.system, reason: 'default is the system setting');
+      expect(first.read(themeControllerProvider), ThemeMode.light, reason: 'default is light, not the phone setting');
       await first.read(themeControllerProvider.notifier).select(ThemeMode.dark);
       first.dispose();
 
@@ -223,6 +223,14 @@ void main() {
       await c.read(themeControllerProvider.notifier).reconcileWithAccount();
       expect(c.read(themeControllerProvider), ThemeMode.dark);
       expect(store.read(), isNull, reason: 'adopting the account value is not a local choice');
+    });
+
+    test('reconcile: an account default of "system" does not switch a new device away from light', () async {
+      final api = ApiHarness()
+        ..routes({'GET /users/me/preferences': (_) => jsonResponse(200, {'theme': 'system', 'push_enabled': true})});
+      final c = await ready(api, InMemoryThemeStore());
+      await c.read(themeControllerProvider.notifier).reconcileWithAccount();
+      expect(c.read(themeControllerProvider), ThemeMode.light);
     });
 
     test('reconcile: a choice made on this device wins and is pushed to the account', () async {

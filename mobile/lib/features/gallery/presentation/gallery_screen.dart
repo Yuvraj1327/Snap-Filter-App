@@ -6,9 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/photo_text.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/messages.dart';
-import '../../../shared/widgets/state_views.dart';
+import '../../../shared/widgets/wave_page.dart';
 import '../../../theme/app_spacing.dart';
 import '../application/gallery_providers.dart';
 import '../domain/photo_models.dart';
@@ -67,8 +66,9 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
   Widget build(BuildContext context) {
     final failure = _failure;
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.galleryTitle)),
+    final style = WaveStyle.of(context);
+    return WavePage(
+      title: l10n.galleryTitle,
       body: SafeArea(
         child: Column(
           children: [
@@ -76,22 +76,39 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               child: failure != null
                   ? _FailureView(failure: failure)
                   : _photo == null
-                      ? EmptyState(
+                      ? _StateCard(
                           icon: Icons.photo_library_outlined,
                           title: l10n.galleryNoPhoto,
                           message: l10n.galleryNoPhotoBody(galleryAlbumLabel),
                         )
                       : Padding(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: InteractiveViewer(
-                            child: Image.file(
-                              File(_photo!.path),
-                              key: const Key('picked-photo'),
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, _, _) => EmptyState(
-                                icon: Icons.broken_image_outlined,
-                                title: l10n.galleryCannotShow,
-                                message: l10n.galleryTryDifferent,
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: style.card,
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(color: style.cardBorder),
+                              boxShadow: const [
+                                BoxShadow(color: Color(0x1F0A74E8), blurRadius: 24, offset: Offset(0, 8)),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(24),
+                              child: InteractiveViewer(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(AppSpacing.sm),
+                                  child: Image.file(
+                                    File(_photo!.path),
+                                    key: const Key('picked-photo'),
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) => _StateCard(
+                                      icon: Icons.broken_image_outlined,
+                                      title: l10n.galleryCannotShow,
+                                      message: l10n.galleryTryDifferent,
+                                      framed: false,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -101,15 +118,16 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 children: [
-                  AppButton(
+                  GradientButton(
                     label: l10n.galleryChoose,
+                    icon: Icons.add_photo_alternate_outlined,
                     loading: _busy,
                     onPressed: _pick,
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  AppButton(
+                  _OutlinePillButton(
                     label: l10n.galleryOpenPhotos,
-                    style: AppButtonStyle.secondary,
+                    icon: Icons.open_in_new_rounded,
                     onPressed: _openPhotos,
                   ),
                 ],
@@ -133,7 +151,7 @@ class _FailureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return EmptyState(
+    return _StateCard(
       icon: failure.needsSettings ? Icons.lock_outline : Icons.error_outline,
       title: switch (failure.kind) {
         PhotoFailureKind.permissionDenied => l10n.galleryAccessOff,
@@ -143,6 +161,111 @@ class _FailureView extends StatelessWidget {
       message: photoFailureText(l10n, failure, PhotoOperation.pick),
       actionLabel: failure.needsSettings ? l10n.commonOpenSettings : null,
       onAction: failure.needsSettings ? () => AppSettings.openAppSettings() : null,
+    );
+  }
+}
+
+/// The empty / error state: a soft card with a big tinted icon, a bold title and a short message.
+class _StateCard extends StatelessWidget {
+  const _StateCard({
+    required this.icon,
+    required this.title,
+    this.message,
+    this.actionLabel,
+    this.onAction,
+    this.framed = true,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final bool framed;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = WaveStyle.of(context);
+    final theme = Theme.of(context);
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(color: style.tint, shape: BoxShape.circle),
+          child: Icon(icon, size: 46, color: style.accent),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          title,
+          style: theme.textTheme.titleLarge?.copyWith(color: style.navy, fontWeight: FontWeight.w700),
+          textAlign: TextAlign.center,
+        ),
+        if (message != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            message!,
+            style: theme.textTheme.bodyMedium?.copyWith(color: style.body),
+            textAlign: TextAlign.center,
+          ),
+        ],
+        if (actionLabel != null && onAction != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          GradientButton(label: actionLabel!, onPressed: onAction!),
+        ],
+      ],
+    );
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+          child: framed
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: style.card,
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(color: style.cardBorder),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x1A0A74E8), blurRadius: 24, offset: Offset(0, 8)),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 32),
+                    child: content,
+                  ),
+                )
+              : content,
+        ),
+      ),
+    );
+  }
+}
+
+/// The secondary action: a white pill with a blue outline.
+class _OutlinePillButton extends StatelessWidget {
+  const _OutlinePillButton({required this.label, required this.icon, required this.onPressed});
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = WaveStyle.of(context);
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 20),
+      label: Text(label),
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size.fromHeight(54),
+        shape: const StadiumBorder(),
+        foregroundColor: style.accent,
+        backgroundColor: style.light ? Colors.white : null,
+        side: BorderSide(color: style.accent.withValues(alpha: 0.5), width: 1.4),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

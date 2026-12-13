@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:snap_filter_app/features/camera/application/camera_controller.dart';
 import 'package:snap_filter_app/features/camera/ar/ar_engine.dart';
+import 'package:snap_filter_app/features/camera/ar/unconfigured_ar_engine.dart';
 import 'package:snap_filter_app/features/filters/application/filter_providers.dart';
 import 'package:snap_filter_app/features/gallery/application/gallery_providers.dart';
 import 'package:snap_filter_app/features/gallery/data/gallery_saver.dart';
@@ -218,6 +219,8 @@ class FakeRenderingEngine implements ArEngine {
 class FakeFilterRepository implements FilterRepository {
   List<FilterCategory> categoryList = const [];
   List<FilterSummary> filterList = const [];
+  List<FilterSummary> featuredList = const [];
+  Object? featuredError;
   Object? categoriesError;
   Object? filtersError;
   Duration delay = Duration.zero;
@@ -243,6 +246,12 @@ class FakeFilterRepository implements FilterRepository {
     return categoryId == null
         ? filterList
         : filterList.where((f) => f.categoryId == categoryId).toList();
+  }
+
+  @override
+  Future<List<FilterSummary>> featured({bool refresh = false}) async {
+    if (featuredError != null) throw featuredError!;
+    return featuredList;
   }
 
   @override
@@ -331,7 +340,9 @@ class CameraTestRig {
           return camera;
         }),
         faceTrackerProvider.overrideWithValue(tracker),
-        if (engine != null) arEngineProvider.overrideWithValue(engine!),
+        // Most camera tests are about the camera, not about drawing filters: they use the engine
+        // that renders nothing unless a test brings its own.
+        arEngineProvider.overrideWithValue(engine ?? const UnconfiguredArEngine()),
         filterAssetLoaderProvider.overrideWithValue(loader),
         gallerySaverProvider.overrideWithValue(saver),
         photoProcessorProvider.overrideWithValue(processor),
