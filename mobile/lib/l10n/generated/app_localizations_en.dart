@@ -174,6 +174,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authNoAccount => 'Don\'t have an account?';
 
   @override
+  String get authOr => 'Or continue with';
+
+  @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
   String get authHaveAccount => 'Already have an account?';
 
   @override

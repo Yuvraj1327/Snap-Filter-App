@@ -287,6 +287,25 @@ persisted and refreshed by the Supabase SDK.
 5. **Log out:** terminates the Supabase session (local session is cleared even offline),
    drops profile data from memory, and returns to login.
 
+### Continue with Google
+
+Login and Sign up have a **Continue with Google** button. It uses Supabase's browser OAuth:
+the app opens Google in the browser, Google returns to the app through the deep link
+`newlooks://login-callback` (registered in `AndroidManifest.xml` and `ios/Runner/Info.plist`),
+the Supabase SDK turns it into a session, and the app then loads the profile like after a
+normal login. A first-time Google user gets an account (and the profile row, by the same
+database trigger) automatically. It only works once this one-time setup is done:
+
+1. Google Cloud Console -> *APIs & Services -> Credentials* -> create an **OAuth client ID** of
+   type **Web application**. Add the authorized redirect URI shown in Supabase under
+   *Authentication -> Providers -> Google* (`https://<project>.supabase.co/auth/v1/callback`).
+2. Supabase dashboard -> *Authentication -> Providers -> Google*: enable it and paste that
+   client ID and secret.
+3. Supabase dashboard -> *Authentication -> URL Configuration -> Redirect URLs*: add
+   `newlooks://login-callback`.
+
+Without step 2 the browser shows a "provider is not enabled" error and nobody is signed in.
+
 Route protection (`lib/routing/app_router.dart`, `authRedirect`): signed-out users can only
 reach login / sign-up / verify-email; signed-in users are bounced off those to Home.
 

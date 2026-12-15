@@ -97,6 +97,21 @@ class FakeAuthRepository implements AuthRepository {
     return SignUpResult(hasSession: signUpReturnsSession);
   }
 
+  AppException? googleError;
+
+  /// Like the real one: only launches the browser. The session comes later, via [finishGoogle].
+  @override
+  Future<void> signInWithGoogle() async {
+    calls.add('google');
+    if (googleError != null) throw googleError!;
+  }
+
+  /// The user came back from the browser with a Google session.
+  void finishGoogle() {
+    hasSession = true;
+    _events.add(AuthSessionEvent.signedIn);
+  }
+
   @override
   Future<void> resendVerification(String email) async {
     calls.add('resend:$email');

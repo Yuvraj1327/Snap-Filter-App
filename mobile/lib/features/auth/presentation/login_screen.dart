@@ -55,6 +55,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  /// Opens Google in the browser; the session comes back through the app's deep link and the router
+  /// then moves to Home.
+  Future<void> _google() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authControllerProvider.notifier).signInWithGoogle();
+    } on AppException catch (e) {
+      if (mounted) setState(() => _error = e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final notice = ref.watch(authControllerProvider.select((s) => s.notice));
@@ -69,8 +86,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Left-aligned, like the design: bold title, then a one-line subtitle.
               Wrap(
-                alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 8,
                 children: [
@@ -78,10 +95,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const ExcludeSemantics(child: Text('👋', style: TextStyle(fontSize: 22))),
                 ],
               ),
-              const SizedBox(height: AppSpacing.xs),
+              const SizedBox(height: 6),
               Text(l10n.authLoginSubtitle(AppConstants.appName),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: AuthPalette.body, fontSize: 14),
-                  textAlign: TextAlign.center),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: AuthPalette.body)),
               const SizedBox(height: AppSpacing.lg),
               if (_error != null) ...[
                 MessageBanner(message: errorText(l10n, _error!)),
@@ -120,6 +136,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               AuthButton(label: l10n.authLogIn, loading: _busy, onPressed: _submit),
+              const SizedBox(height: AppSpacing.md),
+              AuthOrDivider(label: l10n.authOr),
+              const SizedBox(height: AppSpacing.md),
+              GoogleButton(label: l10n.authContinueWithGoogle, onPressed: _google, loading: _busy),
               const SizedBox(height: AppSpacing.md),
               AuthSwitchRow(
                 prompt: l10n.authNoAccount,

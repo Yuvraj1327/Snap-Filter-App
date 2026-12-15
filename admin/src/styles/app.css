@@ -176,6 +176,19 @@ code { font-size: 12px; background: var(--neutral-bg); padding: 1px 5px; border-
 .hero { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-6); border-radius: 16px; border: 1px solid var(--border); background: var(--hero-bg); overflow: hidden; }
 .hero--image { display: block; padding: 0; border: 0; background: none; box-shadow: var(--shadow); aspect-ratio: 2172 / 724; }
 .hero__image { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.hero--carousel { position: relative; }
+.hero__track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 16px; }
+.hero__track::-webkit-scrollbar { display: none; }
+.hero__track:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.hero__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+.hero__nav { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.85); color: #0b1b4d; box-shadow: 0 2px 10px rgba(11, 27, 77, 0.25); cursor: pointer; opacity: 0.9; }
+.hero__nav:hover { background: #fff; opacity: 1; }
+.hero__nav--prev { left: 12px; }
+.hero__nav--next { right: 12px; }
+.hero__dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; padding: 5px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); }
+.hero__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(11, 27, 77, 0.3); cursor: pointer; }
+.hero__dot.is-active { width: 20px; border-radius: 4px; background: #0a74e8; }
+@media (max-width: 760px) { .hero__nav { display: none; } }
 .hero__logo { flex: none; background: #fff; border-radius: 20px; padding: 8px; box-shadow: var(--shadow); }
 .hero__text { flex: 1; min-width: 0; }
 .hero__title { font-size: 34px; font-weight: 800; color: var(--heading); }

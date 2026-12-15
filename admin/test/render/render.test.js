@@ -322,10 +322,15 @@ test('metric card: icon tile, value, hint, and a trend badge only when one is gi
   assert.doesNotMatch(render(h(MetricCard, { icon: 'users', label: 'x', value: '1', trend: null })), /metric__trend/)
 })
 
-test('banner: shows the supplied artwork from /dashboard-banner.jpg with a descriptive alt', async () => {
-  const { default: HeroBanner, BANNER_SRC } = await load('/src/components/dashboard/HeroBanner.jsx')
+test('banner: a sideways-scrolling row, the "Manage App Filters Easily" artwork first, then the original', async () => {
+  const { default: HeroBanner, BANNER_SRC, MAIN_BANNER_SRC } = await load('/src/components/dashboard/HeroBanner.jsx')
   assert.equal(BANNER_SRC, '/dashboard-banner.jpg')
+  assert.equal(MAIN_BANNER_SRC, '/dashboard-banner-main.jpg')
   const html = render(h(MemoryRouter, null, h(HeroBanner)))
+  assert.ok(html.indexOf('/dashboard-banner-main.jpg') < html.indexOf('src="/dashboard-banner.jpg"'), 'main artwork is the first slide')
+  assert.match(html, /<img class="hero__image" src="\/dashboard-banner-main.jpg" alt="New Looks: Manage app filters easily/)
+  assert.match(html, /aria-label="Next banner"/)
+  assert.match(html, /aria-label="Show banner 2"/)
   assert.match(html, /<img class="hero__image" src="\/dashboard-banner.jpg" alt="New Looks: AR filters and effects platform/)
 })
 

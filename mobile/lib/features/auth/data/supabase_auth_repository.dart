@@ -12,7 +12,13 @@ import 'auth_repository.dart';
 /// by default). The app never stores or handles passwords beyond passing them
 /// to Supabase.
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._auth, {this.emailRedirectUrl});
+  SupabaseAuthRepository(this._auth, {this.emailRedirectUrl, this.oauthRedirectUrl = defaultOAuthRedirectUrl});
+
+  /// The app's own deep link that Google sign-in returns to. It is registered in the Android
+  /// manifest and iOS Info.plist, and must be in Supabase's Auth "Redirect URLs" list.
+  static const defaultOAuthRedirectUrl = 'newlooks://login-callback';
+
+  final String oauthRedirectUrl;
 
   final GoTrueClient _auth;
 
@@ -66,6 +72,16 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> signIn({required String email, required String password}) =>
       _guard(() async {
         await _auth.signInWithPassword(email: email.trim(), password: password);
+      });
+
+  @override
+  Future<void> signInWithGoogle() => _guard(() async {
+        final launched = await _auth.signInWithOAuth(
+          OAuthProvider.google,
+          redirectTo: oauthRedirectUrl,
+          authScreenLaunchMode: LaunchMode.externalApplication,
+        );
+        if (!launched) throw const AppException.unknown();
       });
 
   @override

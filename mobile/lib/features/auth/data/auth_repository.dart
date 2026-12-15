@@ -27,6 +27,11 @@ abstract interface class AuthRepository implements AccessTokenProvider {
 
   Future<void> signIn({required String email, required String password});
 
+  /// Opens Google's sign-in in the browser. It returns once the browser is launched; the session
+  /// arrives later, through the app's deep link, as a [AuthSessionEvent.signedIn] event. Throws
+  /// `AppException` when the browser cannot be opened.
+  Future<void> signInWithGoogle();
+
   Future<void> resendVerification(String email);
 
   Future<void> signOut();

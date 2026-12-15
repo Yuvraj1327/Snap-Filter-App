@@ -31,6 +31,9 @@ class AuthController extends Notifier<AuthState> {
   StreamSubscription<AuthSessionEvent>? _events;
   bool _signingOut = false;
 
+  /// True from the moment Google sign-in is started until its session arrives through the deep link.
+  bool _awaitingGoogle = false;
+
   AuthRepository get _auth => ref.read(authRepositoryProvider);
 
   @override
@@ -54,6 +57,7 @@ class AuthController extends Notifier<AuthState> {
 
   /// Throws [AppException] for credential and account problems.
   Future<void> signIn({required String email, required String password}) async {
+    _awaitingGoogle = false;
     await _auth.signIn(email: email, password: password);
     await _bootstrap(rethrowRejection: true);
   }
@@ -63,10 +67,23 @@ class AuthController extends Notifier<AuthState> {
     required String password,
     required String fullName,
   }) async {
+    _awaitingGoogle = false;
     final result = await _auth.signUp(email: email, password: password, fullName: fullName);
     if (!result.hasSession) return SignUpOutcome.emailVerificationRequired;
     await _bootstrap(rethrowRejection: true);
     return SignUpOutcome.signedIn;
+  }
+
+  /// Starts Google sign-in. This only opens the browser: when the user comes back with a session,
+  /// the profile is fetched and the router moves to Home (see [_onSessionEvent]).
+  Future<void> signInWithGoogle() async {
+    _awaitingGoogle = true;
+    try {
+      await _auth.signInWithGoogle();
+    } on Object {
+      _awaitingGoogle = false;
+      rethrow;
+    }
   }
 
   Future<void> resendVerification(String email) => _auth.resendVerification(email);
@@ -179,6 +196,14 @@ class AuthController extends Notifier<AuthState> {
   // ----------------------------------------------------------- internals
 
   void _onSessionEvent(AuthSessionEvent event) {
+    // Back from the browser with a Google session: load the profile like after a normal login.
+    if (event == AuthSessionEvent.signedIn &&
+        _awaitingGoogle &&
+        state.status != AuthStatus.authenticated) {
+      _awaitingGoogle = false;
+      unawaited(_bootstrap());
+      return;
+    }
     // Supabase emits signedOut when the refresh token is revoked/expired.
     if (event == AuthSessionEvent.signedOut &&
         !_signingOut &&

@@ -41,6 +41,13 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Google sign-in returns here: newlooks://login-callback (see Supabase Auth > Redirect URLs). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="newlooks" android:host="login-callback"/>
+            </intent-filter>
         </activity>
         <!-- Google AdMob *app* id (not an ad unit). Debug builds use Google's public test app id;
              release builds must pass their own: see android/app/build.gradle.kts and mobile/README.md. -->

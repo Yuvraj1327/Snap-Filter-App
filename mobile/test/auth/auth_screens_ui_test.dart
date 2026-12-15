@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snap_filter_app/app.dart';
+import 'package:snap_filter_app/core/errors/app_exception.dart';
 import 'package:snap_filter_app/core/providers/providers.dart';
 import 'package:snap_filter_app/features/localization/application/locale_controller.dart';
 
@@ -13,6 +14,7 @@ void main() {
     Size size = const Size(1080, 2340),
     double ratio = 3,
     double textScale = 1,
+    FakeAuthRepository? auth,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = ratio;
@@ -23,7 +25,7 @@ void main() {
       overrides: [
         appConfigProvider.overrideWithValue(testConfig),
         localeStoreProvider.overrideWithValue(FakeLocaleStore()),
-        authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
         profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
       ],
       child: const SnapFilterApp(),
@@ -31,15 +33,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('login shows the logo header, the form and no sign-in options the app lacks', (tester) async {
+  testWidgets('login shows the logo header, the form and Google, but no options the app lacks', (tester) async {
     await pumpApp(tester);
     expect(find.text('New Looks'), findsOneWidget);
     expect(find.textContaining('Find Your New Look'), findsOneWidget);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Email'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Log in'), findsOneWidget);
-    // Only email + password exist in this app, so no dead Google / Apple / "forgot password" buttons.
-    expect(find.textContaining('Google'), findsNothing);
+    // Google is offered next to email + password; Apple and "forgot password" do not exist in this app.
+    expect(find.text('Continue with Google'), findsOneWidget);
     expect(find.textContaining('Apple'), findsNothing);
     expect(find.textContaining('Forgot'), findsNothing);
     expect(find.byKey(const Key('login-language')), findsOneWidget);
@@ -102,5 +104,69 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group('Continue with Google', () {
+    testWidgets('is on the login and the sign-up page', (tester) async {
+      await pumpApp(tester);
+      expect(find.byKey(const Key('google-button')), findsOneWidget);
+      expect(find.text('Or continue with'), findsOneWidget);
+      await tester.tap(find.text('Sign up').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('google-button')), findsOneWidget);
+      expect(find.text('Continue with Google'), findsOneWidget);
+    });
+
+    testWidgets('opens the browser, and the returning session lands on Home', (tester) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, auth: auth);
+      await tester.tap(find.byKey(const Key('google-button')));
+      await tester.pumpAndSettle();
+      expect(auth.calls, contains('google'));
+      expect(find.text('Welcome back'), findsOneWidget, reason: 'still waiting for the browser');
+
+      auth.finishGoogle(); // the deep link brought the session back
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome back'), findsNothing);
+      expect(find.byKey(const Key('home-screen')), findsOneWidget);
+    });
+
+    testWidgets('works from the sign-up page too', (tester) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, auth: auth);
+      await tester.tap(find.text('Sign up').last);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('google-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('google-button')));
+      await tester.pumpAndSettle();
+      auth.finishGoogle();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-screen')), findsOneWidget);
+    });
+
+    testWidgets('a browser that cannot be opened is explained and nothing signs in', (tester) async {
+      final auth = FakeAuthRepository()..googleError = const AppException.network();
+      await pumpApp(tester, auth: auth);
+      await tester.tap(find.byKey(const Key('google-button')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Check your connection'), findsOneWidget);
+      expect(find.text('Welcome back'), findsOneWidget);
+      // A later session event without a Google attempt in flight does not sign anyone in by itself.
+      auth.googleError = null;
+      auth.finishGoogle();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-screen')), findsNothing);
+    });
+
+    testWidgets('a normal e-mail login is not affected (no double profile load)', (tester) async {
+      final auth = FakeAuthRepository();
+      await pumpApp(tester, auth: auth);
+      await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'asha@example.com');
+      await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'Correct-Horse-1');
+      await tester.tap(find.widgetWithText(FilledButton, 'Log in'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-screen')), findsOneWidget);
+    });
   });
 }

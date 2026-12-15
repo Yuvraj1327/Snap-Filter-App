@@ -398,6 +398,18 @@ abstract class AppLocalizations {
   /// **'Don\'t have an account?'**
   String get authNoAccount;
 
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get authOr;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueWithGoogle;
+
   /// No description provided for @authHaveAccount.
   ///
   /// In en, this message translates to:

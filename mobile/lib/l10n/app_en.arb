@@ -57,6 +57,8 @@
   "authLogOut": "Log out",
   "authSignUp": "Sign up",
   "authNoAccount": "Don't have an account?",
+  "authOr": "Or continue with",
+  "authContinueWithGoogle": "Continue with Google",
   "authHaveAccount": "Already have an account?",
   "authCreateAccount": "Create your account",
   "authResendVerification": "Resend verification email",

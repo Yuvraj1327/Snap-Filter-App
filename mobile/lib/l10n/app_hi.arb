@@ -50,6 +50,8 @@
   "authLogOut": "लॉग आउट",
   "authSignUp": "साइन अप",
   "authNoAccount": "खाता नहीं है?",
+  "authOr": "या इनसे जारी रखें",
+  "authContinueWithGoogle": "Google से जारी रखें",
   "authHaveAccount": "पहले से खाता है?",
   "authCreateAccount": "अपना खाता बनाएँ",
   "authResendVerification": "सत्यापन ईमेल दोबारा भेजें",

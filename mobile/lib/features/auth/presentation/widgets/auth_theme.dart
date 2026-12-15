@@ -29,17 +29,19 @@ ThemeData authTheme() {
     textTheme: base.textTheme.copyWith(
       headlineMedium: base.textTheme.headlineMedium?.copyWith(
         color: AuthPalette.navy,
-        fontSize: 24,
+        fontSize: 26,
         fontWeight: FontWeight.w800,
-        letterSpacing: -0.6,
+        letterSpacing: -0.5,
       ),
-      bodyMedium: base.textTheme.bodyMedium?.copyWith(color: AuthPalette.body),
+      bodyMedium: base.textTheme.bodyMedium?.copyWith(color: AuthPalette.body, fontSize: 14),
+      // What the user types in a field.
+      bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 15),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AuthPalette.fieldFill,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-      labelStyle: const TextStyle(color: AuthPalette.body),
+      labelStyle: const TextStyle(color: AuthPalette.body, fontSize: 14.5),
       prefixIconColor: AuthPalette.body,
       suffixIconColor: AuthPalette.body,
       border: border(AuthPalette.fieldBorder),
@@ -57,13 +59,13 @@ ThemeData authTheme() {
         shape: const StadiumBorder(),
         elevation: 4,
         shadowColor: const Color(0x590A74E8),
-        textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AuthPalette.accent,
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
       ),
     ),
   );

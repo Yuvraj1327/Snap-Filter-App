@@ -22,6 +22,8 @@ const ICONS = {
   search: { d: 'M20 20l-4-4', circles: [CIRCLE(11, 11, 7)] },
   menu: { d: 'M4 6h16 M4 12h16 M4 18h16' },
   'chevron-down': { d: 'M6 9l6 6 6-6' },
+  'chevron-left': { d: 'M15 6l-6 6 6 6' },
+  'chevron-right': { d: 'M9 6l6 6-6 6' },
   upload: { d: 'M12 16V4 M7 9l5-5 5 5 M4 20h16' },
   'folder-plus': { d: 'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M12 10v6 M9 13h6' },
   megaphone: { d: 'M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z M19 9a4 4 0 0 1 0 6' },

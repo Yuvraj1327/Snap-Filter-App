@@ -175,6 +175,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authNoAccount => 'खाता नहीं है?';
 
   @override
+  String get authOr => 'या इनसे जारी रखें';
+
+  @override
+  String get authContinueWithGoogle => 'Google से जारी रखें';
+
+  @override
   String get authHaveAccount => 'पहले से खाता है?';
 
   @override
