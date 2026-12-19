@@ -4,10 +4,12 @@ import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:image/image.dart' as img;
 
 import '../../../utils/app_logger.dart';
+import '../data/filter_asset_loader.dart' show bundledFilterAssetPrefix;
 import '../domain/ar_models.dart';
 import '../domain/face_models.dart';
 import 'ar_engine.dart';
@@ -33,6 +35,7 @@ class OverlayArEngine implements ArEngine {
 
   ui.Image? _image;
   OverlayAnchor _anchor = OverlayAnchor.hair;
+  OverlayFit? _fit;
   FaceFrame _frame = FaceFrame.empty;
   final _view = ValueNotifier<_OverlayView?>(null);
 
@@ -60,7 +63,7 @@ class OverlayArEngine implements ArEngine {
     if (assetPath == null) throw const FormatException('No asset file for the filter');
     final ui.Image decoded;
     try {
-      final bytes = await File(assetPath).readAsBytes();
+      final bytes = await _readAsset(assetPath);
       final codec = await ui.instantiateImageCodec(bytes);
       decoded = (await codec.getNextFrame()).image;
       codec.dispose();
@@ -73,7 +76,17 @@ class OverlayArEngine implements ArEngine {
     _image?.dispose();
     _image = decoded;
     _anchor = overlayAnchorFor(categoryName: filter.categoryName, name: filter.name);
+    _fit = filter.fit;
     _publish();
+  }
+
+  /// A picture bundled with the app (`asset:` prefix, works offline) or a downloaded file.
+  static Future<Uint8List> _readAsset(String path) async {
+    if (path.startsWith(bundledFilterAssetPrefix)) {
+      final data = await rootBundle.load(path.substring(bundledFilterAssetPrefix.length));
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    }
+    return File(path).readAsBytes();
   }
 
   void _clear() {
@@ -92,7 +105,7 @@ class OverlayArEngine implements ArEngine {
     final image = _image;
     final face = primaryFace(_frame);
     if (image == null || face == null || _frame.imageSize.isEmpty) return null;
-    return placeOverlay(face, _anchor, image.height / image.width);
+    return placeOverlay(face, _anchor, image.height / image.width, fit: _fit);
   }
 
   void _publish() {

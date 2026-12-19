@@ -54,6 +54,15 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}"/>
+        <!-- Snap Camera Kit. Both values are injected by Gradle from android/snap.properties (git-ignored):
+             staging in debug/profile builds, production in release. Empty = Camera Kit stays off and the
+             app falls back to the 2D overlay engine. -->
+        <meta-data
+            android:name="com.snap.camerakit.api.token"
+            android:value="${cameraKitApiToken}"/>
+        <meta-data
+            android:name="com.newlooks.hairbeard.camerakit.lens_group_ids"
+            android:value="${cameraKitLensGroupIds}"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -139,11 +139,10 @@ npm ci && npm run build
 ## 5. Mobile app (`mobile/`)
 
 ### 5.1 Values you must supply (none are in the repo)
-- **Application ID / bundle ID.** The placeholder `com.example.snap_filter_app` (Android) and
-  `com.example.snapFilterApp` (iOS) **must be changed before the first upload**; it cannot be changed
-  after publishing. Edit `android/app/build.gradle.kts` (`namespace`, `applicationId`) and the iOS
-  project's bundle identifier, then align the Firebase app registrations and backend
-  `GOOGLE_PLAY_PACKAGE_NAME` / `APPLE_BUNDLE_ID`.
+- **Application ID / bundle ID.** Both are now `com.newlooks.hairbeard` (set in
+  `android/app/build.gradle.kts` and the iOS project). It cannot be changed after the first upload.
+  Still to align with it: the Firebase app registrations (new Android + iOS apps, then new
+  `FIREBASE_*` values) and the backend `GOOGLE_PLAY_PACKAGE_NAME` / `APPLE_BUNDLE_ID`.
 - `mobile/.env` (passed as `--dart-define-from-file`): `APP_ENV=prod`, `API_BASE_URL`, `SUPABASE_URL`,
   `SUPABASE_ANON_KEY`, `AUTH_REDIRECT_URL`, `FIREBASE_*`, `ADMOB_BANNER_*`, support/terms/privacy URLs,
   etc. (full list in `mobile/lib/config/app_config.dart`). None of these is a secret.
@@ -192,7 +191,7 @@ produced and iOS is unverified**.
 - [ ] CORS origins are exact https origins
 - [ ] Rate limiting in front of the API
 - [ ] FCM, Google Play and Apple credentials configured and tested with sandbox purchases
-- [ ] Application IDs changed from `com.example.*`; keystore created and backed up
+- [x] Application IDs changed to `com.newlooks.hairbeard`; [ ] keystore created and backed up
 - [ ] Real AdMob IDs; Firebase configured per platform
 - [ ] AR SDK selected, licensed and integrated; filter assets supplied (0 of 150 integrated today)
 - [ ] Physical-device testing: camera permission flow, AR rendering/performance, push, purchases, ads

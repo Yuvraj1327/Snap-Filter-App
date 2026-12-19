@@ -7,14 +7,18 @@ import '../../../core/errors/app_exception.dart';
 import '../../../utils/app_logger.dart';
 import '../../filters/application/filter_providers.dart';
 import '../../filters/data/api_filter_asset_loader.dart';
+import '../../filters/data/bundled_filters.dart';
 import '../../gallery/application/gallery_providers.dart';
 import '../../gallery/data/gallery_saver.dart';
 import '../../gallery/data/photo_processor.dart';
 import '../../gallery/domain/photo_models.dart';
 import '../ar/adaptive_throttle.dart';
 import '../ar/ar_engine.dart';
+import '../ar/camera_kit_ar_engine.dart';
 import '../ar/face_tracking_stabilizer.dart';
 import '../ar/overlay_ar_engine.dart';
+import '../data/camera_kit_bridge.dart';
+import '../data/camera_kit_camera_service.dart';
 import '../data/camera_plugin_service.dart';
 import '../data/camera_service.dart';
 import '../data/face_tracker.dart';
@@ -28,7 +32,7 @@ import 'camera_state.dart';
 // -- Dependencies (overridden in tests) -------------------------------------
 
 final cameraServiceProvider = Provider.autoDispose<CameraService>((ref) {
-  final service = CameraPluginService();
+  final CameraService service = CameraPluginService();
   ref.onDispose(() => unawaited(service.close()));
   return service;
 });
@@ -39,19 +43,38 @@ final faceTrackerProvider = Provider.autoDispose<FaceTracker>((ref) {
   return tracker;
 });
 
-/// The free 2D overlay engine. A vendor AR SDK (3D effects) can replace it behind the same interface.
+/// The free 2D overlay engine (the fallback whenever Snap Camera Kit is unavailable).
 final arEngineProvider = Provider.autoDispose<ArEngine>((ref) {
   final engine = OverlayArEngine(normalize: ref.read(photoProcessorProvider).normalize);
   ref.onDispose(() => unawaited(engine.dispose()));
   return engine;
 });
 
+// -- Snap Camera Kit (Android) -----------------------------------------------
+// Camera Kit owns the camera while it is active, so these are only used instead of
+// [cameraServiceProvider] / [arEngineProvider], never next to them.
+
+/// The native bridge. Reports "unavailable" off Android or without a configured token.
+final cameraKitBridgeProvider = Provider<CameraKitBridge>((ref) => MethodChannelCameraKitBridge());
+
+final cameraKitServiceProvider = Provider.autoDispose<CameraService>(
+  (ref) => CameraKitCameraService(ref.watch(cameraKitBridgeProvider)),
+);
+
+final cameraKitEngineProvider = Provider.autoDispose<CameraKitArEngine>(
+  (ref) => CameraKitArEngine(ref.watch(cameraKitBridgeProvider)),
+);
+
 /// Read lazily (only when a filter is selected), never watched by the controller:
 /// opening the camera must not require the API client or an auth session.
 final filterAssetLoaderProvider = Provider<FilterAssetLoader>(
-  (ref) => ApiFilterAssetLoader(
-    ref.watch(filterRepositoryProvider),
-    ref.watch(filterAssetCacheProvider),
+  // Bundled filters come straight from the app; everything else is downloaded.
+  (ref) => BundledFilterAssetLoader(
+    ref.watch(bundledFiltersProvider),
+    ApiFilterAssetLoader(
+      ref.watch(filterRepositoryProvider),
+      ref.watch(filterAssetCacheProvider),
+    ),
   ),
 );
 
@@ -67,11 +90,23 @@ class CameraScreenController extends Notifier<CameraState> {
   // Held (via ref.watch in build) rather than read on demand: these providers
   // are auto-dispose, so an unwatched read would let Riverpod dispose and
   // recreate them mid-session, closing the camera under our feet.
+  late CameraService _overlayCamera;
+  late ArEngine _overlayEngine;
+  late CameraService _kitCamera;
+  late CameraKitArEngine _kitEngine;
+  late CameraKitBridge _kitBridge;
+
+  /// The camera and engine in use. Always a matching pair: the Camera Kit pair, or the 2D overlay pair.
+  /// Only one camera session is ever open; [initialize] picks the pair before opening anything.
   late CameraService _camera;
-  late FaceTracker _tracker;
   late ArEngine _engine;
+
+  late FaceTracker _tracker;
   late PhotoProcessor _processor;
   late GallerySaver _saver;
+
+  /// Set once Camera Kit failed at runtime; the 2D engine is used until the screen is left.
+  bool _kitFailed = false;
 
   /// Latest-wins token for filter selection (rapid taps, slow downloads).
   int _filterRequest = 0;
@@ -85,21 +120,68 @@ class CameraScreenController extends Notifier<CameraState> {
   /// from the previous session are ignored.
   int _generation = 0;
 
+  /// The camera / engine the screen should draw (they change when Camera Kit is chosen or fails).
+  CameraService get activeCamera => _camera;
+  ArEngine get activeEngine => _engine;
+
+  /// The active engine runs the camera itself (Camera Kit): no frame analysis, nothing to compose.
+  bool get _ownsCamera => _engine is CameraOwningArEngine;
+
+  /// Camera Kit draws full-bleed itself; the plugin preview is cover-fitted by the screen.
+  bool get previewFillsViewport => _ownsCamera;
+
+  /// The Camera Kit engine, for the Lens list (valid whether or not it is the active one).
+  CameraKitArEngine get kitEngine => _kitEngine;
+
   @override
   CameraState build() {
-    _camera = ref.watch(cameraServiceProvider);
+    _overlayCamera = ref.watch(cameraServiceProvider);
+    _overlayEngine = ref.watch(arEngineProvider);
+    _kitCamera = ref.watch(cameraKitServiceProvider);
+    _kitEngine = ref.watch(cameraKitEngineProvider);
+    _kitBridge = ref.watch(cameraKitBridgeProvider);
+    _camera = _overlayCamera;
+    _engine = _overlayEngine;
     _tracker = ref.watch(faceTrackerProvider);
-    _engine = ref.watch(arEngineProvider);
     _processor = ref.watch(photoProcessorProvider);
     _saver = ref.watch(gallerySaverProvider);
+    final kitEvents = _kitBridge.events.listen(_onKitEvent, onError: (Object _) {});
     ref.onDispose(() {
       _disposed = true;
       _generation++;
+      unawaited(kitEvents.cancel());
       // Leaving the screen must always release the camera (close is idempotent).
       unawaited(_camera.stopFrames().catchError((Object _) {}));
       unawaited(_camera.close());
     });
     return const CameraState();
+  }
+
+  /// Picks Camera Kit when it is configured and the device supports it, else the 2D engine, and makes
+  /// sure the camera of the other one is closed first. A filter of one engine means nothing to the other.
+  Future<void> _chooseBackend() async {
+    final useKit = !_kitFailed && (await _kitBridge.availability()).available;
+    final nextCamera = useKit ? _kitCamera : _overlayCamera;
+    if (!identical(nextCamera, _camera)) {
+      try {
+        await _camera.stopFrames();
+        await _camera.close();
+      } on Object catch (e) {
+        AppLogger.error('Could not close the previous camera', e);
+      }
+      _camera = nextCamera;
+      _engine = useKit ? _kitEngine : _overlayEngine;
+      state = state.copyWith(clearFilter: true, clearLoadingFilter: true, trackingActive: false);
+    }
+    state = state.copyWith(backend: useKit ? CameraBackend.cameraKit : CameraBackend.overlay);
+  }
+
+  void _onKitEvent(CameraKitEvent event) {
+    if (_disposed || !event.isFatalError || !_ownsCamera) return;
+    // Camera Kit cannot continue (rejected token, GL failure...): leave it for the 2D engine.
+    AppLogger.error('Camera Kit failed (${event.code}); using the 2D engine');
+    _kitFailed = true;
+    unawaited(initialize());
   }
 
   // ---------------------------------------------------------------- lifecycle
@@ -116,6 +198,8 @@ class CameraScreenController extends Notifier<CameraState> {
       faceFrame: FaceFrame.empty,
     );
     try {
+      await _chooseBackend();
+      if (_stale(generation)) return;
       await _engine.initialize();
       final setup = await _camera.open(target);
       if (_stale(generation)) {
@@ -132,8 +216,15 @@ class CameraScreenController extends Notifier<CameraState> {
         switching: false,
       );
       await _syncTracking();
+      await _restoreFilter(generation);
     } on CameraFailure catch (e) {
       if (_stale(generation)) return;
+      if (_ownsCamera && e.kind == CameraFailureKind.unavailable && !_kitFailed) {
+        // Camera Kit could not start (not a permission problem): try again with the 2D engine.
+        AppLogger.error('Camera Kit could not start: ${e.message}');
+        _kitFailed = true;
+        return initialize(facing: target);
+      }
       state = state.copyWith(
         phase: switch (e.kind) {
           CameraFailureKind.permissionDenied => CameraPhase.permissionDenied,
@@ -151,6 +242,20 @@ class CameraScreenController extends Notifier<CameraState> {
         phase: CameraPhase.error,
         switching: false,
       );
+    }
+  }
+
+  /// Camera Kit forgets its Lens whenever the session is released (background, camera switch), so a
+  /// filter that is still selected is applied again once the camera is back.
+  Future<void> _restoreFilter(int generation) async {
+    final filter = state.activeFilter;
+    if (filter == null || !_ownsCamera) return;
+    try {
+      await _engine.applyFilter(filter);
+    } on Object catch (e) {
+      AppLogger.error('Could not restore the Lens', e);
+      if (_stale(generation)) return;
+      state = state.copyWith(clearFilter: true);
     }
   }
 
@@ -221,7 +326,10 @@ class CameraScreenController extends Notifier<CameraState> {
     String? finalPath;
     try {
       rawPath = await _camera.capture();
-      if (filter != null) {
+      if (_ownsCamera) {
+        // Camera Kit hands back the rendered, upright, correctly mirrored frame (Lens included).
+        finalPath = rawPath;
+      } else if (filter != null) {
         if (!_engine.capabilities.compositesCapture) {
           throw const _CaptureRejected(CaptureFailureReason.filterUnsupported);
         }
@@ -314,7 +422,9 @@ class CameraScreenController extends Notifier<CameraState> {
 
     state = state.copyWith(loadingFilterId: filter.id);
     try {
-      final assetPath = await ref.read(filterAssetLoaderProvider).assetPathFor(filter);
+      // A Snap Lens is fetched by Camera Kit itself; only 2D pictures need a local file.
+      final assetPath =
+          _ownsCamera ? null : await ref.read(filterAssetLoaderProvider).assetPathFor(filter);
       if (superseded()) return;
       await _engine.applyFilter(filter, assetPath: assetPath);
       if (superseded()) return;
@@ -356,7 +466,8 @@ class CameraScreenController extends Notifier<CameraState> {
   /// Face analysis costs CPU/battery, so it only runs when something needs it:
   /// an active filter or the debug overlay.
   Future<void> _syncTracking() async {
-    final needed = state.isReady && (state.activeFilter != null || state.debugOverlay);
+    // Camera Kit tracks faces itself and never hands frames to Dart.
+    final needed = !_ownsCamera && state.isReady && (state.activeFilter != null || state.debugOverlay);
     if (needed && !state.trackingActive) {
       _stabilizer.reset();
       final generation = _generation;

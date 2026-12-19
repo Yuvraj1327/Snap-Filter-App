@@ -211,7 +211,7 @@ test('login page: the supplied background, the card scaled and placed from the a
   readFileSync(new URL('../../public/login-bg.jpg', import.meta.url)) // throws if the artwork is missing
   const login = css.slice(css.indexOf('.login {'), css.indexOf('.login__card {'))
   assert.match(login, /url\('\/login-bg.jpg'\) center \/ cover no-repeat/)
-  assert.match(login, /--login-w: min\(max\(30\.53vw, 56\.74vh\), 94vw, 620px\)/, '522px of the 1710x920 picture, scaled like background-size: cover')
+  assert.match(login, /--login-w: min\(max\(32\.4vw, 57\.6vh\), 94vw, 620px\)/, '542px of the 1672x941 picture, scaled like background-size: cover')
   assert.match(login, /--surface: #fff; --text: var\(--light-text\)[^}]*color-scheme: light/, 'the page stays light even when the admin uses the dark theme')
   assert.match(css, /\.login__card \{[^}]*width: var\(--login-w\)[^}]*font-size: clamp\(13px, calc\(var\(--login-w\) \/ 32\), 24px\)/, 'contents scale with the card')
   assert.match(css, /@media \(max-width: 700px\) \{ \.login__card \{ transform: none;/, 'phones get a plain centred card')
@@ -322,16 +322,14 @@ test('metric card: icon tile, value, hint, and a trend badge only when one is gi
   assert.doesNotMatch(render(h(MetricCard, { icon: 'users', label: 'x', value: '1', trend: null })), /metric__trend/)
 })
 
-test('banner: a sideways-scrolling row, the "Manage App Filters Easily" artwork first, then the original', async () => {
-  const { default: HeroBanner, BANNER_SRC, MAIN_BANNER_SRC } = await load('/src/components/dashboard/HeroBanner.jsx')
-  assert.equal(BANNER_SRC, '/dashboard-banner.jpg')
+test('banner: shows the "Manage App Filters Easily" artwork only (no second banner, so no arrows or dots)', async () => {
+  const { default: HeroBanner, MAIN_BANNER_SRC } = await load('/src/components/dashboard/HeroBanner.jsx')
   assert.equal(MAIN_BANNER_SRC, '/dashboard-banner-main.jpg')
   const html = render(h(MemoryRouter, null, h(HeroBanner)))
-  assert.ok(html.indexOf('/dashboard-banner-main.jpg') < html.indexOf('src="/dashboard-banner.jpg"'), 'main artwork is the first slide')
   assert.match(html, /<img class="hero__image" src="\/dashboard-banner-main.jpg" alt="New Looks: Manage app filters easily/)
-  assert.match(html, /aria-label="Next banner"/)
-  assert.match(html, /aria-label="Show banner 2"/)
-  assert.match(html, /<img class="hero__image" src="\/dashboard-banner.jpg" alt="New Looks: AR filters and effects platform/)
+  assert.equal((html.match(/<img/g) || []).length, 1)
+  assert.doesNotMatch(html, /dashboard-banner\.jpg/)
+  assert.doesNotMatch(html, /hero__nav|hero__dots/)
 })
 
 test('top-bar search shows nothing until there is something to search for', async () => {

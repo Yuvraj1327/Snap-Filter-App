@@ -1,6 +1,10 @@
 # AR SDK Evaluation (Step 5)
 
-**Status: vendor SDK decision pending. No vendor AR SDK has been selected, purchased or integrated.**
+**Update: Snap Camera Kit has since been chosen as the primary AR engine and integrated on Android (not yet
+verified on a physical device; iOS not started). See `SNAP_CAMERA_KIT_INTEGRATION.md`. The text below is the
+original evaluation and is kept for reference.**
+
+**Status (original evaluation): vendor SDK decision pending. No vendor AR SDK has been selected, purchased or integrated.**
 
 **Interim engine (built):** `OverlayArEngine` (`mobile/lib/features/camera/ar/overlay_ar_engine.dart`)
 draws a filter as a flat 2D picture (PNG/WebP with a transparent background) on the live preview and

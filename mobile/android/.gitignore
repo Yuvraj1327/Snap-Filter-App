@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Snap Camera Kit credentials (local only; see snap.properties.example)
+snap.properties

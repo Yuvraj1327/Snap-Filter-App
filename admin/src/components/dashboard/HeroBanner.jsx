@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 
 import Icon from '../ui/Icon.jsx'
 
-export const BANNER_SRC = '/dashboard-banner.jpg'
 export const MAIN_BANNER_SRC = '/dashboard-banner-main.jpg'
 
 const slidesFor = (appName) => [
@@ -11,15 +10,11 @@ const slidesFor = (appName) => [
     src: MAIN_BANNER_SRC,
     alt: `${appName}: Manage app filters easily. Add, update and organize hair and beard styles for the live try-on experience.`,
   },
-  {
-    src: BANNER_SRC,
-    alt: `${appName}: AR filters and effects platform. Manage filters, users, subscriptions and analyze your app's performance.`,
-  },
 ]
 
-// The dashboard banner: a row of banners that scrolls sideways (swipe, trackpad, the arrows or the dots).
-// The "Manage app filters easily" artwork comes first. The artwork already carries the name, tagline and
-// tiles, so the pictures are shown as they are. If a picture is missing it is skipped, and if none can be
+// The dashboard banner: the "Manage app filters easily" artwork. It is a row that scrolls sideways, so more
+// banners can be added to SLIDES later (the arrows and dots appear by themselves when there are two or
+// more). The artwork already carries the name, tagline and tiles, so it is shown as it is. If a picture is missing it is skipped, and if none can be
 // loaded a built-in banner with the logo, name and a Manage Filters button is shown, so the page never
 // has a hole.
 export default function HeroBanner({ appName = 'New Looks' }) {

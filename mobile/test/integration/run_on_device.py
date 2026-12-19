@@ -84,7 +84,7 @@ def main() -> int:
         # (same package, data kept), launch it cold, and check it lands on Home.
         subprocess.run(["flutter", "build", "apk", "--debug", *defs], cwd=base.MOBILE, check=True, capture_output=True)
         apk = base.MOBILE / "build/app/outputs/flutter-apk/app-debug.apk"
-        pkg = "com.example.snap_filter_app"
+        pkg = "com.newlooks.hairbeard"
         subprocess.run([str(ADB), "-s", device, "install", "-r", str(apk)], check=True, capture_output=True)
         subprocess.run([str(ADB), "-s", device, "shell", "am", "force-stop", pkg], check=True)
         subprocess.run([str(ADB), "-s", device, "shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"],

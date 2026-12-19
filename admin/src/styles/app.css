@@ -272,19 +272,19 @@ code { font-size: 12px; background: var(--neutral-bg); padding: 1px 5px; border-
 .pre-wrap { white-space: pre-wrap; word-break: break-word; }
 
 /* ---------- login ---------- */
-/* The sign-in page: the supplied artwork (public/login-bg.jpg, 1710x920, card area left empty).
+/* The sign-in page: the supplied artwork (public/login-bg.jpg, 1672x941, blurred hair & beard scene, the middle left empty for the card).
    The card is sized and placed from the same ratios as the artwork, so it sits exactly where the
    design has it at any screen size; its contents scale with it (em units). The page always uses
    the light palette, whichever theme the admin picked. */
 .login {
-  --login-w: min(max(30.53vw, 56.74vh), 94vw, 620px); /* design: card = 522px of a 1710x920 picture, scaled like background-size: cover */
+  --login-w: min(max(32.4vw, 57.6vh), 94vw, 620px); /* design: card = 542px of a 1672x941 picture, scaled like background-size: cover */
   --surface: #fff; --text: var(--light-text); --text-muted: var(--light-muted); --border: var(--light-border);
   --input-bg: #fff; --input-border: var(--light-input-border); --heading: var(--login-navy); --link: var(--login-blue);
   color-scheme: light; color: var(--text);
   min-height: 100%; display: grid; place-items: center; padding: var(--space-4);
   background: var(--login-bg) url('/login-bg.jpg') center / cover no-repeat;
 }
-.login__card { width: var(--login-w); max-width: 100%; font-size: clamp(13px, calc(var(--login-w) / 32), 24px); padding: 2.8em 2.6em 2.5em; border: 0; border-radius: 1.7em; box-shadow: 0 1.6em 4em rgb(30 64 175 / 16%), 0 0.2em 0.8em rgb(30 64 175 / 8%); transform: translateY(calc(max(0.76vw, 1.413vh) * -1)); /* the design's card sits a little above centre */ }
+.login__card { width: var(--login-w); max-width: 100%; font-size: clamp(13px, calc(var(--login-w) / 32), 24px); padding: 2.8em 2.6em 2.5em; border: 0; border-radius: 1.7em; box-shadow: 0 1.6em 4em rgb(30 64 175 / 16%), 0 0.2em 0.8em rgb(30 64 175 / 8%); /* the card sits in the middle of the picture */ }
 .login__card.form { gap: 1.1em; }
 .login__title { text-align: center; margin-bottom: 1.5em; }
 .login__title h1 { font-size: 1.85em; font-weight: 800; color: var(--login-navy); letter-spacing: -0.01em; }

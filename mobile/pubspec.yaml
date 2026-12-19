@@ -87,6 +87,10 @@ flutter:
     - assets/images/onboarding/
     - assets/images/auth/
     - assets/images/home/
+    # The 15 bundled hairstyle / beard filters (original vector prototypes), see docs/NEW_LOOKS_15_FILTERS.md.
+    - assets/filters/hairstyles/
+    - assets/filters/beards/
+    - assets/filters/thumbs/
     # Local development only: a link to .env so a plain `flutter run` works (see assets/env/README.md).
     # Empty in a fresh clone / CI; never read by release builds.
     - assets/env/

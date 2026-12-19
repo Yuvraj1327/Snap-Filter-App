@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../core/providers/providers.dart';
 import '../../../models/filter_models.dart';
+import '../data/bundled_filters.dart';
 import '../data/filter_asset_cache.dart';
 import '../data/filter_repository.dart';
 
@@ -81,4 +82,59 @@ final filtersByCategoryProvider =
 final featuredFiltersProvider = FutureProvider.autoDispose<List<FilterSummary>>((ref) {
   final revision = ref.watch(filtersRevisionProvider);
   return ref.watch(filterRepositoryProvider).featured(refresh: revision > 0);
+});
+
+// -- Camera browser: the filters bundled in the app + the ones from the API -----------------------------
+
+/// The filters that ship inside the app (overridable in tests).
+final bundledFiltersProvider = Provider<List<BundledFilter>>((ref) => bundledFilters);
+
+/// Chips of the camera's filter browser: the bundled "Hairstyles" and "Beards" first, then the API's
+/// categories (skipping ones the bundled chips already stand for). If the API cannot be reached the
+/// bundled chips still show, so the browser works offline; with nothing bundled the error is passed on.
+final cameraCategoriesProvider = FutureProvider.autoDispose<List<FilterCategory>>((ref) async {
+  final revision = ref.watch(filtersRevisionProvider);
+  final bundled = bundledCategories(ref.watch(bundledFiltersProvider));
+  final repository = ref.watch(filterRepositoryProvider);
+  List<FilterCategory> remote;
+  try {
+    remote = await repository.categories(refresh: revision > 0);
+  } on Object {
+    if (bundled.isEmpty) rethrow;
+    remote = const [];
+  }
+  final taken = {for (final c in bundled) c.name.toLowerCase()};
+  return [...bundled, ...remote.where((c) => !taken.contains(c.name.toLowerCase()))];
+});
+
+/// What the camera's strip shows for the selected chip: bundled filters first, then API filters. An API
+/// failure only hides the API filters while bundled ones can be shown.
+final cameraFilterListProvider = FutureProvider.autoDispose<List<FilterSummary>>((ref) async {
+  final revision = ref.watch(filtersRevisionProvider);
+  final category = ref.watch(selectedCategoryProvider);
+  final bundled = ref.watch(bundledFiltersProvider);
+  final repository = ref.watch(filterRepositoryProvider);
+
+  final isBundledCategory = category == bundledHairstylesCategoryId || category == bundledBeardsCategoryId;
+  if (category != null && !isBundledCategory) {
+    return repository.filters(categoryId: category, refresh: revision > 0); // an API category: API only
+  }
+
+  final shown = [for (final b in bundled) if (category == null || b.categoryId == category) b];
+  var remote = const <FilterSummary>[];
+  try {
+    remote = await repository.filters(refresh: revision > 0);
+  } on Object {
+    if (shown.isEmpty) rethrow;
+  }
+  if (isBundledCategory) {
+    // API filters that belong to a category with the same name as the bundled one.
+    final name = shown.isEmpty ? '' : shown.first.categoryName.toLowerCase();
+    remote = [for (final f in remote) if (f.categoryName.toLowerCase() == name) f];
+  }
+  final bundledIds = {for (final b in shown) b.id};
+  return [
+    for (var i = 0; i < shown.length; i++) shown[i].toSummary(sortOrder: i),
+    ...remote.where((f) => !bundledIds.contains(f.id)),
+  ];
 });

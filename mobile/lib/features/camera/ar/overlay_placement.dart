@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../domain/ar_models.dart';
 import '../domain/face_models.dart';
 
 /// Where on the face a 2D overlay image sits.
@@ -98,7 +99,8 @@ Offset _rotate(Offset v, double angle) {
 }
 
 /// Placement of an overlay picture whose height/width ratio is [aspect], for [face].
-OverlayPlacement placeOverlay(TrackedFace face, OverlayAnchor anchor, double aspect) {
+/// [fit] overrides the default layout for pictures drawn on a different template.
+OverlayPlacement placeOverlay(TrackedFace face, OverlayAnchor anchor, double aspect, {OverlayFit? fit}) {
   final box = face.boundingBox;
   final faceW = box.width;
   final faceH = box.height;
@@ -112,15 +114,16 @@ OverlayPlacement placeOverlay(TrackedFace face, OverlayAnchor anchor, double asp
   Offset center; // before the head tilt is applied
   switch (anchor) {
     case OverlayAnchor.hair:
-      width = faceW * 1.5;
-      final bottom = box.top + faceH * 0.32;
+      width = faceW * (fit?.widthScale ?? 1.5);
+      final bottom = box.top + faceH * (fit?.edge ?? 0.32);
       center = Offset(box.center.dx, bottom - width * aspect / 2);
     case OverlayAnchor.beard:
-      width = faceW * 1.1;
+      width = faceW * (fit?.widthScale ?? 1.1);
       final nose = face.points[FacePoint.noseBase];
       final left = face.points[FacePoint.leftMouth];
       final right = face.points[FacePoint.rightMouth];
-      final top = nose != null ? nose.dy + faceH * 0.03 : box.top + faceH * 0.58;
+      final gap = fit?.edge ?? 0.03;
+      final top = nose != null ? nose.dy + faceH * gap : box.top + faceH * (0.55 + gap);
       final x = (left != null && right != null) ? _mid(left, right).dx : box.center.dx;
       center = Offset(x, top + width * aspect / 2);
     case OverlayAnchor.glasses:

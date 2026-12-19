@@ -5,8 +5,10 @@ import '../../../core/l10n/l10n.dart';
 import '../../../models/filter_models.dart';
 import '../../../theme/app_spacing.dart';
 import '../../camera/application/camera_controller.dart';
+import '../../camera/application/camera_state.dart';
 import '../../camera/domain/ar_models.dart';
 import '../application/filter_providers.dart';
+import '../application/snap_lens_providers.dart';
 
 /// Bottom panel on the camera screen: category chips (horizontal) over a
 /// horizontal strip of filter thumbnails. Tapping a thumbnail applies that
@@ -19,8 +21,13 @@ class FilterBrowser extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final categories = ref.watch(filterCategoriesProvider);
-    final rendersFilters = ref.watch(arEngineProvider).capabilities.rendersFilters;
+    // With Snap Camera Kit active the strip lists its Lenses (the 2D pictures cannot be drawn by it);
+    // otherwise the bundled + API filters of the 2D overlay engine, with their category chips.
+    final backend = ref.watch(cameraControllerProvider.select((s) => s.backend));
+    final lensMode = backend == CameraBackend.cameraKit;
+    final categories = ref.watch(cameraCategoriesProvider);
+    final rendersFilters =
+        ref.read(cameraControllerProvider.notifier).activeEngine.capabilities.rendersFilters;
 
     return Material(
       color: Colors.black.withValues(alpha: 0.78),
@@ -33,16 +40,18 @@ class FilterBrowser extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!rendersFilters) const _EngineNotice(),
-              SizedBox(
-                height: 44,
-                child: categories.when(
-                  loading: () => const SizedBox.shrink(),
-                  error: (_, _) => const SizedBox.shrink(),
-                  data: (list) => _CategoryChips(categories: list),
+              if (!lensMode) ...[
+                SizedBox(
+                  height: 44,
+                  child: categories.when(
+                    loading: () => const SizedBox.shrink(),
+                    error: (_, _) => const SizedBox.shrink(),
+                    data: (list) => _CategoryChips(categories: list),
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              const SizedBox(height: thumbSize + 28, child: _FilterStrip()),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+              SizedBox(height: thumbSize + 28, child: _FilterStrip(lensMode: lensMode)),
             ],
           ),
         ),
@@ -109,11 +118,16 @@ class _CategoryChips extends ConsumerWidget {
 }
 
 class _FilterStrip extends ConsumerWidget {
-  const _FilterStrip();
+  const _FilterStrip({required this.lensMode});
+
+  /// Show the Snap Lenses instead of the 2D filters.
+  final bool lensMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final filters = ref.watch(filterListProvider);
+    final filters = lensMode
+        ? ref.watch(snapLensFilterListProvider)
+        : ref.watch(cameraFilterListProvider);
     return filters.when(
       loading: () => const Center(
         child: CircularProgressIndicator(key: Key('filters-loading'), color: Colors.white),
@@ -125,7 +139,14 @@ class _FilterStrip extends ConsumerWidget {
             Text(context.l10n.filtersLoadFailed, style: const TextStyle(color: Colors.white70)),
             TextButton(
               key: const Key('filters-retry'),
-              onPressed: () => ref.read(filtersRevisionProvider.notifier).bump(),
+              onPressed: () {
+                if (lensMode) {
+                  ref.read(cameraKitEngineProvider).refreshLenses();
+                  ref.invalidate(snapLensFilterListProvider);
+                } else {
+                  ref.read(filtersRevisionProvider.notifier).bump();
+                }
+              },
               child: Text(context.l10n.commonTryAgain),
             ),
           ],
@@ -183,39 +204,55 @@ class _FilterTile extends ConsumerWidget {
     final activeId = ref.watch(cameraControllerProvider.select((s) => s.activeFilter?.id));
     final loadingId = ref.watch(cameraControllerProvider.select((s) => s.loadingFilterId));
     final url = filter.thumbnailUrl;
+    final thumbAsset = filter.thumbnailAsset;
     return _Tile(
       key: Key('filter-${filter.id}'),
       label: filter.name,
       selected: activeId == filter.id,
       loading: loadingId == filter.id,
-      onTap: () => ref.read(cameraControllerProvider.notifier).selectFilter(
-            ArFilter(
-              id: filter.id,
-              name: filter.name,
-              categoryId: filter.categoryId,
-              categoryName: filter.categoryName,
-              thumbnailUrl: url,
-            ),
-          ),
-      child: url == null
-          ? const Icon(Icons.auto_awesome, color: Colors.white54)
-          : Image.network(
-              url,
+      onTap: () {
+        // A bundled filter carries its own placement (the long hairstyles sit lower).
+        final bundled = ref.read(bundledFiltersProvider).where((b) => b.id == filter.id);
+        ref.read(cameraControllerProvider.notifier).selectFilter(
+              bundled.isNotEmpty
+                  ? bundled.first.toArFilter()
+                  : ArFilter(
+                      id: filter.id,
+                      name: filter.name,
+                      categoryId: filter.categoryId,
+                      categoryName: filter.categoryName,
+                      thumbnailUrl: url,
+                    ),
+            );
+      },
+      child: thumbAsset != null
+          ? Image.asset(
+              thumbAsset,
               fit: BoxFit.cover,
-              // Decode at thumbnail size, not full resolution: 150 filters.
+              // Decode at thumbnail size, not full resolution.
               cacheWidth: (FilterBrowser.thumbSize * 3).round(),
               gaplessPlayback: true,
               errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: Colors.white54),
-              loadingBuilder: (_, child, progress) => progress == null
-                  ? child
-                  : const Center(
-                      child: SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white54),
-                      ),
-                    ),
-            ),
+            )
+          : url == null
+              ? const Icon(Icons.auto_awesome, color: Colors.white54)
+              : Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  // Decode at thumbnail size, not full resolution: 150 filters.
+                  cacheWidth: (FilterBrowser.thumbSize * 3).round(),
+                  gaplessPlayback: true,
+                  errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: Colors.white54),
+                  loadingBuilder: (_, child, progress) => progress == null
+                      ? child
+                      : const Center(
+                          child: SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white54),
+                          ),
+                        ),
+                ),
     );
   }
 }

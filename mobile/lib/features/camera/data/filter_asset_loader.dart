@@ -7,3 +7,7 @@ abstract interface class FilterAssetLoader {
   /// has been disabled or removed, network errors, ...).
   Future<String> assetPathFor(ArFilter filter);
 }
+
+/// Prefix of an [FilterAssetLoader] result that names a picture bundled in the app (a Flutter asset key)
+/// instead of a file on disk: `asset:assets/filters/hairstyles/classic_short.webp`.
+const bundledFilterAssetPrefix = 'asset:';

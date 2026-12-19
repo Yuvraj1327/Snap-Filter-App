@@ -7,6 +7,7 @@ class ArFilter {
     this.categoryId,
     this.categoryName,
     this.thumbnailUrl,
+    this.fit,
   });
 
   /// The filter's database id (UUID): the one unique identifier everywhere.
@@ -17,6 +18,30 @@ class ArFilter {
   /// Used to decide where on the face the filter sits (see `overlayAnchorFor`).
   final String? categoryName;
   final String? thumbnailUrl;
+
+  /// How the picture is laid out on the face when it does not follow the default template
+  /// (e.g. long hair that hangs below the forehead). Null = the engine's default.
+  final OverlayFit? fit;
+}
+
+/// Per-filter layout of a 2D overlay picture, in multiples of the face box. Both values are optional;
+/// what they mean depends on where the filter sits:
+/// * hair: [widthScale] x face width (default 1.5); [edge] = where the picture's bottom edge sits,
+///   as a fraction of the face height below the top of the face box (default 0.32, the forehead).
+/// * beard: [widthScale] x face width (default 1.1); [edge] = where the picture's top edge sits,
+///   as a fraction of the face height below the nose base (default 0.03).
+class OverlayFit {
+  const OverlayFit({this.widthScale, this.edge});
+
+  final double? widthScale;
+  final double? edge;
+
+  @override
+  bool operator ==(Object other) =>
+      other is OverlayFit && other.widthScale == widthScale && other.edge == edge;
+
+  @override
+  int get hashCode => Object.hash(widthScale, edge);
 }
 
 /// What the active AR engine can really do. The UI and reports must use this

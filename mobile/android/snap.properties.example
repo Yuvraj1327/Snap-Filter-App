@@ -1,0 +1,11 @@
+# Copy to snap.properties (git-ignored) and fill in. Never commit real tokens.
+#
+# Debug / profile builds read the STAGING values; release builds read ONLY the production values.
+# Tokens come from https://kit.snapchat.com/manage/ ; Lens Group IDs from https://my-lenses.snapchat.com/
+# (comma-separate several group IDs).
+
+snap.camerakit.staging.apiToken=
+snap.camerakit.staging.lensGroupIds=
+
+snap.camerakit.production.apiToken=
+snap.camerakit.production.lensGroupIds=

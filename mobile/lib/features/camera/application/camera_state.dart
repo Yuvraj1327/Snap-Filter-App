@@ -20,8 +20,18 @@ enum CameraPhase {
   paused,
 }
 
+/// Which engine runs the camera right now.
+enum CameraBackend {
+  /// Flutter `camera` plugin + ML Kit tracking + the free 2D overlay engine (also the fallback).
+  overlay,
+
+  /// Snap Camera Kit: it owns the camera and renders Lenses natively.
+  cameraKit,
+}
+
 class CameraState {
   const CameraState({
+    this.backend = CameraBackend.overlay,
     this.phase = CameraPhase.initializing,
     this.facing = CameraFacing.front,
     this.flash = CameraFlash.off,
@@ -40,6 +50,7 @@ class CameraState {
     this.lastSavedName,
   });
 
+  final CameraBackend backend;
   final CameraPhase phase;
   final CameraFacing facing;
   final CameraFlash flash;
@@ -70,6 +81,7 @@ class CameraState {
   bool get isReady => phase == CameraPhase.ready;
 
   CameraState copyWith({
+    CameraBackend? backend,
     CameraPhase? phase,
     CameraFacing? facing,
     CameraFlash? flash,
@@ -91,6 +103,7 @@ class CameraState {
     String? lastSavedName,
   }) =>
       CameraState(
+        backend: backend ?? this.backend,
         phase: phase ?? this.phase,
         facing: facing ?? this.facing,
         flash: flash ?? this.flash,

@@ -14,6 +14,7 @@ import 'package:snap_filter_app/features/camera/data/camera_service.dart';
 import 'package:snap_filter_app/features/camera/data/face_tracker.dart';
 import 'package:snap_filter_app/features/camera/data/filter_asset_loader.dart';
 import 'package:snap_filter_app/features/camera/domain/ar_models.dart';
+import 'package:snap_filter_app/features/filters/data/bundled_filters.dart';
 import 'package:snap_filter_app/features/filters/data/filter_repository.dart';
 import 'package:snap_filter_app/models/filter_models.dart';
 import 'package:snap_filter_app/features/camera/domain/camera_models.dart';
@@ -284,6 +285,18 @@ FilterSummary testSummary(String id, String name, {String category = 'c1', Strin
       updatedAt: null,
     );
 
+FilterSummary testSummaryIn(String id, String name, String categoryName, {String category = 'api-cat'}) =>
+    FilterSummary(
+      id: id,
+      name: name,
+      description: null,
+      categoryId: category,
+      categoryName: categoryName,
+      thumbnailUrl: null,
+      sortOrder: 0,
+      updatedAt: null,
+    );
+
 class FakeGallerySaver implements GallerySaver {
   PhotoFailure? failure;
   final saved = <String>[];
@@ -319,6 +332,7 @@ class CameraTestRig {
     FakeCameraService? camera,
     FakeFaceTracker? tracker,
     this.engine,
+    this.bundled = const [],
   })  : camera = camera ?? FakeCameraService(),
         tracker = tracker ?? FakeFaceTracker(),
         loader = FakeFilterLoader(),
@@ -329,6 +343,9 @@ class CameraTestRig {
   final FakeCameraService camera;
   final FakeFaceTracker tracker;
   final ArEngine? engine;
+
+  /// The filters bundled in the app. Empty by default so camera tests see only what the fake API lists.
+  final List<BundledFilter> bundled;
   final FakeFilterLoader loader;
   final FakeFilterRepository catalog;
   final FakeGallerySaver saver;
@@ -343,7 +360,8 @@ class CameraTestRig {
         // Most camera tests are about the camera, not about drawing filters: they use the engine
         // that renders nothing unless a test brings its own.
         arEngineProvider.overrideWithValue(engine ?? const UnconfiguredArEngine()),
-        filterAssetLoaderProvider.overrideWithValue(loader),
+        bundledFiltersProvider.overrideWithValue(bundled),
+        filterAssetLoaderProvider.overrideWithValue(BundledFilterAssetLoader(bundled, loader)),
         gallerySaverProvider.overrideWithValue(saver),
         photoProcessorProvider.overrideWithValue(processor),
         filterRepositoryProvider.overrideWithValue(catalog),

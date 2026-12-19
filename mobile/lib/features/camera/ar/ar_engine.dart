@@ -36,3 +36,8 @@ abstract interface class ArEngine {
   /// Releases rendering resources.
   Future<void> dispose();
 }
+
+/// An engine that opens and drives the camera itself (Snap Camera Kit). With one of these active the
+/// controller must not open the Flutter camera plugin or run ML Kit analysis (never two camera
+/// sessions), and a captured photo already has the filter in it: there is nothing to compose.
+abstract interface class CameraOwningArEngine implements ArEngine {}

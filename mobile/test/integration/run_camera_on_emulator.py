@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ADB = str(Path.home() / "Library/Android/sdk/platform-tools/adb")
-PKG = "com.example.snap_filter_app"
+PKG = "com.newlooks.hairbeard"
 device = sys.argv[1] if len(sys.argv) > 1 else "emulator-5554"
 
 

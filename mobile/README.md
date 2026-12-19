@@ -84,9 +84,10 @@ configured with the same Supabase project (see `backend/README.md`).
   min SDK from Flutter's default. The `INTERNET` permission is in the main manifest. Cleartext
   http is allowed in **debug builds only** (for `http://10.0.2.2`); release builds need an https API.
 - **iOS:** macOS with full Xcode, CocoaPods, iOS 13+. App Transport Security allows plain http to
-  localhost/local network only; production API must be https. Bundle id / signing must be set to the
-  client's values (currently the `com.example` placeholder).
-- Application id / bundle id and display name are placeholders until the client supplies branding.
+  localhost/local network only; production API must be https. Bundle id is `com.newlooks.hairbeard`;
+  iOS signing (team, certificates, profiles) still has to be set up in Xcode.
+- Application id (Android) and bundle id (iOS) are both `com.newlooks.hairbeard`. The Dart package name
+  stays `snap_filter_app` (it only appears in imports).
 
 ## Run, test, build
 
@@ -240,8 +241,8 @@ Nothing below is available in this repository; each item is needed before that f
   `GoogleService-Info.plist`; it initialises Firebase from the `FIREBASE_*` values.
 - **Release signing (Android):** create `android/key.properties` (git-ignored) with `storePassword`,
   `keyPassword`, `keyAlias`, `storeFile` to sign release builds. Without it, `flutter build appbundle --release`
-  produces an **unsigned** bundle on purpose (it cannot be uploaded to Google Play). The `applicationId` is still
-  the placeholder `com.example.snap_filter_app`; change it before the first upload. Full steps:
+  produces an **unsigned** bundle on purpose (it cannot be uploaded to Google Play). The `applicationId` is
+  `com.newlooks.hairbeard` (it cannot be changed after the first Play upload). Full steps:
   [`../docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md).
 - **Ads:** an AdMob account with an Android and an iOS app, banner and interstitial units. Native app ids:
   Android Gradle property `ADMOB_APP_ID` (**required for release builds**; debug uses Google's test app id).

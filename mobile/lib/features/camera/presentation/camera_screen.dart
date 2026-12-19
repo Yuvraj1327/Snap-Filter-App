@@ -188,19 +188,25 @@ class _Preview extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final camera = ref.watch(cameraServiceProvider);
-    final engine = ref.watch(arEngineProvider);
-    // Cover-fit the preview: scale until it fills the screen, cropping overflow.
+    // The pair in use: the Camera Kit one, or the Flutter camera plugin + 2D overlay (also the fallback).
+    final controller = ref.read(cameraControllerProvider.notifier);
+    final camera = controller.activeCamera;
+    final engine = controller.activeEngine;
+    // Cover-fit the preview: scale until it fills the screen, cropping overflow. Camera Kit renders
+    // full-bleed itself, so its native view is shown as is.
     final aspect = state.previewAspectRatio;
     return Stack(
       fit: StackFit.expand,
       children: [
-        ClipRect(
-          child: FittedBox(
-            fit: BoxFit.cover,
-            child: SizedBox(width: aspect * 1000, height: 1000, child: camera.buildPreview()),
+        if (controller.previewFillsViewport)
+          camera.buildPreview()
+        else
+          ClipRect(
+            child: FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(width: aspect * 1000, height: 1000, child: camera.buildPreview()),
+            ),
           ),
-        ),
         // AR engine output (filters) sits directly over the preview.
         engine.buildOverlay(context),
         if (state.debugOverlay && state.faceFrame.faces.isNotEmpty)
@@ -250,7 +256,8 @@ class _TopBar extends ConsumerWidget {
               tooltip: l10n.cameraGallery,
               onPressed: () => context.push(AppRoutes.gallery),
             ),
-          if (state.isReady && !config.isProduction)
+          // The face-tracking diagnostic belongs to the ML Kit pipeline; Camera Kit tracks natively.
+          if (state.isReady && !config.isProduction && state.backend == CameraBackend.overlay)
             _RoundButton(
               icon: Icons.face_retouching_natural,
               tooltip: state.debugOverlay ? l10n.cameraTrackingHide : l10n.cameraTrackingShow,

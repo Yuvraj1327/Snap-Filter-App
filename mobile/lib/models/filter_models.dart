@@ -35,6 +35,7 @@ class FilterSummary {
     required this.thumbnailUrl,
     required this.sortOrder,
     required this.updatedAt,
+    this.thumbnailAsset,
   });
 
   factory FilterSummary.fromJson(Map<String, dynamic> json) => FilterSummary(
@@ -58,6 +59,10 @@ class FilterSummary {
   final String? thumbnailUrl;
   final int sortOrder;
   final DateTime? updatedAt;
+
+  /// Flutter asset key of a thumbnail bundled with the app (the filters that ship inside it); when set it is
+  /// shown instead of [thumbnailUrl].
+  final String? thumbnailAsset;
 }
 
 /// Signed access to a filter's AR asset (`GET /filters/{id}/asset`).
