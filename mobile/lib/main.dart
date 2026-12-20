@@ -12,6 +12,8 @@ import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/ads/application/ad_controller.dart';
 import 'features/filters/application/favorites_controller.dart';
 import 'features/filters/data/favorites_store.dart';
+import 'features/filters/application/snap_lens_providers.dart';
+import 'features/filters/data/snap_lens_cache.dart';
 import 'features/localization/application/locale_controller.dart';
 import 'features/localization/data/locale_store.dart';
 import 'features/notifications/application/push_controller.dart';
@@ -62,6 +64,7 @@ Future<void> main() async {
         deviceStoreProvider.overrideWithValue(SharedPreferencesDeviceStore(prefs)),
         onboardingStoreProvider.overrideWithValue(SharedPreferencesOnboardingStore(prefs)),
         favoritesStoreProvider.overrideWithValue(SharedPreferencesFavoritesStore(prefs)),
+        snapLensCacheProvider.overrideWithValue(SharedPreferencesSnapLensCache(prefs)),
         pushServiceProvider.overrideWithValue(push),
         purchaseServiceProvider.overrideWithValue(InAppPurchaseService()),
         adServiceProvider.overrideWithValue(

@@ -2,17 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n.dart';
-import '../../../models/filter_models.dart';
 import '../../../shared/widgets/wave_page.dart';
 import '../../home/presentation/home_actions.dart';
+import '../application/explore_providers.dart';
 import '../application/filter_providers.dart';
-import 'filter_card.dart';
+import '../application/snap_lens_providers.dart';
+import '../domain/explore_filter.dart';
+import 'explore_filter_card.dart';
 
-/// Explore / "See all": every available look in a grid, filtered by category chips. Tapping a look
-/// opens the camera, where it can be tried on.
+/// Explore: one library of every usable look, whichever engine runs it (2D filters, Snap Lenses, published 3D
+/// Lenses). Search, chips (All / Hairstyles / Beards / Snap Lenses) and a source badge on each card; browsing
+/// never opens the camera. "Try On" opens it with that filter, in the engine the filter needs.
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({this.initialCategoryId, super.key});
 
+  /// A catalogue category id (the Home shortcuts): it selects the chip whose kind that category is.
   final String? initialCategoryId;
 
   @override
@@ -20,34 +24,82 @@ class ExploreScreen extends ConsumerStatefulWidget {
 }
 
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
-  late String? _category = widget.initialCategoryId;
+  final _search = TextEditingController();
+  LookCategory? _chip;
+  bool _initialApplied = false;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _applyInitialCategory() {
+    final id = widget.initialCategoryId;
+    if (_initialApplied || id == null) return;
+    final categories = ref.watch(filterCategoriesProvider).value;
+    if (categories == null) return;
+    _initialApplied = true;
+    for (final c in categories) {
+      if (c.id == id) _chip = lookCategoryForText(c.name);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final style = WaveStyle.of(context);
-    final categories = ref.watch(filterCategoriesProvider).value ?? const <FilterCategory>[];
-    final filters = ref.watch(filtersByCategoryProvider(_category));
+    _applyInitialCategory();
+    final library = ref.watch(exploreFiltersProvider);
 
-    Widget chip(String label, bool selected, VoidCallback onTap, Key key) => Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: ChoiceChip(
-            key: key,
-            label: Text(label),
-            selected: selected,
-            onSelected: (_) => onTap(),
-            showCheckmark: false,
-            selectedColor: style.accent,
-            labelStyle: TextStyle(color: selected ? Colors.white : style.navy, fontWeight: FontWeight.w600),
-            backgroundColor: style.light ? Colors.white.withValues(alpha: 0.85) : null,
-            side: BorderSide(color: selected ? style.accent : style.cardBorder),
-          ),
-        );
+    Widget chip(String label, LookCategory? value, Key key) {
+      final selected = _chip == value;
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: ChoiceChip(
+          key: key,
+          label: Text(label),
+          selected: selected,
+          onSelected: (_) => setState(() => _chip = value),
+          showCheckmark: false,
+          selectedColor: style.accent,
+          labelStyle: TextStyle(color: selected ? Colors.white : style.navy, fontWeight: FontWeight.w600),
+          backgroundColor: style.light ? Colors.white.withValues(alpha: 0.85) : null,
+          side: BorderSide(color: selected ? style.accent : style.cardBorder),
+        ),
+      );
+    }
 
     return WavePage(
       title: l10n.exploreTitle,
       body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: TextField(
+              key: const Key('explore-search'),
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: l10n.exploreSearchHint,
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        key: const Key('explore-search-clear'),
+                        tooltip: l10n.exploreClearSearch,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => setState(_search.clear),
+                      ),
+                filled: true,
+                fillColor: style.light ? Colors.white.withValues(alpha: 0.9) : null,
+                contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: style.cardBorder)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: style.cardBorder)),
+              ),
+            ),
+          ),
           SizedBox(
             height: 48,
             child: ListView(
@@ -55,16 +107,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                chip(l10n.filtersAll, _category == null, () => setState(() => _category = null),
-                    const Key('explore-all')),
-                for (final c in categories)
-                  chip(c.name, _category == c.id, () => setState(() => _category = c.id),
-                      Key('explore-${c.id}')),
+                chip(l10n.filtersAll, null, const Key('explore-all')),
+                chip(l10n.exploreChipHairstyles, LookCategory.hairstyles, const Key('explore-hairstyles')),
+                chip(l10n.exploreChipBeards, LookCategory.beards, const Key('explore-beards')),
+                chip(l10n.exploreChipSnap, LookCategory.snapLenses, const Key('explore-snap')),
               ],
             ),
           ),
           Expanded(
-            child: filters.when(
+            child: library.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (_, _) => Center(
                 child: Column(
@@ -79,29 +130,44 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                   ],
                 ),
               ),
-              data: (list) => list.isEmpty
-                  ? Center(
-                      child: Text(l10n.filtersEmpty, key: const Key('explore-empty'), style: TextStyle(color: style.body)),
-                    )
-                  : RefreshIndicator(
-                      onRefresh: () async {
-                        ref.read(filtersRevisionProvider.notifier).bump();
-                        await ref.read(filtersByCategoryProvider(_category).future).catchError((_) => <FilterSummary>[]);
-                      },
-                      child: GridView.builder(
-                        key: const Key('explore-grid'),
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 200,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 0.85,
-                        ),
-                        itemCount: list.length,
-                        itemBuilder: (context, i) =>
-                            FilterCard(filter: list[i], onTap: () => openCamera(context, ref)),
-                      ),
+              data: (all) {
+                final shown = filterExplore(all, query: _search.text, category: _chip);
+                if (shown.isEmpty) {
+                  final searching = all.isNotEmpty;
+                  return Center(
+                    child: Text(
+                      searching ? l10n.exploreNoResults : l10n.filtersEmpty,
+                      key: Key(searching ? 'explore-no-results' : 'explore-empty'),
+                      style: TextStyle(color: style.body),
                     ),
+                  );
+                }
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    ref.read(filtersRevisionProvider.notifier).bump();
+                    await ref.read(exploreFiltersProvider.future).catchError((_) => <ExploreFilter>[]);
+                  },
+                  child: GridView.builder(
+                    key: const Key('explore-grid'),
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 200,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: 0.66,
+                    ),
+                    itemCount: shown.length,
+                    itemBuilder: (context, i) {
+                      final item = shown[i];
+                      return ExploreFilterCard(
+                        filter: item,
+                        onTryOn: () => openCamera(context, ref, tryOn: TryOnRequest(filter: item.arFilter, source: item.source)),
+                      );
+                    },
+                  ),
+                );
+              },
             ),
           ),
         ],

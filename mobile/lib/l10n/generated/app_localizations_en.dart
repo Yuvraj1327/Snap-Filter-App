@@ -426,6 +426,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Face tracking is unavailable on this device.';
 
   @override
+  String get cameraNoticeSnapUnavailable =>
+      'Snap and 3D filters are not available on this device.';
+
+  @override
+  String get cameraSource2d => '2D Filters';
+
+  @override
+  String get cameraSourceSnap => 'Snap AR';
+
+  @override
+  String get exploreSearchHint => 'Search filters';
+
+  @override
+  String get exploreChipHairstyles => 'Hairstyles';
+
+  @override
+  String get exploreChipBeards => 'Beards';
+
+  @override
+  String get exploreChipSnap => 'Snap Lenses';
+
+  @override
+  String get exploreTryOn => 'Try On';
+
+  @override
+  String get exploreNoResults => 'No filters match your search.';
+
+  @override
+  String get exploreClearSearch => 'Clear search';
+
+  @override
   String get cameraNoticeEngine =>
       'Filters are not available yet: the AR engine is not set up.';
 

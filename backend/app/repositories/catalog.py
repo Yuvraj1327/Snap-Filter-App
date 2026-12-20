@@ -17,18 +17,23 @@ FILTER_EDITABLE = frozenset(
         "placement",
         "asset_meta",
         "original_path",  # written by the backend only (FilterUpdate has no such field)
+        "provider",
+        "lens_id",
+        "lens_group_id",
     }
 )
 
 _FILTER_JOIN = "public.filters f join public.filter_categories c on c.id = f.category_id"
 _CUSTOMER_COLUMNS = """
     f.id, f.name, f.description, f.category_id, c.name as category_name,
-    f.thumbnail_path, f.preview_path, f.asset_path, f.sort_order, f.updated_at, f.kind, f.placement
+    f.thumbnail_path, f.preview_path, f.asset_path, f.sort_order, f.updated_at, f.kind, f.placement,
+    f.provider, f.lens_id, f.lens_group_id
 """
 _ADMIN_COLUMNS = """
     f.id, f.category_id, c.name as category_name, f.name, f.description, f.asset_path,
     f.thumbnail_path, f.preview_path, f.sort_order, f.is_active, f.is_featured, f.featured_order,
-    f.created_at, f.updated_at, f.kind, f.placement, f.asset_meta, f.original_path
+    f.created_at, f.updated_at, f.kind, f.placement, f.asset_meta, f.original_path,
+    f.provider, f.lens_id, f.lens_group_id
 """
 
 
@@ -159,11 +164,20 @@ class FilterRepository(Repository):
     def get(self, filter_id: UUID) -> Row | None:
         return self.one(f"select {_ADMIN_COLUMNS} from {_FILTER_JOIN} where f.id = %s", [filter_id])
 
-    def create(self, category_id: UUID, name: str, description: str | None, sort_order: int) -> UUID:
+    def create(
+        self,
+        category_id: UUID,
+        name: str,
+        description: str | None,
+        sort_order: int,
+        provider: str = "overlay_2d",
+        lens_id: str | None = None,
+        lens_group_id: str | None = None,
+    ) -> UUID:
         return self.scalar(
-            """insert into public.filters (category_id, name, description, sort_order)
-               values (%s, %s, %s, %s) returning id""",
-            [category_id, name, description, sort_order],
+            """insert into public.filters (category_id, name, description, sort_order, provider, lens_id, lens_group_id)
+               values (%s, %s, %s, %s, %s, %s, %s) returning id""",
+            [category_id, name, description, sort_order, provider, lens_id, lens_group_id],
         )
 
     def update(self, filter_id: UUID, values: dict[str, Any]) -> None:

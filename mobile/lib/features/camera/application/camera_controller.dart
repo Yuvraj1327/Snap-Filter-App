@@ -24,6 +24,7 @@ import '../data/camera_service.dart';
 import '../data/face_tracker.dart';
 import '../data/filter_asset_loader.dart';
 import '../data/mlkit_face_tracker.dart';
+import '../../filters/domain/explore_filter.dart';
 import '../domain/ar_models.dart';
 import '../domain/camera_models.dart';
 import '../domain/face_models.dart';
@@ -105,6 +106,10 @@ class CameraScreenController extends Notifier<CameraState> {
   late PhotoProcessor _processor;
   late GallerySaver _saver;
 
+  /// The engine the user asked for (Explore's Try On, or the camera's 2D / Snap AR switch). Null = the default:
+  /// Camera Kit whenever it is available. Kept across camera flips and background trips.
+  CameraBackend? _preferred;
+
   /// Set once Camera Kit failed at runtime; the 2D engine is used until the screen is left.
   bool _kitFailed = false;
 
@@ -160,7 +165,8 @@ class CameraScreenController extends Notifier<CameraState> {
   /// Picks Camera Kit when it is configured and the device supports it, else the 2D engine, and makes
   /// sure the camera of the other one is closed first. A filter of one engine means nothing to the other.
   Future<void> _chooseBackend() async {
-    final useKit = !_kitFailed && (await _kitBridge.availability()).available;
+    final kitOk = !_kitFailed && (await _kitBridge.availability()).available;
+    final useKit = kitOk && _preferred != CameraBackend.overlay;
     final nextCamera = useKit ? _kitCamera : _overlayCamera;
     if (!identical(nextCamera, _camera)) {
       try {
@@ -173,7 +179,7 @@ class CameraScreenController extends Notifier<CameraState> {
       _engine = useKit ? _kitEngine : _overlayEngine;
       state = state.copyWith(clearFilter: true, clearLoadingFilter: true, trackingActive: false);
     }
-    state = state.copyWith(backend: useKit ? CameraBackend.cameraKit : CameraBackend.overlay);
+    state = state.copyWith(backend: useKit ? CameraBackend.cameraKit : CameraBackend.overlay, kitAvailable: kitOk);
   }
 
   void _onKitEvent(CameraKitEvent event) {
@@ -185,6 +191,49 @@ class CameraScreenController extends Notifier<CameraState> {
   }
 
   // ---------------------------------------------------------------- lifecycle
+
+  /// Opens the camera, and when it was opened by "Try On" starts in the engine that filter needs (2D overlay engine
+  /// for a 2D filter, Camera Kit for a Snap / 3D Lens) and applies it. Only one camera is ever open: the engine is
+  /// chosen before anything is opened.
+  Future<void> startWith(TryOnRequest? request) async {
+    if (request != null) _preferred = _backendFor(request.source);
+    await initialize();
+    if (request != null) await _applyRequest(request);
+  }
+
+  /// Try On while the camera is already open: switches the engine when the filter needs the other one.
+  Future<void> tryOn(TryOnRequest request) async {
+    if (!state.isReady || state.capturing || state.switching) return;
+    if (_backendFor(request.source) != state.backend) await _switchBackend(_backendFor(request.source));
+    await _applyRequest(request);
+  }
+
+  /// The camera's own 2D filters / Snap AR switch.
+  Future<void> useBackend(CameraBackend backend) async {
+    if (!state.isReady || state.capturing || state.switching || backend == state.backend) return;
+    if (backend == CameraBackend.cameraKit && !state.kitAvailable) return;
+    await _switchBackend(backend);
+  }
+
+  static CameraBackend _backendFor(FilterSource source) =>
+      source.usesCameraKit ? CameraBackend.cameraKit : CameraBackend.overlay;
+
+  Future<void> _switchBackend(CameraBackend backend) async {
+    _preferred = backend;
+    state = state.copyWith(switching: true);
+    await _stopTracking();
+    await initialize(); // closes the other camera first (see _chooseBackend), then opens this one
+  }
+
+  Future<void> _applyRequest(TryOnRequest request) async {
+    if (!state.isReady) return;
+    if (_backendFor(request.source) != state.backend) {
+      // Camera Kit cannot run here, so a Snap / 3D Lens cannot be shown (the 2D camera stays open).
+      state = state.copyWith(notice: CameraNotice(CameraNoticeKind.snapUnavailable, filterName: request.filter.name));
+      return;
+    }
+    await selectFilter(request.filter);
+  }
 
   /// Opens the camera. Call when the screen appears and to retry after a failure.
   Future<void> initialize({CameraFacing? facing}) async {

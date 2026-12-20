@@ -25,6 +25,7 @@ class FilterBrowser extends ConsumerWidget {
     // otherwise the bundled + API filters of the 2D overlay engine, with their category chips.
     final backend = ref.watch(cameraControllerProvider.select((s) => s.backend));
     final lensMode = backend == CameraBackend.cameraKit;
+    final kitAvailable = ref.watch(cameraControllerProvider.select((s) => s.kitAvailable));
     final categories = ref.watch(cameraCategoriesProvider);
     final lensCategories = lensMode ? ref.watch(snapLensCategoriesProvider) : const <String>[];
     final rendersFilters =
@@ -41,6 +42,8 @@ class FilterBrowser extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!rendersFilters) const _EngineNotice(),
+              // Snapchat-style source switch: the camera shows one engine at a time (never both).
+              if (kitAvailable) _SourceSwitch(lensMode: lensMode),
               if (!lensMode) ...[
                 SizedBox(
                   height: 44,
@@ -61,6 +64,38 @@ class FilterBrowser extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "2D Filters | Snap AR": switches which engine runs the camera. Only offered where Camera Kit is available.
+class _SourceSwitch extends ConsumerWidget {
+  const _SourceSwitch({required this.lensMode});
+
+  final bool lensMode;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(cameraControllerProvider.notifier);
+    final busy = ref.watch(cameraControllerProvider.select((s) => s.switching || s.capturing));
+    Widget chip(String label, bool selected, CameraBackend target, Key key) => Padding(
+          padding: const EdgeInsets.only(right: AppSpacing.sm),
+          child: ChoiceChip(
+            key: key,
+            label: Text(label),
+            selected: selected,
+            onSelected: busy || selected ? null : (_) => controller.useBackend(target),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          chip(context.l10n.cameraSource2d, !lensMode, CameraBackend.overlay, const Key('camera-source-2d')),
+          chip(context.l10n.cameraSourceSnap, lensMode, CameraBackend.cameraKit, const Key('camera-source-snap')),
+        ],
       ),
     );
   }

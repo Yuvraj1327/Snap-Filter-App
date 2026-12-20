@@ -27,6 +27,7 @@ from app.schemas.catalog import (
     FilterUpdate,
     UploadUrlOut,
     UploadUrlRequest,
+    check_lens_fields,
 )
 from app.schemas.common import Page
 from app.services.filter_imaging import (
@@ -167,7 +168,15 @@ class AdminCatalogService:
 
     def create_filter(self, body: FilterCreate) -> AdminFilterOut:
         self._require_category(body.category_id)
-        new_id = self.filters.create(body.category_id, body.name, body.description, body.sort_order)
+        new_id = self.filters.create(
+            body.category_id,
+            body.name,
+            body.description,
+            body.sort_order,
+            body.provider,
+            body.lens_id,
+            body.lens_group_id,
+        )
         return self.get_filter(new_id)
 
     def _validate_path(self, filter_id: UUID, field: str, path: str) -> None:
@@ -186,6 +195,9 @@ class AdminCatalogService:
             if required in values and values[required] is None:
                 values.pop(required)
         new_kind = values.pop("kind", None)
+        if values.get("provider") is None:
+            values.pop("provider", None)
+        self._check_provider_change(current, values)
 
         if "category_id" in values:
             self._require_category(values["category_id"])
@@ -200,6 +212,23 @@ class AdminCatalogService:
             for bucket, path in fresh:  # files made for this edit: nothing references them now
                 self._remove_quietly(bucket, [path])
             raise
+
+    @staticmethod
+    def _check_provider_change(current: Row, values: dict) -> None:
+        """Provider / Lens fields only make sense together; a live filter must stay usable."""
+        if not any(k in values for k in ("provider", "lens_id", "lens_group_id")):
+            return
+        merged = {k: values.get(k, current[k]) for k in ("provider", "lens_id", "lens_group_id")}
+        try:
+            check_lens_fields(merged["provider"], merged["lens_id"], merged["lens_group_id"])
+        except ValueError as exc:
+            raise UnprocessableError(str(exc), code="invalid_lens") from None
+        if current["is_active"] and merged["provider"] != "overlay_2d" and not merged["lens_id"]:
+            raise UnprocessableError("Disable the filter before removing its Lens.", code="filter_not_ready")
+        if current["is_active"] and merged["provider"] == "overlay_2d" and not (
+            current["asset_path"] and current["thumbnail_path"]
+        ):
+            raise UnprocessableError("Disable the filter before switching it to a 2D filter without a picture.", code="filter_not_ready")
 
     def _apply_update(self, filter_id: UUID, current: Row, values: dict) -> AdminFilterOut:
 
@@ -414,7 +443,14 @@ class AdminCatalogService:
 
     def set_filter_active(self, filter_id: UUID, active: bool) -> AdminFilterOut:
         row = self._row(filter_id)
-        if active and not (row["asset_path"] and row["thumbnail_path"]):
+        if active and row["provider"] != "overlay_2d":
+            # A Camera Kit Lens has no picture to upload; it is usable once the Lens is known.
+            if not (row["lens_id"] and row["lens_group_id"]):
+                raise UnprocessableError(
+                    "A Lens filter needs its Lens id and Lens Group id before it can be enabled.",
+                    code="lens_not_set",
+                )
+        elif active and not (row["asset_path"] and row["thumbnail_path"]):
             raise UnprocessableError(
                 "A filter needs an uploaded asset and thumbnail before it can be enabled.",
                 code="filter_not_ready",

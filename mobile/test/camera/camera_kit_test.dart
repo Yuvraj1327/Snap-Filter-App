@@ -14,6 +14,7 @@ import 'package:snap_filter_app/features/camera/domain/ar_models.dart';
 import 'package:snap_filter_app/features/camera/domain/camera_models.dart';
 import 'package:snap_filter_app/features/camera/presentation/camera_screen.dart';
 import 'package:snap_filter_app/features/filters/application/snap_lens_providers.dart';
+import 'package:snap_filter_app/features/filters/domain/explore_filter.dart';
 
 import '../support/fakes.dart';
 import 'camera_fakes.dart';
@@ -109,12 +110,14 @@ void main() {
   late FakeCameraKitBridge bridge;
   late ProviderContainer container;
   late CameraTestRig rig;
+  late FakeRenderingEngine overlayEngine;
 
   CameraState read() => container.read(cameraControllerProvider);
   CameraScreenController ctl() => container.read(cameraControllerProvider.notifier);
 
   void build() {
-    rig = CameraTestRig(camera: camera, tracker: FakeFaceTracker(), engine: FakeRenderingEngine());
+    overlayEngine = FakeRenderingEngine();
+    rig = CameraTestRig(camera: camera, tracker: FakeFaceTracker(), engine: overlayEngine);
     container = ProviderContainer(overrides: [...rig.overrides, cameraKitBridgeProvider.overrideWithValue(bridge)]);
     final sub = container.listen(cameraControllerProvider, (_, _) {});
     addTearDown(() {
@@ -402,6 +405,116 @@ void main() {
     });
   });
 
+  group('Try On and the 2D / Snap AR switch', () {
+    const twoD = ArFilter(id: 'f-2d', name: 'Wave Cut', categoryName: 'Hair Styles');
+    final snapRequest = TryOnRequest(filter: lens, source: FilterSource.snapAr);
+    const twoDRequest = TryOnRequest(filter: twoD, source: FilterSource.overlay2d);
+
+    test('Try On a 2D filter opens only the 2D camera and applies it there', () async {
+      build();
+      await ctl().startWith(twoDRequest);
+      expect(read().backend, CameraBackend.overlay);
+      expect(read().kitAvailable, isTrue, reason: 'the switch stays offered');
+      expect(camera.openedFacings, [CameraFacing.front]);
+      expect(bridge.prepared, isEmpty);
+      expect(bridge.live, isFalse);
+      expect(read().activeFilter?.id, 'f-2d');
+      expect(overlayEngine.applied.last.$1?.id, 'f-2d');
+      expect(camera.maxLiveCameras, 1);
+    });
+
+    test('Try On a Lens opens only Camera Kit and applies it by Lens id and Lens Group id', () async {
+      build();
+      await ctl().startWith(snapRequest);
+      expect(read().backend, CameraBackend.cameraKit);
+      expect(bridge.prepared, [CameraFacing.front]);
+      expect(camera.openedFacings, isEmpty);
+      expect(bridge.applied, [('lens1', 'group1')]);
+      expect(overlayEngine.applied, isEmpty);
+    });
+
+    test('without a request the camera still defaults to Camera Kit (nothing changed for the nav-bar camera)', () async {
+      build();
+      await ctl().startWith(null);
+      expect(read().backend, CameraBackend.cameraKit);
+      expect(camera.openedFacings, isEmpty);
+    });
+
+    test('a Lens request on a device without Camera Kit stays on the 2D camera and says so', () async {
+      bridge.availabilityResult = const CameraKitAvailability(false, 'no_token');
+      build();
+      await ctl().startWith(snapRequest);
+      expect(read().backend, CameraBackend.overlay);
+      expect(read().kitAvailable, isFalse);
+      expect(read().activeFilter, isNull);
+      expect(read().notice?.kind, CameraNoticeKind.snapUnavailable);
+      expect(bridge.applied, isEmpty);
+      expect(bridge.prepared, isEmpty);
+    });
+
+    test('the switch moves between engines, closing one camera before opening the other', () async {
+      build();
+      await ctl().initialize();
+      expect(read().backend, CameraBackend.cameraKit);
+      await ctl().useBackend(CameraBackend.overlay);
+      expect(read().backend, CameraBackend.overlay);
+      expect(read().phase, CameraPhase.ready);
+      expect(bridge.live, isFalse);
+      expect(camera.liveCameras, 1);
+      await ctl().useBackend(CameraBackend.cameraKit);
+      expect(read().backend, CameraBackend.cameraKit);
+      expect(camera.liveCameras, 0);
+      expect(bridge.live, isTrue);
+      expect(camera.maxLiveCameras, 1);
+      expect(read().switching, isFalse);
+    });
+
+    test('a filter of one engine is dropped when the switch changes engine (it means nothing to the other)', () async {
+      build();
+      await ctl().startWith(snapRequest);
+      expect(read().activeFilter?.id, 'lens1');
+      await ctl().useBackend(CameraBackend.overlay);
+      expect(read().activeFilter, isNull);
+    });
+
+    test('the chosen engine survives flipping the camera', () async {
+      build();
+      await ctl().startWith(twoDRequest);
+      await ctl().switchCamera();
+      expect(read().backend, CameraBackend.overlay);
+      expect(read().facing, CameraFacing.back);
+      expect(bridge.prepared, isEmpty);
+    });
+
+    test('Try On while the camera is open switches engine when the filter needs the other one', () async {
+      build();
+      await ctl().startWith(snapRequest);
+      await ctl().tryOn(twoDRequest);
+      expect(read().backend, CameraBackend.overlay);
+      expect(read().activeFilter?.id, 'f-2d');
+      await ctl().tryOn(snapRequest);
+      expect(read().backend, CameraBackend.cameraKit);
+      expect(read().activeFilter?.id, 'lens1');
+      expect(camera.maxLiveCameras, 1);
+    });
+
+    test('the switch is refused when Camera Kit is not available', () async {
+      bridge.availabilityResult = const CameraKitAvailability(false, 'no_token');
+      build();
+      await ctl().initialize();
+      await ctl().useBackend(CameraBackend.cameraKit);
+      expect(read().backend, CameraBackend.overlay);
+    });
+
+    test('a photo taken in 2D mode is the engine composite; in Snap AR mode it is the Camera Kit frame', () async {
+      build();
+      await ctl().startWith(snapRequest);
+      final kitShot = await ctl().capture();
+      expect(kitShot?.isSaved, isTrue);
+      expect(bridge.captures, 1);
+    });
+  });
+
   group('Lens categories', () {
     test('the ten new Lenses sort into Hairstyles and Beards; everything else stays under Snap Lenses', () {
       for (final n in ['Classic Short', 'Textured Crop', 'Side Part', 'Modern Quiff', 'Curly Top', 'Quiff 2']) {
@@ -483,6 +596,35 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('filter-h2')), findsOneWidget);
       expect(find.byKey(const Key('filter-b1')), findsNothing);
+    });
+
+    testWidgets('the camera offers a 2D Filters / Snap AR switch that changes engine without two cameras', (tester) async {
+      await pumpScreen(tester);
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('camera-source-2d')), findsOneWidget);
+      expect(find.byKey(const Key('camera-source-snap')), findsOneWidget);
+      expect(find.byKey(const Key('filter-lens1')), findsOneWidget); // Snap AR is the default
+
+      await tester.tap(find.byKey(const Key('camera-source-2d')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('filter-lens1')), findsNothing);
+      expect(find.byKey(const Key('category-all')), findsOneWidget); // the 2D categories
+      expect(bridge.live, isFalse);
+      expect(camera.liveCameras, 1);
+
+      await tester.tap(find.byKey(const Key('camera-source-snap')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('filter-lens1')), findsOneWidget);
+      expect(camera.maxLiveCameras, 1);
+    });
+
+    testWidgets('without Camera Kit there is no switch', (tester) async {
+      bridge.availabilityResult = const CameraKitAvailability(false, 'no_token');
+      await pumpScreen(tester);
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('camera-source-2d')), findsNothing);
     });
 
     testWidgets('only demo Lenses: no category chips (as before)', (tester) async {

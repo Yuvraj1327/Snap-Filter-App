@@ -427,6 +427,37 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस डिवाइस पर फ़ेस ट्रैकिंग उपलब्ध नहीं है।';
 
   @override
+  String get cameraNoticeSnapUnavailable =>
+      'Snap और 3D फ़िल्टर इस डिवाइस पर उपलब्ध नहीं हैं।';
+
+  @override
+  String get cameraSource2d => '2D फ़िल्टर';
+
+  @override
+  String get cameraSourceSnap => 'Snap AR';
+
+  @override
+  String get exploreSearchHint => 'फ़िल्टर खोजें';
+
+  @override
+  String get exploreChipHairstyles => 'हेयरस्टाइल';
+
+  @override
+  String get exploreChipBeards => 'दाढ़ी';
+
+  @override
+  String get exploreChipSnap => 'Snap लेंस';
+
+  @override
+  String get exploreTryOn => 'ट्राई ऑन';
+
+  @override
+  String get exploreNoResults => 'आपकी खोज से कोई फ़िल्टर नहीं मिला।';
+
+  @override
+  String get exploreClearSearch => 'खोज हटाएँ';
+
+  @override
   String get cameraNoticeEngine =>
       'फ़िल्टर अभी उपलब्ध नहीं हैं: AR इंजन सेट नहीं है।';
 

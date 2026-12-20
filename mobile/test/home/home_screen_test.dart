@@ -42,6 +42,7 @@ void main() {
         faceTrackerProvider.overrideWithValue(FakeFaceTracker()),
         filterRepositoryProvider.overrideWithValue(catalog),
         favoritesStoreProvider.overrideWithValue(favourites),
+        bundledFiltersProvider.overrideWithValue(const []), // these tests are about the API catalogue
       ],
       child: const SnapFilterApp(),
     ));
@@ -60,12 +61,12 @@ void main() {
         testCategory('c-fun', 'Fun', order: 3, count: 0),
       ]
       ..filterList = [
-        testSummary('f1', 'Wave Cut', category: 'c-hair'),
-        testSummary('f2', 'Fade', category: 'c-hair'),
-        testSummary('f3', 'Quiff', category: 'c-hair'),
-        testSummary('f4', 'Full Beard', category: 'c-beard'),
+        testSummaryIn('f1', 'Wave Cut', 'Hair Styles', category: 'c-hair'),
+        testSummaryIn('f2', 'Fade', 'Hair Styles', category: 'c-hair'),
+        testSummaryIn('f3', 'Quiff', 'Hair Styles', category: 'c-hair'),
+        testSummaryIn('f4', 'Full Beard', 'Beard Looks', category: 'c-beard'),
       ]
-      ..featuredList = [testSummary('f4', 'Full Beard', category: 'c-beard')];
+      ..featuredList = [testSummaryIn('f4', 'Full Beard', 'Beard Looks', category: 'c-beard')];
   });
 
   testWidgets('shows the header, banner, shortcuts and the bottom bar', (tester) async {
@@ -172,8 +173,8 @@ void main() {
     await tester.tap(find.byKey(const Key('home-cat-hair')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('explore-grid')), findsOneWidget);
-    expect(find.byKey(const Key('filter-card-f1')), findsOneWidget);
-    expect(find.byKey(const Key('filter-card-f4')), findsNothing);
+    expect(find.byKey(const Key('explore-card-2d:f1')), findsOneWidget);
+    expect(find.byKey(const Key('explore-card-2d:f4')), findsNothing); // the Hairstyles chip is selected
   });
 
   testWidgets('See All opens Explore with everything; chips narrow it down', (tester) async {
@@ -181,28 +182,25 @@ void main() {
     await tester.tap(find.byKey(const Key('trending-see-all')));
     await tester.pumpAndSettle();
     expect(find.text('Explore'), findsWidgets);
-    expect(find.byKey(const Key('filter-card-f1')), findsOneWidget);
-    expect(find.byKey(const Key('filter-card-f4')), findsOneWidget);
+    expect(find.byKey(const Key('explore-card-2d:f1')), findsOneWidget);
+    expect(find.byKey(const Key('explore-card-2d:f4')), findsOneWidget);
 
-    await tester.ensureVisible(find.byKey(const Key('explore-c-beard')));
+    await tester.tap(find.byKey(const Key('explore-beards')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('explore-c-beard')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('filter-card-f1')), findsNothing);
-    expect(find.byKey(const Key('filter-card-f4')), findsOneWidget);
+    expect(find.byKey(const Key('explore-card-2d:f1')), findsNothing);
+    expect(find.byKey(const Key('explore-card-2d:f4')), findsOneWidget);
 
-    await tester.drag(find.byKey(const Key('explore-categories')), const Offset(600, 0));
-    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('explore-all')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('filter-card-f1')), findsOneWidget);
+    expect(find.byKey(const Key('explore-card-2d:f1')), findsOneWidget);
   });
 
-  testWidgets('Explore tells when there is nothing, and a look opens the camera', (tester) async {
+  testWidgets('Try On opens the camera (browsing the card list did not)', (tester) async {
     await pumpHome(tester);
     await tester.tap(find.byKey(const Key('nav-explore')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('filter-card-f2')));
+    expect(find.byTooltip('Close camera'), findsNothing); // Explore alone never opens the camera
+    await tester.tap(find.byKey(const Key('explore-tryon-2d:f2')));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Close camera'), findsOneWidget);
   });

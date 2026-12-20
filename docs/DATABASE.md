@@ -34,7 +34,7 @@ supabase/
 | `admin_preferences` | One row per admin: saved theme and notification choices | the admin (via backend) |
 | `user_preferences` | One row per customer who changed a setting: `theme` (`light`/`dark`/`system`) and `push_enabled`. Separate from `admin_preferences`; no row means defaults (`system`, push on) | the customer (via backend) |
 
-`filters` also carries `original_path` (the untouched upload in the private, admin-read/insert-only `filter-originals` bucket; never
+`filters` also carries `provider` (`overlay_2d`/`snap_lens`/`model_3d`) with `lens_id` + `lens_group_id` for Camera Kit Lens filters (migration `20261221100000`, see `EXPLORE_UNIFIED_LIBRARY.md`), `original_path` (the untouched upload in the private, admin-read/insert-only `filter-originals` bucket; never
 overwritten), `kind` (`hair`/`beard`), `placement` and `asset_meta` (jsonb: the automatically generated
 face-alignment metadata and processing notes, migration `20261220100000`; all null for filters that were never analysed,
 see `FILTER_AUTOPLACEMENT.md`), `is_featured` / `featured_order` / `featured_at` (featured filters), and

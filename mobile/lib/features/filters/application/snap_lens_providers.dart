@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../models/filter_models.dart';
 import '../../camera/application/camera_controller.dart';
 import '../../camera/data/camera_kit_bridge.dart';
+import '../data/snap_lens_cache.dart';
+import '../domain/explore_filter.dart';
 
 /// Name of the category the Snap Lenses are listed under.
 const snapLensesCategoryName = 'Snap Lenses';
@@ -19,12 +23,23 @@ final _hairWords = RegExp(
   caseSensitive: false,
 );
 
-/// Which filter-strip category a Lens belongs to, decided by its name (Snap's API has no category).
-String snapLensCategoryName(String lensName) {
-  if (_beardWords.hasMatch(lensName)) return snapBeardsCategoryName;
-  if (_hairWords.hasMatch(lensName)) return snapHairstylesCategoryName;
-  return snapLensesCategoryName;
+/// Hairstyle / beard by name or category text, or null when it is neither (Snap's API has no category).
+LookCategory? lookCategoryForText(String text) {
+  if (_beardWords.hasMatch(text)) return LookCategory.beards;
+  if (_hairWords.hasMatch(text)) return LookCategory.hairstyles;
+  return null;
 }
+
+/// Which filter-strip category a Lens belongs to, decided by its name.
+String snapLensCategoryName(String lensName) => switch (lookCategoryForText(lensName)) {
+      LookCategory.beards => snapBeardsCategoryName,
+      LookCategory.hairstyles => snapHairstylesCategoryName,
+      _ => snapLensesCategoryName,
+    };
+
+/// The Lenses the camera loaded last time, for Explore (which cannot open a Camera Kit session itself).
+/// Overridden in `main()` with the persistent store.
+final snapLensCacheProvider = Provider<SnapLensCache>((ref) => InMemorySnapLensCache());
 
 /// Selected category chip of the Lens strip (a category name); null = all.
 class SelectedLensCategory extends Notifier<String?> {
@@ -61,6 +76,10 @@ final visibleSnapLensesProvider = Provider.autoDispose<AsyncValue<List<FilterSum
 final snapLensFilterListProvider = FutureProvider.autoDispose<List<FilterSummary>>((ref) async {
   final engine = ref.watch(cameraKitEngineProvider);
   final lenses = await engine.lenses();
+  if (lenses.isNotEmpty) {
+    // Remember them for Explore; a failure to save must never break the camera.
+    unawaited(ref.read(snapLensCacheProvider).write(lenses).catchError((Object _) {}));
+  }
   return [for (var i = 0; i < lenses.length; i++) snapLensSummary(lenses[i], i)];
 });
 

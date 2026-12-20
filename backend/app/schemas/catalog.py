@@ -1,12 +1,24 @@
 """Customer-facing and admin filter/category schemas."""
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from app.schemas.common import ShortName
+
+Provider = Literal["overlay_2d", "snap_lens", "model_3d"]
+# Snap Lens / Lens Group ids are opaque tokens (UUID-like); no spaces or slashes.
+LensRef = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=r"^[A-Za-z0-9._-]+$")]
+
+
+def check_lens_fields(provider: str | None, lens_id: str | None, lens_group_id: str | None) -> None:
+    if (lens_id is None) != (lens_group_id is None):
+        raise ValueError("lens_id and lens_group_id must be given together.")
+    if provider == "overlay_2d" and lens_id is not None:
+        raise ValueError("A 2D filter has no Lens: leave lens_id and lens_group_id empty.")
+
 
 # ---- customer ------------------------------------------------------------
 
@@ -35,6 +47,12 @@ class FilterSummary(BaseModel):
         None,
         description="Automatically generated face-alignment metadata (schema v2). Null = the app's built-in layout.",
     )
+    provider: Provider = Field(
+        "overlay_2d",
+        description="Which engine applies it: overlay_2d (the 2D picture engine), snap_lens or model_3d (Camera Kit Lens).",
+    )
+    lens_id: str | None = Field(None, description="Camera Kit Lens id (snap_lens / model_3d)")
+    lens_group_id: str | None = Field(None, description="Camera Kit Lens Group id the Lens is loaded from")
 
 
 class FilterPreview(BaseModel):
@@ -104,6 +122,9 @@ class AdminFilterOut(BaseModel):
     asset_meta: dict | None = Field(
         None, description="How the picture was processed, plus warnings (automatic filters only)"
     )
+    provider: Provider = "overlay_2d"
+    lens_id: str | None = None
+    lens_group_id: str | None = None
     original_path: str | None = Field(
         None, description="The untouched upload in the private filter-originals bucket (automatic filters only)"
     )
@@ -123,6 +144,14 @@ class FilterCreate(BaseModel):
     name: ShortName
     description: str | None = Field(None, max_length=1000)
     sort_order: int = 0
+    provider: Provider = "overlay_2d"
+    lens_id: LensRef | None = None
+    lens_group_id: LensRef | None = None
+
+    @model_validator(mode="after")
+    def _lens_fields(self) -> "FilterCreate":
+        check_lens_fields(self.provider, self.lens_id, self.lens_group_id)
+        return self
 
 
 class FilterUpdate(BaseModel):
@@ -141,6 +170,9 @@ class FilterUpdate(BaseModel):
     kind: Literal["hair", "beard"] | None = Field(
         None, description="Correct the detected type of an automatically processed filter"
     )
+    provider: Provider | None = None
+    lens_id: LensRef | None = None
+    lens_group_id: LensRef | None = None
 
 
 class UploadUrlRequest(BaseModel):

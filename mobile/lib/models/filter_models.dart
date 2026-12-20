@@ -39,6 +39,10 @@ class FilterSummary {
     required this.updatedAt,
     this.thumbnailAsset,
     this.placement,
+    this.provider = 'overlay_2d',
+    this.lensId,
+    this.lensGroupId,
+    this.kind,
   });
 
   factory FilterSummary.fromJson(Map<String, dynamic> json) => FilterSummary(
@@ -52,7 +56,16 @@ class FilterSummary {
         updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
         // Unusable metadata becomes null: the filter then uses the built-in layout.
         placement: FilterPlacement.tryParse(json['placement']),
+        provider: _knownProvider(json['provider']),
+        lensId: json['lens_id'] as String?,
+        lensGroupId: json['lens_group_id'] as String?,
+        kind: json['kind'] as String?,
       );
+
+  /// Which engine applies the filter: `overlay_2d` (the 2D picture engine), `snap_lens` (a Camera Kit Lens) or
+  /// `model_3d` (an original 3D look published as a Camera Kit Lens). An unknown value counts as 2D.
+  static String _knownProvider(Object? raw) =>
+      raw is String && const {'overlay_2d', 'snap_lens', 'model_3d'}.contains(raw) ? raw : 'overlay_2d';
 
   final String id;
   final String name;
@@ -71,6 +84,19 @@ class FilterSummary {
 
   /// Automatic alignment metadata from the backend; null for filters without it.
   final FilterPlacement? placement;
+
+  /// See [FilterSummary.fromJson]: `overlay_2d`, `snap_lens` or `model_3d`.
+  final String provider;
+
+  /// Camera Kit Lens and Lens Group ids (snap_lens / model_3d filters only).
+  final String? lensId;
+  final String? lensGroupId;
+
+  /// `hair` / `beard` when the backend analysed or classified the filter, else null.
+  final String? kind;
+
+  /// A Camera Kit Lens that can be applied (both ids known).
+  bool get isLens => provider != 'overlay_2d' && lensId != null && lensGroupId != null;
 }
 
 /// Signed access to a filter's AR asset (`GET /filters/{id}/asset`).

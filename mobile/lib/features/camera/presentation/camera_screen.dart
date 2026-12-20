@@ -11,6 +11,7 @@ import '../../ads/application/ad_controller.dart';
 import '../../../routing/app_routes.dart';
 import '../../../shared/widgets/messages.dart';
 import '../../../theme/app_spacing.dart';
+import '../../filters/domain/explore_filter.dart';
 import '../application/camera_controller.dart';
 import '../application/camera_state.dart';
 import '../ar/face_debug_painter.dart';
@@ -22,7 +23,10 @@ import '../../filters/presentation/filter_browser.dart';
 /// Full-screen camera: live preview, camera switch, flash, capture, filter
 /// activation and clear permission / error states. Locked to portrait.
 class CameraScreen extends ConsumerStatefulWidget {
-  const CameraScreen({super.key});
+  const CameraScreen({this.tryOn, super.key});
+
+  /// Set when the camera was opened from Explore's "Try On": the filter to start with.
+  final TryOnRequest? tryOn;
 
   @override
   ConsumerState<CameraScreen> createState() => _CameraScreenState();
@@ -39,7 +43,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
     // Start after the first frame so provider state changes don't happen mid-build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(cameraControllerProvider.notifier).initialize();
+      if (mounted) ref.read(cameraControllerProvider.notifier).startWith(widget.tryOn);
     });
   }
 

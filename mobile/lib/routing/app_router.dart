@@ -10,6 +10,7 @@ import '../features/auth/presentation/sign_up_screen.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/auth/presentation/verify_email_screen.dart';
 import '../features/camera/presentation/camera_screen.dart';
+import '../features/filters/domain/explore_filter.dart';
 import '../features/filters/presentation/explore_screen.dart';
 import '../features/gallery/presentation/gallery_screen.dart';
 import '../features/home/presentation/app_shell.dart';
@@ -99,7 +100,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.camera,
         parentNavigatorKey: rootKey,
-        builder: (_, _) => const CameraScreen(),
+        builder: (_, state) => CameraScreen(tryOn: state.extra is TryOnRequest ? state.extra as TryOnRequest : null),
       ),
       // Every signed-in page lives in the shell, so the bottom bar stays while pages change.
       ShellRoute(

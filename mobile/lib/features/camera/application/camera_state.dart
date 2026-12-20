@@ -48,6 +48,7 @@ class CameraState {
     this.loadingFilterId,
     this.notice,
     this.lastSavedName,
+    this.kitAvailable = false,
   });
 
   final CameraBackend backend;
@@ -78,6 +79,9 @@ class CameraState {
   /// Name of the most recent photo saved to the gallery.
   final String? lastSavedName;
 
+  /// Camera Kit can run on this device (configured and not failed): the camera may then offer the 2D / Snap AR switch.
+  final bool kitAvailable;
+
   bool get isReady => phase == CameraPhase.ready;
 
   CameraState copyWith({
@@ -101,6 +105,7 @@ class CameraState {
     CameraNotice? notice,
     bool clearMessage = false,
     String? lastSavedName,
+    bool? kitAvailable,
   }) =>
       CameraState(
         backend: backend ?? this.backend,
@@ -120,6 +125,7 @@ class CameraState {
         loadingFilterId: clearLoadingFilter ? null : (loadingFilterId ?? this.loadingFilterId),
         notice: clearMessage ? null : (notice ?? this.notice),
         lastSavedName: lastSavedName ?? this.lastSavedName,
+        kitAvailable: kitAvailable ?? this.kitAvailable,
       );
 }
 
@@ -127,6 +133,9 @@ enum CameraNoticeKind {
   flashUnavailable,
   trackingUnavailable,
   engineUnavailable,
+
+  /// A Snap / 3D Lens was requested but Camera Kit cannot run here (the 2D camera is open instead).
+  snapUnavailable,
   filterGone,
   filterOffline,
   filterLoadFailed,

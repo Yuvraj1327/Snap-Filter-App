@@ -866,6 +866,66 @@ abstract class AppLocalizations {
   /// **'Face tracking is unavailable on this device.'**
   String get cameraNoticeTracking;
 
+  /// No description provided for @cameraNoticeSnapUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap and 3D filters are not available on this device.'**
+  String get cameraNoticeSnapUnavailable;
+
+  /// No description provided for @cameraSource2d.
+  ///
+  /// In en, this message translates to:
+  /// **'2D Filters'**
+  String get cameraSource2d;
+
+  /// No description provided for @cameraSourceSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap AR'**
+  String get cameraSourceSnap;
+
+  /// No description provided for @exploreSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search filters'**
+  String get exploreSearchHint;
+
+  /// No description provided for @exploreChipHairstyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Hairstyles'**
+  String get exploreChipHairstyles;
+
+  /// No description provided for @exploreChipBeards.
+  ///
+  /// In en, this message translates to:
+  /// **'Beards'**
+  String get exploreChipBeards;
+
+  /// No description provided for @exploreChipSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap Lenses'**
+  String get exploreChipSnap;
+
+  /// No description provided for @exploreTryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Try On'**
+  String get exploreTryOn;
+
+  /// No description provided for @exploreNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No filters match your search.'**
+  String get exploreNoResults;
+
+  /// No description provided for @exploreClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get exploreClearSearch;
+
   /// No description provided for @cameraNoticeEngine.
   ///
   /// In en, this message translates to:
