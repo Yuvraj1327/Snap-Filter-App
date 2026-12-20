@@ -1,0 +1,497 @@
+{
+ "classic_short": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.5319
+   ],
+   "aspect": 0.5886,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.775,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -561.02,
+   -242.97,
+   1129.03,
+   664.55
+  ]
+ },
+ "curly_top": {
+  "placement": {
+   "anchor": [
+    0.5094,
+    0.7719
+   ],
+   "aspect": 0.7133,
+   "kind": "hair",
+   "kind_confidence": 0.995,
+   "ref": "opening",
+   "ref_w": 0.7875,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -566.0,
+   -501.27,
+   1111.11,
+   792.56
+  ]
+ },
+ "full_beard": {
+  "placement": {
+   "anchor": [
+    0.5,
+    0.03
+   ],
+   "aspect": 0.6276,
+   "chin_y": 1.0,
+   "kind": "beard",
+   "kind_confidence": 0.975,
+   "profile": [
+    [
+     0.006,
+     0.994
+    ],
+    [
+     0.019,
+     0.975
+    ],
+    [
+     0.05,
+     0.95
+    ],
+    [
+     0.087,
+     0.912
+    ],
+    [
+     0.125,
+     0.875
+    ],
+    [
+     0.163,
+     0.838
+    ],
+    [
+     0.231,
+     0.769
+    ],
+    [
+     0.331,
+     0.669
+    ]
+   ],
+   "ref": "cheek",
+   "ref_w": 1.0,
+   "style": "full",
+   "target": 0.9,
+   "v": 2
+  },
+  "template_rect": [
+   -450.0,
+   893.05,
+   900.0,
+   564.84
+  ]
+ },
+ "goatee": {
+  "placement": {
+   "anchor": [
+    0.5025,
+    0.0
+   ],
+   "aspect": 1.1929,
+   "chin_y": 0.9948,
+   "kind": "beard",
+   "kind_confidence": 0.97,
+   "profile": [
+    [
+     0.144,
+     0.856
+    ],
+    [
+     0.013,
+     0.994
+    ],
+    [
+     0.044,
+     0.963
+    ],
+    [
+     0.006,
+     1.0
+    ],
+    [
+     0.037,
+     0.969
+    ],
+    [
+     0.087,
+     0.919
+    ],
+    [
+     0.188,
+     0.819
+    ],
+    [
+     0.344,
+     0.662
+    ]
+   ],
+   "ref": "cheek",
+   "ref_w": 0.9938,
+   "style": "goatee",
+   "target": 0.39,
+   "v": 2
+  },
+  "template_rect": [
+   -197.2,
+   910.0,
+   392.43,
+   468.13
+  ]
+ },
+ "light_stubble": {
+  "placement": {
+   "anchor": [
+    0.5256,
+    0.0
+   ],
+   "aspect": 0.5012,
+   "chin_y": 0.9875,
+   "kind": "beard",
+   "kind_confidence": 0.989,
+   "profile": [
+    [
+     0.006,
+     0.994
+    ],
+    [
+     0.037,
+     0.956
+    ],
+    [
+     0.069,
+     0.925
+    ],
+    [
+     0.1,
+     0.887
+    ],
+    [
+     0.131,
+     0.863
+    ],
+    [
+     0.175,
+     0.819
+    ],
+    [
+     0.244,
+     0.756
+    ],
+    [
+     0.344,
+     0.65
+    ]
+   ],
+   "ref": "cheek",
+   "ref_w": 0.9938,
+   "style": "full",
+   "target": 0.9,
+   "v": 2
+  },
+  "template_rect": [
+   -475.99,
+   910.0,
+   905.61,
+   453.89
+  ]
+ },
+ "long_layered": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.2206
+   ],
+   "aspect": 1.2736,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.675,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -644.13,
+   -253.7,
+   1296.3,
+   1650.96
+  ]
+ },
+ "modern_quiff": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.6484
+   ],
+   "aspect": 0.8027,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.8,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -543.48,
+   -458.76,
+   1093.75,
+   877.95
+  ]
+ },
+ "mustache": {
+  "placement": {
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "aspect": 0.2988,
+   "chin_y": 0.375,
+   "kind": "beard",
+   "kind_confidence": 0.69,
+   "profile": [
+    [
+     0.219,
+     0.781
+    ],
+    [
+     0.138,
+     0.863
+    ],
+    [
+     0.087,
+     0.912
+    ],
+    [
+     0.056,
+     0.944
+    ],
+    [
+     0.031,
+     0.969
+    ],
+    [
+     0.013,
+     0.988
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "ref": "cheek",
+   "ref_w": 1.0,
+   "style": "moustache",
+   "target": 0.68,
+   "v": 2
+  },
+  "template_rect": [
+   -340.0,
+   910.0,
+   680.0,
+   203.18
+  ]
+ },
+ "pompadour": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.6993
+   ],
+   "aspect": 0.8916,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.75,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -579.72,
+   -616.91,
+   1166.67,
+   1040.2
+  ]
+ },
+ "short_boxed_beard": {
+  "placement": {
+   "anchor": [
+    0.5,
+    0.0581
+   ],
+   "aspect": 0.5357,
+   "chin_y": 1.0,
+   "kind": "beard",
+   "kind_confidence": 0.98,
+   "profile": [
+    [
+     0.006,
+     0.994
+    ],
+    [
+     0.031,
+     0.969
+    ],
+    [
+     0.062,
+     0.938
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.131,
+     0.869
+    ],
+    [
+     0.169,
+     0.831
+    ],
+    [
+     0.231,
+     0.769
+    ],
+    [
+     0.331,
+     0.669
+    ]
+   ],
+   "ref": "cheek",
+   "ref_w": 1.0,
+   "style": "full",
+   "target": 0.9,
+   "v": 2
+  },
+  "template_rect": [
+   -450.0,
+   881.99,
+   900.0,
+   482.13
+  ]
+ },
+ "side_part": {
+  "placement": {
+   "anchor": [
+    0.4406,
+    0.5474
+   ],
+   "aspect": 0.594,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.6625,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -581.92,
+   -318.95,
+   1320.75,
+   784.53
+  ]
+ },
+ "slick_back": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.3736
+   ],
+   "aspect": 0.5667,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.65,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -668.9,
+   -174.51,
+   1346.15,
+   762.87
+  ]
+ },
+ "textured_crop": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.6154
+   ],
+   "aspect": 0.5706,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.8125,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -535.12,
+   -267.66,
+   1076.92,
+   614.49
+  ]
+ },
+ "undercut": {
+  "placement": {
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "aspect": 0.628,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.7812,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -560.04,
+   -262.3,
+   1120.07,
+   703.41
+  ]
+ },
+ "wavy_medium": {
+  "placement": {
+   "anchor": [
+    0.4969,
+    0.3712
+   ],
+   "aspect": 0.8274,
+   "kind": "hair",
+   "kind_confidence": 1.0,
+   "ref": "opening",
+   "ref_w": 0.6875,
+   "target": 0.875,
+   "v": 2
+  },
+  "template_rect": [
+   -632.42,
+   -280.39,
+   1272.73,
+   1053.05
+  ]
+ }
+}

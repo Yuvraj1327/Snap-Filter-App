@@ -91,11 +91,15 @@ class MlKitFaceTracker implements FaceTracker {
         if (contour != null && contour.points.isNotEmpty)
           [for (final p in contour.points) Offset(p.x.toDouble(), p.y.toDouble())],
     ];
+    final oval = face.contours[FaceContourType.face];
     return TrackedFace(
       boundingBox: face.boundingBox,
       trackingId: face.trackingId,
       points: points,
       contours: contours,
+      faceOval: oval == null
+          ? const []
+          : [for (final p in oval.points) Offset(p.x.toDouble(), p.y.toDouble())],
       headYaw: face.headEulerAngleY,
       headPitch: face.headEulerAngleX,
       headRoll: face.headEulerAngleZ,

@@ -23,6 +23,7 @@ class TrackedFace {
     this.trackingId,
     this.points = const {},
     this.contours = const [],
+    this.faceOval = const [],
     this.headYaw,
     this.headPitch,
     this.headRoll,
@@ -37,6 +38,10 @@ class TrackedFace {
 
   /// Face outline / feature contours as polylines.
   final List<List<Offset>> contours;
+
+  /// The face outline (forehead, cheeks, jaw, chin) as a closed polyline; empty when the tracker gives
+  /// none. Used to fit beards to the jaw.
+  final List<Offset> faceOval;
 
   /// Head rotation in degrees: yaw (left/right), pitch (up/down), roll (tilt).
   final double? headYaw;

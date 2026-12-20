@@ -5,18 +5,30 @@ from app.repositories.base import Repository, Row, Where, like_pattern
 
 CATEGORY_EDITABLE = frozenset({"name", "description", "sort_order"})
 FILTER_EDITABLE = frozenset(
-    {"category_id", "name", "description", "sort_order", "asset_path", "thumbnail_path", "preview_path"}
+    {
+        "category_id",
+        "name",
+        "description",
+        "sort_order",
+        "asset_path",
+        "thumbnail_path",
+        "preview_path",
+        "kind",
+        "placement",
+        "asset_meta",
+        "original_path",  # written by the backend only (FilterUpdate has no such field)
+    }
 )
 
 _FILTER_JOIN = "public.filters f join public.filter_categories c on c.id = f.category_id"
 _CUSTOMER_COLUMNS = """
     f.id, f.name, f.description, f.category_id, c.name as category_name,
-    f.thumbnail_path, f.preview_path, f.asset_path, f.sort_order, f.updated_at
+    f.thumbnail_path, f.preview_path, f.asset_path, f.sort_order, f.updated_at, f.kind, f.placement
 """
 _ADMIN_COLUMNS = """
     f.id, f.category_id, c.name as category_name, f.name, f.description, f.asset_path,
     f.thumbnail_path, f.preview_path, f.sort_order, f.is_active, f.is_featured, f.featured_order,
-    f.created_at, f.updated_at
+    f.created_at, f.updated_at, f.kind, f.placement, f.asset_meta, f.original_path
 """
 
 
@@ -55,6 +67,13 @@ class CategoryRepository(Repository):
 
     def get(self, category_id: UUID) -> Row | None:
         return self.one(f"select {self._ADMIN_SELECT} from public.filter_categories c where c.id = %s", [category_id])
+
+    def find_by_name_word(self, word: str) -> UUID | None:
+        """An existing category whose name contains `word` (e.g. 'hair', 'beard'); active ones first."""
+        return self.scalar(
+            "select id from public.filter_categories where name ilike %s order by is_active desc, sort_order, created_at limit 1",
+            [like_pattern(word)],
+        )
 
     def name_taken(self, name: str, exclude_id: UUID | None = None) -> bool:
         return bool(

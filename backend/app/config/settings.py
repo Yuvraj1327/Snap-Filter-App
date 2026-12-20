@@ -58,6 +58,7 @@ class Settings(BaseSettings):
     # Private storage buckets created by supabase/migrations.
     supabase_bucket_filter_assets: str = "filter-assets"
     supabase_bucket_filter_previews: str = "filter-previews"
+    supabase_bucket_filter_originals: str = "filter-originals"  # untouched uploads, admin-only
     supabase_bucket_app_branding: str = "app-branding"
     supabase_bucket_admin_avatars: str = "admin-avatars"
     supabase_bucket_profile_photos: str = "profile-photos"

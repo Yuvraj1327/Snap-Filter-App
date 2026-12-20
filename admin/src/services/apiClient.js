@@ -46,6 +46,8 @@ export function createApiClient({ baseUrl: initialBaseUrl, fetchImpl }) {
 
   async function send(path, { method, query, body, headers, signal }, token) {
     const doFetch = fetchImpl ?? globalThis.fetch
+    // A File/Blob is sent as it is (the automatic filter upload); anything else is JSON.
+    const raw = typeof Blob !== 'undefined' && body instanceof Blob
     let response
     try {
       response = await doFetch(`${baseUrl}${path}${buildQuery(query)}`, {
@@ -53,11 +55,11 @@ export function createApiClient({ baseUrl: initialBaseUrl, fetchImpl }) {
         signal,
         headers: {
           Accept: 'application/json',
-          ...(body !== undefined && { 'Content-Type': 'application/json' }),
+          ...(body !== undefined && { 'Content-Type': raw ? body.type || 'application/octet-stream' : 'application/json' }),
           ...(token && { Authorization: `Bearer ${token}` }),
           ...headers,
         },
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+        body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
       })
     } catch (cause) {
       if (cause?.name === 'AbortError') throw cause

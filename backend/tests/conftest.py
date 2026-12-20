@@ -126,7 +126,10 @@ class FakeStorage:
     def __init__(self) -> None:
         self.objects: set[tuple[str, str]] = set()
         self.removed: list[tuple[str, str]] = []
+        self.blobs: dict[tuple[str, str], bytes] = {}
         self.fail = False
+        self.fail_uploads_after: int | None = None  # fail every upload after this many succeeded
+        self._uploads = 0
 
     def _check(self) -> None:
         if self.fail:
@@ -148,11 +151,26 @@ class FakeStorage:
         self._check()
         return (bucket, path) in self.objects
 
+    def upload(self, bucket: str, path: str, data: bytes, content_type: str) -> None:
+        self._check()
+        if self.fail_uploads_after is not None and self._uploads >= self.fail_uploads_after:
+            raise BadGatewayError("File storage is unavailable.", code="storage_error")
+        if (bucket, path) in self.objects:  # Supabase is called with x-upsert: false: an existing key is refused
+            raise BadGatewayError(f"{bucket}/{path} already exists (upsert is off).", code="storage_conflict")
+        self._uploads += 1
+        self.objects.add((bucket, path))
+        self.blobs[(bucket, path)] = data
+
+    def download(self, bucket: str, path: str) -> bytes:
+        self._check()
+        return self.blobs[(bucket, path)]
+
     def remove(self, bucket: str, paths: list[str]) -> None:
         self._check()
         for p in paths:
             self.removed.append((bucket, p))
             self.objects.discard((bucket, p))
+            self.blobs.pop((bucket, p), None)
 
 
 class FakePush:

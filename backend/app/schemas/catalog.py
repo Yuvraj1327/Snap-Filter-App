@@ -28,6 +28,13 @@ class FilterSummary(BaseModel):
     thumbnail_url: str | None = Field(None, description="Short-lived signed URL")
     sort_order: int
     updated_at: datetime
+    kind: Literal["hair", "beard"] | None = Field(
+        None, description="Detected type; null for filters that were never analysed"
+    )
+    placement: dict | None = Field(
+        None,
+        description="Automatically generated face-alignment metadata (schema v2). Null = the app's built-in layout.",
+    )
 
 
 class FilterPreview(BaseModel):
@@ -85,12 +92,25 @@ class AdminFilterOut(BaseModel):
     thumbnail_path: str | None
     preview_path: str | None
     thumbnail_url: str | None
+    preview_url: str | None = None
     sort_order: int
     is_active: bool
     is_featured: bool
     featured_order: int
     created_at: datetime
     updated_at: datetime
+    kind: Literal["hair", "beard"] | None = None
+    placement: dict | None = None
+    asset_meta: dict | None = Field(
+        None, description="How the picture was processed, plus warnings (automatic filters only)"
+    )
+    original_path: str | None = Field(
+        None, description="The untouched upload in the private filter-originals bucket (automatic filters only)"
+    )
+    placement_status: Literal["none", "ok", "needs_review", "invalid"] = Field(
+        "none",
+        description="none: hand-made filter; ok; needs_review: type not confirmed; invalid: metadata missing or unusable",
+    )
 
 
 class FilterCreate(BaseModel):
@@ -118,6 +138,9 @@ class FilterUpdate(BaseModel):
     asset_path: str | None = Field(None, max_length=300)
     thumbnail_path: str | None = Field(None, max_length=300)
     preview_path: str | None = Field(None, max_length=300)
+    kind: Literal["hair", "beard"] | None = Field(
+        None, description="Correct the detected type of an automatically processed filter"
+    )
 
 
 class UploadUrlRequest(BaseModel):

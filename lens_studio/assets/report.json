@@ -1,0 +1,291 @@
+[
+ {
+  "style": "classic_short",
+  "kind": "hair",
+  "strands": 1750,
+  "triangles": 28672,
+  "glb_bytes": 1127232,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "textured_crop",
+  "kind": "hair",
+  "strands": 1900,
+  "triangles": 29274,
+  "glb_bytes": 1141792,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "side_part",
+  "kind": "hair",
+  "strands": 1900,
+  "triangles": 30172,
+  "glb_bytes": 1193124,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "modern_quiff",
+  "kind": "hair",
+  "strands": 2000,
+  "triangles": 31172,
+  "glb_bytes": 1236728,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curly_top",
+  "kind": "hair",
+  "strands": 1150,
+  "triangles": 31954,
+  "glb_bytes": 1196424,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "light_stubble",
+  "kind": "beard",
+  "triangles": 5620,
+  "glb_bytes": 1458860,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "short_boxed_beard",
+  "kind": "beard",
+  "strands": 1500,
+  "triangles": 17616,
+  "glb_bytes": 2791844,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "full_beard",
+  "kind": "beard",
+  "strands": 1900,
+  "triangles": 20816,
+  "glb_bytes": 2956376,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "goatee",
+  "kind": "beard",
+  "strands": 650,
+  "triangles": 6462,
+  "glb_bytes": 2095176,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mustache",
+  "kind": "beard",
+  "strands": 520,
+  "triangles": 4848,
+  "glb_bytes": 1495916,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ }
+]

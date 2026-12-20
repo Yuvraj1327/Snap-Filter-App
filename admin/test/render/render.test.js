@@ -240,6 +240,26 @@ test('filter asset manager shows each file slot with its real status', async () 
   assert.match(html, />Missing</)
 })
 
+test('automatic filter upload: pick a picture and nothing else; no alignment controls anywhere', async () => {
+  const { default: AutoFilterUpload } = await load('/src/components/AutoFilterUpload.jsx')
+  const html = render(h(ToastShell, null, h(AutoFilterUpload, { onClose() {}, onChanged() {} })))
+  assert.match(html, /Upload filter/)
+  assert.match(html, /type="file"/)
+  assert.match(html, /accept="image\/png,image\/webp"/)
+  assert.match(html, /Upload and process/)
+  assert.match(html, /nothing to adjust/i)
+  // No manual alignment: no sliders, number inputs, offsets, scale or rotation fields.
+  assert.doesNotMatch(html, /type="range"|type="number"/)
+  assert.doesNotMatch(html, /anchor|offset|rotation|scale|X\/Y/i)
+})
+
+test('filters page: the primary action is the automatic upload; the manual form stays available', async () => {
+  const { default: FiltersPage } = await load('/src/pages/FiltersPage.jsx')
+  const html = await withAuth(signedIn, h(ToastShell, null, h(FiltersPage)), '/filters')
+  assert.match(html, />Upload filter</)
+  assert.match(html, />Add manually</)
+})
+
 // ---------------------------------------------------------------- dashboard (reference design)
 const insightsData = {
   generated_at: '2026-12-11T18:00:00Z', days: 30,

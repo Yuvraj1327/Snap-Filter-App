@@ -102,3 +102,15 @@ test('requests without a token never trigger a refresh', async () => {
   await assert.rejects(client.get('/a'))
   assert.equal(refreshed, 0)
 })
+
+test('a File/Blob body is sent as it is, with its own content type (not JSON-encoded)', async () => {
+  const calls = []
+  const api = createApiClient({ baseUrl: 'http://x/api/v1', fetchImpl: fakeFetch([{ status: 201, body: { id: '1' } }], calls) })
+  api.configure({ getAccessToken: async () => 'tok' })
+  const picture = new Blob(['PNGDATA'], { type: 'image/png' })
+  await api.post('/admin/filters/auto', picture, { query: { filename: 'a b.png', name: undefined } })
+  assert.equal(calls[0].url, 'http://x/api/v1/admin/filters/auto?filename=a+b.png')
+  assert.equal(calls[0].init.body, picture)
+  assert.equal(calls[0].init.headers['Content-Type'], 'image/png')
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer tok')
+})

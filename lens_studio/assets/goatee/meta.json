@@ -1,0 +1,29 @@
+{
+ "style": "goatee",
+ "kind": "beard",
+ "strands": 650,
+ "triangles": 6462,
+ "glb_bytes": 2095176,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

@@ -37,6 +37,10 @@ class StorageClient(Protocol):
 
     def remove(self, bucket: str, paths: list[str]) -> None: ...
 
+    def upload(self, bucket: str, path: str, data: bytes, content_type: str) -> None: ...
+
+    def download(self, bucket: str, path: str) -> bytes: ...
+
 
 class UnconfiguredStorage:
     """Used when SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are missing."""
@@ -57,6 +61,12 @@ class UnconfiguredStorage:
         raise self._fail()
 
     def remove(self, bucket: str, paths: list[str]) -> None:
+        raise self._fail()
+
+    def upload(self, bucket: str, path: str, data: bytes, content_type: str) -> None:
+        raise self._fail()
+
+    def download(self, bucket: str, path: str) -> bytes:
         raise self._fail()
 
 
@@ -125,6 +135,34 @@ class SupabaseStorageClient:
             {"prefix": folder, "search": name, "limit": 100},
         )
         return any(item.get("name") == name for item in response.json())
+
+    def upload(self, bucket: str, path: str, data: bytes, content_type: str) -> None:
+        """Server-side upload (used for files the backend generated itself, e.g. processed filter pictures)."""
+        try:
+            response = self._http.post(
+                f"{self._api}/object/{bucket}/{quote(path, safe='/')}",
+                content=data,
+                headers={"Content-Type": content_type, "x-upsert": "false"},
+                timeout=30.0,
+            )
+        except httpx.HTTPError as exc:
+            logger.error("Storage upload failed: %s", exc)
+            raise BadGatewayError("File storage is unavailable.", code="storage_error") from None
+        if response.status_code >= 400:
+            logger.error("Storage upload returned %s: %s", response.status_code, response.text[:200])
+            raise BadGatewayError("File storage request failed.", code="storage_error")
+
+    def download(self, bucket: str, path: str) -> bytes:
+        """Server-side read of a stored object (never exposed to clients)."""
+        try:
+            response = self._http.get(f"{self._api}/object/{bucket}/{quote(path, safe='/')}", timeout=30.0)
+        except httpx.HTTPError as exc:
+            logger.error("Storage download failed: %s", exc)
+            raise BadGatewayError("File storage is unavailable.", code="storage_error") from None
+        if response.status_code >= 400:
+            logger.error("Storage download returned %s", response.status_code)
+            raise BadGatewayError("File storage request failed.", code="storage_error")
+        return response.content
 
     def remove(self, bucket: str, paths: list[str]) -> None:
         if not paths:

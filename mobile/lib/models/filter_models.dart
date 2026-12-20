@@ -1,3 +1,5 @@
+import '../features/camera/domain/filter_placement.dart';
+
 /// Models for the customer catalog APIs (`/api/v1/categories`, `/api/v1/filters`).
 /// Field names follow the backend schemas in `backend/app/schemas/catalog.py`.
 class FilterCategory {
@@ -36,6 +38,7 @@ class FilterSummary {
     required this.sortOrder,
     required this.updatedAt,
     this.thumbnailAsset,
+    this.placement,
   });
 
   factory FilterSummary.fromJson(Map<String, dynamic> json) => FilterSummary(
@@ -47,6 +50,8 @@ class FilterSummary {
         thumbnailUrl: json['thumbnail_url'] as String?,
         sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
         updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
+        // Unusable metadata becomes null: the filter then uses the built-in layout.
+        placement: FilterPlacement.tryParse(json['placement']),
       );
 
   final String id;
@@ -63,6 +68,9 @@ class FilterSummary {
   /// Flutter asset key of a thumbnail bundled with the app (the filters that ship inside it); when set it is
   /// shown instead of [thumbnailUrl].
   final String? thumbnailAsset;
+
+  /// Automatic alignment metadata from the backend; null for filters without it.
+  final FilterPlacement? placement;
 }
 
 /// Signed access to a filter's AR asset (`GET /filters/{id}/asset`).

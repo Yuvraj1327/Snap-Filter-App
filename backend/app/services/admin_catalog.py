@@ -10,6 +10,7 @@ from pathlib import Path
 from uuid import UUID
 
 from psycopg import Connection
+from psycopg.types.json import Jsonb
 
 from app.config import Settings
 from app.core.exceptions import AppError, ConflictError, NotFoundError, UnprocessableError
@@ -28,6 +29,14 @@ from app.schemas.catalog import (
     UploadUrlRequest,
 )
 from app.schemas.common import Page
+from app.services.filter_imaging import (
+    ImageRejected,
+    ProcessedFilter,
+    load_asset_webp,
+    process_filter_image,
+    render_previews,
+)
+from app.services.filter_placement import validate_placement
 from app.services.media import sign_many
 from app.utils.pagination import PageParams
 
@@ -98,10 +107,29 @@ class AdminCatalogService:
         urls = sign_many(
             self.storage,
             self.settings.supabase_bucket_filter_previews,
-            (r["thumbnail_path"] for r in rows),
+            (p for r in rows for p in (r["thumbnail_path"], r["preview_path"])),
             self.settings.signed_url_ttl_seconds,
         )
-        return [AdminFilterOut(**r, thumbnail_url=urls.get(r["thumbnail_path"])) for r in rows]
+        return [
+            AdminFilterOut(
+                **r,
+                thumbnail_url=urls.get(r["thumbnail_path"]),
+                preview_url=urls.get(r["preview_path"]),
+                placement_status=self._placement_status(r),
+            )
+            for r in rows
+        ]
+
+    @staticmethod
+    def _placement_status(row: Row) -> str:
+        """none: a hand-made filter (the app uses its built-in layout) / ok / needs_review: the detected
+        type is uncertain and not yet confirmed / invalid: the metadata is missing or unusable."""
+        meta = row.get("asset_meta") or {}
+        if row.get("placement") is None:
+            return "invalid" if meta.get("auto") else "none"
+        if validate_placement(row["placement"]):
+            return "invalid"
+        return "needs_review" if meta.get("needs_review") else "ok"
 
     def list_filters(
         self,
@@ -157,9 +185,23 @@ class AdminCatalogService:
         for required in ("name", "category_id", "sort_order"):
             if required in values and values[required] is None:
                 values.pop(required)
+        new_kind = values.pop("kind", None)
 
         if "category_id" in values:
             self._require_category(values["category_id"])
+        fresh: list[tuple[str, str]] = []
+        if new_kind and new_kind != current["kind"]:
+            values.update(self._switch_kind(current, new_kind, explicit_category="category_id" in values, fresh=fresh))
+        elif new_kind and (current["asset_meta"] or {}).get("needs_review"):
+            values.update(self._confirm_kind(current))  # same type sent again = "yes, this is right"
+        try:
+            return self._apply_update(filter_id, current, values)
+        except Exception:
+            for bucket, path in fresh:  # files made for this edit: nothing references them now
+                self._remove_quietly(bucket, [path])
+            raise
+
+    def _apply_update(self, filter_id: UUID, current: Row, values: dict) -> AdminFilterOut:
 
         for field in _PATH_FIELDS:
             if field in values and values[field] is not None and values[field] != current[field]:
@@ -181,6 +223,195 @@ class AdminCatalogService:
                 self._remove_quietly(self._bucket_for(field), [old])
         return self.get_filter(filter_id)
 
+    # ======================= automatic upload =======================
+    def _category_for_kind(self, kind: str) -> UUID:
+        """The catalogue category a detected kind belongs to; created when none exists yet."""
+        word, label, order = ("hair", "Hairstyles", 0) if kind == "hair" else ("beard", "Beards", 1)
+        found = self.categories.find_by_name_word(word)
+        if found is not None:
+            return found
+        return self.categories.create(label, None, order)
+
+    def _switch_kind(
+        self, current: Row, kind: str, *, explicit_category: bool, fresh: list[tuple[str, str]]
+    ) -> dict:
+        """The admin says the detected type is wrong: use the placement computed for the other type, and
+        redraw the thumbnail and preview so they show the corrected alignment."""
+        values: dict = {"kind": kind}
+        meta = dict(current["asset_meta"] or {})
+        alternative = meta.get("alternative_placement")
+        if alternative and alternative.get("kind") == kind:
+            meta["alternative_placement"] = current["placement"]
+            meta["needs_review"] = False
+            meta["kind_confidence"] = 1.0
+            meta["kind_overridden"] = True
+            meta["warnings"] = [w for w in meta.get("warnings", []) if not w.startswith("Not sure")]
+            values["placement"] = Jsonb(alternative)
+            values["asset_meta"] = Jsonb(meta)
+            if current["asset_path"] and current["thumbnail_path"] and current["preview_path"]:
+                values.update(self._redraw_previews(current, alternative, fresh))
+        if not explicit_category and current["kind"] is not None:
+            values["category_id"] = self._category_for_kind(kind)
+        return values
+
+    @staticmethod
+    def _confirm_kind(current: Row) -> dict:
+        """The admin looked at an uncertain detection and agrees with it."""
+        meta = dict(current["asset_meta"] or {})
+        meta.update(needs_review=False, kind_confidence=1.0, kind_overridden=True)
+        meta["warnings"] = [w for w in meta.get("warnings", []) if not w.startswith("Not sure")]
+        values: dict = {"asset_meta": Jsonb(meta)}
+        if isinstance(current["placement"], dict):
+            values["placement"] = Jsonb({**current["placement"], "kind_confidence": 1.0})
+        return values
+
+    def _redraw_previews(self, current: Row, placement: dict, fresh: list[tuple[str, str]]) -> dict:
+        try:
+            blob = self.storage.download(self.settings.supabase_bucket_filter_assets, current["asset_path"])
+            thumb, preview = render_previews(load_asset_webp(blob), placement)
+        except ImageRejected as exc:
+            raise UnprocessableError(exc.message, code=exc.code) from None
+        bucket = self.settings.supabase_bucket_filter_previews
+        token = uuid.uuid4().hex[:8]
+        out: dict[str, str] = {}
+        for field, blob_out in (("thumbnail_path", thumb), ("preview_path", preview)):
+            path = f"{current['id']}/{field.split('_')[0]}-{token}.webp"
+            self.storage.upload(bucket, path, blob_out, "image/webp")
+            fresh.append((bucket, path))
+            out[field] = path
+        return out
+
+    @staticmethod
+    def _suggest_name(filename: str) -> str:
+        stem = re.sub(r"\.[A-Za-z0-9]{1,5}$", "", Path(filename).name)
+        words = re.sub(r"[^A-Za-z0-9]+", " ", stem).strip()
+        # "classic_short-3f9a" -> "Classic Short"; a trailing hash-like token is dropped.
+        parts = [w for w in words.split() if not re.fullmatch(r"[0-9a-f]{6,}", w, re.I)]
+        name = " ".join(parts).title()[:100].strip()
+        return name or "New filter"
+
+    def auto_create_filter(
+        self, data: bytes, *, filename: str, name: str | None = None, kind: str | None = None
+    ) -> AdminFilterOut:
+        """Upload-only workflow: picture in, finished (inactive) filter out.
+
+        The picture is analysed, optimised and stored together with a thumbnail, a preview and the
+        automatically generated placement metadata. The filter stays inactive until the admin publishes it
+        (the existing enable endpoint), so nothing reaches customers unreviewed.
+        """
+        try:
+            result = process_filter_image(data, name_hint=name or Path(filename).stem, kind=kind)  # type: ignore[arg-type]
+        except ImageRejected as exc:
+            raise UnprocessableError(exc.message, code=exc.code) from None
+
+        display_name = (name or "").strip() or self._suggest_name(filename)
+        new_id = self.filters.create(self._category_for_kind(result.kind), display_name, None, 0)
+        uploaded: list[tuple[str, str]] = []
+        try:
+            # The untouched upload goes first and is never replaced: reprocessing reads it, nothing writes it.
+            original_path = f"{new_id}/original-{uuid.uuid4().hex[:8]}.{result.source_format}"
+            original_bucket = self.settings.supabase_bucket_filter_originals
+            self.storage.upload(original_bucket, original_path, data, f"image/{result.source_format}")
+            uploaded.append((original_bucket, original_path))
+            paths = self._store_processed(new_id, result, uploaded)
+            self.filters.update(
+                new_id,
+                {
+                    **paths,
+                    "original_path": original_path,
+                    "kind": result.kind,
+                    "placement": Jsonb(result.placement),
+                    "asset_meta": Jsonb(self._asset_meta(result, kind_overridden=kind is not None)),
+                },
+            )
+        except Exception:
+            # Leave nothing half-made behind: no row without files, no files without a row.
+            self.filters.delete(new_id)
+            for bucket, path in uploaded:
+                self._remove_quietly(bucket, [path])
+            raise
+        return self.get_filter(new_id)
+
+    def reprocess_filter(self, filter_id: UUID, kind: str | None = None) -> AdminFilterOut:
+        """Rebuild the optimised asset, thumbnail, preview and placement from the stored ORIGINAL (after an
+        analyzer improvement, or to fix a wrong type).
+
+        The original is only ever read. The new files get fresh names, so the old ones stay valid until the
+        database row points at the new ones; only then are the old optimised files removed. Name, category and
+        availability are kept.
+        """
+        row = self._row(filter_id)
+        original_path = row["original_path"]
+        if not original_path:
+            raise UnprocessableError(
+                "This filter has no stored original (it was not uploaded through the automatic upload).",
+                code="no_original",
+            )
+        meta = dict(row["asset_meta"] or {})
+        try:
+            data = self.storage.download(self.settings.supabase_bucket_filter_originals, original_path)
+        except (KeyError, FileNotFoundError):
+            raise UnprocessableError("The stored original could not be found.", code="no_original") from None
+        # A type somebody already confirmed (or that is live in the app) is not re-guessed.
+        keep = row["kind"] if row["kind"] and (row["is_active"] or meta.get("kind_overridden")) else None
+        forced = kind or keep
+        try:
+            result = process_filter_image(data, name_hint=row["name"], kind=forced)  # type: ignore[arg-type]
+        except ImageRejected as exc:
+            raise UnprocessableError(exc.message, code=exc.code) from None
+
+        new_meta = self._asset_meta(result, kind_overridden=bool(kind) or bool(meta.get("kind_overridden")))
+        new_meta["reprocessed"] = int(meta.get("reprocessed", 0)) + 1
+        uploaded: list[tuple[str, str]] = []
+        try:
+            paths = self._store_processed(filter_id, result, uploaded)
+            self.filters.update(
+                filter_id,
+                {
+                    **paths,
+                    "kind": result.kind,
+                    "placement": Jsonb(result.placement),
+                    "asset_meta": Jsonb(new_meta),
+                },
+            )
+        except Exception:
+            for bucket, path in uploaded:
+                self._remove_quietly(bucket, [path])
+            raise
+        for field in _PATH_FIELDS:  # the optimised files of the previous run; `original_path` is never in here
+            if row[field] and row[field] != paths[field]:
+                self._remove_quietly(self._bucket_for(field), [row[field]])
+        return self.get_filter(filter_id)
+
+    def _store_processed(self, filter_id: UUID, result: ProcessedFilter, uploaded: list[tuple[str, str]]) -> dict:
+        token = uuid.uuid4().hex[:8]
+        plan = (
+            ("asset_path", self.settings.supabase_bucket_filter_assets, f"{filter_id}/asset-{token}.webp", result.asset_webp),
+            ("thumbnail_path", self.settings.supabase_bucket_filter_previews, f"{filter_id}/thumbnail-{token}.webp", result.thumbnail_webp),
+            ("preview_path", self.settings.supabase_bucket_filter_previews, f"{filter_id}/preview-{token}.webp", result.preview_webp),
+        )
+        paths: dict[str, str] = {}
+        for field, bucket, path, blob in plan:
+            self.storage.upload(bucket, path, blob, "image/webp")
+            uploaded.append((bucket, path))
+            paths[field] = path
+        return paths
+
+    @staticmethod
+    def _asset_meta(result: ProcessedFilter, *, kind_overridden: bool = False) -> dict:
+        return {
+            "auto": True,
+            "kind_overridden": kind_overridden,
+            "analyzer": result.placement["v"],
+            "kind_confidence": result.kind_confidence,
+            "needs_review": result.needs_review,
+            "warnings": result.warnings,
+            "source_size": list(result.source_size),
+            "asset_size": list(result.asset_size),
+            "asset_bytes": len(result.asset_webp),
+            "alternative_placement": result.alternative_placement,
+        }
+
     def set_filter_active(self, filter_id: UUID, active: bool) -> AdminFilterOut:
         row = self._row(filter_id)
         if active and not (row["asset_path"] and row["thumbnail_path"]):
@@ -188,8 +419,24 @@ class AdminCatalogService:
                 "A filter needs an uploaded asset and thumbnail before it can be enabled.",
                 code="filter_not_ready",
             )
+        if active:
+            self._require_publishable_placement(row)
         self.filters.set_active(filter_id, active)
         return self.get_filter(filter_id)
+
+    def _require_publishable_placement(self, row: Row) -> None:
+        """Automatic filters reach customers only with usable placement metadata and a confirmed type."""
+        status = self._placement_status(row)
+        if status == "invalid":
+            raise UnprocessableError(
+                "This filter's placement data is missing or invalid. Re-process it from the original or re-upload it.",
+                code="placement_invalid",
+            )
+        if status == "needs_review":
+            raise UnprocessableError(
+                "The detected type (hair or beard) is uncertain. Check it and confirm the type before publishing.",
+                code="kind_not_confirmed",
+            )
 
     def delete_filter(self, filter_id: UUID) -> None:
         row = self._row(filter_id)
@@ -197,6 +444,8 @@ class AdminCatalogService:
         for field in _PATH_FIELDS:
             if row[field]:
                 self._remove_quietly(self._bucket_for(field), [row[field]])
+        if row["original_path"]:  # the one moment an original is deleted: the filter itself is gone
+            self._remove_quietly(self.settings.supabase_bucket_filter_originals, [row["original_path"]])
 
     # ======================= featured =======================
     def list_featured(self) -> list[FeaturedFilterOut]:

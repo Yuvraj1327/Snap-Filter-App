@@ -402,6 +402,20 @@ void main() {
     });
   });
 
+  group('Lens categories', () {
+    test('the ten new Lenses sort into Hairstyles and Beards; everything else stays under Snap Lenses', () {
+      for (final n in ['Classic Short', 'Textured Crop', 'Side Part', 'Modern Quiff', 'Curly Top', 'Quiff 2']) {
+        expect(snapLensCategoryName(n), snapHairstylesCategoryName, reason: n);
+      }
+      for (final n in ['Light Stubble', 'Short Boxed Beard', 'Full Beard', 'Goatee', 'Mustache', 'Moustache']) {
+        expect(snapLensCategoryName(n), snapBeardsCategoryName, reason: n);
+      }
+      for (final n in ['CamKit Cutout', 'Simple Typing Test', 'Floating Heart', '']) {
+        expect(snapLensCategoryName(n), snapLensesCategoryName, reason: n);
+      }
+    });
+  });
+
   group('camera screen', () {
     Future<void> pumpScreen(WidgetTester tester) async {
       rig = CameraTestRig(camera: camera, tracker: FakeFaceTracker(), engine: FakeRenderingEngine());
@@ -435,6 +449,51 @@ void main() {
       await tester.tap(find.byKey(const Key('filter-lens1')));
       await tester.pumpAndSettle();
       expect(bridge.applied, [('lens1', 'group1')]);
+    });
+
+    testWidgets('Hairstyles and Beards chips appear once the Lens list holds both, and filter the strip', (tester) async {
+      bridge.lensList = const [
+        SnapLens(id: 'h1', groupId: 'custom', name: 'Classic Short'),
+        SnapLens(id: 'h2', groupId: 'custom', name: 'Curly Top'),
+        SnapLens(id: 'b1', groupId: 'custom', name: 'Full Beard'),
+        SnapLens(id: 'b2', groupId: 'custom', name: 'Mustache'),
+        SnapLens(id: 'd1', groupId: 'demo', name: 'CamKit Cutout'),
+      ];
+      await pumpScreen(tester);
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('lens-category-Hairstyles')), findsOneWidget);
+      expect(find.byKey(const Key('lens-category-Beards')), findsOneWidget);
+      expect(find.byKey(const Key('lens-category-Snap Lenses')), findsOneWidget);
+      expect(find.byKey(const Key('filter-d1')), findsOneWidget); // "All" lists everything, demo Lenses included
+
+      await tester.tap(find.byKey(const Key('lens-category-Beards')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('filter-b1')), findsOneWidget);
+      expect(find.byKey(const Key('filter-b2')), findsOneWidget);
+      expect(find.byKey(const Key('filter-h1')), findsNothing);
+      expect(find.byKey(const Key('filter-d1')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('filter-b1')));
+      await tester.pumpAndSettle();
+      expect(bridge.applied.last, ('b1', 'custom')); // the Lens Group id still travels with the Lens
+
+      await tester.tap(find.byKey(const Key('lens-category-Hairstyles')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('filter-h2')), findsOneWidget);
+      expect(find.byKey(const Key('filter-b1')), findsNothing);
+    });
+
+    testWidgets('only demo Lenses: no category chips (as before)', (tester) async {
+      bridge.lensList = const [
+        SnapLens(id: 'd1', groupId: 'demo', name: 'CamKit Cutout'),
+        SnapLens(id: 'd2', groupId: 'demo', name: 'Simple Typing Test'),
+      ];
+      await pumpScreen(tester);
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('lens-category-list')), findsNothing);
     });
 
     testWidgets('the 2D face-tracking diagnostic button is hidden (Camera Kit tracks natively)', (tester) async {

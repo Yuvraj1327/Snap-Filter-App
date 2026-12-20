@@ -238,3 +238,15 @@ Lens apply took 10-45 s on this software-GL emulator (see limitations).
 3. Get Snap's production approval and token; fill the `production` values; remove the watermark.
 4. iOS: obtain a separate iOS staging token, add the Camera Kit iOS SDK (Swift Package Manager), and implement
    the same channel contract with a Swift platform view; keep iOS on the 2D engine until then.
+
+## Hairstyle / beard Lens categories (added 2026-12-20)
+
+The filter strip in Camera Kit mode now sorts Lenses into **Hairstyles**, **Beards** and **Snap Lenses** chips, by Lens name
+(`snapLensCategoryName` in `snap_lens_providers.dart`; Snap's API has no category field). The chips appear only when the Lens
+list holds more than one kind, so the 23 Demo Lenses alone show exactly what they showed before. The Lens Group id still
+travels with each Lens, so the new filters can live in their **own custom Lens Group**: add its id after the Demo group in
+`snap.camerakit.staging.lensGroupIds` (comma separated). Nothing else in the integration changed (Kotlin bridge, camera UI,
+single camera session, token handling).
+
+The 3D models for the ten new Lenses are in `lens_studio/` (see its README). No `.lens` package exists yet: Lens Studio authoring
+and the Snap Portal Lens Group are manual steps, so these Lenses have **not** been loaded or seen in Camera Kit.

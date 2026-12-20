@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
+import AutoFilterUpload from '../components/AutoFilterUpload.jsx'
 import FilterAssetManager from '../components/FilterAssetManager.jsx'
 import { ActiveBadge, Badge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -14,6 +15,7 @@ import { useAction } from '../hooks/useAction.js'
 import { useResource } from '../hooks/useResource.js'
 import { listAllCategories } from '../services/categoriesService.js'
 import { filtersService, saveFilterWithFiles } from '../services/filtersService.js'
+import { placementBadge } from '../utils/autoFilter.js'
 import { errorMessage, fieldErrors } from '../utils/errors.js'
 import { boolFilter, PAGE_SIZE, withFilter } from '../utils/query.js'
 import { validateFilter } from '../utils/validation.js'
@@ -127,6 +129,7 @@ export default function FiltersPage() {
   const [editing, setEditing] = useState(params.get('new') === '1' ? 'new' : null) // null | 'new' | filter (?new=1 comes from Quick Actions)
   const [deleting, setDeleting] = useState(null)
   const [managing, setManaging] = useState(null)
+  const [uploading, setUploading] = useState(false)
   const { run, busy } = useAction()
 
   useEffect(() => {
@@ -180,8 +183,13 @@ export default function FiltersPage() {
     <>
       <PageHeader
         title="Filter Management"
-        description="Add, edit, enable and delete the AR filters shown in the app."
-        actions={<Button variant="primary" onClick={() => setEditing('new')} disabled={categoryList.length === 0}>Add filter</Button>}
+        description="Upload a picture and publish it: the system detects the type and aligns it automatically."
+        actions={
+          <div className="row">
+            <Button onClick={() => setEditing('new')} disabled={categoryList.length === 0} title="Create a filter record and upload its files yourself">Add manually</Button>
+            <Button variant="primary" onClick={() => setUploading(true)}>Upload filter</Button>
+          </div>
+        }
       />
       {categories.data && categoryList.length === 0 && <Notice tone="warning">Create a category first: every filter belongs to one.</Notice>}
       {incomplete.data?.total > 0 && (
@@ -219,7 +227,7 @@ export default function FiltersPage() {
           emptyText={state.q || state.category_id || state.status || state.files ? 'Try changing or clearing the search and filters.' : 'Add the first filter to get started.'}
           columns={[
             { key: 'thumb', header: 'Preview', render: (f) => (f.thumbnail_url ? <img className="thumb" src={f.thumbnail_url} alt="" loading="lazy" /> : <div className="thumb" aria-label="No thumbnail" />) },
-            { key: 'name', header: 'Name', render: (f) => <><strong>{f.name}</strong>{f.is_featured && <> <Badge tone="info">Featured</Badge></>}</> },
+            { key: 'name', header: 'Name', render: (f) => <><strong>{f.name}</strong>{f.is_featured && <> <Badge tone="info">Featured</Badge></>}{placementBadge(f) && <> <span title={placementBadge(f).title}><Badge tone={placementBadge(f).tone}>{placementBadge(f).label}</Badge></span></>}</> },
             { key: 'category_name', header: 'Category' },
             { key: 'assets', header: 'Files', render: (f) => (
               <div className="row" style={{ gap: 4 }}>
@@ -242,6 +250,7 @@ export default function FiltersPage() {
         {data && <Pagination page={state.page} pageSize={PAGE_SIZE} total={data.total} disabled={loading} onChange={(page) => setState({ ...state, page })} />}
       </Card>
 
+      {uploading && <AutoFilterUpload onClose={() => setUploading(false)} onChanged={() => (reload(), incomplete.reload(), categories.reload())} />}
       {editing && <FilterForm filter={editing === 'new' ? null : editing} categories={categoryList} onClose={() => setEditing(null)} onSaved={() => (setEditing(null), reload())} />}
       {managing && <FilterAssetManager filter={managing} onClose={() => setManaging(null)} onChanged={() => (reload(), incomplete.reload())} />}
       {deleting && (

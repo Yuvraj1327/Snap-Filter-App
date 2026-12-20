@@ -1,9 +1,11 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Query, Response
+from fastapi import APIRouter, Query, Request, Response
+from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import AdminCatalogServiceDep
+from app.core.exceptions import AppError
 from app.schemas.admin_extra import FeaturedFilterOut, FeaturedUpdate
 from app.schemas.catalog import (
     AdminCategoryOut,
@@ -16,6 +18,7 @@ from app.schemas.catalog import (
     UploadUrlRequest,
 )
 from app.schemas.common import Page
+from app.services.filter_imaging import MAX_UPLOAD_BYTES
 from app.utils.pagination import PageDep
 
 router = APIRouter(tags=["admin: filters"])
@@ -90,6 +93,61 @@ def list_filters(
 )
 def create_filter(body: FilterCreate, service: AdminCatalogServiceDep):
     return service.create_filter(body)
+
+
+class PayloadTooLargeError(AppError):
+    status_code = 413
+    code = "file_too_large"
+    message = "The picture is too large."
+
+
+@router.post(
+    "/filters/auto",
+    response_model=AdminFilterOut,
+    status_code=201,
+    summary="Upload a filter picture: detected, aligned and optimised automatically",
+    description="Send the PNG/WebP picture as the raw request body (`Content-Type: image/png` or "
+    "`image/webp`). The backend detects hair/beard, crops the transparent padding, optimises the "
+    "picture, generates the thumbnail, a preview and the alignment metadata, and creates the filter "
+    "INACTIVE. Publish it with `POST /filters/{id}/enable`. Nothing technical is entered by the admin.",
+    responses={422: {"description": "The picture cannot be used (no transparency, wrong format, ...)"}},
+)
+async def auto_create_filter(
+    request: Request,
+    service: AdminCatalogServiceDep,
+    filename: Annotated[str, Query(min_length=1, max_length=200, description="Original file name")],
+    name: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+    kind: Annotated[Literal["hair", "beard"] | None, Query(description="Override the detected type")] = None,
+):
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_UPLOAD_BYTES:
+        raise PayloadTooLargeError()
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_UPLOAD_BYTES:
+            raise PayloadTooLargeError()
+        chunks.append(chunk)
+    data = b"".join(chunks)
+    return await run_in_threadpool(service.auto_create_filter, data, filename=filename, name=name, kind=kind)
+
+
+@router.post(
+    "/filters/{filter_id}/reprocess",
+    response_model=AdminFilterOut,
+    summary="Rebuild the optimised files and placement from the stored original",
+    description="Reads the untouched upload from the private originals bucket and regenerates the asset, "
+    "thumbnail, preview and placement. The original is never modified; name, category and availability are "
+    "kept. A type that was confirmed (or is live) is kept unless `kind` says otherwise.",
+    responses={422: {"description": "`no_original`: the filter was not created by the automatic upload"}},
+)
+async def reprocess_filter(
+    filter_id: UUID,
+    service: AdminCatalogServiceDep,
+    kind: Annotated[Literal["hair", "beard"] | None, Query(description="Force the type")] = None,
+):
+    return await run_in_threadpool(service.reprocess_filter, filter_id, kind)
 
 
 @router.get("/filters/{filter_id}", response_model=AdminFilterOut, summary="Filter details incl. asset paths")

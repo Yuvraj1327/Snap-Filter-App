@@ -1,3 +1,5 @@
+import 'filter_placement.dart';
+
 /// A filter that an [ArEngine] can apply. The asset format belongs to the engine
 /// (the 2D overlay engine reads transparent PNG/WebP pictures).
 class ArFilter {
@@ -8,6 +10,7 @@ class ArFilter {
     this.categoryName,
     this.thumbnailUrl,
     this.fit,
+    this.placement,
   });
 
   /// The filter's database id (UUID): the one unique identifier everywhere.
@@ -22,6 +25,10 @@ class ArFilter {
   /// How the picture is laid out on the face when it does not follow the default template
   /// (e.g. long hair that hangs below the forehead). Null = the engine's default.
   final OverlayFit? fit;
+
+  /// Automatically generated alignment metadata (landmark-based placement, head rotation, jaw fitting).
+  /// Null for filters without it (the bundled ones): the engine then uses the built-in layout [fit].
+  final FilterPlacement? placement;
 }
 
 /// Per-filter layout of a 2D overlay picture, in multiples of the face box. Both values are optional;

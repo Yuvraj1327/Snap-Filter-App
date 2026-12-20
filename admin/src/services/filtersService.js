@@ -28,6 +28,24 @@ export const filtersService = {
     await putToSignedUrl(signed.upload_url, file, { fetchImpl })
     return api.patch(`/admin/filters/${filter.id}`, { [UPLOAD_KINDS[kind]]: signed.path })
   },
+  // Upload-only workflow: the picture is sent as it is and the backend detects hair/beard, crops and
+  // optimises it, makes the thumbnail and preview and calculates the alignment. The filter is created
+  // INACTIVE; `publish` makes it live. Nothing technical is entered here.
+  autoUpload: (file, { name, kind, signal } = {}) =>
+    api.post('/admin/filters/auto', file, { query: { filename: file.name, name, kind }, signal }),
+  // Correct the detected type (the backend redraws the preview and moves the filter to the right category).
+  setKind: (id, kind) => api.patch(`/admin/filters/${id}`, { kind }),
+  // Publish = save the (possibly edited) name and the checked type, then enable. For a filter whose detected type
+  // was uncertain the type is ALWAYS sent, even when unchanged: that is the admin's confirmation, and the backend
+  // refuses to publish an unconfirmed one.
+  async publish(filter, { name, kind }) {
+    const changes = {}
+    const unconfirmed = filter.asset_meta?.needs_review === true
+    if (kind && (kind !== filter.kind || unconfirmed)) changes.kind = kind
+    if (name && name !== filter.name) changes.name = name
+    if (Object.keys(changes).length) await api.patch(`/admin/filters/${filter.id}`, changes)
+    return api.post(`/admin/filters/${filter.id}/enable`)
+  },
   // Clears a slot (e.g. removes the preview). The backend decides what happens to the stored object.
   clearFile: (filter, kind) => api.patch(`/admin/filters/${filter.id}`, { [UPLOAD_KINDS[kind]]: null }),
 }

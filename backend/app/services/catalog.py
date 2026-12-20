@@ -4,6 +4,7 @@ Only ACTIVE filters in ACTIVE categories are ever returned; inactive ones behave
 as if they do not exist (404), matching the storage policies from Step 2.
 """
 
+import logging
 from uuid import UUID
 
 from psycopg import Connection
@@ -15,8 +16,11 @@ from app.repositories.base import Row
 from app.repositories.catalog import CategoryRepository, FilterRepository
 from app.schemas.catalog import CategoryOut, FilterAssetAccess, FilterPreview, FilterSummary
 from app.schemas.common import Page
+from app.services.filter_placement import validate_placement
 from app.services.media import sign_many
 from app.utils.pagination import PageParams
+
+logger = logging.getLogger(__name__)
 
 
 class CatalogService:
@@ -34,7 +38,17 @@ class CatalogService:
             (r["thumbnail_path"] for r in rows),
             self.settings.signed_url_ttl_seconds,
         )
-        return [FilterSummary(**r, thumbnail_url=urls.get(r["thumbnail_path"])) for r in rows]
+        return [FilterSummary(**self._safe_placement(r), thumbnail_url=urls.get(r["thumbnail_path"])) for r in rows]
+
+    @staticmethod
+    def _safe_placement(row: Row) -> Row:
+        """A broken placement record is dropped, not sent: the app then uses its built-in layout."""
+        if row.get("placement") is not None:
+            problems = validate_placement(row["placement"])
+            if problems:
+                logger.warning("Filter %s has an invalid placement and is served without it: %s", row["id"], problems[0])
+                return {**row, "placement": None}
+        return row
 
     def list_filters(self, page: PageParams, *, category_id: UUID | None, q: str | None) -> Page[FilterSummary]:
         rows, total = self.filters.list_active(category_id=category_id, q=q, limit=page.page_size, offset=page.offset)

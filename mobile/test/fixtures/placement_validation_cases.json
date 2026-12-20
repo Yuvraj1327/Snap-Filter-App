@@ -1,0 +1,347 @@
+[
+ {
+  "name": "good beard",
+  "placement": {
+   "v": 2,
+   "kind": "beard",
+   "aspect": 1.2,
+   "kind_confidence": 0.9,
+   "anchor": [
+    0.5,
+    0.1
+   ],
+   "ref_w": 0.9,
+   "ref": "cheek",
+   "target": 0.9,
+   "style": "full",
+   "chin_y": 0.95,
+   "profile": [
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    null
+   ]
+  },
+  "valid": true
+ },
+ {
+  "name": "good hair",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": true
+ },
+ {
+  "name": "version 1",
+  "placement": {
+   "v": 1,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "version missing",
+  "placement": {
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "unknown kind",
+  "placement": {
+   "v": 2,
+   "kind": "hat",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "kind missing",
+  "placement": {
+   "v": 2,
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "aspect too small",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.01,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "aspect too large",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 21,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "aspect text",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": "tall",
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "ref_w too small",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.01,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "ref_w too large",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 1.6,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "target too small",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.05
+  },
+  "valid": false
+ },
+ {
+  "name": "target too large",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 2.6
+  },
+  "valid": false
+ },
+ {
+  "name": "target missing",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    0.53
+   ],
+   "ref_w": 0.775,
+   "ref": "opening"
+  },
+  "valid": false
+ },
+ {
+  "name": "anchor one number",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "anchor x out of range",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    1.2,
+    0.5
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "anchor y negative",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": [
+    0.5,
+    -0.1
+   ],
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "anchor text",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "anchor": "mid",
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ },
+ {
+  "name": "anchor missing",
+  "placement": {
+   "v": 2,
+   "kind": "hair",
+   "aspect": 0.59,
+   "kind_confidence": 1.0,
+   "ref_w": 0.775,
+   "ref": "opening",
+   "target": 0.875
+  },
+  "valid": false
+ }
+]
