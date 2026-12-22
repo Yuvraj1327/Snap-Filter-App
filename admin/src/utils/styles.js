@@ -57,7 +57,7 @@ export function summaryCards(summary, section) {
   const noun = section.kind === 'hair' ? 'hairstyles' : 'styles'
   const share = (n) => (summary.total ? `${Math.round((n / summary.total) * 100)}% of ${noun}` : `No ${noun} yet`)
   const cards = [
-    { key: 'total', icon: 'layers', tone: 'indigo', label: `Total ${noun}`, value: formatNumber(summary.total), hint: `${formatNumber(summary.types.models_3d)} 3D · ${formatNumber(summary.types.images_2d)} 2D${summary.types.lenses ? ` · ${formatNumber(summary.types.lenses)} Lens` : ''}` },
+    { key: 'total', icon: 'layers', tone: 'indigo', label: `Total ${noun} (catalogue)`, value: formatNumber(summary.total), hint: `${formatNumber(summary.types.models_3d)} 3D · ${formatNumber(summary.types.images_2d)} 2D${summary.types.lenses ? ` · ${formatNumber(summary.types.lenses)} Lens` : ''}` },
     { key: 'published', icon: 'play', tone: 'green', label: 'Published (active)', value: formatNumber(summary.published), hint: summary.published_hidden ? `${formatNumber(summary.published_hidden)} hidden by a disabled category` : share(summary.published) },
     { key: 'draft', icon: 'pause', tone: 'pink', label: 'Draft (inactive)', value: formatNumber(summary.draft), hint: share(summary.draft) },
   ]
@@ -120,14 +120,17 @@ export const deleteConfirmed = (item, typed) => Boolean(item?.name) && String(ty
 // Name, description and sort order follow the same limits as a category / filter (mirrors the backend schema).
 export const validateStyleEdit = (values) => validateCategory(values)
 
-// The whole catalogue, whatever the type, as the backend counted it: used to compare the section with every filter in the app.
-export function appFilterCards(app) {
+// Everything a customer can use in the Flutter app: the looks built into the app plus the database catalogue, as counted by the
+// backend. Built-in looks are never double counted (a look shipped as both a 2D picture and a 3D model is one look).
+export function appFilterCards(app, bundled) {
   if (!app) return []
+  const b = bundled ?? { total: 0, hair: 0, beard: 0, moustache: 0 }
   const types = [`${formatNumber(app.models_3d)} 3D`, `${formatNumber(app.images_2d)} 2D`, ...(app.lenses ? [`${formatNumber(app.lenses)} Lens`] : [])].join(' · ')
+  const split = (builtIn, catalogue) => `${formatNumber(builtIn)} built into the app · ${formatNumber(catalogue)} in the catalogue`
   return [
-    { key: 'all', icon: 'layers', tone: 'indigo', label: 'All filters in the app', value: formatNumber(app.total), hint: `${types} · ${formatNumber(app.published)} published · ${formatNumber(app.draft)} draft` },
-    { key: 'hair', icon: 'scissors', tone: 'green', label: 'Hairstyle filters', value: formatNumber(app.hair), hint: 'Type: hair' },
-    { key: 'beard', icon: 'mustache', tone: 'amber', label: 'Beard & moustache filters', value: formatNumber(app.beard), hint: 'Type: beard' },
-    { key: 'untyped', icon: 'sliders', tone: app.unclassified ? 'pink' : 'blue', label: 'No type yet', value: formatNumber(app.unclassified), hint: app.unclassified ? 'Sort them below' : 'Every filter has a type' },
+    { key: 'all', icon: 'layers', tone: 'indigo', label: 'All filters in the app', value: formatNumber(b.total + app.total), hint: split(b.total, app.total) },
+    { key: 'hair', icon: 'scissors', tone: 'green', label: 'Hairstyle filters', value: formatNumber(b.hair + app.hair), hint: split(b.hair, app.hair) },
+    { key: 'beard', icon: 'mustache', tone: 'amber', label: 'Beard & moustache filters', value: formatNumber(b.beard + app.beard), hint: `${split(b.beard, app.beard)}${b.moustache ? ` (${formatNumber(b.moustache)} moustache built in)` : ''}` },
+    { key: 'untyped', icon: 'sliders', tone: app.unclassified ? 'pink' : 'blue', label: 'Catalogue, no type yet', value: formatNumber(app.unclassified), hint: app.unclassified ? `Sort them below · catalogue: ${types}` : `Every catalogue filter has a type · ${types}` },
   ]
 }

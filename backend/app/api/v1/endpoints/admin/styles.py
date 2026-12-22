@@ -14,8 +14,10 @@ from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import AdminStyleServiceDep
 from app.core.exceptions import AppError
+from app.schemas.admin_bundled import BundledFilters
 from app.schemas.admin_styles import AdminStyleOut, BeardStyle, ClassifyRequest, StyleStatus, StyleSummary, StyleUpdate
 from app.schemas.common import Page
+from app.services.bundled_filters import bundled_filters
 from app.services.model_3d import MAX_BYTES as MAX_MODEL_BYTES
 from app.utils.pagination import PageDep
 
@@ -172,3 +174,11 @@ def _build(kind: Literal["hair", "beard"], prefix: str, tag: str) -> APIRouter:
 
 hairstyles_router = _build("hair", "/hairstyles", "admin: hairstyles")
 beard_styles_router = _build("beard", "/beard-styles", "admin: beards & moustaches")
+
+
+bundled_router = APIRouter(prefix="/bundled-filters", tags=["admin: built-in app looks"])
+
+
+@bundled_router.get("", response_model=BundledFilters, summary="Looks built into the Flutter app (not stored in the database)")
+def built_in_looks():
+    return bundled_filters()

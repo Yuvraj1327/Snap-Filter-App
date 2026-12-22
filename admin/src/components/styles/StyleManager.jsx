@@ -8,6 +8,7 @@ import Pagination from '../ui/Pagination.jsx'
 import { StatSkeleton } from '../ui/Skeleton.jsx'
 import { ErrorState, Notice } from '../ui/States.jsx'
 import { useAction } from '../../hooks/useAction.js'
+import { bundledFiltersService } from '../../services/stylesService.js'
 import { useResource } from '../../hooks/useResource.js'
 import { formatDate } from '../../utils/format.js'
 import { typeBadge } from '../../utils/model3d.js'
@@ -17,6 +18,7 @@ import StyleDeleteDialog from './StyleDeleteDialog.jsx'
 import StyleEditDialog from './StyleEditDialog.jsx'
 import StylePreviewDialog from './StylePreviewDialog.jsx'
 import StyleUploadDialog from './StyleUploadDialog.jsx'
+import BuiltInLooks from './BuiltInLooks.jsx'
 import UnclassifiedFilters from './UnclassifiedFilters.jsx'
 
 // One management screen for one kind of look (hairstyles, or beards & moustaches). Everything shown is read from the database
@@ -42,6 +44,7 @@ export default function StyleManager({ section, service }) {
     (signal) => service.list({ page: state.page, page_size: PAGE_SIZE, q: state.q, status: state.status, style: state.style, provider: state.provider }, { signal }),
     [state.page, state.q, state.status, state.style, state.provider],
   )
+  const bundled = useResource((signal) => bundledFiltersService.get({ signal }), [])
   const refresh = () => (summary.reload(), list.reload())
   const filtered = Boolean(state.q || state.status || state.style || state.provider)
 
@@ -61,11 +64,12 @@ export default function StyleManager({ section, service }) {
         actions={<Button variant="primary" onClick={() => setUploading(true)} title="Upload a .glb model; it is saved as a draft">{section.uploadLabel}</Button>}
       />
       <div className="stack">
-      {summary.data?.app_filters && (
+      {bundled.error && <Notice tone="warning">The list of looks built into the app could not be loaded, so the counts below show only the database catalogue. <Button size="sm" onClick={bundled.reload}>Retry</Button></Notice>}
+      {summary.data?.app_filters && (bundled.data || bundled.error) && (
         <section aria-label="All filters in the app" className="stack">
           <h2>All filters in the app</h2>
           <div className="grid grid--metrics4">
-            {appFilterCards(summary.data.app_filters).map((c) => <MetricCard key={c.key} icon={c.icon} tone={c.tone} label={c.label} value={c.value} hint={c.hint} />)}
+            {appFilterCards(summary.data.app_filters, bundled.data).map((c) => <MetricCard key={c.key} icon={c.icon} tone={c.tone} label={c.label} value={c.value} hint={c.hint} />)}
           </div>
         </section>
       )}
@@ -134,6 +138,8 @@ export default function StyleManager({ section, service }) {
         />
         {list.data && <Pagination page={state.page} pageSize={PAGE_SIZE} total={list.data.total} disabled={list.loading} onChange={(page) => setState({ ...state, page })} />}
       </Card>
+
+      {bundled.data && <BuiltInLooks section={section} bundled={bundled.data} />}
 
       {summary.data?.unclassified_filters > 0 && <UnclassifiedFilters section={section} service={service} onChanged={refresh} />}
 

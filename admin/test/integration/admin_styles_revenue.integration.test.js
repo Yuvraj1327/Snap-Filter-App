@@ -11,7 +11,7 @@ import { categoriesService } from '../../src/services/categoriesService.js'
 import { filtersService } from '../../src/services/filtersService.js'
 import { revenueService } from '../../src/services/revenueService.js'
 import { subscriptionsService } from '../../src/services/subscriptionsService.js'
-import { beardStylesService, hairstylesService } from '../../src/services/stylesService.js'
+import { beardStylesService, bundledFiltersService, hairstylesService } from '../../src/services/stylesService.js'
 import { createMemoryStorage, createSessionStore } from '../../src/services/sessionStore.js'
 import { createSupabaseAuth } from '../../src/services/supabaseAuth.js'
 import { ApiError } from '../../src/utils/errors.js'
@@ -216,6 +216,16 @@ test('filters that already exist without a type are counted, listed, and can be 
 
   await beardStylesService.remove(sorted)
   await categoriesService.remove(category.id)
+})
+
+test('the looks built into the Flutter app are reported, and are admin-only', async () => {
+  const built = await bundledFiltersService.get()
+  assert.ok(built.total > 0)
+  assert.equal(built.total, built.items.length)
+  assert.equal(built.hair + built.beard, built.total)
+  assert.match(built.app_version, /^\d+\.\d+\.\d+/)
+  const res = await asCustomer('/admin/bundled-filters')
+  assert.equal(res.status, 403)
 })
 
 test('delete needs the exact name, removes the record and its files, and the name is free again', async () => {

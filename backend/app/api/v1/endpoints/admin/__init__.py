@@ -32,6 +32,7 @@ router = APIRouter(
 router.include_router(catalog.router)
 router.include_router(styles.hairstyles_router)
 router.include_router(styles.beard_styles_router)
+router.include_router(styles.bundled_router)
 router.include_router(users.router)
 router.include_router(subscriptions.router)
 router.include_router(revenue.router)

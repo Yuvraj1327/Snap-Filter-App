@@ -26,6 +26,11 @@ unchanged; these sections add counts, kind-scoped lists and guards on top of the
   `GET {...}/unclassified` lists the type-less filters. `POST {...}/unclassified/{id}/classify` gives one its type (beards: optional
   `style`). It only sets the type (and never changes a filter that already has one); files, category and publish state are untouched, and a
   name that already exists in the section is refused (409).
+* **Looks built into the Flutter app:** the app also ships its own filters (2D pictures and 3D models in the app bundle), which are not database
+  records. `GET /admin/bundled-filters` reports them (names, hair/beard, 2D and/or 3D; distinct looks are never double counted) from
+  `backend/app/data/bundled_filters.json`, which `backend/scripts/sync_bundled_filters.py` generates from the app's own Dart files.
+  A test fails when the JSON and the Dart source disagree, so after adding or removing a bundled filter run the script. The admin pages add
+  these to the catalogue counts (the "All filters in the app" strip) and list them read-only; editing one needs a new app release.
 * **Scope:** an id of one kind sent to the other section is a 404.
 * **Moustache:** there was no stored beard/moustache distinction. Migration `20261223100000_beard_style.sql` (additive: one nullable column and
   a check) adds `filters.beard_style`. When it is null, a 2D filter keeps its automatically detected `placement.style`; everything else is a beard.

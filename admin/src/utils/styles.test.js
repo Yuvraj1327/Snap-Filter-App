@@ -16,7 +16,7 @@ test('status: draft, live and published-but-hidden are told apart', () => {
 
 test('summary cards show only the counts the backend returned', () => {
   const cards = summaryCards(summary(), SECTIONS.hair)
-  assert.deepEqual(cards.map((c) => [c.label, c.value]), [['Total hairstyles', '4'], ['Published (active)', '1'], ['Draft (inactive)', '3']])
+  assert.deepEqual(cards.map((c) => [c.label, c.value]), [['Total hairstyles (catalogue)', '4'], ['Published (active)', '1'], ['Draft (inactive)', '3']])
   assert.equal(cards[0].hint, '3 3D · 1 2D')
   assert.equal(cards[1].hint, '25% of hairstyles')
   assert.deepEqual(summaryCards(null, SECTIONS.hair), [])
@@ -103,11 +103,15 @@ test('edit validation mirrors the backend limits', async () => {
   assert.ok(validateStyleEdit({ name: 'Bob', description: '', sort_order: 'abc' }).sort_order)
 })
 
-test('appFilterCards reports every filter in the app straight from the counts, with the untyped ones called out', () => {
+test('appFilterCards adds the looks built into the app to the database catalogue, without double counting', () => {
   assert.deepEqual(appFilterCards(null), [])
-  const cards = appFilterCards({ total: 7, hair: 3, beard: 2, unclassified: 2, published: 4, draft: 3, models_3d: 1, images_2d: 6, lenses: 0 })
-  assert.deepEqual(cards.map((c) => [c.key, c.value]), [['all', '7'], ['hair', '3'], ['beard', '2'], ['untyped', '2']])
-  assert.match(cards[0].hint, /1 3D · 6 2D · 4 published · 3 draft/)
-  assert.equal(cards[3].hint, 'Sort them below')
-  assert.equal(appFilterCards({ total: 1, hair: 1, beard: 0, unclassified: 0, published: 1, draft: 0, models_3d: 0, images_2d: 1, lenses: 2 })[3].hint, 'Every filter has a type')
+  const app = { total: 7, hair: 3, beard: 2, unclassified: 2, published: 4, draft: 3, models_3d: 1, images_2d: 6, lenses: 0 }
+  const bundled = { total: 15, hair: 10, beard: 5, moustache: 1 }
+  const cards = appFilterCards(app, bundled)
+  assert.deepEqual(cards.map((c) => [c.key, c.value]), [['all', '22'], ['hair', '13'], ['beard', '7'], ['untyped', '2']])
+  assert.equal(cards[0].hint, '15 built into the app · 7 in the catalogue')
+  assert.match(cards[2].hint, /\(1 moustache built in\)/)
+  assert.match(cards[3].hint, /Sort them below/)
+  assert.deepEqual(appFilterCards(app).map((c) => c.value), ['7', '3', '2', '2'], 'without the built-in list it is just the catalogue')
+  assert.match(appFilterCards({ ...app, unclassified: 0 }, bundled)[3].hint, /^Every catalogue filter has a type/)
 })

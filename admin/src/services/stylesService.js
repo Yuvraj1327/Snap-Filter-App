@@ -31,3 +31,9 @@ function createStylesService(section) {
 
 export const hairstylesService = createStylesService('hairstyles')
 export const beardStylesService = createStylesService('beard-styles')
+
+// Looks that ship INSIDE the Flutter app (2D pictures and 3D models in the app bundle). They are not database records, so they
+// cannot be edited here; the list is generated from the app's source (backend/scripts/sync_bundled_filters.py).
+export const bundledFiltersService = {
+  get: (options) => api.get('/admin/bundled-filters', options),
+}

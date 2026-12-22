@@ -544,6 +544,24 @@ test('unclassified filters table: loading state, and the action matches the sect
   }
 })
 
+test('built-in looks table: read-only, lists only this section, says they ship with the app', async () => {
+  const { default: Table } = await load('/src/components/styles/BuiltInLooks.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  const bundled = { app_version: '1.0.0+1', items: [
+    { slug: 'classic_short', name: 'Classic Short', kind: 'hair', style: null, has_2d: true, has_3d: true },
+    { slug: 'mustache', name: 'Mustache', kind: 'beard', style: 'moustache', has_2d: true, has_3d: false },
+  ] }
+  const hair = render(h(Table, { section: SECTIONS.hair, bundled }))
+  assert.match(hair, /Built into the app \(1\)/)
+  assert.match(hair, /Classic Short/)
+  assert.doesNotMatch(hair, /Mustache/)
+  assert.match(hair, /version 1\.0\.0\+1/)
+  assert.doesNotMatch(hair, /<button/, 'no actions: the looks live in the app bundle')
+  const beard = render(h(Table, { section: SECTIONS.beard, bundled }))
+  assert.match(beard, /Mustache/)
+  assert.match(beard, />Moustache</)
+})
+
 test('style upload dialog: a .glb, an optional realistic photo, drafts only, no alignment controls', async () => {
   const { default: Dialog } = await load('/src/components/styles/StyleUploadDialog.jsx')
   const { SECTIONS } = await load('/src/utils/styles.js')

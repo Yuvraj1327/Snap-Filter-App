@@ -1,0 +1,110 @@
+{
+  "app_version": "1.0.0+1",
+  "items": [
+    {
+      "slug": "classic_short",
+      "name": "Classic Short",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "textured_crop",
+      "name": "Textured Crop",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "side_part",
+      "name": "Side Part",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "modern_quiff",
+      "name": "Modern Quiff",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "pompadour",
+      "name": "Pompadour",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": false
+    },
+    {
+      "slug": "undercut",
+      "name": "Undercut",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": false
+    },
+    {
+      "slug": "slick_back",
+      "name": "Slick Back",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": false
+    },
+    {
+      "slug": "curly_top",
+      "name": "Curly Top",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "wavy_medium",
+      "name": "Wavy Medium",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": false
+    },
+    {
+      "slug": "long_layered",
+      "name": "Long Layered",
+      "kind": "hair",
+      "has_2d": true,
+      "has_3d": false
+    },
+    {
+      "slug": "light_stubble",
+      "name": "Light Stubble",
+      "kind": "beard",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "short_boxed_beard",
+      "name": "Short Boxed Beard",
+      "kind": "beard",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "full_beard",
+      "name": "Full Beard",
+      "kind": "beard",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "goatee",
+      "name": "Goatee",
+      "kind": "beard",
+      "has_2d": true,
+      "has_3d": true
+    },
+    {
+      "slug": "mustache",
+      "name": "Mustache",
+      "kind": "beard",
+      "has_2d": true,
+      "has_3d": true
+    }
+  ]
+}

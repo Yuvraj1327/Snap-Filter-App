@@ -375,3 +375,31 @@ def test_unclassified_endpoints_are_admin_only(client, customer):
         for section in ("hairstyles", "beard-styles"):
             assert getattr(client, method)(f"{A}/{section}/{url}").status_code == 401
             assert getattr(client, method)(f"{A}/{section}/{url}", headers=customer.headers).status_code == 403
+
+
+# ------------------------------------------------------------------ looks built into the Flutter app
+def test_built_in_looks_are_counted_and_admin_only(client, admin, customer):
+    assert client.get(f"{A}/bundled-filters").status_code == 401
+    assert client.get(f"{A}/bundled-filters", headers=customer.headers).status_code == 403
+    r = client.get(f"{A}/bundled-filters", headers=admin.headers)
+    assert r.status_code == 200
+    b = r.json()
+    assert b["total"] == len(b["items"]) == b["hair"] + b["beard"] > 0
+    assert b["images_2d"] == sum(i["has_2d"] for i in b["items"])
+    assert b["moustache"] == sum(i["style"] == "moustache" for i in b["items"])
+    assert all(i["style"] is None for i in b["items"] if i["kind"] == "hair")
+
+
+def test_the_built_in_manifest_matches_the_flutter_source():
+    """The manifest is generated from the app's Dart files; this fails when someone adds or removes a bundled filter without
+    running scripts/sync_bundled_filters.py. Skipped where the mobile sources are not present (e.g. the backend image)."""
+    import importlib.util
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "sync_bundled_filters.py"
+    spec = importlib.util.spec_from_file_location("sync_bundled_filters", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if not module.FILTERS_2D.exists():
+        pytest.skip("mobile sources not available")
+    assert json.loads(module.OUT.read_text()) == module.build()
