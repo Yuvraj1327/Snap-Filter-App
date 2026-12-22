@@ -261,28 +261,30 @@ test('filters page: 3D model and 2D picture uploads are separate actions; the ma
   assert.match(html, />Add manually</)
 })
 
-test('3D model upload: a .glb, a name, Hairstyles or Beards and an optional thumbnail; no alignment controls anywhere', async () => {
+test('3D model upload: a .glb, a name, Hairstyles or Beards and an optional preview photo; no alignment controls anywhere', async () => {
   const { default: Model3dUpload } = await load('/src/components/Model3dUpload.jsx')
   const html = render(h(ToastShell, null, h(Model3dUpload, { onClose() {}, onChanged() {} })))
   assert.match(html, /Upload 3D model/)
   assert.match(html, /accept="\.glb,model\/gltf-binary"/)
   assert.match(html, />Hairstyles</)
   assert.match(html, />Beards</)
-  assert.match(html, /Thumbnail \(optional\)/)
+  assert.match(html, /Preview photo \(optional\)/)
   assert.match(html, /Upload and analyse/)
   assert.match(html, /flat pictures/)
   assert.doesNotMatch(html, /type="range"|type="number"/)
   assert.doesNotMatch(html, /<label[^>]*>[^<]*(offset|rotation|scale|anchor|X\/Y)/i)
 })
 
-test('filter asset manager: a 3D model has no AR-asset swap slot (only thumbnail / preview) and says how to replace it', async () => {
+test('filter asset manager: a 3D model has no AR-asset swap slot (only its preview photo) and says how to replace it', async () => {
   const { default: FilterAssetManager } = await load('/src/components/FilterAssetManager.jsx')
   const filter = { id: 'm1', name: 'Pompadour', provider: 'custom_3d', is_active: false, asset_path: 'm1/asset-9-pompadour.glb', thumbnail_path: 'm1/thumb.webp', preview_path: null, model_bytes: 1234567 }
   const html = render(h(ToastShell, null, h(FilterAssetManager, { filter, onClose() {}, onChanged() {} })))
   assert.match(html, /3D model<\/strong>: asset-9-pompadour\.glb \(1\.2 MB\)/)
   assert.match(html, /Upload 3D model/)
   assert.doesNotMatch(html, /Upload ar asset|Replace ar asset/i)
-  assert.match(html, /Replace thumbnail/)
+  assert.match(html, /Replace preview photo/)
+  assert.doesNotMatch(html, /Replace thumbnail|Replace preview</i)
+  assert.match(html, /never the effect|always the 3D model/)
 })
 
 // ---------------------------------------------------------------- dashboard (reference design)

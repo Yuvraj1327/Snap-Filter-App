@@ -44,8 +44,8 @@ void main() {
     final specs = bundledSpecsFromFitJson(json);
 
     test('are the ten essential models: five hairstyles and five beards, each with a name, a thumbnail and a hash', () {
-      expect(specs, hasLength(10));
-      expect(specs.where((s) => s.kind == ArFitKind.hair), hasLength(5));
+      expect(specs, hasLength(15));
+      expect(specs.where((s) => s.kind == ArFitKind.hair), hasLength(10));
       expect(specs.where((s) => s.kind == ArFitKind.beard), hasLength(5));
       for (final s in specs) {
         expect(s.isBundled, isTrue);

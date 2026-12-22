@@ -5,8 +5,8 @@
     #    Touches no network and no database.
     python3 backend/scripts/import_custom_catalogue.py
 
-    # 2. APPLY: uploads each model through the admin API (POST /admin/filters/auto-3d) and, when the manifest has one, replaces
-    #    the auto thumbnail with the rendered one. Everything is created INACTIVE. NOTHING IS PUBLISHED by this script: publishing
+    # 2. APPLY: uploads each model through the admin API (POST /admin/filters/auto-3d) and, when lens_studio/previews/source/<id>.png
+    #    exists, stores that realistic human portrait as the filter's thumbnail (PUT /admin/filters/{id}/preview-image). Everything is created INACTIVE. NOTHING IS PUBLISHED by this script: publishing
     #    stays a deliberate admin action (Filters page, or `--publish` after a person reviewed the previews).
     NEWLOOKS_ADMIN_TOKEN=... python3 backend/scripts/import_custom_catalogue.py --apply --api https://<backend>/api/v1 \
         --i-have-approval-to-upload-to-this-environment
@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.services.model_3d import analyze_glb  # noqa: E402
 
 MANIFEST = ROOT / "lens_studio" / "catalog" / "catalog.json"
+PORTRAITS = ROOT / "lens_studio" / "previews" / "source"
 
 
 def load_items() -> list[dict]:
@@ -136,18 +137,15 @@ def main() -> int:
                 continue
             created = r.json()
             print(f"  draft  {i['id']} -> {created['id']} ({created['model_meta']['status']})")
-            thumb = ROOT / i["thumbnail"]
-            if thumb.exists():
-                s = http.post(
-                    f"/admin/filters/{created['id']}/uploads", json={"kind": "thumbnail", "filename": thumb.name}
+            # The realistic human portrait (a thumbnail only; the live effect is the model above), when one exists for this id.
+            portrait = PORTRAITS / f"{i['id']}.png"
+            if portrait.exists():
+                p = http.put(
+                    f"/admin/filters/{created['id']}/preview-image",
+                    content=portrait.read_bytes(),
+                    headers={"Content-Type": "image/png"},
                 )
-                if s.status_code < 400:
-                    sig = s.json()
-                    up = httpx.put(
-                        sig["upload_url"], files={"file": (thumb.name, thumb.read_bytes(), "image/jpeg")}, timeout=60.0
-                    )
-                    if up.status_code < 400:
-                        http.patch(f"/admin/filters/{created['id']}", json={"thumbnail_path": sig["path"]})
+                print(f"  preview {i['id']}: {'ok' if p.status_code < 400 else f'FAILED {p.status_code} {p.text[:120]}'}")
             if args.publish:
                 http.post(f"/admin/filters/{created['id']}/enable").raise_for_status()
                 print(f"  PUBLISHED {i['id']}")

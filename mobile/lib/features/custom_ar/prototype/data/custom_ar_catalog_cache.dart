@@ -3,11 +3,13 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../models/filter_models.dart';
+import '../../../filters/data/preview_image_store.dart';
 import '../domain/custom_ar_catalog.dart';
 
 /// The last list of downloadable 3D filters the catalogue returned, so Explore and the camera can still offer the models that are
-/// already on the device when there is no connection. Thumbnails are signed URLs that expire, so they are not kept: offline cards
-/// show a placeholder instead.
+/// already on the device when there is no connection. A thumbnail is a signed URL that expires, so only its stable part (the URL
+/// without the token) is kept: it is the key under which the preview picture was saved on the device (`PreviewImageStore`), so the
+/// picture still shows offline, and a picture that was never downloaded shows the placeholder.
 abstract interface class CustomArCatalogCache {
   Future<List<CustomArFilterSpec>> read();
 
@@ -45,7 +47,7 @@ class SharedPreferencesCustomArCatalogCache implements CustomArCatalogCache {
           categoryId: '',
           categoryName: e['kind'] == 'beard' ? 'Beards' : 'Hairstyles',
           description: null,
-          thumbnailUrl: null,
+          thumbnailUrl: e['thumb'] is String ? e['thumb'] as String : null,
           sortOrder: 0,
           updatedAt: null,
           provider: 'custom_3d',
@@ -72,6 +74,7 @@ class SharedPreferencesCustomArCatalogCache implements CustomArCatalogCache {
               'id': s.summaryId,
               'name': s.name,
               'kind': s.kind.name,
+              if (s.thumbnailUrl != null) 'thumb': previewUrlWithoutToken(s.thumbnailUrl!),
               'model': {'sha256': s.model!.sha256, 'bytes': s.model!.bytes, 'triangles': s.model!.triangles, 'fit': s.model!.fit},
             },
       ]),

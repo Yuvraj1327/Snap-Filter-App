@@ -26,7 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_filters as gf  # noqa: E402  (needs bpy: run inside Blender)
-from catalog_specs import HAIR_COLOURS, NEW_BEARD_NAMES, NEW_HAIR  # noqa: E402
+from catalog_specs import HAIR_COLOURS, HAIR_DEFAULT, IMPROVED_HAIR, NEW_BEARD_NAMES, NEW_HAIR  # noqa: E402
 
 HEAD_C, HEAD_R, FACE_C, FACE_R = gf.HEAD_C, gf.HEAD_R, gf.FACE_C, gf.FACE_R
 unit, smoothstep = gf.unit, gf.smoothstep
@@ -394,6 +394,15 @@ def main():
         for id_ in ("short_boxed_beard", "full_beard", "goatee", "mustache"):
             report.append(build_beard(id_, gf.BEARD[id_], out / "improved"))
         (out / "improved" / "assets" / "report.json").write_text(json.dumps(report, indent=1, default=str))
+        for r in report:
+            print(f"{r['style']:<24} {r['kind']:<6} triangles={r['triangles']:>6} glb={r['glb_bytes'] // 1024} KB", flush=True)
+        return
+    if "--improved-hair" in argv:
+        # Re-tuned hairstyles (catalog_specs.IMPROVED_HAIR): written to <out>/improved/, the first versions stay untouched.
+        names = {i: (n, P) for i, n, P in NEW_HAIR}
+        for id_, change in IMPROVED_HAIR.items():
+            report.append(build_hair(id_, {**names[id_][1], **change}, out / "improved"))
+        (out / "improved" / "assets" / "report_hair.json").write_text(json.dumps(report, indent=1, default=str))
         for r in report:
             print(f"{r['style']:<24} {r['kind']:<6} triangles={r['triangles']:>6} glb={r['glb_bytes'] // 1024} KB", flush=True)
         return

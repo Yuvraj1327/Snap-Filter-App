@@ -99,8 +99,11 @@ flutter:
     - assets/models/3d/
     # Models derived from the originals by reproducible scripts (lens_studio/tools); the originals above stay untouched.
     - assets/models/derived/
-    # Thumbnails of the bundled 3D filters (rendered by lens_studio/tools/build_catalog.py).
-    - assets/models/thumbs/
+    # Generated hairstyles that are the 3D counterparts of the remaining bundled 2D filters (lens_studio/tools/export_bundled.py).
+    - assets/models/generated/
+    # Thumbnails of the bundled 3D filters: realistic AI-generated human portraits (lens_studio/tools/export_bundled.py). Pictures for
+    # lists only; the live effect is always the GLB model.
+    - assets/models/previews/
     # Local development only: a link to .env so a plain `flutter run` works (see assets/env/README.md).
     # Empty in a fresh clone / CI; never read by release builds.
     - assets/env/

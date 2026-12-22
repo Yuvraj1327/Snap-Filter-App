@@ -102,8 +102,8 @@ class CustomArFilterSpec {
 
 /// The two filters of the phase 4 prototype. They are bundled, so they always exist; the full list is [CustomArLibrary].
 abstract final class CustomArCatalog {
-  static const classicShort = CustomArFilterSpec(modelId: 'classic_short', name: 'Classic Short', kind: ArFitKind.hair);
-  static const shortBoxedBeard = CustomArFilterSpec(modelId: 'short_boxed_beard', name: 'Short Boxed Beard', kind: ArFitKind.beard);
+  static const classicShort = CustomArFilterSpec(modelId: 'classic_short', name: 'Classic Short', kind: ArFitKind.hair, thumbnailAsset: 'assets/models/previews/classic_short.webp');
+  static const shortBoxedBeard = CustomArFilterSpec(modelId: 'short_boxed_beard', name: 'Short Boxed Beard', kind: ArFitKind.beard, thumbnailAsset: 'assets/models/previews/short_boxed_beard.webp');
 
   static const all = [classicShort, shortBoxedBeard];
 

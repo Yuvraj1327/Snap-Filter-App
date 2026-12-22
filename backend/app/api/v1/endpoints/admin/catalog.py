@@ -20,6 +20,7 @@ from app.schemas.catalog import (
 from app.schemas.common import Page
 from app.services.filter_imaging import MAX_UPLOAD_BYTES
 from app.services.model_3d import MAX_BYTES as MAX_MODEL_BYTES
+from app.services.preview_photo import MAX_PHOTO_BYTES
 from app.utils.pagination import PageDep
 
 router = APIRouter(tags=["admin: filters"])
@@ -170,6 +171,35 @@ async def auto_create_3d_filter(
         chunks.append(chunk)
     data = b"".join(chunks)
     return await run_in_threadpool(service.auto_create_3d_filter, data, filename=filename, kind=kind, name=name)
+
+
+class PhotoTooLargeError(AppError):
+    status_code = 413
+    code = "file_too_large"
+    message = "The picture is too large."
+
+
+@router.put(
+    "/filters/{filter_id}/preview-image",
+    response_model=AdminFilterOut,
+    summary="Replace the preview picture (a realistic human portrait) of a filter",
+    description="Send the PNG, JPEG or WebP picture as the raw request body. It is cropped to a square, optimised to WebP (a grid "
+    "thumbnail and a larger preview) and stored in the previews bucket. Only the thumbnail and preview change: the filter's 3D model or "
+    "2D picture, its alignment and whether it is published are untouched, and the picture is never used as the live effect.",
+    responses={404: {"description": "No such filter"}, 413: {"description": "Picture too large"}, 422: {"description": "Not a usable picture"}},
+)
+async def set_preview_image(filter_id: UUID, request: Request, service: AdminCatalogServiceDep):
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_PHOTO_BYTES:
+        raise PhotoTooLargeError()
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_PHOTO_BYTES:
+            raise PhotoTooLargeError()
+        chunks.append(chunk)
+    return await run_in_threadpool(service.set_preview_image, filter_id, b"".join(chunks))
 
 
 @router.post(

@@ -41,6 +41,10 @@ export const filtersService = {
       query: { filename: file.name, name: name || undefined, kind },
       signal,
     }),
+  // The realistic human portrait of a filter (any type): sent as it is; the backend crops it to a square, optimises it to WebP and
+  // replaces only the thumbnail and preview. The 3D model, its alignment and whether the filter is published are not touched.
+  setPreviewImage: (filter, file, { signal } = {}) =>
+    api.put(`/admin/filters/${filter.id}/preview-image`, new Blob([file], { type: file.type || 'image/png' }), { signal }),
   // Correct the detected type (the backend redraws the preview and moves the filter to the right category).
   setKind: (id, kind) => api.patch(`/admin/filters/${id}`, { kind }),
   // Publish = save the (possibly edited) name and the checked type, then enable. For a filter whose detected type

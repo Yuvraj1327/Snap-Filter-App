@@ -17,3 +17,11 @@ test('fileName shows only the last path segment', () => {
   assert.equal(fileName('3f2/asset-ab12-lens.bin'), 'asset-ab12-lens.bin')
   assert.equal(fileName(null), null)
 })
+
+test('a 3D filter has one "Preview photo": it is the thumbnail, uploaded through the dedicated endpoint, and it is not the model', async () => {
+  const { PHOTO_SLOT } = await import('./filterAssets.js')
+  assert.equal(PHOTO_SLOT.kind, 'photo')
+  assert.equal(PHOTO_SLOT.pathKey, 'thumbnail_path')
+  assert.notEqual(PHOTO_SLOT.pathKey, 'asset_path')
+  assert.match(PHOTO_SLOT.hint, /never|always the 3D model/)
+})

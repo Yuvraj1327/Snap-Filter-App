@@ -75,9 +75,12 @@ void main() {
     }
   });
 
-  test('the ten bundled models are the originals, and only they are bundled', () {
+  test('the bundled models are the ten originals plus the five generated hairstyles of the remaining bundled 2D filters, and only they', () {
     final bundled = items.where((i) => i['bundled'] == true).map((i) => i['id']).toSet();
-    expect(bundled, {'classic_short', 'textured_crop', 'side_part', 'modern_quiff', 'curly_top', 'light_stubble', 'short_boxed_beard', 'full_beard', 'goatee', 'mustache'});
+    expect(bundled, {
+      'classic_short', 'textured_crop', 'side_part', 'modern_quiff', 'curly_top', 'light_stubble', 'short_boxed_beard', 'full_beard', 'goatee', 'mustache', //
+      'pompadour', 'undercut', 'slick_back', 'wavy_medium', 'long_layered',
+    });
     expect(items.where((i) => i['origin'] == 'original'), hasLength(10));
   });
 

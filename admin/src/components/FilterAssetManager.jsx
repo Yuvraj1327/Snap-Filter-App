@@ -8,8 +8,8 @@ import { Notice } from './ui/States.jsx'
 import { useAction } from '../hooks/useAction.js'
 import { filtersService } from '../services/filtersService.js'
 import { errorMessage } from '../utils/errors.js'
-import { fileName, missingFiles, SLOTS } from '../utils/filterAssets.js'
-import { formatBytes, isModelFilter } from '../utils/model3d.js'
+import { fileName, missingFiles, PHOTO_SLOT, SLOTS } from '../utils/filterAssets.js'
+import { formatBytes, isModelFilter, validateThumbnail } from '../utils/model3d.js'
 import { validateImageFile } from '../utils/validation.js'
 
 function Slot({ slot, filter, onUpdated }) {
@@ -18,14 +18,16 @@ function Slot({ slot, filter, onUpdated }) {
   const [removing, setRemoving] = useState(false)
   const { run, busy } = useAction()
   const path = filter[slot.pathKey]
+  const photo = slot.kind === 'photo'
   // The backend refuses to clear an asset or thumbnail while the filter is live.
   const locked = slot.required && filter.is_active
 
   async function upload() {
-    const problem = slot.image ? validateImageFile(file, 'avatar') : file ? null : 'Choose a file first.'
+    const problem = photo ? validateThumbnail(file) || (file ? null : 'Choose a picture first.') : slot.image ? validateImageFile(file, 'avatar') : file ? null : 'Choose a file first.'
     setError(problem)
     if (problem) return
-    const next = await run(() => filtersService.uploadFile(filter, slot.kind, file), `${slot.label} ${path ? 'replaced' : 'uploaded'}`, { onError: (e) => setError(errorMessage(e)) })
+    const send = () => (photo ? filtersService.setPreviewImage(filter, file) : filtersService.uploadFile(filter, slot.kind, file))
+    const next = await run(send, `${slot.label} ${path ? 'replaced' : 'uploaded'}`, { onError: (e) => setError(errorMessage(e)) })
     if (next) {
       setFile(null)
       onUpdated(next)
@@ -50,9 +52,9 @@ function Slot({ slot, filter, onUpdated }) {
         </Field>
         <div className="row">
           <Button variant="primary" size="sm" onClick={upload} loading={busy} disabled={!file}>{path ? 'Replace' : 'Upload'}</Button>
-          {path && <Button variant="danger" size="sm" onClick={() => setRemoving(true)} disabled={busy || locked} title={locked ? 'Disable the filter before removing this file' : undefined}>Remove</Button>}
+          {path && !photo && <Button variant="danger" size="sm" onClick={() => setRemoving(true)} disabled={busy || locked} title={locked ? 'Disable the filter before removing this file' : undefined}>Remove</Button>}
         </div>
-        {path && locked && <span className="muted">Disable the filter to remove this file. You can still replace it.</span>}
+        {path && locked && !photo && <span className="muted">Disable the filter to remove this file. You can still replace it.</span>}
       </div>
       {removing && (
         <ConfirmDialog title={`Remove the ${slot.label.toLowerCase()}?`} confirmLabel="Remove" busy={busy} onCancel={() => setRemoving(false)} onConfirm={remove}>
@@ -70,7 +72,9 @@ export default function FilterAssetManager({ filter: initial, onClose, onChanged
   // A 3D model is replaced only by uploading a new .glb (it is analysed and fitted again); its file cannot be swapped here for
   // an arbitrary one, so the AR-asset slot is replaced by a read-only description. Thumbnail and preview stay editable.
   const model = isModelFilter(filter)
-  const slots = model ? SLOTS.filter((s) => s.kind !== 'asset') : SLOTS
+  // Its picture is ONE "Preview photo" (a realistic portrait, optimised to WebP by the backend): it becomes both the thumbnail and the
+  // larger preview, and replacing it never touches the model.
+  const slots = model ? [PHOTO_SLOT] : SLOTS
   return (
     <Modal title={`Files for ${filter.name}`} onClose={onClose} wide footer={<Button onClick={onClose}>Done</Button>}>
       <div className="stack">
@@ -78,7 +82,7 @@ export default function FilterAssetManager({ filter: initial, onClose, onChanged
         {model && (
           <Notice>
             <strong>3D model</strong>: {fileName(filter.asset_path) ?? 'missing'} ({formatBytes(filter.model_bytes)}). To replace the model, upload
-            a new .glb with <em>Upload 3D model</em>; it is analysed and aligned again. Only the thumbnail and preview can be changed here.
+            a new .glb with <em>Upload 3D model</em>; it is analysed and aligned again. Only its preview photo can be changed here; the photo is a thumbnail, never the effect.
           </Notice>
         )}
         {slots.map((slot) => <Slot key={slot.kind} slot={slot} filter={filter} onUpdated={update} />)}

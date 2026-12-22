@@ -37,12 +37,12 @@ test('hasGlbMagic: only a real GLB header passes', async () => {
   assert.equal(await hasGlbMagic({}), false)
 })
 
-test('validateThumbnail is optional and limited to PNG / JPEG / WebP up to 2 MB', () => {
+test('validateThumbnail is optional and limited to PNG / JPEG / WebP up to 12 MB', () => {
   assert.equal(validateThumbnail(null), null)
   assert.equal(validateThumbnail({ type: 'image/png', size: 100 }), null)
   assert.equal(validateThumbnail({ type: 'image/jpeg', size: 100 }), null)
   assert.match(validateThumbnail({ type: 'image/gif', size: 100 }), /PNG, JPEG or WebP/)
-  assert.match(validateThumbnail({ type: 'image/png', size: 3 * 1024 * 1024 }), /2 MB/)
+  assert.match(validateThumbnail({ type: 'image/png', size: 13 * 1024 * 1024 }), /12 MB/)
   assert.match(validateThumbnail({ type: 'image/png', size: 0 }), /empty/)
 })
 

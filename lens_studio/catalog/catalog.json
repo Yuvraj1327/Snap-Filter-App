@@ -6,8 +6,8 @@
   "hair": 100,
   "beard": 50,
   "validOk": 150,
-  "bytesTotal": 148644440,
-  "bytesBundled": 11352836
+  "bytesTotal": 149034840,
+  "bytesBundled": 17948756
  },
  "items": [
   {
@@ -2094,7 +2094,7 @@
     "straight",
     "fade"
    ],
-   "bundled": false,
+   "bundled": true,
    "model": "lens_studio/assets/pompadour/pompadour.glb",
    "bytes": 909400,
    "sha256": "81e4f3a12239b6d785473747ef7ac9b0a38aa988ad47a37a927053dddce4335c",
@@ -3132,7 +3132,7 @@
     "medium",
     "straight"
    ],
-   "bundled": false,
+   "bundled": true,
    "model": "lens_studio/assets/slick_back/slick_back.glb",
    "bytes": 906732,
    "sha256": "0690d23250f86d01f7a8d1efd1843484734129b0dfafe35c4a978bb514ab145b",
@@ -3416,7 +3416,7 @@
     "straight",
     "fade"
    ],
-   "bundled": false,
+   "bundled": true,
    "model": "lens_studio/assets/undercut/undercut.glb",
    "bytes": 866924,
    "sha256": "e619c5c8aa72ce2232df918243bd3547301ed175bb6fc8f8f006d54a5583b29b",
@@ -6058,10 +6058,10 @@
     "medium",
     "wavy"
    ],
-   "bundled": false,
-   "model": "lens_studio/assets/wavy_medium/wavy_medium.glb",
-   "bytes": 1612480,
-   "sha256": "c1f28208dd362c5bda902495377466bb35b22ac19783dd08cd11ca9cb7863787",
+   "bundled": true,
+   "model": "lens_studio/improved/assets/wavy_medium/wavy_medium.glb",
+   "bytes": 2002880,
+   "sha256": "e9fe94cdccea6bf86c53f0add7f7a3114f2b1b2322a85ee76e0802dafed0a244",
    "thumbnail": "lens_studio/catalog/thumbnails/wavy_medium.jpg",
    "previews": [
     "lens_studio/catalog/previews/wavy_medium_front.jpg",
@@ -6075,10 +6075,10 @@
     "problems": [],
     "warnings": [],
     "stats": {
-     "bytes": 1612480,
-     "sha256": "c1f28208dd362c5bda902495377466bb35b22ac19783dd08cd11ca9cb7863787",
-     "triangles": 43200,
-     "vertices": 41320,
+     "bytes": 2002880,
+     "sha256": "e9fe94cdccea6bf86c53f0add7f7a3114f2b1b2322a85ee76e0802dafed0a244",
+     "triangles": 52800,
+     "vertices": 51720,
      "meshes": 2,
      "primitives": 2,
      "materials": 2,
@@ -6089,26 +6089,26 @@
       "BLEND"
      ],
      "boundsMin": [
-      -0.09502,
-      -0.073,
-      -0.11252
+      -0.10173,
+      -0.10504,
+      -0.11991
      ],
      "boundsMax": [
-      0.09668,
-      0.15092,
-      0.10883
+      0.10263,
+      0.14487,
+      0.10731
      ],
      "extentsM": [
-      0.1917,
-      0.22392,
-      0.22135
+      0.20436,
+      0.24991,
+      0.22723
      ],
      "morphTargets": [],
-     "upperShare": 0.8393,
+     "upperShare": 0.7476,
      "detectedKind": "hair",
      "penetrationRatio": 0.0,
-     "contactRatio": 0.5542,
-     "contactHalfWidthM": 0.08593
+     "contactRatio": 0.5724,
+     "contactHalfWidthM": 0.08599
     },
     "fit": {
      "kind": "hair",
@@ -6117,7 +6117,7 @@
       2.7,
       -4.2
      ],
-     "modelScale": 0.919,
+     "modelScale": 0.918,
      "adaptWidth": true,
      "adaptChin": false,
      "adaptRange": 0.1,
@@ -6139,7 +6139,8 @@
      ],
      "template": "newlooks_reference_head_v1"
     }
-   }
+   },
+   "note": "Re-tuned rebuild (the first version was a dishevelled curly quiff, not a wavy medium cut)."
   },
   {
    "id": "wavy_short",
@@ -6623,7 +6624,7 @@
     "long",
     "straight"
    ],
-   "bundled": false,
+   "bundled": true,
    "model": "lens_studio/assets/long_layered/long_layered.glb",
    "bytes": 1909984,
    "sha256": "0e38135c7a4f547a6cfb7b34b2995b995667589f9bbe1a3187c5ca9f46dcd72f",

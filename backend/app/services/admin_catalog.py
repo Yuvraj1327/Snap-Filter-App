@@ -41,12 +41,14 @@ from app.services.filter_placement import validate_placement
 from app.services.media import sign_many
 from app.services.model_3d import GlbError, ModelAnalysis, analyze_glb
 from app.services.model_3d_preview import render_previews as render_model_previews
+from app.services.preview_photo import process_preview_photo
 from app.utils.pagination import PageParams
 
 logger = logging.getLogger(__name__)
 
 # File part of a storage path: starts alphanumeric, no slashes or spaces.
 _FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,200}$")
+HUMAN_PREVIEW = "human_preview"  # model_meta.thumbnail: the thumbnail is an uploaded portrait, not the automatic drawing
 _PATH_FIELDS = ("asset_path", "thumbnail_path", "preview_path")
 
 
@@ -418,9 +420,9 @@ class AdminCatalogService:
         return paths
 
     @staticmethod
-    def _model_columns(analysis: ModelAnalysis, data: bytes) -> dict:
+    def _model_columns(analysis: ModelAnalysis, data: bytes, *, thumbnail: str = "automatic_schematic") -> dict:
         return {
-            "model_meta": Jsonb({**analysis.to_meta(), "thumbnail": "automatic_schematic"}),
+            "model_meta": Jsonb({**analysis.to_meta(), "thumbnail": thumbnail}),
             "model_sha256": analysis.stats["sha256"],
             "model_bytes": len(data),
         }
@@ -444,6 +446,10 @@ class AdminCatalogService:
         self._require_usable_model(analysis, row["kind"])
         if row["is_active"] and analysis.status != "ok":
             raise UnprocessableError("Disable the filter first: the re-measured model no longer passes.", code="model_not_ready")
+        if (row.get("model_meta") or {}).get("thumbnail") == HUMAN_PREVIEW:
+            # The admin's realistic portrait is not redrawn: only the measurement of the model is refreshed.
+            self.filters.update(row["id"], self._model_columns(analysis, data, thumbnail=HUMAN_PREVIEW))
+            return self.get_filter(row["id"])
         try:
             thumb, preview = render_model_previews(data, analysis.kind)
         except GlbError as exc:
@@ -467,6 +473,39 @@ class AdminCatalogService:
             if row[field] and row[field] != fresh[field]:
                 self._remove_quietly(bucket, [row[field]])
         return self.get_filter(row["id"])
+
+    def set_preview_image(self, filter_id: UUID, data: bytes) -> AdminFilterOut:
+        """Replace the thumbnail and preview of a filter with a realistic human portrait (any provider). The filter's model / asset is
+        never read or written: the picture is a thumbnail only, so the live effect is always the real 3D model (or 2D picture).
+        Both WebP files get fresh names; the old ones are removed only after the row points at the new ones. A filter that is live
+        stays live (it always has a thumbnail)."""
+        row = self._row(filter_id)
+        try:
+            photo = process_preview_photo(data)
+        except ImageRejected as exc:
+            raise UnprocessableError(exc.message, code=exc.code) from None
+        bucket = self.settings.supabase_bucket_filter_previews
+        token = uuid.uuid4().hex[:8]
+        fresh: dict[str, str] = {}
+        uploaded: list[tuple[str, str]] = []
+        try:
+            for field, blob in (("thumbnail_path", photo.thumbnail_webp), ("preview_path", photo.preview_webp)):
+                path = f"{filter_id}/{field.split('_')[0]}-{token}.webp"
+                self.storage.upload(bucket, path, blob, "image/webp")
+                uploaded.append((bucket, path))
+                fresh[field] = path
+            values: dict = dict(fresh)
+            if row["provider"] == "custom_3d":
+                values["model_meta"] = Jsonb({**(row.get("model_meta") or {}), "thumbnail": HUMAN_PREVIEW})
+            self.filters.update(filter_id, values)
+        except Exception:
+            for b, p in uploaded:
+                self._remove_quietly(b, [p])
+            raise
+        for field in ("thumbnail_path", "preview_path"):
+            if row[field] and row[field] != fresh[field]:
+                self._remove_quietly(bucket, [row[field]])
+        return self.get_filter(filter_id)
 
     def reprocess_filter(self, filter_id: UUID, kind: str | None = None) -> AdminFilterOut:
         """Rebuild the optimised asset, thumbnail, preview and placement from the stored ORIGINAL (after an

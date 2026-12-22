@@ -52,6 +52,13 @@ def H(id_, name, **p):
     return (id_, name, {**HAIR_DEFAULT, **p})
 
 
+# Re-tuned copies of generated styles whose first version did not look like their name (checked against the 2D design and a render).
+# Built by `generate_catalog.py --improved-hair` into lens_studio/improved/; the first versions in lens_studio/assets stay untouched.
+IMPROVED_HAIR = {
+    # first version: a dishevelled curly quiff (curl amplitude 0.7 cm on a 6.5 cm style). The 2D design is a smooth, ear-to-jaw wave.
+    "wavy_medium": dict(top=0.070, side=0.072, back=0.078, comb=(0.3, -0.2, 0.1), lift_top=0.18, lift_side=0.03, grav=0.75, curl=(0.9, 0.0035), n_roots=1800, jitter=0.02, color="chestnut"),
+}
+
 # (id, display name, parameters) for the 90 NEW hairstyles. The five original hairstyles are listed in ORIGINAL_HAIR.
 NEW_HAIR = [
     # ---- very short / military -------------------------------------------------------------------------------

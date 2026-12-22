@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "lens_studio" / "tools"))
 
 import add_jaw_morph  # noqa: E402
 from app.services.model_3d import analyze_glb  # noqa: E402
-from catalog_specs import NEW_BEARD_NAMES, NEW_HAIR, ORIGINAL_BEARD, ORIGINAL_HAIR  # noqa: E402
+from catalog_specs import IMPROVED_HAIR, NEW_BEARD_NAMES, NEW_HAIR, ORIGINAL_BEARD, ORIGINAL_HAIR  # noqa: E402
 from PIL import Image  # noqa: E402
 
 ASSETS = ROOT / "lens_studio" / "assets"
@@ -41,7 +41,10 @@ APPROXIMATE_STYLES = {
     "ropes": "Approximation: drawn as long strand cards, not as real braids / locs / twists (they look like loose long hair).",
     "rows": "Approximation: cornrows are drawn as combed strand rows; the braided tails look like loose strands.",
 }
-BUNDLED = {i for i, _ in ORIGINAL_HAIR + ORIGINAL_BEARD}  # shipped inside the app (assets/models), everything else is downloaded
+# The 2D filters that ship in the app (mobile/lib/features/filters/data/bundled_filters.dart) have a 3D counterpart bundled too: the ten
+# originals plus these five generated hairstyles (pompadour, undercut, slick_back, wavy_medium, long_layered). Everything else is downloaded.
+BUNDLED_GENERATED_HAIR = {"pompadour", "undercut", "slick_back", "wavy_medium", "long_layered"}
+BUNDLED = {i for i, _ in ORIGINAL_HAIR + ORIGINAL_BEARD} | BUNDLED_GENERATED_HAIR
 BLENDER = "/opt/homebrew/bin/blender"
 
 
@@ -80,8 +83,11 @@ def entries() -> list[dict]:
         items.append({"id": id_, "name": name, "kind": "hair", "origin": "original", "src": ASSETS / id_ / f"{id_}.glb", "tags": []})
     for id_, name, p in NEW_HAIR:
         issue = APPROXIMATE_STYLES.get(p["mode"])
-        items.append({"id": id_, "name": name, "kind": "hair", "origin": "generated", "src": ASSETS / id_ / f"{id_}.glb", "tags": hair_tags(p),
-                      "knownIssue": issue})
+        retuned = id_ in IMPROVED_HAIR  # the first version did not look like its name: the shipped file is the re-tuned rebuild
+        p = {**p, **IMPROVED_HAIR.get(id_, {})}
+        items.append({"id": id_, "name": name, "kind": "hair", "origin": "generated",
+                      "src": (IMPROVED if retuned else ASSETS) / id_ / f"{id_}.glb", "tags": hair_tags(p), "knownIssue": issue,
+                      "note": "Re-tuned rebuild (the first version was a dishevelled curly quiff, not a wavy medium cut)." if retuned else None})
     for id_, name in ORIGINAL_BEARD:
         src = (IMPROVED / id_ / f"{id_}.glb") if id_ in FIXED_ORIGINAL_BEARDS else (ASSETS / id_ / f"{id_}.glb")
         items.append({"id": id_, "name": name, "kind": "beard", "origin": "original", "src": src, "tags": [],

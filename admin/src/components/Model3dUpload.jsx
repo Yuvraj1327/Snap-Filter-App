@@ -69,8 +69,9 @@ export default function Model3dUpload({ onClose, onChanged }) {
     })
     if (!created) return
     if (thumb) {
-      // The automatic thumbnail is replaced by the chosen picture; a failure keeps the automatic one and says so.
-      const replaced = await run(() => filtersService.uploadFile(created, 'thumbnail', thumb))
+      // The automatic thumbnail is replaced by the chosen realistic portrait (optimised to WebP by the backend); a failure keeps the
+      // automatic one and says so.
+      const replaced = await run(() => filtersService.setPreviewImage(created, thumb))
       if (replaced) created = replaced
       else toast.info('The automatic thumbnail is kept.')
     }
@@ -136,7 +137,7 @@ export default function Model3dUpload({ onClose, onChanged }) {
           </Field>
           <SelectField label="Category" value={kind} onChange={setKind} options={MODEL_KIND_OPTIONS} placeholder="Choose..." disabled={busy} />
           <TextField label="Name (optional)" value={name} onChange={setName} maxLength={100} hint="Defaults to the file name." />
-          <Field label="Thumbnail (optional)" hint="PNG, JPEG or WebP up to 2 MB. Leave empty to draw one automatically." error={thumbError}>
+          <Field label="Preview photo (optional)" hint="A realistic portrait of a person with this look: PNG, JPEG or WebP up to 12 MB, optimised automatically. Shown in the camera, Explore and Home as a thumbnail only; the live effect is always the 3D model. Leave empty to draw a simple one." error={thumbError}>
             {(a11y) => (
               <input
                 className="input"

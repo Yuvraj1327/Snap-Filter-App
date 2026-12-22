@@ -67,11 +67,20 @@ void main() {
   });
 
   group('engine choice', () {
-    test('the default stays Camera Kit; the custom engine is offered but not started', () async {
+    test('3D AR is the main camera: it is the default whenever the custom engine can run', () async {
+      build();
+      await ctl().initialize();
+      expect(read().backend, CameraBackend.custom3d);
+      expect(read().customAvailable, isTrue);
+      expect(tracking.startCalls, hasLength(1));
+      expect(bridge.live, isFalse, reason: 'Camera Kit is not opened behind the 3D camera');
+    });
+
+    test('when the custom engine cannot run, the camera falls back to Camera Kit as before', () async {
+      renderer.availabilityResult = const RendererAvailability(false, reason: 'unsupported_platform');
       build();
       await ctl().initialize();
       expect(read().backend, CameraBackend.cameraKit);
-      expect(read().customAvailable, isTrue);
       expect(tracking.startCalls, isEmpty);
     });
 
@@ -87,14 +96,15 @@ void main() {
     test('switching to 3D closes the other camera first, opens only the native tracking camera, and never two at once', () async {
       build();
       await ctl().initialize();
+      await ctl().useBackend(CameraBackend.cameraKit);
       expect(bridge.live, isTrue);
       await ctl().useBackend(CameraBackend.custom3d);
       expect(read().phase, CameraPhase.ready);
       expect(read().backend, CameraBackend.custom3d);
       expect(bridge.live, isFalse, reason: 'Camera Kit released');
       expect(camera.liveCameras, 0, reason: 'the Flutter camera plugin stays closed');
-      expect(tracking.startCalls, hasLength(1));
-      expect(tracking.startCalls.single.config.fullDetail, isFalse);
+      expect(tracking.startCalls, hasLength(2));
+      expect(tracking.startCalls.last.config.fullDetail, isFalse);
       expect(ctl().previewFillsViewport, isTrue);
       expect(read().trackingActive, isFalse, reason: 'no ML Kit frames for the custom engine');
       expect(read().supportsFlash, isFalse);
@@ -304,23 +314,22 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
 
-    testWidgets('a "3D (prototype)" chip appears next to 2D / Snap AR, lists the two filters, and each toggles on its own', (tester) async {
+    testWidgets('3D AR is the main source: it is selected first, next to 2D / Snap AR, lists the two filters, and each toggles on its own', (tester) async {
       await pumpScreen(tester);
       await tester.tap(find.byTooltip('Filters'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('camera-source-2d')), findsOneWidget);
       expect(find.byKey(const Key('camera-source-snap')), findsOneWidget);
       expect(find.byKey(const Key('camera-source-3d')), findsOneWidget);
-      expect(find.byKey(const Key('custom-filter-strip')), findsNothing);
-
-      await tester.tap(find.byKey(const Key('camera-source-3d')));
-      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byKey(const Key('camera-source-3d'))).dx,
+          lessThan(tester.getTopLeft(find.byKey(const Key('camera-source-2d'))).dx),
+          reason: '3D AR comes first');
       expect(find.byKey(const Key('custom-filter-strip')), findsOneWidget);
       expect(find.byKey(const Key('category-list')), findsNothing, reason: '2D chips are not shown');
       expect(find.byKey(const Key('filter-custom3d:classic_short')), findsOneWidget);
       expect(find.byKey(const Key('filter-custom3d:short_boxed_beard')), findsOneWidget);
-      expect(find.text('Classic Short – 3D Hairstyle'), findsOneWidget);
-      expect(find.text('Short Boxed Beard – 3D Beard'), findsOneWidget);
+      expect(find.text('Classic Short'), findsOneWidget);
+      expect(find.text('Short Boxed Beard'), findsOneWidget);
 
       renderer.pushReady();
       await tester.pump(const Duration(milliseconds: 20));

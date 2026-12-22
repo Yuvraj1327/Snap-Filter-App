@@ -12,6 +12,22 @@ import '../../custom_ar/prototype/domain/custom_ar_catalog.dart';
 import '../../custom_ar/renderer/domain/ar_fit_profile.dart';
 import '../application/filter_providers.dart';
 import '../application/snap_lens_providers.dart';
+import 'filter_preview_image.dart';
+
+/// A translucent pill (Snapchat style): white with dark text when selected, dark glass with white text otherwise. No checkmark.
+Widget _pill({Key? key, required Widget label, required bool selected, required ValueChanged<bool>? onSelected}) => ChoiceChip(
+      key: key,
+      label: label,
+      selected: selected,
+      onSelected: onSelected,
+      showCheckmark: false,
+      visualDensity: VisualDensity.compact,
+      backgroundColor: Colors.black38,
+      selectedColor: Colors.white,
+      side: BorderSide(color: selected ? Colors.white : Colors.white24),
+      shape: const StadiumBorder(),
+      labelStyle: TextStyle(color: selected ? Colors.black : Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+    );
 
 /// Bottom panel on the camera screen: category chips (horizontal) over a
 /// horizontal strip of filter thumbnails. Tapping a thumbnail applies that
@@ -36,13 +52,19 @@ class FilterBrowser extends ConsumerWidget {
     final rendersFilters =
         ref.read(cameraControllerProvider.notifier).activeEngine.capabilities.rendersFilters;
 
+    // Snapchat-like: no solid sheet. The camera stays visible; only a soft gradient behind the controls keeps them legible.
     return Material(
-      color: Colors.black.withValues(alpha: 0.78),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-      child: SafeArea(
-        top: false,
+      type: MaterialType.transparency,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0x00000000), Color(0x8A000000)],
+          ),
+        ),
         child: Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.md),
+          padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -91,7 +113,7 @@ class _SourceSwitch extends ConsumerWidget {
     final busy = ref.watch(cameraControllerProvider.select((s) => s.switching || s.capturing));
     Widget chip(String label, bool selected, CameraBackend target, Key key) => Padding(
           padding: const EdgeInsets.only(right: AppSpacing.sm),
-          child: ChoiceChip(
+          child: _pill(
             key: key,
             label: Text(label),
             selected: selected,
@@ -103,12 +125,12 @@ class _SourceSwitch extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          // 3D AR is the main source, so it comes first. Product wording, like "Snap AR": not translated.
+          if (customAvailable)
+            chip('3D AR', backend == CameraBackend.custom3d, CameraBackend.custom3d, const Key('camera-source-3d')),
           chip(context.l10n.cameraSource2d, backend == CameraBackend.overlay, CameraBackend.overlay, const Key('camera-source-2d')),
           if (kitAvailable)
             chip(context.l10n.cameraSourceSnap, backend == CameraBackend.cameraKit, CameraBackend.cameraKit, const Key('camera-source-snap')),
-          // Product wording, like "Snap AR": not translated.
-          if (customAvailable)
-            chip('3D AR', backend == CameraBackend.custom3d, CameraBackend.custom3d, const Key('camera-source-3d')),
         ],
       ),
     );
@@ -163,7 +185,7 @@ class _CategoryChips extends ConsumerWidget {
 
   Widget _chip(String label, bool selected, VoidCallback onTap, Key key) => Padding(
         padding: const EdgeInsets.only(right: AppSpacing.sm),
-        child: ChoiceChip(
+        child: _pill(
           key: key,
           label: Text(label),
           selected: selected,
@@ -183,7 +205,7 @@ class _LensCategoryChips extends ConsumerWidget {
     final notifier = ref.read(selectedLensCategoryProvider.notifier);
     Widget chip(String label, bool on, VoidCallback onTap, Key key) => Padding(
           padding: const EdgeInsets.only(right: AppSpacing.sm),
-          child: ChoiceChip(key: key, label: Text(label), selected: on, onSelected: (_) => onTap()),
+          child: _pill(key: key, label: Text(label), selected: on, onSelected: (_) => onTap()),
         );
     return ListView(
       key: const Key('lens-category-list'),
@@ -278,7 +300,7 @@ class _CustomPanel extends ConsumerWidget {
     final notifier = ref.read(selectedCustomKindProvider.notifier);
     Widget chip(String label, ArFitKind? kind, Key key) => Padding(
           padding: const EdgeInsets.only(right: AppSpacing.sm),
-          child: ChoiceChip(key: key, label: Text(label), selected: selected == kind, onSelected: (_) => notifier.select(kind)),
+          child: _pill(key: key, label: Text(label), selected: selected == kind, onSelected: (_) => notifier.select(kind)),
         );
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -303,23 +325,55 @@ class _CustomPanel extends ConsumerWidget {
   }
 }
 
-class _CustomStrip extends ConsumerWidget {
+/// The 3D carousel: circular human previews with their names, scrolling smoothly. Choosing a look (here, from Explore, or by a Try On)
+/// scrolls it into the middle, so the selected one is always in sight.
+class _CustomStrip extends ConsumerStatefulWidget {
   const _CustomStrip();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CustomStrip> createState() => _CustomStripState();
+}
+
+class _CustomStripState extends ConsumerState<_CustomStrip> {
+  // One tile: its width plus the gap to the next one.
+  static const double _extent = FilterBrowser.thumbSize + 8 + AppSpacing.sm;
+  final _scroll = ScrollController();
+  List<CustomArFilterSpec> _specs = const [];
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _reveal(Set<String> before, Set<String> after) {
+    final fresh = after.difference(before);
+    if (fresh.isEmpty || !_scroll.hasClients) return;
+    final at = _specs.indexWhere((s) => s.filterId == fresh.first);
+    if (at < 0) return;
+    final position = _scroll.position;
+    // +1: the "no filter" tile comes first.
+    final target = ((at + 1) * _extent - (position.viewportDimension - _extent) / 2).clamp(0.0, position.maxScrollExtent);
+    if ((target - position.pixels).abs() < _extent / 2) return; // already in view
+    _scroll.animateTo(target, duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final kind = ref.watch(selectedCustomKindProvider);
     // Until the list is read (or if it cannot be) the two bundled prototype models are still there.
     final library = ref.watch(customArLibraryProvider).value ?? CustomArLibrary.prototype;
-    final specs = kind == null ? library.all : library.ofKind(kind).toList();
-    return ListView(
+    _specs = kind == null ? library.all : library.ofKind(kind).toList();
+    ref.listen(cameraControllerProvider.select((s) => s.customActiveIds), (before, after) => _reveal(before ?? const {}, after));
+    return ListView.builder(
       key: const Key('custom-filter-strip'),
+      controller: _scroll,
       scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      children: [
-        const _NoFilterTile(),
-        for (final spec in specs) _CustomTile(spec: spec),
-      ],
+      itemExtent: _extent,
+      itemCount: _specs.length + 1,
+      itemBuilder: (_, i) => i == 0 ? const _NoFilterTile() : _CustomTile(spec: _specs[i - 1]),
     );
   }
 }
@@ -335,7 +389,7 @@ class _CustomTile extends ConsumerWidget {
     final loading = ref.watch(cameraControllerProvider.select((s) => s.loadingFilterId == spec.filterId));
     return _Tile(
       key: Key('filter-${spec.filterId}'),
-      label: '${spec.name} – ${spec.kindLabel}',
+      label: spec.name, // short, so it is not cut off under the thumbnail; the kind is already the chip / the thumbnail
       selected: on,
       loading: loading,
       onTap: () => ref.read(cameraControllerProvider.notifier).selectFilter(spec.toArFilter()),
@@ -352,15 +406,8 @@ class _CustomThumb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = Icon(spec.kind == ArFitKind.hair ? Icons.face_retouching_natural : Icons.face_6, color: Colors.white70);
-    final asset = spec.thumbnailAsset;
-    final url = spec.thumbnailUrl;
-    if (asset != null) {
-      return Image.asset(asset, fit: BoxFit.cover, width: double.infinity, height: double.infinity, cacheWidth: 200, errorBuilder: (_, _, _) => icon);
-    }
-    if (url != null) {
-      return Image.network(url, fit: BoxFit.cover, width: double.infinity, height: double.infinity, cacheWidth: 200, errorBuilder: (_, _, _) => icon);
-    }
-    return icon;
+    // The realistic human preview; only a picture: tapping the tile applies the 3D model of the same filter id.
+    return FilterPreviewImage(asset: spec.thumbnailAsset, url: spec.thumbnailUrl, cacheWidth: 240, placeholder: icon);
   }
 }
 
@@ -477,37 +524,40 @@ class _Tile extends StatelessWidget {
             width: FilterBrowser.thumbSize + 8,
             child: Column(
               children: [
-                Container(
-                  width: FilterBrowser.thumbSize,
-                  height: FilterBrowser.thumbSize,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    color: Colors.white12,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: selected ? Colors.white : Colors.transparent,
-                      width: 3,
+                // The chosen lens grows and gets a bright ring, like the lens carousel in Snapchat.
+                AnimatedScale(
+                  scale: selected ? 1.1 : 1.0,
+                  duration: const Duration(milliseconds: 160),
+                  child: Container(
+                    width: FilterBrowser.thumbSize,
+                    height: FilterBrowser.thumbSize,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: Colors.white12,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: selected ? Colors.white : Colors.white30, width: selected ? 3.5 : 1.5),
+                      boxShadow: selected ? const [BoxShadow(color: Color(0x66000000), blurRadius: 10)] : null,
                     ),
-                  ),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Center(child: child),
-                      if (loading)
-                        const ColoredBox(
-                          color: Colors.black54,
-                          child: Center(
-                            child: SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Center(child: child),
+                        if (loading)
+                          const ColoredBox(
+                            color: Colors.black54,
+                            child: Center(
+                              child: SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   label,
                   maxLines: 1,
@@ -515,7 +565,8 @@ class _Tile extends StatelessWidget {
                   style: TextStyle(
                     color: selected ? Colors.white : Colors.white70,
                     fontSize: 11,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 4)],
                   ),
                 ),
               ],

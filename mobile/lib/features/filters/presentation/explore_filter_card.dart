@@ -5,6 +5,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/wave_page.dart';
 import '../application/favorites_controller.dart';
 import '../domain/explore_filter.dart';
+import 'filter_preview_image.dart';
 
 /// One look in the Explore grid: thumbnail with its source badge, name, category and a Try On button.
 /// Browsing never opens the camera; only [onTryOn] (the button or the card) does.
@@ -125,13 +126,8 @@ class _Thumbnail extends StatelessWidget {
       color: Color(0xFFE6EEF8),
       child: Center(child: Icon(Icons.broken_image_outlined, color: Colors.black26)),
     );
-    final asset = filter.thumbnailAsset;
-    final url = filter.thumbnailUrl;
-    if (asset != null) {
-      return Image.asset(asset, fit: BoxFit.cover, cacheWidth: 400, excludeFromSemantics: true, errorBuilder: (_, _, _) => broken);
-    }
-    if (url == null) return placeholder;
-    return Image.network(url, fit: BoxFit.cover, cacheWidth: 400, excludeFromSemantics: true, errorBuilder: (_, _, _) => broken);
+    if (filter.thumbnailAsset == null && filter.thumbnailUrl == null) return placeholder;
+    return FilterPreviewImage(asset: filter.thumbnailAsset, url: filter.thumbnailUrl, cacheWidth: 400, placeholder: broken);
   }
 }
 

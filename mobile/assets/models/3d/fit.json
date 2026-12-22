@@ -6,7 +6,7 @@
       "name": "Classic Short",
       "kind": "hair",
       "asset": "assets/models/3d/classic_short.glb",
-      "thumbnail": "assets/models/thumbs/classic_short.jpg",
+      "thumbnail": "assets/models/previews/classic_short.webp",
       "sha256": "ab188d7cbb2db7063d9f69faa93e24605ec2f6b8e6cd0f517cd217b6bf4f32ed",
       "tags": [],
       "offsetCm": [
@@ -39,7 +39,7 @@
       "name": "Textured Crop",
       "kind": "hair",
       "asset": "assets/models/3d/textured_crop.glb",
-      "thumbnail": "assets/models/thumbs/textured_crop.jpg",
+      "thumbnail": "assets/models/previews/textured_crop.webp",
       "sha256": "983516fdaf58997271b26089492eff609d3035a4c84eac6a0d51cfc231909016",
       "tags": [],
       "offsetCm": [
@@ -72,7 +72,7 @@
       "name": "Side Part",
       "kind": "hair",
       "asset": "assets/models/3d/side_part.glb",
-      "thumbnail": "assets/models/thumbs/side_part.jpg",
+      "thumbnail": "assets/models/previews/side_part.webp",
       "sha256": "7862906f50d26778a43187e58e9f48f0dbf298b641b82c2a5607001a98885799",
       "tags": [],
       "offsetCm": [
@@ -105,7 +105,7 @@
       "name": "Modern Quiff",
       "kind": "hair",
       "asset": "assets/models/3d/modern_quiff.glb",
-      "thumbnail": "assets/models/thumbs/modern_quiff.jpg",
+      "thumbnail": "assets/models/previews/modern_quiff.webp",
       "sha256": "f3e9dbf3c5b2f1dd7fabb6051b35894578bbeb2a649cb90e9329d921e6e96fbb",
       "tags": [],
       "offsetCm": [
@@ -138,7 +138,7 @@
       "name": "Curly Top",
       "kind": "hair",
       "asset": "assets/models/3d/curly_top.glb",
-      "thumbnail": "assets/models/thumbs/curly_top.jpg",
+      "thumbnail": "assets/models/previews/curly_top.webp",
       "sha256": "7acebeaee7d81d1e3023f9404d04f3b82ffe54648aa48e6712070a6ce8f7305b",
       "tags": [],
       "offsetCm": [
@@ -167,12 +167,194 @@
         }
       ]
     },
+    "pompadour": {
+      "name": "Pompadour",
+      "kind": "hair",
+      "asset": "assets/models/generated/pompadour.glb",
+      "thumbnail": "assets/models/previews/pompadour.webp",
+      "sha256": "81e4f3a12239b6d785473747ef7ac9b0a38aa988ad47a37a927053dddce4335c",
+      "tags": [
+        "short",
+        "straight",
+        "fade"
+      ],
+      "offsetCm": [
+        0.0,
+        2.7,
+        -4.2
+      ],
+      "modelScale": 0.972,
+      "adaptWidth": true,
+      "adaptChin": false,
+      "adaptRange": 0.1,
+      "occluders": [
+        {
+          "centerM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radiiM": [
+            0.078,
+            0.115,
+            0.095
+          ],
+          "minYM": -0.02,
+          "scale": 0.985
+        }
+      ]
+    },
+    "slick_back": {
+      "name": "Slick Back",
+      "kind": "hair",
+      "asset": "assets/models/generated/slick_back.glb",
+      "thumbnail": "assets/models/previews/slick_back.webp",
+      "sha256": "0690d23250f86d01f7a8d1efd1843484734129b0dfafe35c4a978bb514ab145b",
+      "tags": [
+        "medium",
+        "straight"
+      ],
+      "offsetCm": [
+        0.0,
+        2.7,
+        -4.2
+      ],
+      "modelScale": 0.947,
+      "adaptWidth": true,
+      "adaptChin": false,
+      "adaptRange": 0.1,
+      "occluders": [
+        {
+          "centerM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radiiM": [
+            0.078,
+            0.115,
+            0.095
+          ],
+          "minYM": -0.02,
+          "scale": 0.985
+        }
+      ]
+    },
+    "undercut": {
+      "name": "Undercut",
+      "kind": "hair",
+      "asset": "assets/models/generated/undercut.glb",
+      "thumbnail": "assets/models/previews/undercut.webp",
+      "sha256": "e619c5c8aa72ce2232df918243bd3547301ed175bb6fc8f8f006d54a5583b29b",
+      "tags": [
+        "medium",
+        "straight",
+        "fade"
+      ],
+      "offsetCm": [
+        0.0,
+        2.7,
+        -4.2
+      ],
+      "modelScale": 0.975,
+      "adaptWidth": true,
+      "adaptChin": false,
+      "adaptRange": 0.1,
+      "occluders": [
+        {
+          "centerM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radiiM": [
+            0.078,
+            0.115,
+            0.095
+          ],
+          "minYM": -0.02,
+          "scale": 0.985
+        }
+      ]
+    },
+    "wavy_medium": {
+      "name": "Wavy Medium",
+      "kind": "hair",
+      "asset": "assets/models/generated/wavy_medium.glb",
+      "thumbnail": "assets/models/previews/wavy_medium.webp",
+      "sha256": "e9fe94cdccea6bf86c53f0add7f7a3114f2b1b2322a85ee76e0802dafed0a244",
+      "tags": [
+        "medium",
+        "wavy"
+      ],
+      "offsetCm": [
+        0.0,
+        2.7,
+        -4.2
+      ],
+      "modelScale": 0.918,
+      "adaptWidth": true,
+      "adaptChin": false,
+      "adaptRange": 0.1,
+      "occluders": [
+        {
+          "centerM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radiiM": [
+            0.078,
+            0.115,
+            0.095
+          ],
+          "minYM": -0.02,
+          "scale": 0.985
+        }
+      ]
+    },
+    "long_layered": {
+      "name": "Long Layered",
+      "kind": "hair",
+      "asset": "assets/models/generated/long_layered.glb",
+      "thumbnail": "assets/models/previews/long_layered.webp",
+      "sha256": "0e38135c7a4f547a6cfb7b34b2995b995667589f9bbe1a3187c5ca9f46dcd72f",
+      "tags": [
+        "long",
+        "straight"
+      ],
+      "offsetCm": [
+        0.0,
+        2.7,
+        -4.2
+      ],
+      "modelScale": 0.918,
+      "adaptWidth": true,
+      "adaptChin": false,
+      "adaptRange": 0.1,
+      "occluders": [
+        {
+          "centerM": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radiiM": [
+            0.078,
+            0.115,
+            0.095
+          ],
+          "minYM": -0.02,
+          "scale": 0.985
+        }
+      ]
+    },
     "light_stubble": {
       "name": "Light Stubble",
       "kind": "beard",
       "asset": "assets/models/derived/light_stubble_jaw.glb",
       "sourceAsset": "assets/models/3d/light_stubble.glb",
-      "thumbnail": "assets/models/thumbs/light_stubble.jpg",
+      "thumbnail": "assets/models/previews/light_stubble.webp",
       "sha256": "4fc97226b14ee4575f81b3f63d516082e65320301e2bfd7ba0102ddb4e2206ea",
       "tags": [],
       "offsetCm": [
@@ -209,7 +391,7 @@
       "kind": "beard",
       "asset": "assets/models/derived/short_boxed_beard_jaw.glb",
       "sourceAsset": "assets/models/3d/short_boxed_beard.glb",
-      "thumbnail": "assets/models/thumbs/short_boxed_beard.jpg",
+      "thumbnail": "assets/models/previews/short_boxed_beard.webp",
       "sha256": "7ae623812fdef50b017cf23409b998bb2c395a4558012714016d356332abe4a5",
       "tags": [],
       "offsetCm": [
@@ -246,7 +428,7 @@
       "kind": "beard",
       "asset": "assets/models/derived/full_beard_jaw.glb",
       "sourceAsset": "assets/models/3d/full_beard.glb",
-      "thumbnail": "assets/models/thumbs/full_beard.jpg",
+      "thumbnail": "assets/models/previews/full_beard.webp",
       "sha256": "44dc9ce199418456b8d97f1722633f1f9e6ea1b0dfe0b5883561b67c076381b1",
       "tags": [],
       "offsetCm": [
@@ -283,7 +465,7 @@
       "kind": "beard",
       "asset": "assets/models/derived/goatee_jaw.glb",
       "sourceAsset": "assets/models/3d/goatee.glb",
-      "thumbnail": "assets/models/thumbs/goatee.jpg",
+      "thumbnail": "assets/models/previews/goatee.webp",
       "sha256": "a5098cdd2e4b29516e2d23fb1e4dc3ae317954de12b85fb360621a15898102df",
       "tags": [],
       "offsetCm": [
@@ -320,7 +502,7 @@
       "kind": "beard",
       "asset": "assets/models/derived/mustache_jaw.glb",
       "sourceAsset": "assets/models/3d/mustache.glb",
-      "thumbnail": "assets/models/thumbs/mustache.jpg",
+      "thumbnail": "assets/models/previews/mustache.webp",
       "sha256": "1a50cc9d291796c8b3861b1d2e09ebaa391d411c1561a91b757ab34380f1644c",
       "tags": [],
       "offsetCm": [

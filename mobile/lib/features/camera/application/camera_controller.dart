@@ -207,9 +207,9 @@ class CameraScreenController extends Notifier<CameraState> {
   Future<void> _chooseBackend() async {
     final kitOk = !_kitFailed && (await _kitBridge.availability()).available;
     final customOk = await _customAvailable();
-    // The custom engine is only ever used when asked for (the camera's "3D" chip); it is never the default.
+    // 3D AR (the custom engine) is the main camera: it is the default whenever it can run, unless the user picked another engine.
     final CameraBackend target;
-    if (_preferred == CameraBackend.custom3d && customOk) {
+    if ((_preferred == null || _preferred == CameraBackend.custom3d) && customOk) {
       target = CameraBackend.custom3d;
     } else if (kitOk && _preferred != CameraBackend.overlay) {
       target = CameraBackend.cameraKit;

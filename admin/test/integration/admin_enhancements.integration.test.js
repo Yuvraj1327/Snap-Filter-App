@@ -328,6 +328,28 @@ test('3D models: upload a real GLB, analyse + auto-fit it, publish it, and the c
   assert.ok(asset.url && asset.version)
 })
 
+test('3D models: the realistic human preview photo replaces only the thumbnail and preview (WebP), never the model, and stays published', async () => {
+  const before = await filtersService.get(state.model.id)
+  const photo = new File([readFileSync(new URL('../../../lens_studio/previews/source/side_part.png', import.meta.url))], 'side_part.png', { type: 'image/png' })
+  const after = await filtersService.setPreviewImage(before, photo)
+  assert.equal(after.is_active, true, 'a published filter stays published')
+  assert.equal(after.asset_path, before.asset_path, 'the 3D model file is untouched')
+  assert.equal(after.model_sha256, before.model_sha256)
+  assert.notEqual(after.thumbnail_path, before.thumbnail_path)
+  assert.notEqual(after.preview_path, before.preview_path)
+  assert.equal(after.model_meta.thumbnail, 'human_preview')
+  assert.deepEqual(after.model_meta.fit, before.model_meta.fit, 'alignment is not recomputed')
+  const objects = await storedObjects()
+  assert.ok(objects.some((o) => o.path === after.thumbnail_path) && objects.some((o) => o.path === after.asset_path))
+  assert.ok(!objects.some((o) => o.path === before.thumbnail_path), 'the replaced thumbnail is removed')
+  assert.match(after.thumbnail_path, /\.webp$/)
+  const mine = (await (await asCustomer(state.customer, '/filters?provider=custom_3d')).json()).items.find((f) => f.id === before.id)
+  assert.ok(mine.thumbnail_url, 'the app is given the new preview through the existing API')
+  assert.equal(mine.model.sha256, before.model_sha256)
+  const refused = await rejection(filtersService.setPreviewImage(before, new File([new Uint8Array([1, 2, 3])], 'x.png', { type: 'image/png' })))
+  assert.equal(refused.status, 422)
+})
+
 test('3D models: a wrong file is refused (a PNG renamed .glb; a beard filed as hair), and a flagged model cannot be published', async () => {
   const fake = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0])], 'x.glb', { type: '' })
   const bad = await rejection(filtersService.autoUpload3d(fake, { kind: 'hair' }))

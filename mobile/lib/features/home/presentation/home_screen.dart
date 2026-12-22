@@ -11,6 +11,7 @@ import 'widgets/home_banner.dart';
 import 'widgets/home_header.dart';
 import 'widgets/quick_categories.dart';
 import 'widgets/trending_section.dart';
+import 'widgets/try_new_look_section.dart';
 
 /// Home: the hero banner (opens the camera), category shortcuts, trending looks and popular
 /// collections from the catalogue, with the bottom navigation bar.
@@ -57,6 +58,7 @@ class HomeScreen extends ConsumerWidget {
                     const HomeBanner(),
                     const SizedBox(height: 18),
                     QuickCategories(categories: categories),
+                    const TryNewLookSection(),
                     const TrendingSection(),
                     const CollectionsSection(),
                   ],

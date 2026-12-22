@@ -20,10 +20,10 @@ ArFitProfiles realProfiles() => ArFitProfiles.parse((jsonDecode(File('assets/mod
 
 void main() {
   group('fit.json and the catalogue', () {
-    test('the bundled fit data parses and describes exactly the ten bundled models (5 hairstyles, 5 beards)', () {
+    test('the bundled fit data parses and describes exactly the fifteen bundled models (10 hairstyles, 5 beards), one per bundled 2D filter', () {
       final p = realProfiles();
-      expect(p.byId.keys, hasLength(10));
-      expect(p.byId.values.where((m) => m.kind == ArFitKind.hair), hasLength(5));
+      expect(p.byId.keys, hasLength(15));
+      expect(p.byId.values.where((m) => m.kind == ArFitKind.hair), hasLength(10));
       expect(p.byId.values.where((m) => m.kind == ArFitKind.beard), hasLength(5));
       expect(p.byId.keys, containsAll(['classic_short', 'short_boxed_beard']));
       expect(p['classic_short']!.kind, ArFitKind.hair);

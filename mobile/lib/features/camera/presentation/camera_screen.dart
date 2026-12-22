@@ -138,6 +138,12 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
           ),
           if (state.isReady)
             Positioned(
+              right: AppSpacing.sm,
+              top: 0,
+              child: SafeArea(child: Padding(padding: const EdgeInsets.only(top: 64), child: _SideToolbar(state: state))),
+            ),
+          if (state.isReady)
+            Positioned(
               left: 0,
               right: 0,
               bottom: 0,
@@ -238,8 +244,6 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(cameraControllerProvider.notifier);
-    final config = ref.watch(appConfigProvider);
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
@@ -258,36 +262,61 @@ class _TopBar extends ConsumerWidget {
                   : const SizedBox.shrink(),
             ),
           ),
-          if (state.isReady)
-            _RoundButton(
-              icon: Icons.photo_library_outlined,
-              tooltip: l10n.cameraGallery,
-              onPressed: () => context.push(AppRoutes.gallery),
-            ),
-          // The face-tracking diagnostic belongs to the ML Kit pipeline (2D) and to the custom 3D engine; Camera Kit tracks natively.
-          if (state.isReady && !config.isProduction && state.backend != CameraBackend.cameraKit)
-            _RoundButton(
-              icon: Icons.face_retouching_natural,
-              tooltip: state.debugOverlay ? l10n.cameraTrackingHide : l10n.cameraTrackingShow,
-              selected: state.debugOverlay,
-              onPressed: () => controller.setDebugOverlay(!state.debugOverlay),
-            ),
-          if (state.isReady && state.supportsFlash)
-            _RoundButton(
-              icon: switch (state.flash) {
-                CameraFlash.off => Icons.flash_off,
-                CameraFlash.auto => Icons.flash_auto,
-                CameraFlash.on => Icons.flash_on,
-              },
-              tooltip: l10n.cameraFlashLabel(switch (state.flash) {
-                CameraFlash.off => l10n.cameraFlashOff,
-                CameraFlash.auto => l10n.cameraFlashAuto,
-                CameraFlash.on => l10n.cameraFlashOn,
-              }),
-              onPressed: controller.cycleFlash,
-            ),
+          const SizedBox(width: 48), // keeps the status chip centred
         ],
       ),
+    );
+  }
+}
+
+/// The vertical tool column on the right edge (Snapchat style): flip camera, flash and the development face-tracking switch.
+class _SideToolbar extends ConsumerWidget {
+  const _SideToolbar({required this.state});
+
+  final CameraState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(cameraControllerProvider.notifier);
+    final config = ref.watch(appConfigProvider);
+    final l10n = context.l10n;
+    final gap = const SizedBox(height: AppSpacing.sm);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (state.canSwitch) ...[
+          _RoundButton(
+            icon: Icons.cameraswitch_outlined,
+            tooltip: l10n.cameraSwitch,
+            onPressed: state.switching ? null : controller.switchCamera,
+          ),
+          gap,
+        ],
+        if (state.supportsFlash) ...[
+          _RoundButton(
+            icon: switch (state.flash) {
+              CameraFlash.off => Icons.flash_off,
+              CameraFlash.auto => Icons.flash_auto,
+              CameraFlash.on => Icons.flash_on,
+            },
+            tooltip: l10n.cameraFlashLabel(switch (state.flash) {
+              CameraFlash.off => l10n.cameraFlashOff,
+              CameraFlash.auto => l10n.cameraFlashAuto,
+              CameraFlash.on => l10n.cameraFlashOn,
+            }),
+            onPressed: controller.cycleFlash,
+          ),
+          gap,
+        ],
+        // The face-tracking diagnostic belongs to the ML Kit pipeline (2D) and to the custom 3D engine; Camera Kit tracks natively.
+        if (!config.isProduction && state.backend != CameraBackend.cameraKit)
+          _RoundButton(
+            icon: Icons.face_retouching_natural,
+            tooltip: state.debugOverlay ? l10n.cameraTrackingHide : l10n.cameraTrackingShow,
+            selected: state.debugOverlay,
+            onPressed: () => controller.setDebugOverlay(!state.debugOverlay),
+          ),
+      ],
     );
   }
 }
@@ -307,13 +336,21 @@ class _BottomBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(cameraControllerProvider.notifier);
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          SizedBox(
+            width: 64,
+            child: _RoundButton(
+              icon: Icons.photo_library_outlined,
+              tooltip: l10n.cameraGallery,
+              onPressed: () => context.push(AppRoutes.gallery),
+            ),
+          ),
+          _Shutter(capturing: state.capturing, onCapture: onCapture, label: l10n.cameraTakePhoto),
           SizedBox(
             width: 64,
             child: _RoundButton(
@@ -323,44 +360,58 @@ class _BottomBar extends ConsumerWidget {
               onPressed: onToggleFilters,
             ),
           ),
-          Semantics(
-            button: true,
-            label: l10n.cameraTakePhoto,
-            child: GestureDetector(
-              onTap: state.capturing ? null : onCapture,
-              child: Container(
-                width: 76,
-                height: 76,
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 4),
-                ),
-                child: state.capturing
-                    ? const Padding(
-                        padding: EdgeInsets.all(18),
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
-                      )
-                    : const DecoratedBox(
-                        decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                      ),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 64,
-            child: state.canSwitch
-                ? _RoundButton(
-                    icon: Icons.cameraswitch_outlined,
-                    tooltip: l10n.cameraSwitch,
-                    onPressed: state.switching ? null : controller.switchCamera,
-                  )
-                : null,
-          ),
         ],
       ),
     );
   }
+}
+
+/// The shutter: a white ring with a solid centre that shrinks a little under the finger (instant tactile feedback).
+class _Shutter extends StatefulWidget {
+  const _Shutter({required this.capturing, required this.onCapture, required this.label});
+
+  final bool capturing;
+  final VoidCallback onCapture;
+  final String label;
+
+  @override
+  State<_Shutter> createState() => _ShutterState();
+}
+
+class _ShutterState extends State<_Shutter> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: widget.label,
+        child: GestureDetector(
+          onTapDown: widget.capturing ? null : (_) => setState(() => _down = true),
+          onTapCancel: () => setState(() => _down = false),
+          onTapUp: (_) => setState(() => _down = false),
+          onTap: widget.capturing ? null : widget.onCapture,
+          child: AnimatedScale(
+            scale: _down ? 0.9 : 1.0,
+            duration: const Duration(milliseconds: 90),
+            child: Container(
+              width: 82,
+              height: 82,
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 4.5),
+                boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 12)],
+              ),
+              child: widget.capturing
+                  ? const Padding(
+                      padding: EdgeInsets.all(18),
+                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
+                    )
+                  : const DecoratedBox(decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
+            ),
+          ),
+        ),
+      );
 }
 
 class _RoundButton extends StatelessWidget {
@@ -382,7 +433,7 @@ class _RoundButton extends StatelessWidget {
         onPressed: onPressed,
         isSelected: selected,
         style: IconButton.styleFrom(
-          backgroundColor: selected ? Colors.white : Colors.black45,
+          backgroundColor: selected ? Colors.white : const Color(0x73000000),
           foregroundColor: selected ? Colors.black : Colors.white,
           minimumSize: const Size(48, 48),
         ),

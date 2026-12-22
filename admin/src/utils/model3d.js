@@ -4,7 +4,9 @@
 // (AutoFilterUpload) and this one stay separate, and an image-only filter is never labelled 3D.
 
 export const MAX_MODEL_BYTES = 8 * 1024 * 1024
-export const MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024
+// The preview photo is a realistic portrait (a camera or AI picture): the backend crops it to a square and optimises it to WebP, so
+// the limit is the size of the original, not of what is stored.
+export const MAX_THUMBNAIL_BYTES = 12 * 1024 * 1024
 const THUMBNAIL_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
 export const MODEL_KIND_OPTIONS = [
@@ -36,9 +38,9 @@ export async function hasGlbMagic(file) {
 
 export function validateThumbnail(file) {
   if (!file) return null // optional: one is drawn automatically
-  if (!THUMBNAIL_TYPES.includes(file.type)) return 'Use a PNG, JPEG or WebP thumbnail.'
-  if (file.size === 0) return 'The thumbnail is empty.'
-  if (file.size > MAX_THUMBNAIL_BYTES) return 'The thumbnail must be 2 MB or smaller.'
+  if (!THUMBNAIL_TYPES.includes(file.type)) return 'Use a PNG, JPEG or WebP preview photo.'
+  if (file.size === 0) return 'The preview photo is empty.'
+  if (file.size > MAX_THUMBNAIL_BYTES) return 'The preview photo must be 12 MB or smaller.'
   return null
 }
 

@@ -51,3 +51,13 @@ test('publish of an uncertain type always sends the type: that is the confirmati
   ])
   assert.deepEqual(JSON.parse(calls[0].init.body), { kind: 'beard' })
 })
+
+test('setPreviewImage sends the portrait as the raw body to the dedicated endpoint: nothing about the model or the alignment', async () => {
+  const file = new File(['x'], 'classic_short.png', { type: 'image/png' })
+  await filtersService.setPreviewImage({ id: 'f1' }, file)
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].url, 'http://t/api/v1/admin/filters/f1/preview-image')
+  assert.equal(calls[0].init.method, 'PUT')
+  assert.equal(calls[0].init.body.type, 'image/png')
+  assert.equal(calls[0].init.body.size, 1)
+})
