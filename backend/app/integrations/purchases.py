@@ -58,6 +58,9 @@ _NOT_CONFIGURED = "In-app purchase verification is not configured yet."
 
 
 class UnconfiguredPurchaseVerifier:
+    def configured_platforms(self) -> frozenset[str]:
+        return frozenset()
+
     def verify(self, platform: str, product_id: str, proof: str) -> VerifiedPurchase:
         raise NotImplementedFeatureError(_NOT_CONFIGURED, code="purchase_verification_not_configured")
 
@@ -279,6 +282,10 @@ class AppStoreVerifier:
 class CompositePurchaseVerifier:
     def __init__(self, android: PurchaseVerifier | None, ios: PurchaseVerifier | None) -> None:
         self._by_platform = {"android": android, "ios": ios}
+
+    def configured_platforms(self) -> frozenset[str]:
+        """The stores whose credentials are configured (reported to the admin Revenue page)."""
+        return frozenset(p for p, v in self._by_platform.items() if v is not None)
 
     def verify(self, platform: str, product_id: str, proof: str) -> VerifiedPurchase:
         verifier = self._by_platform.get(platform)

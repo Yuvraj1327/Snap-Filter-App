@@ -6,6 +6,8 @@ export const NAV_GROUPS = [
     label: 'App Management',
     items: [
       { to: '/filters', label: 'Filter Management', icon: 'layers' },
+      { to: '/hairstyles', label: 'Hairstyles', icon: 'scissors' },
+      { to: '/beard-styles', label: 'Beards & Moustaches', icon: 'mustache' },
       { to: '/categories', label: 'Categories', icon: 'grid' },
       { to: '/featured', label: 'Featured Filters', icon: 'star' },
       { to: '/app-config', label: 'App Configuration', icon: 'sliders' },
@@ -17,6 +19,7 @@ export const NAV_GROUPS = [
       { to: '/users', label: 'Users', icon: 'user' },
       { to: '/referrals', label: 'Referrals', icon: 'link' },
       { to: '/subscriptions', label: 'Subscriptions', icon: 'crown' },
+      { to: '/revenue', label: 'Revenue', icon: 'wallet' },
     ],
   },
   {

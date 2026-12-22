@@ -9,6 +9,9 @@ const lazyPage = (load) => ({ lazy: async () => ({ Component: (await load()).def
 const pages = {
   Dashboard: lazyPage(() => import('../pages/DashboardPage.jsx')),
   Filters: lazyPage(() => import('../pages/FiltersPage.jsx')),
+  Hairstyles: lazyPage(() => import('../pages/HairstylesPage.jsx')),
+  BeardStyles: lazyPage(() => import('../pages/BeardStylesPage.jsx')),
+  Revenue: lazyPage(() => import('../pages/RevenuePage.jsx')),
   Categories: lazyPage(() => import('../pages/CategoriesPage.jsx')),
   Users: lazyPage(() => import('../pages/UsersPage.jsx')),
   Subscriptions: lazyPage(() => import('../pages/SubscriptionsPage.jsx')),
@@ -35,6 +38,9 @@ export const routes = [
         children: [
           { index: true, ...page('Dashboard') },
           { path: 'filters', ...page('Filters') },
+          { path: 'hairstyles', ...page('Hairstyles') },
+          { path: 'beard-styles', ...page('BeardStyles') },
+          { path: 'revenue', ...page('Revenue') },
           { path: 'categories', ...page('Categories') },
           { path: 'featured', ...page('Featured') },
           { path: 'app-config', ...page('AppConfig') },

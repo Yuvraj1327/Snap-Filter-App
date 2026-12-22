@@ -77,12 +77,15 @@ update public.profiles set role = 'admin' where id = (select id from auth.users 
 |---|---|---|---|
 | Overview | **Dashboard** | Users, filters, subscribers, usage, plus: needs-attention alerts, most popular and recently added filters, filter views/applies/photos, new registrations, user activity, subscription and referral trends. Real figures only; an empty period shows "no data", never a placeholder. | `/admin/dashboard`, `/admin/dashboard/insights` |
 | App Management | **Filter Management** | Search, filter by category/status/**missing files**; add, edit, enable/disable, delete. **Files** button = asset management: per-slot upload, replace, remove (thumbnail, AR asset, preview), with a live count of filters that still lack files. | `/admin/filters` |
+| | **Hairstyles** | Real counts (total, published, draft, by type), search and status/type filters; upload a `.glb` (saved as a draft, duplicate names/files refused), realistic preview photo, edit, **Preview** then publish/unpublish, delete (type the name to confirm). See `docs/ADMIN_REVENUE_STYLES.md`. | `/admin/hairstyles` |
+| | **Beards & Moustaches** | The same, with separate beard and moustache counts and a category filter. | `/admin/beard-styles` |
 | | **Categories** | List, add, edit, enable/disable, view a category's filters, delete (blocked while it has filters). | `/admin/categories` |
 | | **Featured Filters** | Feature/unfeature active filters, set their position, see which are hidden because inactive, and promote **trending** filters (ranked by real `filter_applied` events vs the previous window). | `/admin/featured-filters`, `/admin/reports/trending` |
 | | **App Configuration** | Overview, **versions & forced update** (min supported / latest per platform, store links), **maintenance mode**, **languages** (add, edit, enable/disable, default, delete). | `/admin/app-settings`, `/admin/languages` |
 | Users & Growth | **Users** | Search, role/status filters, details, disable/enable and role change (never on your own account). | `/admin/users` |
 | | **Referrals** | Totals, 7/30-day activity, top referrers, daily trend, searchable list, revoke (with confirmation). No rewards are modelled. | `/admin/referrals` |
 | | **Subscriptions** | *Plans* and *Subscribers* (manual grant, cancel). | `/admin/subscription-plans`, `/admin/subscriptions` |
+| | **Revenue** | Totals (all time / month / year / range), daily, monthly and yearly charts, breakdown by store and plan, transaction history with CSV export. **Estimates from plan reference prices of store-verified purchases** (no payment amounts are stored); shows which backend integrations are still missing. | `/admin/revenue/*` |
 | Engagement | **Notifications** | Draft, send to all or chosen users, history with honest delivery states. | `/admin/notifications` |
 | | **Feedback & Support** | Messages from the app: filter by status/type/search, open, set status, internal note, delete (with confirmation). | `/admin/feedback` |
 | Analytics | **Reports** | Registered users, app usage, filter usage, **filter analytics** (views, applied, photos, apply rate per filter), **trending filters**, downloads. | `/admin/reports/*` |
@@ -214,14 +217,15 @@ the host's origin to the backend's `CORS_ORIGINS`. (Deployment itself is not par
 
 ## Testing
 
-- `npm test`: 124 tests: API client, auth controller, utilities, theme logic, settings/password/email
+- `npm test`: 177 tests (including the Hairstyles, Beards & Moustaches and Revenue helpers and pages): API client, auth controller, utilities, theme logic, settings/password/email
   validation, the security service (password and email change order of operations, reset token handling,
   session scopes), Supabase Auth calls, upload flows (signed URL -> storage -> save), dashboard alert
   rules, and server-rendered components (sidebar groups and order, every page's loading state, the
   five Settings sections, tabs, toggles, dark-theme tokens, responsive CSS).
-- `npm run test:integration`: 37 tests of the **real services and auth controller against the real
-  FastAPI backend and PostgreSQL**, in two files: `admin_flow` (25, the original modules) and
-  `admin_enhancements` (12: settings, public config, logo and avatar uploads through the signed-URL
+- `npm run test:integration`: 49 tests of the **real services and auth controller against the real
+  FastAPI backend and PostgreSQL**, in three files: `admin_flow` (25, the original modules),
+  `admin_styles_revenue` (8: hairstyles, beards & moustaches and revenue) and
+  `admin_enhancements` (16: settings, public config, logo and avatar uploads through the signed-URL
   flow, languages, asset management, featured, analytics/trending/insights from real events, feedback,
   referrals, admin account and preferences, and 403 for customers on every new route).
   Supabase Auth and Storage are local stand-ins (`test/integration/`), not Supabase.
@@ -248,5 +252,12 @@ the host's origin to the backend's `CORS_ORIGINS`. (Deployment itself is not par
   `POST /feedback` exist and are tested, but the Flutter app has not been changed to call them, so
   maintenance mode, forced update, languages, featured filters and feedback have no effect in the app
   until it does.
+- **Revenue figures are estimates.** No payment amounts are stored anywhere: the Revenue page counts store-verified
+  subscriptions at their plan's reference price (manual grants excluded, currencies never summed), and is empty until
+  Google Play / App Store verification is configured. Renewals and refunds are not tracked. The page lists the
+  missing integrations (a payment ledger fed by store notifications); see `docs/ADMIN_REVENUE_STYLES.md`.
+- **Hairstyles / Beards & Moustaches:** new items there are 3D (`.glb`) uploads; 2D picture filters are still added in Filter
+  Management. The migration `20261223100000_beard_style.sql` must be applied to the project (after a `--dry-run` review) before
+  deploying the backend. To replace a model, upload a new one and remove the old.
 - **Feedback has no reply channel.** Admins set a status and an internal note; customers are not emailed.
 - **Theme:** the saved account theme is applied on sign-in and overrides a different local choice.

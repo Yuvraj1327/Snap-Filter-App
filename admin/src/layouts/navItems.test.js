@@ -34,3 +34,16 @@ test('Reports and Filter Analytics share a path but are never both active', () =
   assert.equal(currentItem('/reports', '').label, 'Reports')
   assert.equal(currentItem('/nowhere'), undefined)
 })
+
+test('Hairstyles, Beards & Moustaches and Revenue are real routes in the right groups, each active only on its own path', () => {
+  const where = (label) => NAV_GROUPS.find((g) => g.items.some((i) => i.label === label))?.label
+  assert.equal(where('Hairstyles'), 'App Management')
+  assert.equal(where('Beards & Moustaches'), 'App Management')
+  assert.equal(where('Revenue'), 'Users & Growth')
+  assert.deepEqual(['Hairstyles', 'Beards & Moustaches', 'Revenue'].map((l) => item(l).to), ['/hairstyles', '/beard-styles', '/revenue'])
+  assert.equal(new Set(NAV_ITEMS.filter((i) => !i.tab).map((i) => i.to)).size, NAV_ITEMS.filter((i) => !i.tab).length, 'no two items share a path')
+  assert.equal(currentItem('/beard-styles').label, 'Beards & Moustaches')
+  assert.equal(currentItem('/hairstyles').label, 'Hairstyles')
+  assert.equal(currentItem('/revenue').label, 'Revenue')
+  assert.equal(isItemActive(item('Hairstyles'), '/beard-styles'), false)
+})

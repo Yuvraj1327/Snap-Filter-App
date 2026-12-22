@@ -36,6 +36,9 @@ const ICONS = {
   'arrow-down': { d: 'M12 5v14 M6 13l6 6 6-6' },
   'arrow-right': { d: 'M5 12h14 M13 6l6 6-6 6' },
   close: { d: 'M6 6l12 12 M18 6L6 18' },
+  scissors: { d: 'M8.1 8.1L20 20 M8.1 15.9L20 4', circles: [CIRCLE(6, 6, 3), CIRCLE(6, 18, 3)] },
+  mustache: { d: 'M2 16c1.5-5 6-6.5 10-3.2 4-3.3 8.5-1.8 10 3.2-3-1.4-6-2-10 .2-4-2.2-7-1.6-10-.2z' },
+  wallet: { d: 'M4 7a2 2 0 0 1 2-2h12v3 M4 7v11a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2 M16 14h2' },
 }
 
 export default function Icon({ name, size = 20, className, strokeWidth = 1.8 }) {

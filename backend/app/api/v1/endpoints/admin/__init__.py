@@ -18,6 +18,8 @@ from app.api.v1.endpoints.admin import (
     notifications,
     referrals,
     reports,
+    revenue,
+    styles,
     subscriptions,
     users,
 )
@@ -28,8 +30,11 @@ router = APIRouter(
     responses={401: {"description": "Missing or invalid token"}, 403: {"description": "Admin role required"}},
 )
 router.include_router(catalog.router)
+router.include_router(styles.hairstyles_router)
+router.include_router(styles.beard_styles_router)
 router.include_router(users.router)
 router.include_router(subscriptions.router)
+router.include_router(revenue.router)
 router.include_router(notifications.router)
 router.include_router(reports.router)
 router.include_router(app_config.router)

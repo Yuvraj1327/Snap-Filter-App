@@ -136,7 +136,7 @@ def main() -> int:
         # Separate runs, in order: the second file starts from the state the first one leaves behind.
         codes = [
             subprocess.run(["node", "--test", "--test-concurrency=1", f"test/integration/{name}.integration.test.js"], cwd=ADMIN, env=node_env).returncode
-            for name in ("admin_flow", "admin_enhancements")
+            for name in ("admin_flow", "admin_enhancements", "admin_styles_revenue")
         ]
         return max(codes)
     finally:

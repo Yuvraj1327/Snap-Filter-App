@@ -330,3 +330,15 @@ code { font-size: 12px; background: var(--neutral-bg); padding: 1px 5px; border-
   .profile__name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar, .scrim, .shell, .shell--collapsed .sidebar, .nav-link { transition: none; } }
+
+/* ---------- hairstyles, beards & moustaches, revenue ---------- */
+.grid--metrics3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.style-preview { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--neutral-bg); }
+.divider { border: 0; border-top: 1px solid var(--border); margin: var(--space-4) 0; }
+.integration-list { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.revenue-toolbar { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; justify-content: space-between; }
+@media (max-width: 1100px) { .grid--metrics3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .style-preview { grid-template-columns: 1fr; } .portrait { max-width: 320px; } }
+@media (max-width: 640px) { .grid--metrics3 { grid-template-columns: 1fr; } }
+.bar-list--money .bar-list__row { grid-template-columns: minmax(80px, 140px) 1fr minmax(88px, auto); }

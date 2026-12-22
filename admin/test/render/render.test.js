@@ -76,7 +76,7 @@ test('login page: unauthorized and session-expired notices', async () => {
 test('admin layout: every module in the sidebar, icons, search, notifications, profile menu, menu toggle', async () => {
   const { default: AdminLayout } = await load('/src/layouts/AdminLayout.jsx')
   const html = await withAuth(signedIn, h(AdminLayout), '/filters')
-  for (const label of ['Dashboard', 'Filter Management', 'Categories', 'Featured Filters', 'App Configuration', 'Users', 'Referrals', 'Subscriptions', 'Notifications', 'Feedback &amp; Support', 'Reports', 'Settings']) {
+  for (const label of ['Dashboard', 'Filter Management', 'Hairstyles', 'Beards &amp; Moustaches', 'Categories', 'Featured Filters', 'App Configuration', 'Users', 'Referrals', 'Subscriptions', 'Revenue', 'Notifications', 'Feedback &amp; Support', 'Reports', 'Settings']) {
     assert.match(html, new RegExp(`>${label}<`), label)
   }
   // The sidebar is organised into the requested groups, in order.
@@ -86,6 +86,8 @@ test('admin layout: every module in the sidebar, icons, search, notifications, p
   assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'group headings are in the requested order')
   const at = (label) => html.indexOf(`>${label}<`, html.indexOf('aria-label="Main navigation"'))
   assert.ok(at('Featured Filters') > positions[1] && at('Featured Filters') < positions[2], 'Featured Filters sits under App Management')
+  assert.ok(at('Hairstyles') > positions[1] && at('Beards &amp; Moustaches') < positions[2], 'Hairstyles and Beards & Moustaches sit under App Management')
+  assert.ok(at('Revenue') > positions[2] && at('Revenue') < positions[3], 'Revenue sits under Users & Growth')
   assert.ok(at('Referrals') > positions[2] && at('Referrals') < positions[3], 'Referrals sits under Users & Growth')
   assert.ok(at('Feedback &amp; Support') > positions[3] && at('Feedback &amp; Support') < positions[4], 'Feedback sits under Engagement')
   assert.match(html, /href="\/filters"[^>]*class="nav-link active"|class="nav-link active"[^>]*href="\/filters"/)
@@ -93,7 +95,7 @@ test('admin layout: every module in the sidebar, icons, search, notifications, p
   assert.match(html, /aria-label="Toggle navigation"/)
   assert.match(html, /<input class="search__input"[^>]*placeholder="Search users, filters, categories..."/)
   assert.match(html, /aria-label="Notifications: nothing needs attention"/)
-  assert.equal((html.match(/<svg[^>]*class="nav-link__icon"/g) ?? []).length, 13, 'every sidebar item has an icon')
+  assert.equal((html.match(/<svg[^>]*class="nav-link__icon"/g) ?? []).length, 16, 'every sidebar item has an icon')
   assert.match(html, />Filter Analytics</)
   assert.match(html, /<img class="sidebar__logo"/)
   assert.match(html, /<aside class="sidebar"/)
@@ -388,7 +390,7 @@ test('top-bar search shows nothing until there is something to search for', asyn
 
 // ---------------------------------------------------------------- every page: loading state first
 test('every data page renders a loading skeleton before data arrives (no dummy numbers)', async () => {
-  const pages = ['Dashboard', 'Filters', 'Categories', 'Users', 'Subscriptions', 'Notifications', 'Reports', 'Featured', 'AppConfig', 'Referrals', 'Feedback']
+  const pages = ['Dashboard', 'Filters', 'Hairstyles', 'BeardStyles', 'Revenue', 'Categories', 'Users', 'Subscriptions', 'Notifications', 'Reports', 'Featured', 'AppConfig', 'Referrals', 'Feedback']
   for (const name of pages) {
     const { default: Page } = await load(`/src/pages/${name}Page.jsx`)
     const html = await withAuth(signedIn, h(Page))
@@ -493,7 +495,7 @@ test('every admin route resolves its lazy page and renders inside the layout whe
   const { routes } = await load('/src/routes/routeTable.jsx')
   const { AuthContext } = await load('/src/context/authContext.js')
   const { ToastProvider } = await load('/src/components/ui/Toast.jsx')
-  const expected = { '/': 'Dashboard', '/filters': 'Filter Management', '/categories': 'Categories', '/users': 'Users', '/subscriptions': 'Subscriptions', '/notifications': 'Notifications', '/reports': 'Reports &amp; Analytics', '/settings': 'Settings', '/featured': 'Featured Filters', '/app-config': 'App Configuration', '/referrals': 'Referrals', '/feedback': 'Feedback &amp; Support', '/no-such-page': 'Page not found' }
+  const expected = { '/': 'Dashboard', '/filters': 'Filter Management', '/hairstyles': 'Hairstyles', '/beard-styles': 'Beards &amp; Moustaches', '/revenue': 'Revenue Management', '/categories': 'Categories', '/users': 'Users', '/subscriptions': 'Subscriptions', '/notifications': 'Notifications', '/reports': 'Reports &amp; Analytics', '/settings': 'Settings', '/featured': 'Featured Filters', '/app-config': 'App Configuration', '/referrals': 'Referrals', '/feedback': 'Feedback &amp; Support', '/no-such-page': 'Page not found' }
   const handler = createStaticHandler(routes)
   for (const [path, heading] of Object.entries(expected)) {
     const context = await handler.query(new Request(`http://admin.test${path}`))
@@ -504,4 +506,108 @@ test('every admin route resolves its lazy page and renders inside the layout whe
     assert.match(html, /aria-label="Main navigation"/, `${path} renders the layout`)
     assert.ok(html.includes(heading), `${path} renders "${heading}"`)
   }
+})
+
+// ---------------------------------------------------------------- hairstyles, beards & moustaches, revenue
+const draft3d = (extra = {}) => ({ id: 'f1', name: 'Classic Short', description: null, category_name: 'Hairstyles', provider: 'custom_3d', kind: 'hair', style: null, is_active: false, live: false, category_active: true, has_human_photo: false, sort_order: 0, asset_path: 'f1/m.glb', thumbnail_path: 'f1/t.webp', model_bytes: 2048, created_at: '2026-12-01T10:00:00Z', updated_at: '2026-12-02T10:00:00Z', preview_url: 'https://signed.test/p.webp', model_meta: { status: 'ok', problems: [], warnings: [], stats: { triangles: 1200 } }, ...extra })
+
+test('hairstyles page: its own upload action, loading first, no figures before the backend answers', async () => {
+  const { default: Page } = await load('/src/pages/HairstylesPage.jsx')
+  const html = await withAuth(signedIn, h(ToastShell, null, h(Page)), '/hairstyles')
+  assert.match(html, /<h1>Hairstyles<\/h1>/)
+  assert.match(html, />Upload hairstyle</)
+  assert.match(html, /aria-label="Loading"/)
+  assert.doesNotMatch(html, /metric__value/)
+  assert.match(html, /aria-label="Search hairstyles"/)
+  assert.match(html, /aria-label="Filter by status"/)
+  assert.doesNotMatch(html, /aria-label="Filter by category"/, 'hairstyles have no beard/moustache split')
+})
+
+test('beards & moustaches page: category filter, search, status and its own upload action', async () => {
+  const { default: Page } = await load('/src/pages/BeardStylesPage.jsx')
+  const html = await withAuth(signedIn, h(ToastShell, null, h(Page)), '/beard-styles')
+  assert.match(html, /<h1>Beards &amp; Moustaches<\/h1>/)
+  assert.match(html, />Upload beard \/ moustache</)
+  assert.match(html, /aria-label="Filter by category"/)
+  assert.match(html, />Beards</)
+  assert.match(html, />Moustaches</)
+  assert.match(html, /aria-label="Filter by status"/)
+})
+
+test('style upload dialog: a .glb, an optional realistic photo, drafts only, no alignment controls', async () => {
+  const { default: Dialog } = await load('/src/components/styles/StyleUploadDialog.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  const hair = render(h(ToastShell, null, h(Dialog, { section: SECTIONS.hair, service: {}, onClose() {}, onChanged() {} })))
+  assert.match(hair, /accept="\.glb,model\/gltf-binary"/)
+  assert.match(hair, /Realistic preview photo \(recommended\)/)
+  assert.match(hair, /saved as a <strong>draft<\/strong>/)
+  assert.match(hair, /Upload and check/)
+  assert.doesNotMatch(hair, /<label[^>]*>Category/, 'a hairstyle has no beard/moustache choice')
+  assert.doesNotMatch(hair, /type="range"|type="number"/)
+  const beard = render(h(ToastShell, null, h(Dialog, { section: SECTIONS.beard, service: {}, onClose() {}, onChanged() {} })))
+  assert.match(beard, />Beard</)
+  assert.match(beard, />Moustache</)
+  assert.match(beard, /counted separately/)
+})
+
+test('style preview dialog: shows the status, blocks publishing a model that failed its check, and explains why', async () => {
+  const { default: Dialog } = await load('/src/components/styles/StylePreviewDialog.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  const props = { section: SECTIONS.hair, service: {}, onClose() {}, onChanged() {} }
+  const ok = render(h(ToastShell, null, h(Dialog, { ...props, item: draft3d() })))
+  assert.match(ok, /Preview: Classic Short/)
+  assert.match(ok, />Draft</)
+  assert.match(ok, /No realistic photo yet/)
+  assert.match(ok, /<button[^>]*class="btn btn--primary"[^>]*>Publish<\/button>/)
+  const bad = render(h(ToastShell, null, h(Dialog, { ...props, item: draft3d({ model_meta: { status: 'invalid', problems: ['No triangles.'], warnings: [] } }) })))
+  assert.match(bad, /No triangles\./)
+  assert.match(bad, /<button[^>]*disabled=""[^>]*>Publish<\/button>/)
+  const live = render(h(ToastShell, null, h(Dialog, { ...props, item: draft3d({ is_active: true, live: true }) })))
+  assert.match(live, />Unpublish</)
+  const hidden = render(h(ToastShell, null, h(Dialog, { ...props, item: draft3d({ is_active: true, live: false, category_active: false }) })))
+  assert.match(hidden, /category \(Hairstyles\) is disabled/)
+})
+
+test('style delete dialog: nothing can be deleted until the exact name is typed', async () => {
+  const { default: Dialog } = await load('/src/components/styles/StyleDeleteDialog.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  const html = render(h(ToastShell, null, h(Dialog, { item: draft3d({ is_active: true, live: true }), section: SECTIONS.hair, service: {}, onClose() {}, onDeleted() {} })))
+  assert.match(html, /Delete hairstyle\?/)
+  assert.match(html, /cannot be undone/)
+  assert.match(html, /disappear from the app/)
+  assert.match(html, /Type &quot;Classic Short&quot; to confirm/)
+  assert.match(html, /<button[^>]*class="btn btn--danger"[^>]*disabled=""[^>]*>Delete permanently<\/button>/)
+})
+
+test('style edit dialog: details and the photo can be changed, the model cannot', async () => {
+  const { default: Dialog } = await load('/src/components/styles/StyleEditDialog.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  const html = render(h(ToastShell, null, h(Dialog, { item: draft3d({ kind: 'beard', style: 'moustache' }), section: SECTIONS.beard, service: {}, onClose() {}, onChanged() {} })))
+  assert.match(html, /Edit beard or moustache/)
+  assert.match(html, /value="Classic Short"/)
+  assert.match(html, /<option value="moustache" selected="">Moustache<\/option>/)
+  assert.match(html, /Add a realistic preview photo/)
+  assert.doesNotMatch(html, /accept="\.glb/)
+})
+
+test('revenue page: loading first, never a figure before the backend answers', async () => {
+  const { default: Page } = await load('/src/pages/RevenuePage.jsx')
+  const html = await withAuth(signedIn, h(ToastShell, null, h(Page)), '/revenue')
+  assert.match(html, /<h1>Revenue Management<\/h1>/)
+  assert.match(html, /aria-label="Loading"/)
+  assert.doesNotMatch(html, /metric__value/)
+})
+
+test('monetization status: says the figures are estimates, which stores are connected and what is still required', async () => {
+  const { default: Status } = await load('/src/components/revenue/MonetizationStatus.jsx')
+  const monetization = { amount_basis: 'plan_reference_price', amounts_are_estimates: true, google_play_verification: false, app_store_verification: true, plans_total: 2, plans_active: 1, plans_with_store_product: 0, store_transactions: 0, manual_grants: 3, has_revenue_data: false, missing_integrations: [{ code: 'store_products', title: 'Plans linked to store products', detail: 'Add the product id.' }, { code: 'payment_ledger', title: 'A ledger of settled payments', detail: 'Needs notifications.' }] }
+  const html = await withAuth(signedIn, h(Status, { monetization }), '/revenue')
+  assert.match(html, /estimates, not money received/)
+  assert.match(html, /Google Play purchase verification<\/th><td><span class="badge badge--warning">Not configured/)
+  assert.match(html, /App Store purchase verification<\/th><td><span class="badge badge--success">Configured/)
+  assert.match(html, /Manual grants \(not revenue\)<\/th><td>3/)
+  assert.match(html, /Required backend integration/)
+  assert.match(html, /A ledger of settled payments\./)
+  const ready = await withAuth(signedIn, h(Status, { monetization: { ...monetization, missing_integrations: [] } }), '/revenue')
+  assert.doesNotMatch(ready, /Required backend integration/)
 })

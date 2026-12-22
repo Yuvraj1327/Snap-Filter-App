@@ -172,6 +172,7 @@ def test_every_admin_endpoint_rejects_anonymous_and_customers(client, customer):
             .replace("{notification_id}", some_id)
             .replace("{feedback_id}", some_id)
             .replace("{referral_id}", some_id)
+            .replace("{item_id}", some_id)
             .replace("{code}", "xx")
         )
         assert "{" not in url, f"unfilled path parameter in {template}"

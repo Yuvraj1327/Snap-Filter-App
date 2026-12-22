@@ -26,6 +26,8 @@ from app.repositories.profiles import ProfileRepository
 from app.services.admin_account import AdminAccountService
 from app.services.admin_catalog import AdminCatalogService
 from app.services.admin_referrals import AdminReferralService
+from app.services.admin_revenue import AdminRevenueService
+from app.services.admin_styles import AdminStyleService
 from app.services.admin_users import AdminUserService
 from app.services.app_config import AppConfigService
 from app.services.catalog import CatalogService
@@ -155,6 +157,16 @@ def get_admin_catalog_service(conn: ConnDep, storage: StorageDep, settings: AppS
     return AdminCatalogService(conn, storage, settings)
 
 
+def get_admin_style_service(conn: ConnDep, storage: StorageDep, settings: AppSettingsDep) -> AdminStyleService:
+    return AdminStyleService(conn, storage, settings)
+
+
+def get_admin_revenue_service(
+    conn: ConnDep, verifier: Annotated[PurchaseVerifier, Depends(get_purchase_verifier)]
+) -> AdminRevenueService:
+    return AdminRevenueService(conn, verifier)
+
+
 def get_subscription_service(
     conn: ConnDep, verifier: Annotated[PurchaseVerifier, Depends(get_purchase_verifier)]
 ) -> SubscriptionService:
@@ -203,6 +215,8 @@ def get_admin_account_service(conn: ConnDep, storage: StorageDep, settings: AppS
 UserServiceDep = Annotated[UserService, Depends(get_user_service)]
 CatalogServiceDep = Annotated[CatalogService, Depends(get_catalog_service)]
 AdminCatalogServiceDep = Annotated[AdminCatalogService, Depends(get_admin_catalog_service)]
+AdminStyleServiceDep = Annotated[AdminStyleService, Depends(get_admin_style_service)]
+AdminRevenueServiceDep = Annotated[AdminRevenueService, Depends(get_admin_revenue_service)]
 SubscriptionServiceDep = Annotated[SubscriptionService, Depends(get_subscription_service)]
 ReferralServiceDep = Annotated[ReferralService, Depends(get_referral_service)]
 NotificationServiceDep = Annotated[NotificationService, Depends(get_notification_service)]

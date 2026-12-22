@@ -34,7 +34,7 @@ export function Modal({ title, onClose, wide = false, footer, children }) {
 }
 
 // Every destructive action goes through this.
-export function ConfirmDialog({ title, confirmLabel = 'Delete', busy = false, onConfirm, onCancel, children }) {
+export function ConfirmDialog({ title, confirmLabel = 'Delete', busy = false, confirmDisabled = false, onConfirm, onCancel, children }) {
   return (
     <Modal
       title={title}
@@ -44,7 +44,7 @@ export function ConfirmDialog({ title, confirmLabel = 'Delete', busy = false, on
           <Button onClick={onCancel} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="danger" onClick={onConfirm} loading={busy}>
+          <Button variant="danger" onClick={onConfirm} loading={busy} disabled={confirmDisabled}>
             {confirmLabel}
           </Button>
         </>
