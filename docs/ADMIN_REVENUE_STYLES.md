@@ -21,6 +21,11 @@ unchanged; these sections add counts, kind-scoped lists and guards on top of the
 
 * **Duplicate prevention:** an upload or rename is refused with 409 `duplicate_style` (same name within the kind, case/space-insensitive) or
   `duplicate_model` (the same GLB bytes, by SHA-256). Checked while holding a per-kind advisory lock, so two simultaneous uploads cannot both pass.
+* **Filters with no type:** filters that were added by hand have `kind = null`, so they belong to neither section. Each section's summary
+  therefore also reports `app_filters` (every filter in the app: total, hair, beard, no type, published/draft, 3D/2D/Lens), and
+  `GET {...}/unclassified` lists the type-less filters. `POST {...}/unclassified/{id}/classify` gives one its type (beards: optional
+  `style`). It only sets the type (and never changes a filter that already has one); files, category and publish state are untouched, and a
+  name that already exists in the section is refused (409).
 * **Scope:** an id of one kind sent to the other section is a 404.
 * **Moustache:** there was no stored beard/moustache distinction. Migration `20261223100000_beard_style.sql` (additive: one nullable column and
   a check) adds `filters.beard_style`. When it is null, a 2D filter keeps its automatically detected `placement.style`; everything else is a beard.

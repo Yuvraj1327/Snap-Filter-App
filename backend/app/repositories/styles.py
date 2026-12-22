@@ -64,6 +64,41 @@ class StyleRepository(Repository):
                 from {_FILTER_JOIN} where f.kind = 'beard' group by 1"""
         )
 
+    def app_totals(self) -> Row:
+        return self.one(
+            f"""select count(*) as total,
+                       count(*) filter (where kind = 'hair') as hair,
+                       count(*) filter (where kind = 'beard') as beard,
+                       count(*) filter (where kind is null) as unclassified,
+                       count(*) filter (where is_active) as published,
+                       count(*) filter (where not is_active) as draft,
+                       count(*) filter (where provider = 'custom_3d') as models_3d,
+                       count(*) filter (where provider = 'overlay_2d') as images_2d,
+                       count(*) filter (where provider in {_LENS}) as lenses
+                from public.filters"""
+        )
+
+    def list_unclassified(
+        self, *, published: bool | None, provider: str | None, q: str | None, limit: int, offset: int
+    ) -> tuple[list[Row], int]:
+        w = Where().add("f.kind is null")
+        if published is not None:
+            w.add("f.is_active = %s", published)
+        if provider:
+            w.add("f.provider = %s", provider)
+        if q:
+            pattern = like_pattern(q)
+            w.add("(f.name ilike %s or f.description ilike %s)", pattern, pattern)
+        return self.page(_STYLE_COLUMNS, f"{_FILTER_JOIN} {w.sql}", w.params, "f.created_at desc, f.name, f.id", limit, offset)
+
+    def classify(self, filter_id: UUID, kind: str, beard_style: str | None) -> bool:
+        """Sets the type of a filter that has none. Never changes one that already has a type (returns False then)."""
+        row = self.one(
+            "update public.filters set kind = %s, beard_style = %s where id = %s and kind is null returning id",
+            [kind, beard_style, filter_id],
+        )
+        return row is not None
+
     def unclassified(self) -> int:
         return int(self.scalar("select count(*) from public.filters where kind is null"))
 

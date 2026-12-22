@@ -7,6 +7,8 @@ import { test } from 'node:test'
 
 import { api } from '../../src/services/apiClient.js'
 import { createAuthController } from '../../src/services/authController.js'
+import { categoriesService } from '../../src/services/categoriesService.js'
+import { filtersService } from '../../src/services/filtersService.js'
 import { revenueService } from '../../src/services/revenueService.js'
 import { subscriptionsService } from '../../src/services/subscriptionsService.js'
 import { beardStylesService, hairstylesService } from '../../src/services/stylesService.js'
@@ -189,6 +191,31 @@ test('an item is only reachable through its own section', async () => {
   assert.equal((await rejection(beardStylesService.get(state.hair.id))).status, 404)
   assert.equal((await rejection(hairstylesService.get(state.beard.id))).status, 404)
   assert.equal((await rejection(hairstylesService.publish(state.beard.id))).status, 404)
+})
+
+test('filters that already exist without a type are counted, listed, and can be sorted into a section', async () => {
+  const before = await hairstylesService.summary()
+  const category = await categoriesService.create({ name: 'Handmade E2E', description: null, sort_order: 90 })
+  const untyped = await filtersService.create({ category_id: category.id, name: 'Old Hand-made Crop', sort_order: 0 })
+  const after = await hairstylesService.summary()
+  assert.equal(after.app_filters.total, before.app_filters.total + 1)
+  assert.equal(after.app_filters.unclassified, before.app_filters.unclassified + 1)
+  assert.equal(after.total, before.total, 'not counted as a hairstyle until it is sorted')
+
+  const listed = await hairstylesService.listUnclassified({ page: 1, page_size: 50 })
+  assert.ok(listed.items.some((i) => i.id === untyped.id && i.kind === null))
+
+  const sorted = await beardStylesService.classify(untyped.id, 'moustache')
+  assert.equal(sorted.kind, 'beard')
+  assert.equal(sorted.style, 'moustache')
+  assert.equal((await rejection(hairstylesService.classify(untyped.id))).code, 'already_classified')
+  const end = await hairstylesService.summary()
+  assert.equal(end.app_filters.total, after.app_filters.total, 'the whole catalogue is unchanged')
+  assert.equal(end.app_filters.beard, after.app_filters.beard + 1)
+  assert.equal(end.app_filters.unclassified, before.app_filters.unclassified)
+
+  await beardStylesService.remove(sorted)
+  await categoriesService.remove(category.id)
 })
 
 test('delete needs the exact name, removes the record and its files, and the name is free again', async () => {

@@ -14,7 +14,7 @@ from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import AdminStyleServiceDep
 from app.core.exceptions import AppError
-from app.schemas.admin_styles import AdminStyleOut, BeardStyle, StyleStatus, StyleSummary, StyleUpdate
+from app.schemas.admin_styles import AdminStyleOut, BeardStyle, ClassifyRequest, StyleStatus, StyleSummary, StyleUpdate
 from app.schemas.common import Page
 from app.services.model_3d import MAX_BYTES as MAX_MODEL_BYTES
 from app.utils.pagination import PageDep
@@ -108,6 +108,29 @@ def _build(kind: Literal["hair", "beard"], prefix: str, tag: str) -> APIRouter:
         ):
             data = await _read_body(request, MAX_MODEL_BYTES)
             return await run_in_threadpool(service.upload_model, kind, data, filename=filename, name=name)
+
+    @router.get(
+        "/unclassified",
+        response_model=Page[AdminStyleOut],
+        summary="Filters that have no hair/beard type yet (real filters added by hand)",
+    )
+    def list_unclassified(
+        service: AdminStyleServiceDep,
+        page: PageDep,
+        status: StyleStatus | None = None,
+        provider: Provider | None = None,
+        q: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+    ):
+        return service.list_unclassified(page, status=status, provider=provider, q=q)
+
+    @router.post(
+        "/unclassified/{item_id}/classify",
+        response_model=AdminStyleOut,
+        summary=f"Mark a type-less filter as a {noun}",
+        responses={409: {"description": "already_classified | duplicate_style"}},
+    )
+    def classify(item_id: UUID, service: AdminStyleServiceDep, body: ClassifyRequest | None = None):
+        return service.classify(kind, item_id, body.style if body else None)
 
     @router.get("/{item_id}", response_model=AdminStyleOut, summary=f"Details of one {noun}")
     def get_item(item_id: UUID, service: AdminStyleServiceDep):

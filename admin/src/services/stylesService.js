@@ -9,6 +9,9 @@ function createStylesService(section) {
   return {
     summary: (options) => api.get(`${base}/summary`, options),
     list: (params, options) => api.get(base, { ...options, query: params }),
+    // Real filters of the app that have no hair/beard type yet (added by hand), and the action that gives them one.
+    listUnclassified: (params, options) => api.get(`${base}/unclassified`, { ...options, query: params }),
+    classify: (id, style) => api.post(`${base}/unclassified/${id}/classify`, style ? { style } : undefined),
     get: (id, options) => api.get(`${base}/${id}`, options),
     // The raw .glb is the request body. Creates a DRAFT; 409 `duplicate_style` / `duplicate_model` when it already exists.
     upload: (file, { name, style, signal } = {}) =>

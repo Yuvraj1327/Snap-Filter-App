@@ -119,3 +119,15 @@ export const deleteConfirmed = (item, typed) => Boolean(item?.name) && String(ty
 
 // Name, description and sort order follow the same limits as a category / filter (mirrors the backend schema).
 export const validateStyleEdit = (values) => validateCategory(values)
+
+// The whole catalogue, whatever the type, as the backend counted it: used to compare the section with every filter in the app.
+export function appFilterCards(app) {
+  if (!app) return []
+  const types = [`${formatNumber(app.models_3d)} 3D`, `${formatNumber(app.images_2d)} 2D`, ...(app.lenses ? [`${formatNumber(app.lenses)} Lens`] : [])].join(' · ')
+  return [
+    { key: 'all', icon: 'layers', tone: 'indigo', label: 'All filters in the app', value: formatNumber(app.total), hint: `${types} · ${formatNumber(app.published)} published · ${formatNumber(app.draft)} draft` },
+    { key: 'hair', icon: 'scissors', tone: 'green', label: 'Hairstyle filters', value: formatNumber(app.hair), hint: 'Type: hair' },
+    { key: 'beard', icon: 'mustache', tone: 'amber', label: 'Beard & moustache filters', value: formatNumber(app.beard), hint: 'Type: beard' },
+    { key: 'untyped', icon: 'sliders', tone: app.unclassified ? 'pink' : 'blue', label: 'No type yet', value: formatNumber(app.unclassified), hint: app.unclassified ? 'Sort them below' : 'Every filter has a type' },
+  ]
+}

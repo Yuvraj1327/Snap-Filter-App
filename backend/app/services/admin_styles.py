@@ -21,6 +21,7 @@ from app.repositories.base import Row
 from app.repositories.styles import StyleRepository
 from app.schemas.admin_styles import (
     AdminStyleOut,
+    AppFilterCounts,
     BeardStyleCounts,
     StyleSummary,
     StyleTypeCounts,
@@ -65,6 +66,7 @@ class AdminStyleService:
             needs_attention=row["needs_attention"],
             without_human_photo=row["without_human_photo"],
             unclassified_filters=self.styles.unclassified(),
+            app_filters=AppFilterCounts(**self.styles.app_totals()),
             by_style=by_style,
         )
 
@@ -112,6 +114,33 @@ class AdminStyleService:
 
     def get(self, kind: str, filter_id: UUID) -> AdminStyleOut:
         return self._out([self._row(kind, filter_id)])[0]
+
+    def list_unclassified(
+        self, page: PageParams, *, status: str | None = None, provider: str | None = None, q: str | None = None
+    ) -> Page[AdminStyleOut]:
+        """Filters that have no hair/beard type (added by hand). They are real filters of the app, listed so they can be sorted."""
+        published = {"published": True, "draft": False}.get(status or "")
+        rows, total = self.styles.list_unclassified(
+            published=published, provider=provider, q=q, limit=page.page_size, offset=page.offset
+        )
+        return Page(items=self._out(rows), total=total, page=page.page, page_size=page.page_size)
+
+    def classify(self, kind: str, filter_id: UUID, style: str | None) -> AdminStyleOut:
+        """Moves a type-less filter into this section. Only sets its type: the files, publish state and category are untouched."""
+        if style is not None and kind != "beard":
+            raise UnprocessableError("Only beards and moustaches have a style.", code="invalid_style")
+        with self.conn.transaction():
+            self.styles.lock(kind)
+            row = self.styles.get(filter_id)
+            if row is None:
+                raise NotFoundError("This filter does not exist.", code="filter_not_found")
+            if row["kind"] is not None:
+                raise ConflictError(
+                    "This filter already has a type. Edit it in its own section.", code="already_classified"
+                )
+            self._reject_duplicate_name(kind, row["name"])
+            self.styles.classify(filter_id, kind, (style or "beard") if kind == "beard" else None)
+        return self.get(kind, filter_id)
 
     # ------------------------------------------------------------ duplicates
     def _reject_duplicate_name(self, kind: str, name: str, exclude_id: UUID | None = None) -> None:

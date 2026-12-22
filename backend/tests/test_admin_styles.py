@@ -91,6 +91,9 @@ def test_counts_come_from_the_database_and_are_separated_by_kind_status_and_styl
     assert (h["total"], h["published"], h["draft"]) == (2, 1, 1)
     assert h["types"] == {"models_3d": 1, "images_2d": 1, "lenses": 0}
     assert h["unclassified_filters"] == 1  # reported, never silently counted as a hairstyle
+    # the whole catalogue, whatever the type: 2 hair + 3 beard-kind + 1 untyped
+    assert h["app_filters"] == {"total": 6, "hair": 2, "beard": 3, "unclassified": 1, "published": 1, "draft": 5,
+                                "models_3d": 3, "images_2d": 3, "lenses": 0}
     assert h["without_human_photo"] == 1 and h["needs_attention"] == 0
 
     b = client.get(f"{A}/beard-styles/summary", headers=admin.headers).json()
@@ -319,3 +322,56 @@ def test_beard_style_migration_rolls_back_cleanly_and_can_be_reapplied(db, make_
     finally:
         db.execute(up_sql)
     db.execute("update public.filters set beard_style = 'moustache' where name = 'M'")
+
+
+# ------------------------------------------------------------------ filters that have no type yet
+def _untyped(db, make_category, make_filter, name="Handmade", **kw):
+    return make_filter(make_category(f"Cat {name}"), name, **kw)
+
+
+def test_unclassified_filters_are_listed_with_their_real_data(client, admin, db, make_category, make_filter):
+    a = _untyped(db, make_category, make_filter, "Sunglasses", is_active=True)
+    _untyped(db, make_category, make_filter, "Hat", is_active=False)
+    assert up(client, admin, "hairstyles", hair()).status_code == 201  # typed: must not be listed
+
+    page = client.get(f"{A}/hairstyles/unclassified", headers=admin.headers).json()
+    assert page["total"] == 2 and {i["name"] for i in page["items"]} == {"Sunglasses", "Hat"}
+    assert all(i["kind"] is None for i in page["items"])
+    only = client.get(f"{A}/beard-styles/unclassified", params={"status": "published"}, headers=admin.headers).json()
+    assert [i["id"] for i in only["items"]] == [str(a)]
+    assert client.get(f"{A}/hairstyles/unclassified", params={"q": "hat"}, headers=admin.headers).json()["total"] == 1
+
+
+def test_classifying_only_sets_the_type_and_moves_the_counts(client, admin, db, make_category, make_filter):
+    fid = _untyped(db, make_category, make_filter, "Old Crop", is_active=True)
+    r = client.post(f"{A}/hairstyles/unclassified/{fid}/classify", headers=admin.headers)
+    assert r.status_code == 200 and r.json()["kind"] == "hair" and r.json()["is_active"] is True
+    s = client.get(f"{A}/hairstyles/summary", headers=admin.headers).json()
+    assert (s["total"], s["published"], s["unclassified_filters"]) == (1, 1, 0)
+    assert s["app_filters"]["hair"] == 1 and s["app_filters"]["unclassified"] == 0
+
+    m = _untyped(db, make_category, make_filter, "Pencil", is_active=False, with_assets=False)
+    r = client.post(f"{A}/beard-styles/unclassified/{m}/classify", json={"style": "moustache"}, headers=admin.headers)
+    assert r.status_code == 200 and r.json()["style"] == "moustache"
+    b = client.get(f"{A}/beard-styles/summary", headers=admin.headers).json()
+    assert {x["style"]: x["total"] for x in b["by_style"]} == {"beard": 0, "moustache": 1}
+
+
+def test_a_typed_filter_cannot_be_reclassified_and_duplicates_are_refused(client, admin, db, make_category, make_filter):
+    typed = up(client, admin, "hairstyles", hair()).json()
+    r = client.post(f"{A}/beard-styles/unclassified/{typed['id']}/classify", headers=admin.headers)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "already_classified"
+
+    dup = _untyped(db, make_category, make_filter, typed["name"])
+    r = client.post(f"{A}/hairstyles/unclassified/{dup}/classify", headers=admin.headers)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "duplicate_style"
+    assert client.post(f"{A}/hairstyles/unclassified/{uuid.uuid4()}/classify", headers=admin.headers).status_code == 404
+    assert client.post(f"{A}/hairstyles/unclassified/{dup}/classify", json={"style": "beard"}, headers=admin.headers).status_code == 422
+
+
+def test_unclassified_endpoints_are_admin_only(client, customer):
+    fid = uuid.uuid4()
+    for method, url in (("get", "unclassified"), ("post", f"unclassified/{fid}/classify")):
+        for section in ("hairstyles", "beard-styles"):
+            assert getattr(client, method)(f"{A}/{section}/{url}").status_code == 401
+            assert getattr(client, method)(f"{A}/{section}/{url}", headers=customer.headers).status_code == 403

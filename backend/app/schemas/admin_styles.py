@@ -32,6 +32,20 @@ class StyleTypeCounts(BaseModel):
     lenses: int = Field(description="Snap / Camera Kit Lenses (snap_lens, model_3d)")
 
 
+class AppFilterCounts(BaseModel):
+    """Every filter in the app, whatever its type, counted from `public.filters`."""
+
+    total: int
+    hair: int = Field(description="Filters whose type is hair")
+    beard: int = Field(description="Filters whose type is beard (beards and moustaches)")
+    unclassified: int = Field(description="Filters with no hair/beard type yet (added by hand)")
+    published: int
+    draft: int
+    models_3d: int
+    images_2d: int
+    lenses: int
+
+
 class StyleSummary(BaseModel):
     kind: StyleKind
     total: int
@@ -44,6 +58,7 @@ class StyleSummary(BaseModel):
     unclassified_filters: int = Field(
         description="Filters that have no hair/beard type at all (created by hand); they appear in Filter Management only"
     )
+    app_filters: AppFilterCounts = Field(description="All filters in the app, so the section totals can be compared with the whole catalogue")
     by_style: list[BeardStyleCounts] | None = Field(None, description="Beards only: separate beard and moustache counts")
 
 
@@ -64,3 +79,11 @@ class StyleUpdate(BaseModel):
     description: str | None = Field(None, max_length=1000)
     sort_order: int | None = None
     style: BeardStyle | None = Field(None, description="Beards & Moustaches only")
+
+
+class ClassifyRequest(BaseModel):
+    """Give a filter that has no type yet its type (the section it is sent to decides hair or beard)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    style: BeardStyle | None = Field(None, description="Beards & Moustaches only; default beard")

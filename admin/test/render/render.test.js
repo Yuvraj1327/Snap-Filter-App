@@ -534,6 +534,16 @@ test('beards & moustaches page: category filter, search, status and its own uplo
   assert.match(html, /aria-label="Filter by status"/)
 })
 
+test('unclassified filters table: loading state, and the action matches the section', async () => {
+  const { default: Table } = await load('/src/components/styles/UnclassifiedFilters.jsx')
+  const { SECTIONS } = await load('/src/utils/styles.js')
+  for (const section of [SECTIONS.hair, SECTIONS.beard]) {
+    const html = render(h(ToastShell, null, h(Table, { section, service: { listUnclassified: () => new Promise(() => {}), classify() {} }, onChanged() {} })))
+    assert.match(html, /Filters with no type yet/)
+    assert.match(html, /aria-label="Loading"/)
+  }
+})
+
 test('style upload dialog: a .glb, an optional realistic photo, drafts only, no alignment controls', async () => {
   const { default: Dialog } = await load('/src/components/styles/StyleUploadDialog.jsx')
   const { SECTIONS } = await load('/src/utils/styles.js')

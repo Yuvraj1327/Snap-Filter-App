@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { attentionNotes, BEARD_STYLE_OPTIONS, deleteConfirmed, publishCheck, SECTIONS, statusBadge, summaryCards, validateStyleUpload } from './styles.js'
+import { appFilterCards, attentionNotes, BEARD_STYLE_OPTIONS, deleteConfirmed, publishCheck, SECTIONS, statusBadge, summaryCards, validateStyleUpload } from './styles.js'
 
 const glb = (name = 'bob.glb', size = 1000) => ({ name, size })
 const summary = (extra = {}) => ({ kind: 'hair', total: 4, published: 1, draft: 3, published_hidden: 0, types: { models_3d: 3, images_2d: 1, lenses: 0 }, needs_attention: 0, without_human_photo: 0, unclassified_filters: 0, by_style: null, ...extra })
@@ -101,4 +101,13 @@ test('edit validation mirrors the backend limits', async () => {
   assert.ok(validateStyleEdit({ name: 'x'.repeat(101), description: '', sort_order: '0' }).name)
   assert.ok(validateStyleEdit({ name: 'Bob', description: 'x'.repeat(1001), sort_order: '0' }).description)
   assert.ok(validateStyleEdit({ name: 'Bob', description: '', sort_order: 'abc' }).sort_order)
+})
+
+test('appFilterCards reports every filter in the app straight from the counts, with the untyped ones called out', () => {
+  assert.deepEqual(appFilterCards(null), [])
+  const cards = appFilterCards({ total: 7, hair: 3, beard: 2, unclassified: 2, published: 4, draft: 3, models_3d: 1, images_2d: 6, lenses: 0 })
+  assert.deepEqual(cards.map((c) => [c.key, c.value]), [['all', '7'], ['hair', '3'], ['beard', '2'], ['untyped', '2']])
+  assert.match(cards[0].hint, /1 3D · 6 2D · 4 published · 3 draft/)
+  assert.equal(cards[3].hint, 'Sort them below')
+  assert.equal(appFilterCards({ total: 1, hair: 1, beard: 0, unclassified: 0, published: 1, draft: 0, models_3d: 0, images_2d: 1, lenses: 2 })[3].hint, 'Every filter has a type')
 })

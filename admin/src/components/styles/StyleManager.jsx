@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-
 import MetricCard from '../dashboard/MetricCard.jsx'
 import { Badge } from '../ui/Badge.jsx'
 import Button from '../ui/Button.jsx'
@@ -14,11 +12,12 @@ import { useResource } from '../../hooks/useResource.js'
 import { formatDate } from '../../utils/format.js'
 import { typeBadge } from '../../utils/model3d.js'
 import { PAGE_SIZE, withFilter } from '../../utils/query.js'
-import { attentionNotes, BEARD_STYLE_OPTIONS, beardStyleLabel, STATUS_OPTIONS, statusBadge, summaryCards, TYPE_OPTIONS } from '../../utils/styles.js'
+import { appFilterCards, attentionNotes, BEARD_STYLE_OPTIONS, beardStyleLabel, STATUS_OPTIONS, statusBadge, summaryCards, TYPE_OPTIONS } from '../../utils/styles.js'
 import StyleDeleteDialog from './StyleDeleteDialog.jsx'
 import StyleEditDialog from './StyleEditDialog.jsx'
 import StylePreviewDialog from './StylePreviewDialog.jsx'
 import StyleUploadDialog from './StyleUploadDialog.jsx'
+import UnclassifiedFilters from './UnclassifiedFilters.jsx'
 
 // One management screen for one kind of look (hairstyles, or beards & moustaches). Everything shown is read from the database
 // through the admin API: the counts, the list, the status. Nothing is stored in the browser or made up.
@@ -62,6 +61,15 @@ export default function StyleManager({ section, service }) {
         actions={<Button variant="primary" onClick={() => setUploading(true)} title="Upload a .glb model; it is saved as a draft">{section.uploadLabel}</Button>}
       />
       <div className="stack">
+      {summary.data?.app_filters && (
+        <section aria-label="All filters in the app" className="stack">
+          <h2>All filters in the app</h2>
+          <div className="grid grid--metrics4">
+            {appFilterCards(summary.data.app_filters).map((c) => <MetricCard key={c.key} icon={c.icon} tone={c.tone} label={c.label} value={c.value} hint={c.hint} />)}
+          </div>
+        </section>
+      )}
+
       {summary.error ? (
         <ErrorState error={summary.error} onRetry={summary.reload} />
       ) : !summary.data ? (
@@ -80,12 +88,6 @@ export default function StyleManager({ section, service }) {
       )}
 
       {notes.map((n) => <Notice key={n} tone="warning">{n}</Notice>)}
-      {summary.data?.unclassified_filters > 0 && (
-        <Notice>
-          {summary.data.unclassified_filters} filter(s) have no hair/beard type (they were added by hand) and are not counted here. Manage them in <Link to="/filters">Filter Management</Link>, which also has the 2D picture upload.
-        </Notice>
-      )}
-
       <Card flush>
         <div className="toolbar">
           <input className="input" type="search" placeholder={`Search ${section.title.toLowerCase()} by name`} aria-label={`Search ${section.title.toLowerCase()}`} value={search} onChange={(e) => setSearch(e.target.value)} maxLength={100} />
@@ -132,6 +134,8 @@ export default function StyleManager({ section, service }) {
         />
         {list.data && <Pagination page={state.page} pageSize={PAGE_SIZE} total={list.data.total} disabled={list.loading} onChange={(page) => setState({ ...state, page })} />}
       </Card>
+
+      {summary.data?.unclassified_filters > 0 && <UnclassifiedFilters section={section} service={service} onChanged={refresh} />}
 
       {uploading && <StyleUploadDialog section={section} service={service} onClose={() => setUploading(false)} onChanged={refresh} />}
       {previewing && <StylePreviewDialog item={previewing} section={section} service={service} onClose={() => setPreviewing(null)} onChanged={refresh} />}
