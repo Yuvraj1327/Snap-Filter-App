@@ -70,7 +70,7 @@ void main() {
   }
 
   Future<void> openSettings(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
   }
 
@@ -120,9 +120,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.descendant(of: find.byType(AppBar), matching: find.text(e.value)), findsOneWidget,
             reason: e.key);
-        await tester.tap(find.byType(BackButton));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byType(BackButton));
+        await tester.tap(find.byType(BackButton)); // back to Settings (a bottom-bar tab now)
         await tester.pumpAndSettle();
       }
     });

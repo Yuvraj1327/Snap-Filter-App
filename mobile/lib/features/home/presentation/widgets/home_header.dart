@@ -65,10 +65,10 @@ class HomeHeader extends ConsumerWidget {
             ),
           ),
           Tooltip(
-            message: l10n.homeSettings,
+            message: l10n.homeProfile,
             child: InkResponse(
               key: const Key('home-account'),
-              onTap: () => context.push(AppRoutes.settings),
+              onTap: () => context.push(AppRoutes.profile),
               radius: 28,
               child: Padding(
                 padding: const EdgeInsets.all(4),

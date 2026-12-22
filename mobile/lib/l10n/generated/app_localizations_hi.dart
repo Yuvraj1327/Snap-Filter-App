@@ -1251,7 +1251,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeCategories => 'श्रेणियाँ';
 
   @override
-  String get homeTryNewLook => 'अपना नया लुक आज़माएँ';
+  String get homeExploreFilters => 'फ़िल्टर एक्सप्लोर करें';
 
   @override
   String get homeTrending => 'ट्रेंडिंग लुक';

@@ -1251,7 +1251,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCategories => 'Categories';
 
   @override
-  String get homeTryNewLook => 'Try Your New Look';
+  String get homeExploreFilters => 'Explore Filters';
 
   @override
   String get homeTrending => 'Trending Looks';

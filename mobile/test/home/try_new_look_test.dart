@@ -31,7 +31,7 @@ import '../custom_ar/renderer/fake_ar_renderer_repository.dart';
 import '../support/fakes.dart';
 import '../filters/explore_test.dart' show bundledBeard, bundledHair;
 
-/// Home's "Try Your New Look": a short row of the 3D looks with their human previews; a tap opens the camera with exactly that model.
+/// Home's "Explore Filters": a short row of the 3D looks with their human previews; a tap opens the camera with exactly that model.
 void main() {
   late FakeFaceTrackingRepository tracking;
   late FakeArRendererRepository renderer;
@@ -44,7 +44,7 @@ void main() {
     tracking = FakeFaceTrackingRepository();
     renderer = FakeArRendererRepository();
     previews = InMemoryPreviewImageStore();
-    rig = CameraTestRig(bundled: const [bundledHair, bundledBeard]);
+    rig = CameraTestRig(engine: FakeRenderingEngine(), bundled: const [bundledHair, bundledBeard]);
     rig.catalog.categoryList = [];
     rig.catalog.filterList = [];
   });
@@ -78,10 +78,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Home shows "Try Your New Look" with the human previews of the 3D looks and a See All', (tester) async {
+  testWidgets('Home shows "Explore Filters" with the human previews of the 3D looks and a See All', (tester) async {
     await openHome(tester);
     expect(find.byKey(const Key('home-new-look')), findsOneWidget);
-    expect(find.text('Try Your New Look'), findsOneWidget);
+    expect(find.text('Explore Filters'), findsOneWidget);
     expect(find.byKey(const Key('home-new-look-see-all')), findsOneWidget);
     final list = find.byKey(const Key('home-new-look-list'));
     expect(list, findsOneWidget);
@@ -91,6 +91,22 @@ void main() {
     expect(find.descendant(of: first, matching: find.text('Classic Short')), findsOneWidget);
     // Not crowded: at most TryNewLookSection.maxLooks previews.
     expect(tester.widgetList(find.descendant(of: list, matching: find.byType(FilterPreviewImage))).length, lessThanOrEqualTo(TryNewLookSection.maxLooks));
+  });
+
+  testWidgets('the cards are portrait previews with a 3D AR badge, hairstyles and beards mixed, and need no network', (tester) async {
+    rig.catalog
+      ..filtersError = const SocketException('offline')
+      ..featuredError = const SocketException('offline')
+      ..categoriesError = const SocketException('offline');
+    await openHome(tester);
+    final first = find.byKey(const Key('home-new-look-custom3d:classic_short'));
+    expect(first, findsOneWidget, reason: 'bundled looks are there although every API call failed');
+    expect(find.descendant(of: first, matching: find.byKey(const Key('source-badge-custom3d'))), findsOneWidget);
+    expect(find.descendant(of: first, matching: find.text('Hairstyles')), findsOneWidget);
+    final second = find.byKey(const Key('home-new-look-custom3d:light_stubble'));
+    expect(second, findsOneWidget, reason: 'a beard follows the first hairstyle');
+    expect(tester.getTopLeft(second).dx, greaterThan(tester.getTopLeft(first).dx));
+    expect(tester.getSize(first).width, 118);
   });
 
   testWidgets('tapping a look on Home opens the camera with exactly that 3D model', (tester) async {
@@ -106,6 +122,33 @@ void main() {
     expect(tracking.startCalls, hasLength(1));
   });
 
+  testWidgets('the carousel scrolls sideways: later looks are off screen first, then reachable, each with its own preview', (tester) async {
+    await openHome(tester);
+    final lastSpec = TryNewLookSection.mix(bundled).take(TryNewLookSection.maxLooks).last;
+    final last = find.byKey(Key('home-new-look-${lastSpec.filterId}'));
+    expect(find.byKey(const Key('home-new-look-custom3d:classic_short')).hitTestable(), findsOneWidget);
+    expect(last.hitTestable(), findsNothing, reason: 'the twelfth card starts off screen');
+    await tester.drag(find.byKey(const Key('home-new-look-list')), const Offset(-2000, 0));
+    await tester.pumpAndSettle();
+    expect(last.hitTestable(), findsOneWidget);
+    expect(tester.widget<FilterPreviewImage>(find.descendant(of: last, matching: find.byType(FilterPreviewImage))).asset, 'assets/models/previews/${lastSpec.modelId}.webp');
+    expect(find.byKey(const Key('home-new-look-custom3d:classic_short')).hitTestable(), findsNothing);
+  });
+
+  testWidgets('every card maps its portrait to the filter it applies (same id on both sides)', (tester) async {
+    await openHome(tester);
+    final spec = TryNewLookSection.mix(bundled)[5]; // a card that has to be scrolled to
+    await tester.drag(find.byKey(const Key('home-new-look-list')), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key('home-new-look-${spec.filterId}')));
+    await tester.pumpAndSettle();
+    renderer.pushReady();
+    await tester.pump(const Duration(milliseconds: 50));
+    final container = ProviderScope.containerOf(tester.element(find.byTooltip('Close camera')));
+    expect(container.read(cameraControllerProvider).customActiveIds, {spec.filterId});
+    expect(renderer.fitted.map((f) => f.id), [spec.modelId]);
+  });
+
   testWidgets('See All opens Explore', (tester) async {
     await openHome(tester);
     await tester.tap(find.byKey(const Key('home-new-look-see-all')));
@@ -114,10 +157,20 @@ void main() {
     expect(find.byKey(const Key('explore-card-3d:classic_short')), findsOneWidget);
   });
 
-  testWidgets('no section at all when the 3D engine cannot run: Home is not given an empty block', (tester) async {
+  testWidgets('on a phone that cannot run the 3D engine the same section shows the existing 2D filters (same names, same portraits)', (tester) async {
     renderer.availabilityResult = const RendererAvailability(false, reason: 'unsupported_platform');
     await openHome(tester);
-    expect(find.byKey(const Key('home-new-look')), findsNothing);
-    expect(find.text('Try Your New Look'), findsNothing);
+    expect(find.text('Explore Filters'), findsOneWidget);
+    expect(find.byKey(const Key('home-new-look-custom3d:classic_short')), findsNothing, reason: '3D cards would not work here');
+    final card = find.byKey(const Key('home-new-look-bundled-classic_short'));
+    expect(card, findsOneWidget);
+    expect(find.descendant(of: card, matching: find.byKey(const Key('source-badge-overlay2d'))), findsOneWidget, reason: 'honestly labelled 2D');
+    expect(tester.widget<FilterPreviewImage>(find.descendant(of: card, matching: find.byType(FilterPreviewImage))).asset, 'assets/models/previews/classic_short.webp');
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byTooltip('Close camera')));
+    expect(container.read(cameraControllerProvider).backend, CameraBackend.overlay);
+    expect(container.read(cameraControllerProvider).activeFilter?.id, 'bundled-classic_short', reason: 'the existing 2D filter, unchanged id');
+    expect(renderer.fitted, isEmpty);
   });
 }

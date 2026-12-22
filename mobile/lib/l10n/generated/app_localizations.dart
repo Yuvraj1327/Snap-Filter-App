@@ -2300,11 +2300,11 @@ abstract class AppLocalizations {
   /// **'Categories'**
   String get homeCategories;
 
-  /// No description provided for @homeTryNewLook.
+  /// No description provided for @homeExploreFilters.
   ///
   /// In en, this message translates to:
-  /// **'Try Your New Look'**
-  String get homeTryNewLook;
+  /// **'Explore Filters'**
+  String get homeExploreFilters;
 
   /// No description provided for @homeTrending.
   ///

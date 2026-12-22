@@ -98,7 +98,7 @@ void main() {
   }
 
   Future<void> openSettingsEntry(WidgetTester tester, String key) async {
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(Key(key)));
     await tester.tap(find.byKey(Key(key)));
@@ -605,7 +605,7 @@ void main() {
 
   testWidgets('log out is still available and secure (session ended, back at login)', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
     await tapScrolled(tester, find.byKey(const Key('settings-logout')));
     await tester.tap(find.widgetWithText(FilledButton, 'Log out'));

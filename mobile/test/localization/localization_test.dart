@@ -173,7 +173,7 @@ void main() {
       // Home in English.
       expect(find.text('Explore'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Settings'));
+      await tester.tap(find.byKey(const Key('nav-settings')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('settings-language')));
       await tester.pumpAndSettle();
@@ -185,9 +185,9 @@ void main() {
       expect(store.saved, 'hi');
 
       // Back on Home the text is Hindi.
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byType(BackButton)); // language page -> Settings
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byKey(const Key('nav-home'))); // Settings is a bar tab now
       await tester.pumpAndSettle();
       expect(find.text(hi.homeNavExplore), findsOneWidget);
       expect(find.text('Explore'), findsNothing);

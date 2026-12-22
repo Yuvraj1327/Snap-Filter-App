@@ -220,7 +220,7 @@ void main() {
   testWidgets('settings lists all entries and logout returns to login', (tester) async {
     auth.hasSession = true;
     await pumpApp(tester);
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
     expect(find.text('asha@example.com'), findsOneWidget);
     for (final label in [
@@ -262,7 +262,7 @@ void main() {
   testWidgets('cancelling the logout dialog keeps the session', (tester) async {
     auth.hasSession = true;
     await pumpApp(tester);
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Log out'), 300);
     await tester.tap(find.text('Log out'));
@@ -270,7 +270,7 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(auth.hasSession, isTrue);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Settings')), findsOneWidget);
   });
 
   testWidgets('an expired session while using the app returns to login with a notice', (tester) async {

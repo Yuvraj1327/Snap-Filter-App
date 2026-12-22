@@ -8,17 +8,17 @@ import '../../../../shared/widgets/wave_page.dart';
 import '../home_actions.dart';
 
 /// The tab shown as selected for [location] (a route path), or null when the page is none of them
-/// (Settings, Notifications...).
+/// (Profile, Notifications...).
 String? navTabFor(String location) {
   final path = Uri.parse(location).path;
   if (path == AppRoutes.home) return 'home';
   if (path == AppRoutes.explore) return 'explore';
   if (path == AppRoutes.gallery) return 'gallery';
-  if (path == AppRoutes.profile || path.startsWith('${AppRoutes.profile}/')) return 'profile';
+  if (path == AppRoutes.settings || path.startsWith('${AppRoutes.settings}/')) return 'settings';
   return null;
 }
 
-/// The bottom bar: Home, Explore, a raised Camera button in the middle, Gallery and Profile. It stays
+/// The bottom bar: Home, Explore, a raised Camera button in the middle, Gallery and Settings. It stays
 /// on screen while the user moves between pages (see `AppShell`); the tab of the current page is
 /// highlighted. The camera is full screen and opens above the bar.
 class HomeNavBar extends ConsumerWidget {
@@ -139,11 +139,11 @@ class HomeNavBar extends ConsumerWidget {
                       onTap: () => context.go(AppRoutes.gallery),
                     ),
                     item(
-                      key: const Key('nav-profile'),
-                      icon: Icons.person_outline_rounded,
-                      label: l10n.homeProfile,
-                      selected: tab == 'profile',
-                      onTap: () => context.go(AppRoutes.profile),
+                      key: const Key('nav-settings'),
+                      icon: Icons.settings_outlined,
+                      label: l10n.homeSettings,
+                      selected: tab == 'settings',
+                      onTap: () => context.go(AppRoutes.settings),
                     ),
                   ],
                 ),

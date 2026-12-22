@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Beard Styles'), findsOneWidget);
     expect(find.text('Face Filters'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
-    for (final label in ['Home', 'Explore', 'Gallery', 'Profile']) {
+    for (final label in ['Home', 'Explore', 'Gallery', 'Settings']) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
     expect(find.byKey(const Key('home-camera')), findsOneWidget);
@@ -205,7 +205,7 @@ void main() {
     expect(find.byTooltip('Close camera'), findsOneWidget);
   });
 
-  testWidgets('the bar opens Gallery and Profile; the avatar opens Settings; the bell notifications',
+  testWidgets('the bar opens Gallery and Settings; the avatar (top right) opens Profile; the bell notifications',
       (tester) async {
     await pumpHome(tester);
     await tester.tap(find.byKey(const Key('nav-gallery')));
@@ -216,15 +216,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('home-screen')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('nav-profile')));
+    expect(find.byKey(const Key('nav-profile')), findsNothing, reason: 'Profile is no longer in the bar');
+    await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
-    expect(find.text('Edit profile'), findsOneWidget);
+    expect(find.byKey(const Key('settings-profile')), findsOneWidget);
     await tester.tap(find.byKey(const Key('nav-home')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Settings'));
+    expect(find.byKey(const Key('home-account')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('home-account')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('settings-profile')), findsOneWidget);
+    expect(find.text('Edit profile'), findsOneWidget);
+    expect(find.byKey(const Key('settings-profile')), findsNothing, reason: 'the avatar opens Profile, not Settings');
   });
 
   group('responsive: no overflow', () {
@@ -250,20 +253,22 @@ void main() {
   });
 
   group('the bottom bar stays while pages change', () {
-    testWidgets('it is on Explore, Gallery, Profile and the pages opened from them', (tester) async {
+    testWidgets('it is on Explore, Gallery, Settings, Profile and the pages opened from them', (tester) async {
       await pumpHome(tester);
-      for (final tab in ['nav-explore', 'nav-gallery', 'nav-profile']) {
+      for (final tab in ['nav-explore', 'nav-gallery', 'nav-settings']) {
         await tester.tap(find.byKey(Key(tab)));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('nav-home')), findsOneWidget, reason: tab);
         expect(find.byKey(const Key('home-camera')), findsOneWidget, reason: tab);
       }
-      // Settings (from the Home avatar) and a settings sub-page keep the bar too.
+      // Profile (from the Home avatar) and a settings sub-page keep the bar too.
       await tester.tap(find.byKey(const Key('nav-home')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Settings'));
+      await tester.tap(find.byKey(const Key('home-account')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('nav-home')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('nav-settings')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('settings-appearance')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('nav-home')), findsOneWidget);
@@ -286,9 +291,10 @@ void main() {
       expect(navTabFor('/home'), 'home');
       expect(navTabFor('/explore'), 'explore');
       expect(navTabFor('/gallery'), 'gallery');
-      expect(navTabFor('/profile'), 'profile');
-      expect(navTabFor('/profile/edit'), 'profile');
-      expect(navTabFor('/settings'), isNull);
+      expect(navTabFor('/settings'), 'settings');
+      expect(navTabFor('/settings/appearance'), 'settings');
+      expect(navTabFor('/profile'), isNull, reason: 'Profile is opened from the avatar, it is not a tab');
+      expect(navTabFor('/profile/edit'), isNull);
     });
 
     testWidgets('the camera button works across its whole circle, also above the bar', (tester) async {
