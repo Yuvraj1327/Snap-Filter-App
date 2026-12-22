@@ -27,6 +27,10 @@ enum CameraBackend {
 
   /// Snap Camera Kit: it owns the camera and renders Lenses natively.
   cameraKit,
+
+  /// The app's own offline 3D engine (MediaPipe tracking + Filament rendering, phase 4 prototype). It owns the camera like Camera
+  /// Kit does, but shares no code, state or filters with it.
+  custom3d,
 }
 
 class CameraState {
@@ -49,6 +53,8 @@ class CameraState {
     this.notice,
     this.lastSavedName,
     this.kitAvailable = false,
+    this.customAvailable = false,
+    this.customActiveIds = const {},
   });
 
   final CameraBackend backend;
@@ -82,6 +88,12 @@ class CameraState {
   /// Camera Kit can run on this device (configured and not failed): the camera may then offer the 2D / Snap AR switch.
   final bool kitAvailable;
 
+  /// The custom 3D engine can run on this device (native tracking + renderer present): the camera may offer its source chip.
+  final bool customAvailable;
+
+  /// Custom 3D filters that are on right now (at most one hairstyle and one beard). [activeFilter] is the one chosen last.
+  final Set<String> customActiveIds;
+
   bool get isReady => phase == CameraPhase.ready;
 
   CameraState copyWith({
@@ -106,6 +118,8 @@ class CameraState {
     bool clearMessage = false,
     String? lastSavedName,
     bool? kitAvailable,
+    bool? customAvailable,
+    Set<String>? customActiveIds,
   }) =>
       CameraState(
         backend: backend ?? this.backend,
@@ -126,6 +140,8 @@ class CameraState {
         notice: clearMessage ? null : (notice ?? this.notice),
         lastSavedName: lastSavedName ?? this.lastSavedName,
         kitAvailable: kitAvailable ?? this.kitAvailable,
+        customAvailable: customAvailable ?? this.customAvailable,
+        customActiveIds: clearFilter ? const {} : (customActiveIds ?? this.customActiveIds),
       );
 }
 
@@ -136,6 +152,9 @@ enum CameraNoticeKind {
 
   /// A Snap / 3D Lens was requested but Camera Kit cannot run here (the 2D camera is open instead).
   snapUnavailable,
+
+  /// A custom 3D filter was requested but the custom engine cannot run here (the 2D camera stays open).
+  customUnavailable,
   filterGone,
   filterOffline,
   filterLoadFailed,

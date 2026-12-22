@@ -1,0 +1,32 @@
+{
+ "style": "van_dyke",
+ "kind": "beard",
+ "strands": 750,
+ "length_m": 0.028,
+ "mode": "mix",
+ "color": "black",
+ "triangles": 5358,
+ "glb_bytes": 589800,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

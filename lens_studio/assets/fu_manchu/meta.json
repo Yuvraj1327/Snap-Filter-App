@@ -1,0 +1,32 @@
+{
+ "style": "fu_manchu",
+ "kind": "beard",
+ "strands": 700,
+ "length_m": 0.055,
+ "mode": "mix",
+ "color": "black",
+ "triangles": 6894,
+ "glb_bytes": 645784,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

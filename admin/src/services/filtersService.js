@@ -33,6 +33,14 @@ export const filtersService = {
   // INACTIVE; `publish` makes it live. Nothing technical is entered here.
   autoUpload: (file, { name, kind, signal } = {}) =>
     api.post('/admin/filters/auto', file, { query: { filename: file.name, name, kind }, signal }),
+  // 3D workflow: a .glb is sent as it is; the backend validates it, measures it against the fitting template, derives the fit,
+  // draws a thumbnail and a preview and creates a custom 3D filter INACTIVE. `kind` is the admin's choice (Hairstyles / Beards),
+  // checked against the model's shape. No offsets, rotations or scale are entered anywhere.
+  autoUpload3d: (file, { name, kind, signal } = {}) =>
+    api.post('/admin/filters/auto-3d', new Blob([file], { type: 'model/gltf-binary' }), {
+      query: { filename: file.name, name: name || undefined, kind },
+      signal,
+    }),
   // Correct the detected type (the backend redraws the preview and moves the filter to the right category).
   setKind: (id, kind) => api.patch(`/admin/filters/${id}`, { kind }),
   // Publish = save the (possibly edited) name and the checked type, then enable. For a filter whose detected type

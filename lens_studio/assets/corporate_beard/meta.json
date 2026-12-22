@@ -1,0 +1,32 @@
+{
+ "style": "corporate_beard",
+ "kind": "beard",
+ "strands": 1300,
+ "length_m": 0.012,
+ "mode": "down",
+ "color": "dark_brown",
+ "triangles": 11008,
+ "glb_bytes": 937488,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

@@ -11,10 +11,39 @@ enum FilterSource {
 
   /// An original 3D hairstyle/beard that has been published as a Lens. Runs on Camera Kit too: a raw 3D model
   /// is never handed to it.
-  ar3d;
+  ar3d,
 
-  /// Camera Kit owns the camera for this source; the 2D overlay engine does not.
-  bool get usesCameraKit => this != overlay2d;
+  /// A real 3D hairstyle / beard (GLB) rendered on the device by the custom MediaPipe + Filament engine. No Snap, no Lens, no
+  /// network at try-on time once the model is on the device.
+  custom3d;
+
+  /// Camera Kit owns the camera for this source; the 2D overlay and the custom 3D engines do not.
+  bool get usesCameraKit => this == snapAr || this == ar3d;
+
+  /// The custom 3D engine owns the camera for this source.
+  bool get usesCustomEngine => this == custom3d;
+
+  /// A genuine 3D model (never a flat picture).
+  bool get is3d => this == ar3d || this == custom3d;
+}
+
+/// The Explore tabs. They cut the one library by *type* (3D AR / legacy 2D / Snap) or by *kind* (hairstyles / beards).
+enum ExploreTab {
+  all,
+  hairstyles,
+  beards,
+  ar3d,
+  legacy2d,
+  snap;
+
+  bool matches(ExploreFilter f) => switch (this) {
+        ExploreTab.all => true,
+        ExploreTab.hairstyles => f.category == LookCategory.hairstyles,
+        ExploreTab.beards => f.category == LookCategory.beards,
+        ExploreTab.ar3d => f.source.is3d,
+        ExploreTab.legacy2d => f.source == FilterSource.overlay2d,
+        ExploreTab.snap => f.source == FilterSource.snapAr || f.category == LookCategory.snapLenses,
+      };
 }
 
 /// The Explore chips (besides "All"). A look sits in at most one; one that fits none (a 2D "Colours" filter, say)
@@ -63,6 +92,15 @@ extension FilterSourceLabel on FilterSource {
         FilterSource.overlay2d => '2D Filter',
         FilterSource.snapAr => 'Snap AR',
         FilterSource.ar3d => '3D AR',
+        FilterSource.custom3d => '3D AR',
+      };
+
+  /// What kind of thing a card is, in words ("3D model" vs "2D overlay"): shown on the card so a picture is never taken for 3D.
+  String get typeLabel => switch (this) {
+        FilterSource.overlay2d => '2D overlay',
+        FilterSource.snapAr => 'Snap Lens',
+        FilterSource.ar3d => '3D Lens',
+        FilterSource.custom3d => '3D model',
       };
 }
 
@@ -76,10 +114,10 @@ class TryOnRequest {
 
 /// Search + chip filtering of the library (pure, so it is unit-tested). An empty query matches everything;
 /// every word of the query has to appear.
-List<ExploreFilter> filterExplore(List<ExploreFilter> items, {String query = '', LookCategory? category}) {
+List<ExploreFilter> filterExplore(List<ExploreFilter> items, {String query = '', LookCategory? category, ExploreTab tab = ExploreTab.all}) {
   final words = query.toLowerCase().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
   return [
     for (final f in items)
-      if ((category == null || f.category == category) && words.every(f.searchText.contains)) f,
+      if ((category == null || f.category == category) && tab.matches(f) && words.every(f.searchText.contains)) f,
   ];
 }

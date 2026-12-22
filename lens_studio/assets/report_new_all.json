@@ -1,0 +1,7884 @@
+[
+ {
+  "style": "buzz_cut",
+  "kind": "hair",
+  "strands": 700,
+  "params": {
+   "top": 0.004,
+   "side": 0.004,
+   "back": 0.004,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.05,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 700,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 16600,
+  "glb_bytes": 550576,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "crew_cut",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.022,
+   "side": 0.006,
+   "back": 0.006,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.35,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 731460,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "high_and_tight",
+  "kind": "hair",
+  "strands": 800,
+  "params": {
+   "top": 0.014,
+   "side": 0.002,
+   "back": 0.002,
+   "front": null,
+   "fade": [
+    0.0015,
+    0.045,
+    0.085
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 800,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 17600,
+  "glb_bytes": 596192,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "butch_cut",
+  "kind": "hair",
+  "strands": 900,
+  "params": {
+   "top": 0.01,
+   "side": 0.01,
+   "back": 0.01,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.12,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 900,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 18600,
+  "glb_bytes": 644312,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "brush_cut",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.03,
+   "side": 0.007,
+   "back": 0.006,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.055
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.95,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 730320,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "flat_top",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.032,
+   "side": 0.004,
+   "back": 0.004,
+   "front": null,
+   "fade": [
+    0.002,
+    0.02,
+    0.07
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 0.08,
+   "grav": 0.05,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 20600,
+  "glb_bytes": 728888,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "ivy_league",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.034,
+   "side": 0.012,
+   "back": 0.01,
+   "front": 0.04,
+   "fade": null,
+   "comb": [
+    0.5,
+    -0.4,
+    0.0
+   ],
+   "front_comb": null,
+   "part": -0.025,
+   "part_dir": 0.6,
+   "lift_top": 0.28,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 20600,
+  "glb_bytes": 734136,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "french_crop",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.018,
+   "side": 0.005,
+   "back": 0.005,
+   "front": 0.024,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.058,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 20294,
+  "glb_bytes": 722452,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "caesar_cut",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.016,
+   "side": 0.009,
+   "back": 0.009,
+   "front": 0.021,
+   "fade": null,
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.12,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.052,
+   "n_roots": 1000,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 19358,
+  "glb_bytes": 677432,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "low_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.034,
+   "side": 0.012,
+   "back": 0.012,
+   "front": null,
+   "fade": [
+    0.002,
+    -0.005,
+    0.04
+   ],
+   "comb": [
+    0.3,
+    -0.5,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.35,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 20600,
+  "glb_bytes": 728932,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mid_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.036,
+   "side": 0.012,
+   "back": 0.012,
+   "front": null,
+   "fade": [
+    0.002,
+    0.012,
+    0.062
+   ],
+   "comb": [
+    0.2,
+    -0.5,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 20600,
+  "glb_bytes": 729272,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "high_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.04,
+   "side": 0.012,
+   "back": 0.012,
+   "front": null,
+   "fade": [
+    0.0015,
+    0.032,
+    0.08
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.55,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 731448,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "drop_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.036,
+   "side": 0.012,
+   "back": 0.014,
+   "front": null,
+   "fade": [
+    0.002,
+    0.0,
+    0.06
+   ],
+   "comb": [
+    0.1,
+    -0.4,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.5,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 20600,
+  "glb_bytes": 727900,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "taper_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.03,
+   "side": 0.01,
+   "back": 0.01,
+   "front": null,
+   "fade": [
+    0.004,
+    -0.01,
+    0.045
+   ],
+   "comb": [
+    0.4,
+    -0.4,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 20600,
+  "glb_bytes": 733852,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "skin_fade",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.038,
+   "side": 0.0,
+   "back": 0.0,
+   "front": null,
+   "fade": [
+    0.0008,
+    0.02,
+    0.075
+   ],
+   "comb": [
+    0.2,
+    -0.4,
+    0.3
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1000,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 19600,
+  "glb_bytes": 683500,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "burst_fade",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.04,
+   "side": 0.01,
+   "back": 0.02,
+   "front": null,
+   "fade": [
+    0.002,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.2,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 730056,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "fade_comb_over",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.04,
+   "side": 0.01,
+   "back": 0.01,
+   "front": null,
+   "fade": [
+    0.002,
+    0.01,
+    0.06
+   ],
+   "comb": [
+    1.0,
+    -0.2,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": -0.04,
+   "part_dir": 1.0,
+   "lift_top": 0.25,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 20600,
+  "glb_bytes": 733832,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "pompadour",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.034,
+   "side": 0.01,
+   "back": 0.014,
+   "front": 0.075,
+   "fade": [
+    0.004,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.7,
+   "lift_side": 0.08,
+   "grav": 0.18,
+   "back_sweep": 0.9,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.5,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 24644,
+  "glb_bytes": 909400,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "short_pompadour",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.026,
+   "side": 0.008,
+   "back": 0.01,
+   "front": 0.052,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": [
+    0.0,
+    0.4,
+    1.0
+   ],
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.08,
+   "grav": 0.22,
+   "back_sweep": 0.7,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 730532,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "volume_pompadour",
+  "kind": "hair",
+  "strands": 1700,
+  "params": {
+   "top": 0.04,
+   "side": 0.014,
+   "back": 0.018,
+   "front": 0.095,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": [
+    0.0,
+    0.6,
+    1.0
+   ],
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.85,
+   "lift_side": 0.08,
+   "grav": 0.12,
+   "back_sweep": 1.1,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1700,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.55,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 26872,
+  "glb_bytes": 1005940,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "classic_quiff",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.03,
+   "side": 0.012,
+   "back": 0.012,
+   "front": 0.06,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": [
+    0.0,
+    -0.4,
+    1.0
+   ],
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.55,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.7,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 23600,
+  "glb_bytes": 868784,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "textured_quiff",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.034,
+   "side": 0.01,
+   "back": 0.01,
+   "front": 0.056,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    -0.3,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.5,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.09,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 24600,
+  "glb_bytes": 910624,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "messy_quiff",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.036,
+   "side": 0.012,
+   "back": 0.012,
+   "front": 0.058,
+   "fade": null,
+   "comb": [
+    0.3,
+    -0.2,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.5,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.16,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 23600,
+  "glb_bytes": 868772,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "faux_hawk",
+  "kind": "hair",
+  "strands": 1300,
+  "params": {
+   "top": 0.04,
+   "side": 0.008,
+   "back": 0.01,
+   "front": 0.055,
+   "fade": [
+    0.003,
+    0.02,
+    0.07
+   ],
+   "comb": [
+    0.0,
+    0.1,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.8,
+   "lift_side": 0.08,
+   "grav": 0.15,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1300,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 22600,
+  "glb_bytes": 817272,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mohawk",
+  "kind": "hair",
+  "strands": 700,
+  "params": {
+   "top": 0.055,
+   "side": 0.0,
+   "back": 0.05,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.95,
+   "lift_side": 0.08,
+   "grav": 0.1,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 700,
+   "width": 0.011,
+   "mode": "mohawk",
+   "accept_x": 0.013,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 7000,
+  "glb_bytes": 334412,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "spiky_short",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.032,
+   "side": 0.008,
+   "back": 0.012,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 0.08,
+   "grav": 0.04,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.12,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blond",
+  "triangles": 20600,
+  "glb_bytes": 739100,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "spiky_long",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.06,
+   "side": 0.01,
+   "back": 0.02,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 0.08,
+   "grav": 0.06,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0125,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.15,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 20750,
+  "glb_bytes": 734896,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "anime_spikes",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.052,
+   "side": 0.014,
+   "back": 0.016,
+   "front": 0.062,
+   "fade": null,
+   "comb": [
+    0.5,
+    0.2,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.95,
+   "lift_side": 0.08,
+   "grav": 0.08,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.012,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.1,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blue_black",
+  "triangles": 20612,
+  "glb_bytes": 729460,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "slick_back",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.042,
+   "side": 0.018,
+   "back": 0.024,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.12,
+   "lift_side": 0.05,
+   "grav": 0.4,
+   "back_sweep": 0.8,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.6,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 24600,
+  "glb_bytes": 906732,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "slick_back_fade",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.046,
+   "side": 0.01,
+   "back": 0.014,
+   "front": null,
+   "fade": [
+    0.002,
+    0.0,
+    0.055
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.15,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.8,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.6,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 23600,
+  "glb_bytes": 865340,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wet_look_slick",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.04,
+   "side": 0.016,
+   "back": 0.022,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.04,
+   "lift_side": 0.02,
+   "grav": 0.5,
+   "back_sweep": 0.8,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.9,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blue_black",
+  "triangles": 25600,
+  "glb_bytes": 953388,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "undercut",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.05,
+   "side": 0.003,
+   "back": 0.003,
+   "front": null,
+   "fade": [
+    0.0025,
+    0.04,
+    0.06
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.7,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 23600,
+  "glb_bytes": 866924,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "undercut_side_part",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.048,
+   "side": 0.003,
+   "back": 0.003,
+   "front": null,
+   "fade": [
+    0.0025,
+    0.04,
+    0.06
+   ],
+   "comb": [
+    -1.0,
+    -0.15,
+    0.1
+   ],
+   "front_comb": null,
+   "part": 0.03,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 23600,
+  "glb_bytes": 869416,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "undercut_quiff",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.046,
+   "side": 0.003,
+   "back": 0.003,
+   "front": 0.068,
+   "fade": [
+    0.0025,
+    0.04,
+    0.06
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.2
+   ],
+   "front_comb": [
+    0.0,
+    0.2,
+    1.0
+   ],
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.8,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 23616,
+  "glb_bytes": 862400,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "undercut_fringe",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.044,
+   "side": 0.003,
+   "back": 0.003,
+   "front": null,
+   "fade": [
+    0.0025,
+    0.04,
+    0.06
+   ],
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.046,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 23460,
+  "glb_bytes": 858328,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "disconnected_undercut",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.07,
+   "side": 0.002,
+   "back": 0.002,
+   "front": null,
+   "fade": [
+    0.0015,
+    0.055,
+    0.065
+   ],
+   "comb": [
+    0.2,
+    0.9,
+    0.3
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.6,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 25522,
+  "glb_bytes": 942748,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "deep_side_part",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.04,
+   "side": 0.011,
+   "back": 0.011,
+   "front": null,
+   "fade": null,
+   "comb": [
+    -1.0,
+    -0.25,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": 0.046,
+   "part_dir": 1.0,
+   "lift_top": 0.28,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 20600,
+  "glb_bytes": 732820,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "hard_part",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.034,
+   "side": 0.006,
+   "back": 0.006,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    -1.0,
+    -0.2,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": 0.03,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.01,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 20600,
+  "glb_bytes": 730448,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "comb_over",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.048,
+   "side": 0.009,
+   "back": 0.009,
+   "front": null,
+   "fade": null,
+   "comb": [
+    1.0,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": -0.05,
+   "part_dir": 1.0,
+   "lift_top": 0.18,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "salt_pepper",
+  "triangles": 20600,
+  "glb_bytes": 734752,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "middle_part",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.052,
+   "side": 0.03,
+   "back": 0.025,
+   "front": null,
+   "fade": null,
+   "comb": [
+    1.0,
+    -0.1,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.25,
+   "lift_side": 0.12,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 20600,
+  "glb_bytes": 737480,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curtains",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.056,
+   "side": 0.05,
+   "back": 0.03,
+   "front": null,
+   "fade": null,
+   "comb": [
+    1.0,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.15,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 23636,
+  "glb_bytes": 867944,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "receding_short",
+  "kind": "hair",
+  "strands": 800,
+  "params": {
+   "top": 0.016,
+   "side": 0.008,
+   "back": 0.008,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.1,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 800,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.02,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "salt_pepper",
+  "triangles": 17600,
+  "glb_bytes": 602148,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "thin_top_crop",
+  "kind": "hair",
+  "strands": 650,
+  "params": {
+   "top": 0.012,
+   "side": 0.007,
+   "back": 0.007,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.08,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 650,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.012,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "grey",
+  "triangles": 16100,
+  "glb_bytes": 535128,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "textured_fringe",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.03,
+   "side": 0.008,
+   "back": 0.01,
+   "front": 0.036,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.05,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.1,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 23260,
+  "glb_bytes": 850248,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "straight_fringe",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.03,
+   "side": 0.012,
+   "back": 0.012,
+   "front": 0.038,
+   "fade": null,
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.08,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.048,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.012,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 23284,
+  "glb_bytes": 849672,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "side_swept_fringe",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.04,
+   "side": 0.014,
+   "back": 0.014,
+   "front": 0.05,
+   "fade": null,
+   "comb": [
+    0.9,
+    -0.7,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.15,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.045,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 23322,
+  "glb_bytes": 858032,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "messy_fringe",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.036,
+   "side": 0.014,
+   "back": 0.014,
+   "front": 0.044,
+   "fade": null,
+   "comb": [
+    0.2,
+    -0.9,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.046,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.16,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 23220,
+  "glb_bytes": 855764,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_fringe",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.05,
+   "side": 0.022,
+   "back": 0.022,
+   "front": 0.066,
+   "fade": null,
+   "comb": [
+    0.5,
+    -0.8,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.1,
+   "lift_side": 0.08,
+   "grav": 0.8,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.03,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blue_black",
+  "triangles": 24436,
+  "glb_bytes": 901204,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "bowl_cut",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.03,
+   "side": 0.03,
+   "back": 0.026,
+   "front": 0.034,
+   "fade": null,
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.05,
+   "lift_side": 0.05,
+   "grav": 0.8,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.046,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 24052,
+  "glb_bytes": 885372,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mushroom_cut",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.04,
+   "side": 0.016,
+   "back": 0.016,
+   "front": 0.05,
+   "fade": null,
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.32,
+   "lift_side": 0.1,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.04,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 24338,
+  "glb_bytes": 900460,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curly_fade",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.052,
+   "side": 0.004,
+   "back": 0.004,
+   "front": null,
+   "fade": [
+    0.002,
+    0.02,
+    0.07
+   ],
+   "comb": [
+    0,
+    -0.3,
+    0.3
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.7,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    1.8,
+    0.01
+   ],
+   "cut": null,
+   "n_roots": 1000,
+   "width": 0.014,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 26950,
+  "glb_bytes": 963844,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curly_medium",
+  "kind": "hair",
+  "strands": 1050,
+  "params": {
+   "top": 0.06,
+   "side": 0.028,
+   "back": 0.028,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0,
+    -0.2,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.55,
+   "lift_side": 0.3,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    2.0,
+    0.012
+   ],
+   "cut": null,
+   "n_roots": 1050,
+   "width": 0.015,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 34800,
+  "glb_bytes": 1267612,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curly_long",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.09,
+   "side": 0.075,
+   "back": 0.09,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.3,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    3.0,
+    0.013
+   ],
+   "cut": null,
+   "n_roots": 1000,
+   "width": 0.016,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "auburn",
+  "triangles": 39600,
+  "glb_bytes": 1449040,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "curly_fringe",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.044,
+   "side": 0.01,
+   "back": 0.012,
+   "front": 0.052,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    1.6,
+    0.01
+   ],
+   "cut": 0.048,
+   "n_roots": 1000,
+   "width": 0.014,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 26594,
+  "glb_bytes": 950312,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "short_afro",
+  "kind": "hair",
+  "strands": 1700,
+  "params": {
+   "top": 0.045,
+   "side": 0.04,
+   "back": 0.04,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 1.0,
+   "grav": 0.02,
+   "back_sweep": 0.0,
+   "curl": [
+    3.5,
+    0.008
+   ],
+   "cut": null,
+   "n_roots": 1700,
+   "width": 0.014,
+   "mode": "afro",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 67400,
+  "glb_bytes": 2546148,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "afro",
+  "kind": "hair",
+  "strands": 1900,
+  "params": {
+   "top": 0.085,
+   "side": 0.08,
+   "back": 0.08,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 1.0,
+   "grav": 0.02,
+   "back_sweep": 0.0,
+   "curl": [
+    4.0,
+    0.01
+   ],
+   "cut": null,
+   "n_roots": 1900,
+   "width": 0.016,
+   "mode": "afro",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 78000,
+  "glb_bytes": 3371072,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "twist_sponge",
+  "kind": "hair",
+  "strands": 1300,
+  "params": {
+   "top": 0.028,
+   "side": 0.005,
+   "back": 0.005,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 1.0,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    4.5,
+    0.004
+   ],
+   "cut": null,
+   "n_roots": 1300,
+   "width": 0.01,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 35288,
+  "glb_bytes": 1300364,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "coily_crop",
+  "kind": "hair",
+  "strands": 1300,
+  "params": {
+   "top": 0.025,
+   "side": 0.008,
+   "back": 0.008,
+   "front": null,
+   "fade": [
+    0.003,
+    0.02,
+    0.06
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.9,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    3.5,
+    0.005
+   ],
+   "cut": null,
+   "n_roots": 1300,
+   "width": 0.01,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blue_black",
+  "triangles": 34768,
+  "glb_bytes": 1280372,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "ringlets",
+  "kind": "hair",
+  "strands": 1000,
+  "params": {
+   "top": 0.1,
+   "side": 0.09,
+   "back": 0.1,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.3,
+   "grav": 0.75,
+   "back_sweep": 0.0,
+   "curl": [
+    4.0,
+    0.01
+   ],
+   "cut": null,
+   "n_roots": 1000,
+   "width": 0.015,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "ginger",
+  "triangles": 45600,
+  "glb_bytes": 1678692,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wavy_medium",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.065,
+   "side": 0.04,
+   "back": 0.042,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.3,
+    -0.2,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.35,
+   "lift_side": 0.15,
+   "grav": 0.6,
+   "back_sweep": 0.0,
+   "curl": [
+    1.1,
+    0.007
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 43200,
+  "glb_bytes": 1612480,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wavy_short",
+  "kind": "hair",
+  "strands": 1300,
+  "params": {
+   "top": 0.04,
+   "side": 0.014,
+   "back": 0.014,
+   "front": null,
+   "fade": [
+    0.004,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.2,
+    -0.4,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.4,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    1.0,
+    0.005
+   ],
+   "cut": null,
+   "n_roots": 1300,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 32694,
+  "glb_bytes": 1203476,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wavy_long",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.11,
+   "side": 0.11,
+   "back": 0.12,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.25,
+   "lift_side": 0.12,
+   "grav": 0.8,
+   "back_sweep": 0.0,
+   "curl": [
+    1.6,
+    0.009
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 43200,
+  "glb_bytes": 1616164,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "surfer_hair",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.07,
+   "side": 0.06,
+   "back": 0.062,
+   "front": 0.078,
+   "fade": null,
+   "comb": [
+    0.3,
+    -0.3,
+    -0.05
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    1.2,
+    0.008
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.07,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blond",
+  "triangles": 43200,
+  "glb_bytes": 1615588,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "beach_waves",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.085,
+   "side": 0.085,
+   "back": 0.09,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.2,
+   "grav": 0.75,
+   "back_sweep": 0.0,
+   "curl": [
+    1.4,
+    0.01
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.06,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 43200,
+  "glb_bytes": 1615540,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wavy_slick",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.062,
+   "side": 0.03,
+   "back": 0.04,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.15,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.7,
+   "curl": [
+    1.0,
+    0.006
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.6,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 43200,
+  "glb_bytes": 1607828,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_layered",
+  "kind": "hair",
+  "strands": 1700,
+  "params": {
+   "top": 0.1,
+   "side": 0.15,
+   "back": 0.18,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.6,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.25,
+   "lift_side": 0.1,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1700,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 50554,
+  "glb_bytes": 1909984,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_straight",
+  "kind": "hair",
+  "strands": 1700,
+  "params": {
+   "top": 0.12,
+   "side": 0.17,
+   "back": 0.2,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.15,
+   "lift_side": 0.05,
+   "grav": 1.0,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1700,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.012,
+   "hl": 0.55,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 55426,
+  "glb_bytes": 2091560,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "shoulder_length",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.09,
+   "side": 0.11,
+   "back": 0.115,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.6,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.08,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 38468,
+  "glb_bytes": 1446244,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "rocker_hair",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.095,
+   "side": 0.12,
+   "back": 0.13,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.2,
+    0.5,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.08,
+   "grav": 0.8,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.1,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 41360,
+  "glb_bytes": 1552200,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "viking_swept",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.11,
+   "side": 0.09,
+   "back": 0.15,
+   "front": null,
+   "fade": [
+    0.004,
+    0.0,
+    0.04
+   ],
+   "comb": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.15,
+   "lift_side": 0.08,
+   "grav": 0.8,
+   "back_sweep": 0.9,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 38432,
+  "glb_bytes": 1446152,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_slick_back",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.1,
+   "side": 0.08,
+   "back": 0.14,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.08,
+   "lift_side": 0.03,
+   "grav": 0.8,
+   "back_sweep": 1.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.7,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 39924,
+  "glb_bytes": 1495888,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mullet",
+  "kind": "hair",
+  "strands": 1500,
+  "params": {
+   "top": 0.04,
+   "side": 0.014,
+   "back": 0.14,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.2,
+    -0.3,
+    0.2
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.45,
+   "lift_side": 0.05,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1500,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.07,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 30826,
+  "glb_bytes": 1147416,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "shag",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.065,
+   "side": 0.075,
+   "back": 0.09,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.5,
+    -0.5,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.45,
+   "lift_side": 0.25,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.11,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "auburn",
+  "triangles": 30402,
+  "glb_bytes": 1139484,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "hippie_long",
+  "kind": "hair",
+  "strands": 1700,
+  "params": {
+   "top": 0.13,
+   "side": 0.17,
+   "back": 0.19,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.4,
+    0.0,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.08,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    0.9,
+    0.006
+   ],
+   "cut": null,
+   "n_roots": 1700,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.1,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 50400,
+  "glb_bytes": 1907212,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_curly_layered",
+  "kind": "hair",
+  "strands": 1050,
+  "params": {
+   "top": 0.11,
+   "side": 0.12,
+   "back": 0.15,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.3,
+   "grav": 0.7,
+   "back_sweep": 0.0,
+   "curl": [
+    3.0,
+    0.012
+   ],
+   "cut": null,
+   "n_roots": 1050,
+   "width": 0.016,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 41100,
+  "glb_bytes": 1510160,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "pixie_cut",
+  "kind": "hair",
+  "strands": 1200,
+  "params": {
+   "top": 0.034,
+   "side": 0.012,
+   "back": 0.01,
+   "front": 0.042,
+   "fade": null,
+   "comb": [
+    0.5,
+    -0.6,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.35,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.046,
+   "n_roots": 1200,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.07,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blond",
+  "triangles": 21304,
+  "glb_bytes": 771752,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "bob_cut",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.06,
+   "side": 0.06,
+   "back": 0.05,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.7,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.1,
+   "lift_side": 0.02,
+   "grav": 1.0,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.012,
+   "hl": 0.6,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 26174,
+  "glb_bytes": 973236,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "lob",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.07,
+   "side": 0.1,
+   "back": 0.09,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.6,
+    -0.1,
+    -0.2
+   ],
+   "front_comb": null,
+   "part": 0.02,
+   "part_dir": 1.0,
+   "lift_top": 0.12,
+   "lift_side": 0.03,
+   "grav": 1.0,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 32768,
+  "glb_bytes": 1228860,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "layered_bob",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.07,
+   "side": 0.07,
+   "back": 0.06,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.6,
+    -0.2,
+    -0.1
+   ],
+   "front_comb": null,
+   "part": 0.0,
+   "part_dir": 1.0,
+   "lift_top": 0.3,
+   "lift_side": 0.1,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.07,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "auburn",
+  "triangles": 28006,
+  "glb_bytes": 1048448,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "bangs_bob",
+  "kind": "hair",
+  "strands": 1600,
+  "params": {
+   "top": 0.062,
+   "side": 0.06,
+   "back": 0.052,
+   "front": 0.05,
+   "fade": null,
+   "comb": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.1,
+   "lift_side": 0.08,
+   "grav": 1.0,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": 0.04,
+   "n_roots": 1600,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.012,
+   "hl": 0.6,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 25268,
+  "glb_bytes": 938668,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "man_bun",
+  "kind": "hair",
+  "strands": 900,
+  "params": {
+   "top": 0.1,
+   "side": 0.1,
+   "back": 0.1,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 900,
+   "width": 0.0098,
+   "mode": "gather",
+   "accept_x": 0.0,
+   "tie": [
+    0.0,
+    0.055,
+    0.105
+   ],
+   "hang": 0.0,
+   "bun": 0.026,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "brown",
+  "triangles": 34800,
+  "glb_bytes": 1260976,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "top_knot",
+  "kind": "hair",
+  "strands": 800,
+  "params": {
+   "top": 0.1,
+   "side": 0.003,
+   "back": 0.003,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 800,
+   "width": 0.0098,
+   "mode": "gather",
+   "accept_x": 0.0,
+   "tie": [
+    0.0,
+    0.01,
+    0.14
+   ],
+   "hang": 0.0,
+   "bun": 0.024,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 24026,
+  "glb_bytes": 839420,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "ponytail",
+  "kind": "hair",
+  "strands": 900,
+  "params": {
+   "top": 0.1,
+   "side": 0.1,
+   "back": 0.1,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 900,
+   "width": 0.0098,
+   "mode": "gather",
+   "accept_x": 0.0,
+   "tie": [
+    0.0,
+    0.085,
+    0.06
+   ],
+   "hang": 0.17,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "chestnut",
+  "triangles": 27600,
+  "glb_bytes": 988868,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "low_ponytail",
+  "kind": "hair",
+  "strands": 900,
+  "params": {
+   "top": 0.1,
+   "side": 0.1,
+   "back": 0.1,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 900,
+   "width": 0.0098,
+   "mode": "gather",
+   "accept_x": 0.0,
+   "tie": [
+    0.0,
+    0.095,
+    -0.02
+   ],
+   "hang": 0.19,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 27600,
+  "glb_bytes": 982668,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "half_up_bun",
+  "kind": "hair",
+  "strands": 800,
+  "params": {
+   "top": 0.1,
+   "side": 0.05,
+   "back": 0.06,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.22,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 800,
+   "width": 0.0098,
+   "mode": "gather",
+   "accept_x": 0.0,
+   "tie": [
+    0.0,
+    0.04,
+    0.118
+   ],
+   "hang": 0.0,
+   "bun": 0.022,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dirty_blond",
+  "triangles": 31244,
+  "glb_bytes": 1121584,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "cornrows",
+  "kind": "hair",
+  "strands": 520,
+  "params": {
+   "top": 0.12,
+   "side": 0.07,
+   "back": 0.08,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.02,
+   "lift_side": 0.02,
+   "grav": 0.05,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 520,
+   "width": 0.008,
+   "mode": "rows",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.016,
+   "rope_len": 0.0
+  },
+  "color": "black",
+  "triangles": 9168,
+  "glb_bytes": 405472,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "braided_cornrows",
+  "kind": "hair",
+  "strands": 460,
+  "params": {
+   "top": 0.2,
+   "side": 0.1,
+   "back": 0.2,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.02,
+   "lift_side": 0.02,
+   "grav": 0.6,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 460,
+   "width": 0.009,
+   "mode": "rows",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.018,
+   "rope_len": 0.0
+  },
+  "color": "blue_black",
+  "triangles": 13218,
+  "glb_bytes": 555552,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "short_dreads",
+  "kind": "hair",
+  "strands": 240,
+  "params": {
+   "top": 0.08,
+   "side": 0.05,
+   "back": 0.07,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.7,
+   "lift_side": 0.4,
+   "grav": 0.55,
+   "back_sweep": 0.0,
+   "curl": [
+    5.0,
+    0.0035
+   ],
+   "cut": null,
+   "n_roots": 240,
+   "width": 0.013,
+   "mode": "ropes",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.08
+  },
+  "color": "dark_brown",
+  "triangles": 18240,
+  "glb_bytes": 586016,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_dreads",
+  "kind": "hair",
+  "strands": 220,
+  "params": {
+   "top": 0.2,
+   "side": 0.22,
+   "back": 0.26,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.2,
+   "grav": 0.9,
+   "back_sweep": 0.0,
+   "curl": [
+    9.0,
+    0.0035
+   ],
+   "cut": null,
+   "n_roots": 220,
+   "width": 0.014,
+   "mode": "ropes",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.26
+  },
+  "color": "black",
+  "triangles": 17520,
+  "glb_bytes": 555148,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "box_braids",
+  "kind": "hair",
+  "strands": 240,
+  "params": {
+   "top": 0.2,
+   "side": 0.22,
+   "back": 0.28,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.35,
+   "lift_side": 0.12,
+   "grav": 1.0,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 240,
+   "width": 0.011,
+   "mode": "ropes",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.01,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.28
+  },
+  "color": "blue_black",
+  "triangles": 17264,
+  "glb_bytes": 548168,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "twists_medium",
+  "kind": "hair",
+  "strands": 260,
+  "params": {
+   "top": 0.1,
+   "side": 0.07,
+   "back": 0.09,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.8,
+   "lift_side": 0.5,
+   "grav": 0.45,
+   "back_sweep": 0.0,
+   "curl": [
+    7.0,
+    0.004
+   ],
+   "cut": null,
+   "n_roots": 260,
+   "width": 0.012,
+   "mode": "ropes",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.1
+  },
+  "color": "black",
+  "triangles": 18960,
+  "glb_bytes": 612976,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "freeform_locs",
+  "kind": "hair",
+  "strands": 200,
+  "params": {
+   "top": 0.14,
+   "side": 0.14,
+   "back": 0.16,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.6,
+   "lift_side": 0.3,
+   "grav": 0.75,
+   "back_sweep": 0.0,
+   "curl": [
+    2.5,
+    0.006
+   ],
+   "cut": null,
+   "n_roots": 200,
+   "width": 0.016,
+   "mode": "ropes",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.12,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.16
+  },
+  "color": "ginger",
+  "triangles": 14400,
+  "glb_bytes": 442404,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "short_salt_pepper",
+  "kind": "hair",
+  "strands": 1100,
+  "params": {
+   "top": 0.022,
+   "side": 0.008,
+   "back": 0.008,
+   "front": null,
+   "fade": [
+    0.003,
+    0.0,
+    0.05
+   ],
+   "comb": [
+    0.4,
+    -0.5,
+    0.0
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.25,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1100,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "salt_pepper",
+  "triangles": 20600,
+  "glb_bytes": 735256,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "blond_swept_back",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.048,
+   "side": 0.014,
+   "back": 0.02,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.0,
+    1.0,
+    0.1
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.2,
+   "lift_side": 0.08,
+   "grav": 0.5,
+   "back_sweep": 0.8,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.035,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "blond",
+  "triangles": 23600,
+  "glb_bytes": 872356,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "messy_medium",
+  "kind": "hair",
+  "strands": 1400,
+  "params": {
+   "top": 0.062,
+   "side": 0.03,
+   "back": 0.034,
+   "front": null,
+   "fade": null,
+   "comb": [
+    0.2,
+    -0.2,
+    0.3
+   ],
+   "front_comb": null,
+   "part": null,
+   "part_dir": 1.0,
+   "lift_top": 0.5,
+   "lift_side": 0.2,
+   "grav": 0.5,
+   "back_sweep": 0.0,
+   "curl": [
+    0,
+    0
+   ],
+   "cut": null,
+   "n_roots": 1400,
+   "width": 0.0098,
+   "mode": "normal",
+   "accept_x": 0.0,
+   "tie": null,
+   "hang": 0.0,
+   "bun": 0.0,
+   "hair_raise": 0.0,
+   "jitter": 0.18,
+   "hl": 0.3,
+   "spacing": 0.0,
+   "rope_len": 0.0
+  },
+  "color": "dark_brown",
+  "triangles": 23890,
+  "glb_bytes": 874728,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "designer_stubble",
+  "kind": "beard",
+  "strands": 0,
+  "length_m": 0.0,
+  "mode": null,
+  "color": "black",
+  "triangles": 2992,
+  "glb_bytes": 398616,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "heavy_stubble",
+  "kind": "beard",
+  "strands": 700,
+  "length_m": 0.0045,
+  "mode": "down",
+  "color": "black",
+  "triangles": 7860,
+  "glb_bytes": 637312,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "five_oclock_shadow",
+  "kind": "beard",
+  "strands": 0,
+  "length_m": 0.0,
+  "mode": null,
+  "color": "dark_brown",
+  "triangles": 3304,
+  "glb_bytes": 465888,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "patchy_stubble",
+  "kind": "beard",
+  "strands": 260,
+  "length_m": 0.006,
+  "mode": "down",
+  "color": "dark_brown",
+  "triangles": 4426,
+  "glb_bytes": 554620,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "stubble_goatee",
+  "kind": "beard",
+  "strands": 0,
+  "length_m": 0.0,
+  "mode": null,
+  "color": "black",
+  "triangles": 1046,
+  "glb_bytes": 330876,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "corporate_beard",
+  "kind": "beard",
+  "strands": 1300,
+  "length_m": 0.012,
+  "mode": "down",
+  "color": "dark_brown",
+  "triangles": 11008,
+  "glb_bytes": 937488,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "trimmed_beard",
+  "kind": "beard",
+  "strands": 1200,
+  "length_m": 0.01,
+  "mode": "down",
+  "color": "brown",
+  "triangles": 10270,
+  "glb_bytes": 945248,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "scruff_beard",
+  "kind": "beard",
+  "strands": 950,
+  "length_m": 0.009,
+  "mode": "down",
+  "color": "chestnut",
+  "triangles": 8876,
+  "glb_bytes": 898392,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "tapered_beard",
+  "kind": "beard",
+  "strands": 1400,
+  "length_m": 0.018,
+  "mode": "down",
+  "color": "black",
+  "triangles": 10606,
+  "glb_bytes": 858304,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "ducktail_beard",
+  "kind": "beard",
+  "strands": 1500,
+  "length_m": 0.03,
+  "mode": "point",
+  "color": "brown",
+  "triangles": 11368,
+  "glb_bytes": 990868,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "rounded_beard",
+  "kind": "beard",
+  "strands": 1500,
+  "length_m": 0.024,
+  "mode": "down",
+  "color": "chestnut",
+  "triangles": 12794,
+  "glb_bytes": 1098248,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "square_beard",
+  "kind": "beard",
+  "strands": 1500,
+  "length_m": 0.03,
+  "mode": "down",
+  "color": "black",
+  "triangles": 13200,
+  "glb_bytes": 979468,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "garibaldi_beard",
+  "kind": "beard",
+  "strands": 2000,
+  "length_m": 0.055,
+  "mode": "down",
+  "color": "dirty_blond",
+  "triangles": 20938,
+  "glb_bytes": 1484452,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "long_full_beard",
+  "kind": "beard",
+  "strands": 2000,
+  "length_m": 0.075,
+  "mode": "down",
+  "color": "dark_brown",
+  "triangles": 28180,
+  "glb_bytes": 1663764,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "viking_beard",
+  "kind": "beard",
+  "strands": 2100,
+  "length_m": 0.085,
+  "mode": "down",
+  "color": "ginger",
+  "triangles": 33062,
+  "glb_bytes": 1948212,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "wizard_beard",
+  "kind": "beard",
+  "strands": 2100,
+  "length_m": 0.115,
+  "mode": "down",
+  "color": "white",
+  "triangles": 42118,
+  "glb_bytes": 2350420,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "verdi_beard",
+  "kind": "beard",
+  "strands": 1800,
+  "length_m": 0.05,
+  "mode": "point",
+  "color": "salt_pepper",
+  "triangles": 17450,
+  "glb_bytes": 1271496,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "lumberjack_beard",
+  "kind": "beard",
+  "strands": 2000,
+  "length_m": 0.048,
+  "mode": "down",
+  "color": "auburn",
+  "triangles": 18550,
+  "glb_bytes": 1362748,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "van_dyke",
+  "kind": "beard",
+  "strands": 750,
+  "length_m": 0.028,
+  "mode": "mix",
+  "color": "black",
+  "triangles": 5358,
+  "glb_bytes": 589800,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "extended_goatee",
+  "kind": "beard",
+  "strands": 1000,
+  "length_m": 0.03,
+  "mode": "mix",
+  "color": "brown",
+  "triangles": 7408,
+  "glb_bytes": 791476,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "circle_beard",
+  "kind": "beard",
+  "strands": 900,
+  "length_m": 0.02,
+  "mode": "mix",
+  "color": "dark_brown",
+  "triangles": 6918,
+  "glb_bytes": 732264,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "balbo",
+  "kind": "beard",
+  "strands": 1000,
+  "length_m": 0.03,
+  "mode": "mix",
+  "color": "black",
+  "triangles": 7266,
+  "glb_bytes": 685968,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "anchor_beard",
+  "kind": "beard",
+  "strands": 800,
+  "length_m": 0.014,
+  "mode": "mix",
+  "color": "black",
+  "triangles": 5540,
+  "glb_bytes": 600432,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "soul_patch",
+  "kind": "beard",
+  "strands": 140,
+  "length_m": 0.02,
+  "mode": "down",
+  "color": "dark_brown",
+  "triangles": 908,
+  "glb_bytes": 425568,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "chin_puff",
+  "kind": "beard",
+  "strands": 320,
+  "length_m": 0.03,
+  "mode": "down",
+  "color": "chestnut",
+  "triangles": 2316,
+  "glb_bytes": 554632,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "chin_strap",
+  "kind": "beard",
+  "strands": 800,
+  "length_m": 0.01,
+  "mode": "down",
+  "color": "black",
+  "triangles": 5170,
+  "glb_bytes": 579416,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "chin_curtain",
+  "kind": "beard",
+  "strands": 1200,
+  "length_m": 0.05,
+  "mode": "down",
+  "color": "grey",
+  "triangles": 11356,
+  "glb_bytes": 994348,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "pointed_goatee",
+  "kind": "beard",
+  "strands": 600,
+  "length_m": 0.048,
+  "mode": "point",
+  "color": "black",
+  "triangles": 5568,
+  "glb_bytes": 582372,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "imperial_beard",
+  "kind": "beard",
+  "strands": 850,
+  "length_m": 0.022,
+  "mode": "mix",
+  "color": "salt_pepper",
+  "triangles": 6142,
+  "glb_bytes": 723812,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "spade_beard",
+  "kind": "beard",
+  "strands": 1300,
+  "length_m": 0.036,
+  "mode": "point",
+  "color": "dark_brown",
+  "triangles": 9788,
+  "glb_bytes": 864848,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "handlebar_mustache",
+  "kind": "beard",
+  "strands": 560,
+  "length_m": 0.022,
+  "mode": "out",
+  "color": "chestnut",
+  "triangles": 4088,
+  "glb_bytes": 641840,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "walrus_mustache",
+  "kind": "beard",
+  "strands": 800,
+  "length_m": 0.032,
+  "mode": "out",
+  "color": "salt_pepper",
+  "triangles": 5632,
+  "glb_bytes": 695540,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "pencil_mustache",
+  "kind": "beard",
+  "strands": 300,
+  "length_m": 0.008,
+  "mode": "out",
+  "color": "black",
+  "triangles": 2000,
+  "glb_bytes": 415848,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "fu_manchu",
+  "kind": "beard",
+  "strands": 700,
+  "length_m": 0.055,
+  "mode": "mix",
+  "color": "black",
+  "triangles": 6894,
+  "glb_bytes": 645784,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "horseshoe_mustache",
+  "kind": "beard",
+  "strands": 800,
+  "length_m": 0.026,
+  "mode": "mix",
+  "color": "dark_brown",
+  "triangles": 5708,
+  "glb_bytes": 674748,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "chevron_mustache",
+  "kind": "beard",
+  "strands": 600,
+  "length_m": 0.017,
+  "mode": "out",
+  "color": "brown",
+  "triangles": 4168,
+  "glb_bytes": 621716,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "english_mustache",
+  "kind": "beard",
+  "strands": 420,
+  "length_m": 0.021,
+  "mode": "out",
+  "color": "chestnut",
+  "triangles": 2900,
+  "glb_bytes": 583476,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "toothbrush_mustache",
+  "kind": "beard",
+  "strands": 300,
+  "length_m": 0.01,
+  "mode": "down",
+  "color": "black",
+  "triangles": 1980,
+  "glb_bytes": 415968,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "dali_mustache",
+  "kind": "beard",
+  "strands": 340,
+  "length_m": 0.02,
+  "mode": "out",
+  "color": "black",
+  "triangles": 2272,
+  "glb_bytes": 433512,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "zappa_style",
+  "kind": "beard",
+  "strands": 640,
+  "length_m": 0.022,
+  "mode": "mix",
+  "color": "black",
+  "triangles": 4392,
+  "glb_bytes": 536308,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "mutton_chops",
+  "kind": "beard",
+  "strands": 1000,
+  "length_m": 0.035,
+  "mode": "down",
+  "color": "brown",
+  "triangles": 6844,
+  "glb_bytes": 779280,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "friendly_mutton_chops",
+  "kind": "beard",
+  "strands": 1300,
+  "length_m": 0.03,
+  "mode": "mix",
+  "color": "auburn",
+  "triangles": 9368,
+  "glb_bytes": 919080,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "sideburns",
+  "kind": "beard",
+  "strands": 520,
+  "length_m": 0.02,
+  "mode": "down",
+  "color": "dark_brown",
+  "triangles": 3574,
+  "glb_bytes": 567044,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "old_dutch",
+  "kind": "beard",
+  "strands": 1100,
+  "length_m": 0.03,
+  "mode": "down",
+  "color": "grey",
+  "triangles": 8178,
+  "glb_bytes": 878180,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ },
+ {
+  "style": "hulihee",
+  "kind": "beard",
+  "strands": 1100,
+  "length_m": 0.026,
+  "mode": "mix",
+  "color": "salt_pepper",
+  "triangles": 8324,
+  "glb_bytes": 854944,
+  "head_reference": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radii": [
+    0.078,
+    0.095,
+    0.115
+   ],
+   "face_centre": [
+    0.0,
+    -0.012,
+    -0.04
+   ],
+   "face_radii": [
+    0.071,
+    0.088,
+    0.078
+   ]
+  }
+ }
+]

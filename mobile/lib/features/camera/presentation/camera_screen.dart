@@ -17,6 +17,7 @@ import '../application/camera_state.dart';
 import '../ar/face_debug_painter.dart';
 import '../domain/camera_models.dart';
 import '../domain/face_models.dart';
+import '../../custom_ar/prototype/presentation/custom_ar_debug_overlay.dart';
 import 'camera_status_views.dart';
 import '../../filters/presentation/filter_browser.dart';
 
@@ -213,6 +214,9 @@ class _Preview extends ConsumerWidget {
           ),
         // AR engine output (filters) sits directly over the preview.
         engine.buildOverlay(context),
+        // Development only: the custom 3D engine's landmarks, boxes and numbers (the button is hidden in production).
+        if (state.debugOverlay && state.backend == CameraBackend.custom3d)
+          CustomArDebugOverlay(camera: controller.customCamera, engine: controller.customEngine),
         if (state.debugOverlay && state.faceFrame.faces.isNotEmpty)
           IgnorePointer(
             child: CustomPaint(painter: FaceDebugPainter(state.faceFrame), size: Size.infinite),
@@ -260,8 +264,8 @@ class _TopBar extends ConsumerWidget {
               tooltip: l10n.cameraGallery,
               onPressed: () => context.push(AppRoutes.gallery),
             ),
-          // The face-tracking diagnostic belongs to the ML Kit pipeline; Camera Kit tracks natively.
-          if (state.isReady && !config.isProduction && state.backend == CameraBackend.overlay)
+          // The face-tracking diagnostic belongs to the ML Kit pipeline (2D) and to the custom 3D engine; Camera Kit tracks natively.
+          if (state.isReady && !config.isProduction && state.backend != CameraBackend.cameraKit)
             _RoundButton(
               icon: Icons.face_retouching_natural,
               tooltip: state.debugOverlay ? l10n.cameraTrackingHide : l10n.cameraTrackingShow,

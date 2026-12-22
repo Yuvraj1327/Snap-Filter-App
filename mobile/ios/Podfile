@@ -31,6 +31,13 @@ target 'Runner' do
   use_frameworks!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  # On-device face tracking (custom AR engine, phase 2). Deprecated upstream in favour of Swift Package Manager, but it is the
+  # last distribution with the Objective-C API that ios/Runner/CustomAr is written against. See docs/MEDIAPIPE_FACE_TRACKING.md.
+  pod 'MediaPipeTasksVision', '1.0.1'
+  # 3D renderer (custom AR engine, phase 3): Google Filament + gltfio. Pinned to the SAME version as Android (1.75.1; Android
+  # 1.76+ needs compileSdk 37). The CocoaPods trunk copy stops at 1.72.0, so the official podspec of the release tag is used.
+  # It downloads the release archive (32 MB) at `pod install` time only; nothing is fetched at runtime.
+  pod 'Filament/gltfio_core', :podspec => 'https://raw.githubusercontent.com/google/filament/v1.75.1/ios/CocoaPods/Filament.podspec'
   target 'RunnerTests' do
     inherit! :search_paths
   end

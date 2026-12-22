@@ -376,5 +376,14 @@
   "homeRemoveFavourite": "पसंदीदा से हटाएँ",
   "homeSectionLoadFailed": "अभी लुक लोड नहीं हो सके।",
   "homeNoLooks": "अभी कोई लुक उपलब्ध नहीं है।",
-  "exploreTitle": "एक्सप्लोर"
+  "exploreTitle": "एक्सप्लोर",
+  "exploreChip3dAr": "3D AR",
+  "exploreChipLegacy2d": "पुराने 2D फ़िल्टर",
+  "cameraNoticeCustomUnavailable": "3D हेयरस्टाइल और दाढ़ी इस डिवाइस पर उपलब्ध नहीं हैं।",
+  "settingsCustomModelsTitle": "डाउनलोड किए गए 3D फ़िल्टर",
+  "settingsCustomModelsSubtitle": "{count, plural, =0{कुछ भी डाउनलोड नहीं} =1{1 फ़िल्टर, {size}} other{{count} फ़िल्टर, {size}}}",
+  "settingsCustomModelsClear": "डाउनलोड किए गए 3D फ़िल्टर हटाएँ",
+  "settingsCustomModelsClearBody": "इन्हें कभी भी दोबारा डाउनलोड किया जा सकता है। आपकी फ़ोटो और सेटिंग्स नहीं बदलेंगी।",
+  "settingsCustomModelsCleared": "डाउनलोड किए गए 3D फ़िल्टर हटा दिए गए।",
+  "customFilterBundled": "शामिल"
 }

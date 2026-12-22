@@ -1,0 +1,70 @@
+{
+ "style": "viking_swept",
+ "kind": "hair",
+ "strands": 1600,
+ "params": {
+  "top": 0.11,
+  "side": 0.09,
+  "back": 0.15,
+  "front": null,
+  "fade": [
+   0.004,
+   0.0,
+   0.04
+  ],
+  "comb": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.15,
+  "lift_side": 0.08,
+  "grav": 0.8,
+  "back_sweep": 0.9,
+  "curl": [
+   0,
+   0
+  ],
+  "cut": null,
+  "n_roots": 1600,
+  "width": 0.0098,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "dirty_blond",
+ "triangles": 38432,
+ "glb_bytes": 1446152,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

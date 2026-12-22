@@ -1,0 +1,32 @@
+{
+ "style": "heavy_stubble",
+ "kind": "beard",
+ "strands": 700,
+ "length_m": 0.0045,
+ "mode": "down",
+ "color": "black",
+ "triangles": 7860,
+ "glb_bytes": 637312,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

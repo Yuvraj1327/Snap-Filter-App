@@ -38,7 +38,26 @@ class CatalogService:
             (r["thumbnail_path"] for r in rows),
             self.settings.signed_url_ttl_seconds,
         )
-        return [FilterSummary(**self._safe_placement(r), thumbnail_url=urls.get(r["thumbnail_path"])) for r in rows]
+        return [
+            FilterSummary(**self._safe_placement(r), model=self._public_model(r), thumbnail_url=urls.get(r["thumbnail_path"]))
+            for r in rows
+        ]
+
+    @staticmethod
+    def _public_model(row: Row) -> dict | None:
+        """What a customer's app needs to use a custom 3D model. Internals (problems, warnings, admin notes) stay internal."""
+        if row.get("provider") != "custom_3d" or not row.get("model_meta"):
+            return None
+        meta = row["model_meta"]
+        stats = meta.get("stats") or {}
+        return {
+            "schema": meta.get("schema"),
+            "kind": meta.get("kind"),
+            "sha256": row.get("model_sha256"),
+            "bytes": row.get("model_bytes"),
+            "triangles": stats.get("triangles"),
+            "fit": meta.get("fit"),
+        }
 
     @staticmethod
     def _safe_placement(row: Row) -> Row:
@@ -50,8 +69,12 @@ class CatalogService:
                 return {**row, "placement": None}
         return row
 
-    def list_filters(self, page: PageParams, *, category_id: UUID | None, q: str | None) -> Page[FilterSummary]:
-        rows, total = self.filters.list_active(category_id=category_id, q=q, limit=page.page_size, offset=page.offset)
+    def list_filters(
+        self, page: PageParams, *, category_id: UUID | None, q: str | None, provider: str | None = None
+    ) -> Page[FilterSummary]:
+        rows, total = self.filters.list_active(
+            category_id=category_id, q=q, limit=page.page_size, offset=page.offset, provider=provider
+        )
         return Page(items=self._summaries(rows), total=total, page=page.page, page_size=page.page_size)
 
     def featured(self, limit: int = 20) -> list[FilterSummary]:

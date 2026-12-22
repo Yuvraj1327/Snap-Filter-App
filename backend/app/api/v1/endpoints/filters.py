@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Query
 
 from app.api.deps import CatalogServiceDep, CurrentUserDep
-from app.schemas.catalog import FilterAssetAccess, FilterPreview, FilterSummary
+from app.schemas.catalog import FilterAssetAccess, FilterPreview, FilterSummary, Provider
 from app.schemas.common import Page
 from app.utils.pagination import PageDep
 
@@ -26,8 +26,9 @@ def list_filters(
     q: Annotated[
         str | None, Query(min_length=1, max_length=100, description="Search name/description/category")
     ] = None,
+    provider: Annotated[Provider | None, Query(description="Only filters run by this engine")] = None,
 ) -> Page[FilterSummary]:
-    return service.list_filters(page, category_id=category_id, q=q)
+    return service.list_filters(page, category_id=category_id, q=q, provider=provider)
 
 
 @router.get(

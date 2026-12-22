@@ -8,6 +8,9 @@ import '../../../routing/app_routes.dart';
 import '../../../shared/widgets/wave_page.dart';
 import '../../../theme/app_spacing.dart';
 import '../../ads/presentation/ad_banner.dart';
+import '../../custom_ar/face_tracking/face_tracking_debug_flag.dart';
+import '../../custom_ar/prototype/application/custom_ar_providers.dart';
+import '../../custom_ar/renderer/ar_renderer_debug_flag.dart';
 import '../../localization/application/locale_controller.dart';
 import '../../localization/supported_languages.dart';
 import '../../profile/presentation/profile_avatar.dart';
@@ -100,6 +103,7 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: languageName, key: const Key('settings-language')),
             tile(Icons.notifications_none, l10n.settingsNotifications, AppRoutes.notificationSettings,
                 subtitle: l10n.settingsNotificationsSubtitle, key: const Key('settings-notifications')),
+            const _DownloadedModelsTile(),
           ]),
           section(Icons.workspace_premium_outlined, l10n.settingsMembership, [
             tile(Icons.workspace_premium_outlined, l10n.settingsSubscription, AppRoutes.subscription,
@@ -115,6 +119,16 @@ class SettingsScreen extends ConsumerWidget {
             tile(Icons.info_outline, l10n.settingsAboutApp, AppRoutes.about,
                 subtitle: l10n.settingsAboutSubtitle, key: const Key('settings-about')),
           ]),
+          // Development-only entries (builds made with --dart-define=FACE_TRACKING_DEBUG=true / AR_RENDERER_DEBUG=true); absent from production.
+          if (faceTrackingDebugEnabled || arRendererDebugEnabled)
+            section(Icons.bug_report_outlined, 'Developer', [
+              if (faceTrackingDebugEnabled)
+                tile(Icons.face_retouching_natural, 'Face tracking (dev)', AppRoutes.faceTrackingDebug,
+                    subtitle: 'MediaPipe landmarks, pose and FPS', key: const Key('settings-face-tracking-debug')),
+              if (arRendererDebugEnabled)
+                tile(Icons.view_in_ar_outlined, '3D renderer (dev)', AppRoutes.arRendererDebug,
+                    subtitle: 'Filament GLB models, transform, FPS', key: const Key('settings-ar-renderer-debug')),
+            ]),
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(
             key: const Key('settings-logout'),
@@ -131,6 +145,52 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
       bottomNavigationBar: const AdBanner(),
+    );
+  }
+}
+
+
+/// Storage used by downloaded 3D filters, with a button that deletes them. Only the model files go: photos, account data and
+/// settings are not stored there and are never touched.
+class _DownloadedModelsTile extends ConsumerWidget {
+  const _DownloadedModelsTile();
+
+  static String _size(int bytes) => bytes < 1024 * 1024 ? '${(bytes / 1024).ceil()} KB' : '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final stored = ref.watch(customArStoredProvider).value ?? (count: 0, bytes: 0);
+    return ListTile(
+      key: const Key('settings-3d-models'),
+      leading: const Icon(Icons.view_in_ar_outlined, size: 28),
+      title: Text(l10n.settingsCustomModelsTitle),
+      subtitle: Text(l10n.settingsCustomModelsSubtitle(stored.count, _size(stored.bytes))),
+      trailing: stored.count == 0 ? null : const Icon(Icons.delete_outline),
+      onTap: stored.count == 0
+          ? null
+          : () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text(l10n.settingsCustomModelsClear),
+                  content: Text(l10n.settingsCustomModelsClearBody),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.commonCancel)),
+                    FilledButton(
+                      key: const Key('settings-3d-models-confirm'),
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: Text(l10n.settingsCustomModelsClear),
+                    ),
+                  ],
+                ),
+              );
+              if (ok != true) return;
+              await ref.read(customArModelStoreProvider).clear();
+              ref.invalidate(customArStoredProvider);
+              messenger.showSnackBar(SnackBar(content: Text(l10n.settingsCustomModelsCleared)));
+            },
     );
   }
 }

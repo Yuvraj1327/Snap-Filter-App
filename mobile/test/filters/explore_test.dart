@@ -209,7 +209,7 @@ void main() {
       expect(find.byKey(const Key('source-badge-ar3d')), findsOneWidget);
       expect(find.text('2D Filter'), findsNWidgets(3));
       expect(find.text('Snap AR'), findsOneWidget);
-      expect(find.text('3D AR'), findsOneWidget);
+      expect(find.text('3D AR'), findsWidgets); // the Lens card's badge (and the 3D AR tab when it is on screen)
       expect(find.text('Hairstyles'), findsWidgets); // category line of a card (and the chip)
       expect(find.byType(Image), findsWidgets); // thumbnails: bundled asset images and a network one
       // Browsing never touches either camera.
@@ -219,14 +219,14 @@ void main() {
 
     testWidgets('chips and search narrow the list; clearing restores it', (tester) async {
       await openExplore(tester);
-      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(-500, 0)); // reveal the last chip
+      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(-1200, 0)); // reveal the last chip
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('explore-snap')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('explore-card-lens:G1:L1')), findsOneWidget);
       expect(find.byKey(const Key('explore-card-2d:f-wave')), findsNothing);
 
-      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(500, 0));
+      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(1200, 0));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('explore-beards')));
       await tester.pumpAndSettle();
@@ -234,7 +234,7 @@ void main() {
       expect(find.byKey(const Key('explore-card-lens:G3:L3')), findsOneWidget);
       expect(find.byKey(const Key('explore-card-lens:G1:L1')), findsNothing);
 
-      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(500, 0));
+      await tester.drag(find.byKey(const Key('explore-categories')), const Offset(1200, 0));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('explore-all')));
       await tester.enterText(find.byKey(const Key('explore-search')), 'wave');

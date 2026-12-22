@@ -1,0 +1,32 @@
+{
+ "style": "english_mustache",
+ "kind": "beard",
+ "strands": 420,
+ "length_m": 0.021,
+ "mode": "out",
+ "color": "chestnut",
+ "triangles": 2900,
+ "glb_bytes": 583476,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "style": "surfer_hair",
+ "kind": "hair",
+ "strands": 1400,
+ "params": {
+  "top": 0.07,
+  "side": 0.06,
+  "back": 0.062,
+  "front": 0.078,
+  "fade": null,
+  "comb": [
+   0.3,
+   -0.3,
+   -0.05
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.3,
+  "lift_side": 0.08,
+  "grav": 0.7,
+  "back_sweep": 0.0,
+  "curl": [
+   1.2,
+   0.008
+  ],
+  "cut": null,
+  "n_roots": 1400,
+  "width": 0.0098,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.07,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "blond",
+ "triangles": 43200,
+ "glb_bytes": 1615588,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

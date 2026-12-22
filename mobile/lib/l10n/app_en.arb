@@ -582,7 +582,16 @@
   "onboardingGetStarted": "Get Started",
   "onboardingStartExploring": "Start Exploring",
   "onboardingPageOf": "Page {current} of {total}",
-  "@onboardingPageOf": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@onboardingPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingTitle1": "Find Your *New Look*",
   "onboardingSubtitle1": "Try amazing hairstyles and beard styles with AI filters.",
   "onboardingTitle2": "Your Hair.\n*Your Style.*",
@@ -610,11 +619,39 @@
   "homePopular": "Popular Collections",
   "homeSeeAll": "See All",
   "homeLooksCount": "{count, plural, =1{1 Look} other{{count} Looks}}",
-  "@homeLooksCount": {"placeholders": {"count": {"type": "int"}}},
+  "@homeLooksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "homeTryNow": "Try Your Look Now",
   "homeAddFavourite": "Add to favourites",
   "homeRemoveFavourite": "Remove from favourites",
   "homeSectionLoadFailed": "Couldn't load looks right now.",
   "homeNoLooks": "No looks available yet.",
-  "exploreTitle": "Explore"
+  "exploreTitle": "Explore",
+  "exploreChip3dAr": "3D AR",
+  "exploreChipLegacy2d": "Legacy 2D Filters",
+  "cameraNoticeCustomUnavailable": "3D hairstyles and beards are not available on this device.",
+  "settingsCustomModelsTitle": "Downloaded 3D filters",
+  "@settingsCustomModelsTitle": {
+    "description": "Settings tile: the 3D hairstyle/beard models stored on the device"
+  },
+  "settingsCustomModelsSubtitle": "{count, plural, =0{None downloaded} =1{1 filter, {size}} other{{count} filters, {size}}}",
+  "@settingsCustomModelsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomModelsClear": "Delete downloaded 3D filters",
+  "settingsCustomModelsClearBody": "They can be downloaded again any time. Your photos and settings are not touched.",
+  "settingsCustomModelsCleared": "Downloaded 3D filters deleted.",
+  "customFilterBundled": "Included"
 }

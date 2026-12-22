@@ -43,6 +43,7 @@ String cameraNoticeText(AppLocalizations l10n, CameraNotice notice) {
     CameraNoticeKind.trackingUnavailable => l10n.cameraNoticeTracking,
     CameraNoticeKind.engineUnavailable => l10n.cameraNoticeEngine,
     CameraNoticeKind.snapUnavailable => l10n.cameraNoticeSnapUnavailable,
+    CameraNoticeKind.customUnavailable => l10n.cameraNoticeCustomUnavailable,
     CameraNoticeKind.filterGone => l10n.cameraNoticeFilterGone(name),
     CameraNoticeKind.filterOffline => l10n.cameraNoticeFilterOffline(name),
     CameraNoticeKind.filterLoadFailed => l10n.cameraNoticeFilterLoad(name),

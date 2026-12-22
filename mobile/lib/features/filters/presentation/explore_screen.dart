@@ -11,7 +11,7 @@ import '../domain/explore_filter.dart';
 import 'explore_filter_card.dart';
 
 /// Explore: one library of every usable look, whichever engine runs it (2D filters, Snap Lenses, published 3D
-/// Lenses). Search, chips (All / Hairstyles / Beards / Snap Lenses) and a source badge on each card; browsing
+/// Lenses). Search, chips (All / Hairstyles / Beards / 3D AR / Legacy 2D Filters, plus Snap Lenses where Camera Kit runs) and a source badge on each card; browsing
 /// never opens the camera. "Try On" opens it with that filter, in the engine the filter needs.
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({this.initialCategoryId, super.key});
@@ -25,7 +25,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _search = TextEditingController();
-  LookCategory? _chip;
+  ExploreTab _tab = ExploreTab.all;
   bool _initialApplied = false;
 
   @override
@@ -41,7 +41,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     if (categories == null) return;
     _initialApplied = true;
     for (final c in categories) {
-      if (c.id == id) _chip = lookCategoryForText(c.name);
+      if (c.id == id) {
+        _tab = switch (lookCategoryForText(c.name)) {
+          LookCategory.hairstyles => ExploreTab.hairstyles,
+          LookCategory.beards => ExploreTab.beards,
+          LookCategory.snapLenses => ExploreTab.snap,
+          null => ExploreTab.all,
+        };
+      }
     }
   }
 
@@ -52,15 +59,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     _applyInitialCategory();
     final library = ref.watch(exploreFiltersProvider);
 
-    Widget chip(String label, LookCategory? value, Key key) {
-      final selected = _chip == value;
+    Widget chip(String label, ExploreTab value, Key key) {
+      final selected = _tab == value;
       return Padding(
         padding: const EdgeInsets.only(right: 8),
         child: ChoiceChip(
           key: key,
           label: Text(label),
           selected: selected,
-          onSelected: (_) => setState(() => _chip = value),
+          onSelected: (_) => setState(() => _tab = value),
           showCheckmark: false,
           selectedColor: style.accent,
           labelStyle: TextStyle(color: selected ? Colors.white : style.navy, fontWeight: FontWeight.w600),
@@ -107,10 +114,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                chip(l10n.filtersAll, null, const Key('explore-all')),
-                chip(l10n.exploreChipHairstyles, LookCategory.hairstyles, const Key('explore-hairstyles')),
-                chip(l10n.exploreChipBeards, LookCategory.beards, const Key('explore-beards')),
-                chip(l10n.exploreChipSnap, LookCategory.snapLenses, const Key('explore-snap')),
+                chip(l10n.filtersAll, ExploreTab.all, const Key('explore-all')),
+                chip(l10n.exploreChipHairstyles, ExploreTab.hairstyles, const Key('explore-hairstyles')),
+                chip(l10n.exploreChipBeards, ExploreTab.beards, const Key('explore-beards')),
+                chip(l10n.exploreChip3dAr, ExploreTab.ar3d, const Key('explore-3d')),
+                chip(l10n.exploreChipLegacy2d, ExploreTab.legacy2d, const Key('explore-legacy2d')),
+                // Snap Lenses exist only where Camera Kit runs (otherwise the chip would always be empty).
+                if (library.value?.any(ExploreTab.snap.matches) ?? false)
+                  chip(l10n.exploreChipSnap, ExploreTab.snap, const Key('explore-snap')),
               ],
             ),
           ),
@@ -131,7 +142,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 ),
               ),
               data: (all) {
-                final shown = filterExplore(all, query: _search.text, category: _chip);
+                final shown = filterExplore(all, query: _search.text, tab: _tab);
                 if (shown.isEmpty) {
                   final searching = all.isNotEmpty;
                   return Center(

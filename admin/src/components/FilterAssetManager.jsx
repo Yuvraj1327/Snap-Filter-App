@@ -9,6 +9,7 @@ import { useAction } from '../hooks/useAction.js'
 import { filtersService } from '../services/filtersService.js'
 import { errorMessage } from '../utils/errors.js'
 import { fileName, missingFiles, SLOTS } from '../utils/filterAssets.js'
+import { formatBytes, isModelFilter } from '../utils/model3d.js'
 import { validateImageFile } from '../utils/validation.js'
 
 function Slot({ slot, filter, onUpdated }) {
@@ -66,11 +67,21 @@ export default function FilterAssetManager({ filter: initial, onClose, onChanged
   const [filter, setFilter] = useState(initial)
   const update = (next) => (setFilter(next), onChanged())
   const missing = missingFiles(filter)
+  // A 3D model is replaced only by uploading a new .glb (it is analysed and fitted again); its file cannot be swapped here for
+  // an arbitrary one, so the AR-asset slot is replaced by a read-only description. Thumbnail and preview stay editable.
+  const model = isModelFilter(filter)
+  const slots = model ? SLOTS.filter((s) => s.kind !== 'asset') : SLOTS
   return (
     <Modal title={`Files for ${filter.name}`} onClose={onClose} wide footer={<Button onClick={onClose}>Done</Button>}>
       <div className="stack">
-        {filter.is_active ? <Notice>This filter is live. Replacing a file takes effect immediately; the old file is deleted.</Notice> : missing.length > 0 ? <Notice tone="warning">Still needed before it can be enabled: {missing.filter((m) => m !== 'Preview').join(', ') || 'nothing (the preview is optional)'}.</Notice> : <Notice tone="success">All required files are uploaded. You can enable the filter from the list.</Notice>}
-        {SLOTS.map((slot) => <Slot key={slot.kind} slot={slot} filter={filter} onUpdated={update} />)}
+        {filter.is_active ? <Notice>This filter is live. Replacing a file takes effect immediately; the old file is deleted.</Notice> : missing.filter((m) => !model || m !== 'AR asset').length > 0 ? <Notice tone="warning">Still needed before it can be enabled: {missing.filter((m) => m !== 'Preview').join(', ') || 'nothing (the preview is optional)'}.</Notice> : <Notice tone="success">All required files are uploaded. You can enable the filter from the list.</Notice>}
+        {model && (
+          <Notice>
+            <strong>3D model</strong>: {fileName(filter.asset_path) ?? 'missing'} ({formatBytes(filter.model_bytes)}). To replace the model, upload
+            a new .glb with <em>Upload 3D model</em>; it is analysed and aligned again. Only the thumbnail and preview can be changed here.
+          </Notice>
+        )}
+        {slots.map((slot) => <Slot key={slot.kind} slot={slot} filter={filter} onUpdated={update} />)}
       </div>
     </Modal>
   )

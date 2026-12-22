@@ -1287,4 +1287,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exploreTitle => 'एक्सप्लोर';
+
+  @override
+  String get exploreChip3dAr => '3D AR';
+
+  @override
+  String get exploreChipLegacy2d => 'पुराने 2D फ़िल्टर';
+
+  @override
+  String get cameraNoticeCustomUnavailable =>
+      '3D हेयरस्टाइल और दाढ़ी इस डिवाइस पर उपलब्ध नहीं हैं।';
+
+  @override
+  String get settingsCustomModelsTitle => 'डाउनलोड किए गए 3D फ़िल्टर';
+
+  @override
+  String settingsCustomModelsSubtitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़िल्टर, $size',
+      one: '1 फ़िल्टर, $size',
+      zero: 'कुछ भी डाउनलोड नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsCustomModelsClear => 'डाउनलोड किए गए 3D फ़िल्टर हटाएँ';
+
+  @override
+  String get settingsCustomModelsClearBody =>
+      'इन्हें कभी भी दोबारा डाउनलोड किया जा सकता है। आपकी फ़ोटो और सेटिंग्स नहीं बदलेंगी।';
+
+  @override
+  String get settingsCustomModelsCleared =>
+      'डाउनलोड किए गए 3D फ़िल्टर हटा दिए गए।';
+
+  @override
+  String get customFilterBundled => 'शामिल';
 }

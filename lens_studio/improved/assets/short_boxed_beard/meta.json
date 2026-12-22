@@ -1,0 +1,32 @@
+{
+ "style": "short_boxed_beard",
+ "kind": "beard",
+ "strands": 1500,
+ "length_m": 0.017,
+ "mode": "down",
+ "color": "brown",
+ "triangles": 12112,
+ "glb_bytes": 1048240,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

@@ -253,11 +253,36 @@ test('automatic filter upload: pick a picture and nothing else; no alignment con
   assert.doesNotMatch(html, /anchor|offset|rotation|scale|X\/Y/i)
 })
 
-test('filters page: the primary action is the automatic upload; the manual form stays available', async () => {
+test('filters page: 3D model and 2D picture uploads are separate actions; the manual form stays available', async () => {
   const { default: FiltersPage } = await load('/src/pages/FiltersPage.jsx')
   const html = await withAuth(signedIn, h(ToastShell, null, h(FiltersPage)), '/filters')
-  assert.match(html, />Upload filter</)
+  assert.match(html, />Upload 3D model</)
+  assert.match(html, />Upload 2D picture</)
   assert.match(html, />Add manually</)
+})
+
+test('3D model upload: a .glb, a name, Hairstyles or Beards and an optional thumbnail; no alignment controls anywhere', async () => {
+  const { default: Model3dUpload } = await load('/src/components/Model3dUpload.jsx')
+  const html = render(h(ToastShell, null, h(Model3dUpload, { onClose() {}, onChanged() {} })))
+  assert.match(html, /Upload 3D model/)
+  assert.match(html, /accept="\.glb,model\/gltf-binary"/)
+  assert.match(html, />Hairstyles</)
+  assert.match(html, />Beards</)
+  assert.match(html, /Thumbnail \(optional\)/)
+  assert.match(html, /Upload and analyse/)
+  assert.match(html, /flat pictures/)
+  assert.doesNotMatch(html, /type="range"|type="number"/)
+  assert.doesNotMatch(html, /<label[^>]*>[^<]*(offset|rotation|scale|anchor|X\/Y)/i)
+})
+
+test('filter asset manager: a 3D model has no AR-asset swap slot (only thumbnail / preview) and says how to replace it', async () => {
+  const { default: FilterAssetManager } = await load('/src/components/FilterAssetManager.jsx')
+  const filter = { id: 'm1', name: 'Pompadour', provider: 'custom_3d', is_active: false, asset_path: 'm1/asset-9-pompadour.glb', thumbnail_path: 'm1/thumb.webp', preview_path: null, model_bytes: 1234567 }
+  const html = render(h(ToastShell, null, h(FilterAssetManager, { filter, onClose() {}, onChanged() {} })))
+  assert.match(html, /3D model<\/strong>: asset-9-pompadour\.glb \(1\.2 MB\)/)
+  assert.match(html, /Upload 3D model/)
+  assert.doesNotMatch(html, /Upload ar asset|Replace ar asset/i)
+  assert.match(html, /Replace thumbnail/)
 })
 
 // ---------------------------------------------------------------- dashboard (reference design)

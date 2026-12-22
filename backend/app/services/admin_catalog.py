@@ -39,6 +39,8 @@ from app.services.filter_imaging import (
 )
 from app.services.filter_placement import validate_placement
 from app.services.media import sign_many
+from app.services.model_3d import GlbError, ModelAnalysis, analyze_glb
+from app.services.model_3d_preview import render_previews as render_model_previews
 from app.utils.pagination import PageParams
 
 logger = logging.getLogger(__name__)
@@ -223,9 +225,9 @@ class AdminCatalogService:
             check_lens_fields(merged["provider"], merged["lens_id"], merged["lens_group_id"])
         except ValueError as exc:
             raise UnprocessableError(str(exc), code="invalid_lens") from None
-        if current["is_active"] and merged["provider"] != "overlay_2d" and not merged["lens_id"]:
+        if current["is_active"] and merged["provider"] in ("snap_lens", "model_3d") and not merged["lens_id"]:
             raise UnprocessableError("Disable the filter before removing its Lens.", code="filter_not_ready")
-        if current["is_active"] and merged["provider"] == "overlay_2d" and not (
+        if current["is_active"] and merged["provider"] in ("overlay_2d", "custom_3d") and not (
             current["asset_path"] and current["thumbnail_path"]
         ):
             raise UnprocessableError("Disable the filter before switching it to a 2D filter without a picture.", code="filter_not_ready")
@@ -361,6 +363,111 @@ class AdminCatalogService:
             raise
         return self.get_filter(new_id)
 
+    # ======================= custom 3D models =======================
+    def auto_create_3d_filter(self, data: bytes, *, filename: str, kind: str, name: str | None = None) -> AdminFilterOut:
+        """GLB in, finished (inactive) 3D filter out. Nothing about alignment is typed in: the backend validates the file, measures it
+        against the fitting template, derives the fit profile and draws a thumbnail and preview. The stored GLB is the upload, byte for
+        byte (it is never re-encoded, so the original is preserved). It stays inactive until the admin publishes it, and it can only be
+        published when the analysis says `ok`."""
+        analysis = analyze_glb(data, force_kind=kind)
+        self._require_usable_model(analysis, kind)
+        try:
+            thumb, preview = render_model_previews(data, analysis.kind)
+        except GlbError as exc:
+            raise UnprocessableError(str(exc), code="model_invalid") from None
+
+        display_name = (name or "").strip() or self._suggest_name(filename)
+        new_id = self.filters.create(self._category_for_kind(kind), display_name, None, 0, provider="custom_3d")
+        uploaded: list[tuple[str, str]] = []
+        try:
+            paths = self._store_model(new_id, data, thumb, preview, analysis, uploaded)
+            self.filters.update(new_id, {**paths, **self._model_columns(analysis, data), "kind": kind})
+        except Exception:
+            self.filters.delete(new_id)
+            for bucket, path in uploaded:
+                self._remove_quietly(bucket, [path])
+            raise
+        return self.get_filter(new_id)
+
+    @staticmethod
+    def _require_usable_model(analysis: ModelAnalysis, kind: str) -> None:
+        if analysis.problems:
+            raise UnprocessableError(" ".join(analysis.problems), code="model_invalid")
+        detected = analysis.stats.get("detectedKind")
+        if detected and detected != kind:
+            raise UnprocessableError(
+                f"This model looks like a {'hairstyle' if detected == 'hair' else 'beard'}, but you filed it under "
+                f"{'Hairstyles' if kind == 'hair' else 'Beards'}. Pick the matching type.",
+                code="kind_mismatch",
+            )
+
+    def _store_model(
+        self, filter_id: UUID, data: bytes, thumb: bytes, preview: bytes, analysis: ModelAnalysis, uploaded: list[tuple[str, str]]
+    ) -> dict:
+        token = uuid.uuid4().hex[:8]
+        plan = (
+            ("asset_path", self.settings.supabase_bucket_filter_assets, f"{filter_id}/model-{token}.glb", data, "model/gltf-binary"),
+            ("thumbnail_path", self.settings.supabase_bucket_filter_previews, f"{filter_id}/thumbnail-{token}.webp", thumb, "image/webp"),
+            ("preview_path", self.settings.supabase_bucket_filter_previews, f"{filter_id}/preview-{token}.webp", preview, "image/webp"),
+        )
+        paths: dict[str, str] = {}
+        for field, bucket, path, blob, mime in plan:
+            self.storage.upload(bucket, path, blob, mime)
+            uploaded.append((bucket, path))
+            paths[field] = path
+        return paths
+
+    @staticmethod
+    def _model_columns(analysis: ModelAnalysis, data: bytes) -> dict:
+        return {
+            "model_meta": Jsonb({**analysis.to_meta(), "thumbnail": "automatic_schematic"}),
+            "model_sha256": analysis.stats["sha256"],
+            "model_bytes": len(data),
+        }
+
+    @staticmethod
+    def _require_publishable_model(row: Row) -> None:
+        meta = row.get("model_meta") or {}
+        if not (row["asset_path"] and row["thumbnail_path"] and row.get("model_sha256")):
+            raise UnprocessableError("A 3D filter needs its model and thumbnail before it can be enabled.", code="filter_not_ready")
+        if meta.get("status") != "ok":
+            why = (meta.get("problems") or meta.get("warnings") or ["The model analysis did not pass."])[0]
+            raise UnprocessableError(f"This model cannot be published yet: {why}", code="model_not_ready")
+
+    def _reprocess_model(self, row: Row) -> AdminFilterOut:
+        """Re-measure the stored GLB (after the analyzer improved) and redraw its previews. The GLB itself is only read."""
+        try:
+            data = self.storage.download(self.settings.supabase_bucket_filter_assets, row["asset_path"])
+        except (KeyError, FileNotFoundError):
+            raise UnprocessableError("The stored model could not be found.", code="no_original") from None
+        analysis = analyze_glb(data, force_kind=row["kind"])
+        self._require_usable_model(analysis, row["kind"])
+        if row["is_active"] and analysis.status != "ok":
+            raise UnprocessableError("Disable the filter first: the re-measured model no longer passes.", code="model_not_ready")
+        try:
+            thumb, preview = render_model_previews(data, analysis.kind)
+        except GlbError as exc:
+            raise UnprocessableError(str(exc), code="model_invalid") from None
+        bucket = self.settings.supabase_bucket_filter_previews
+        token = uuid.uuid4().hex[:8]
+        fresh: dict[str, str] = {}
+        uploaded: list[tuple[str, str]] = []
+        try:
+            for field, blob in (("thumbnail_path", thumb), ("preview_path", preview)):
+                path = f"{row['id']}/{field.split('_')[0]}-{token}.webp"
+                self.storage.upload(bucket, path, blob, "image/webp")
+                uploaded.append((bucket, path))
+                fresh[field] = path
+            self.filters.update(row["id"], {**fresh, **self._model_columns(analysis, data)})
+        except Exception:
+            for b, p in uploaded:
+                self._remove_quietly(b, [p])
+            raise
+        for field in ("thumbnail_path", "preview_path"):
+            if row[field] and row[field] != fresh[field]:
+                self._remove_quietly(bucket, [row[field]])
+        return self.get_filter(row["id"])
+
     def reprocess_filter(self, filter_id: UUID, kind: str | None = None) -> AdminFilterOut:
         """Rebuild the optimised asset, thumbnail, preview and placement from the stored ORIGINAL (after an
         analyzer improvement, or to fix a wrong type).
@@ -370,6 +477,8 @@ class AdminCatalogService:
         availability are kept.
         """
         row = self._row(filter_id)
+        if row["provider"] == "custom_3d":
+            return self._reprocess_model(row)
         original_path = row["original_path"]
         if not original_path:
             raise UnprocessableError(
@@ -443,7 +552,9 @@ class AdminCatalogService:
 
     def set_filter_active(self, filter_id: UUID, active: bool) -> AdminFilterOut:
         row = self._row(filter_id)
-        if active and row["provider"] != "overlay_2d":
+        if active and row["provider"] == "custom_3d":
+            self._require_publishable_model(row)
+        elif active and row["provider"] != "overlay_2d":
             # A Camera Kit Lens has no picture to upload; it is usable once the Lens is known.
             if not (row["lens_id"] and row["lens_group_id"]):
                 raise UnprocessableError(
@@ -455,7 +566,7 @@ class AdminCatalogService:
                 "A filter needs an uploaded asset and thumbnail before it can be enabled.",
                 code="filter_not_ready",
             )
-        if active:
+        if active and row["provider"] != "custom_3d":
             self._require_publishable_placement(row)
         self.filters.set_active(filter_id, active)
         return self.get_filter(filter_id)

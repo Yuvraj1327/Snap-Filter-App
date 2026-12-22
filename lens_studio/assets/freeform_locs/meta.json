@@ -1,0 +1,66 @@
+{
+ "style": "freeform_locs",
+ "kind": "hair",
+ "strands": 200,
+ "params": {
+  "top": 0.14,
+  "side": 0.14,
+  "back": 0.16,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.6,
+  "lift_side": 0.3,
+  "grav": 0.75,
+  "back_sweep": 0.0,
+  "curl": [
+   2.5,
+   0.006
+  ],
+  "cut": null,
+  "n_roots": 200,
+  "width": 0.016,
+  "mode": "ropes",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.12,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.16
+ },
+ "color": "ginger",
+ "triangles": 14400,
+ "glb_bytes": 442404,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

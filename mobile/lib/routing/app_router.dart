@@ -10,6 +10,10 @@ import '../features/auth/presentation/sign_up_screen.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/auth/presentation/verify_email_screen.dart';
 import '../features/camera/presentation/camera_screen.dart';
+import '../features/custom_ar/face_tracking/face_tracking_debug_flag.dart';
+import '../features/custom_ar/renderer/ar_renderer_debug_flag.dart';
+import '../features/custom_ar/renderer/presentation/ar_renderer_debug_screen.dart';
+import '../features/custom_ar/face_tracking/presentation/face_tracking_debug_screen.dart';
 import '../features/filters/domain/explore_filter.dart';
 import '../features/filters/presentation/explore_screen.dart';
 import '../features/gallery/presentation/gallery_screen.dart';
@@ -102,6 +106,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootKey,
         builder: (_, state) => CameraScreen(tryOn: state.extra is TryOnRequest ? state.extra as TryOnRequest : null),
       ),
+      // Development-only face-tracking view: exists only in builds made with --dart-define=FACE_TRACKING_DEBUG=true.
+      if (faceTrackingDebugEnabled)
+        GoRoute(
+          path: AppRoutes.faceTrackingDebug,
+          parentNavigatorKey: rootKey,
+          builder: (_, _) => const FaceTrackingDebugScreen(),
+        ),
+      // Development-only 3D renderer validation: exists only in builds made with --dart-define=AR_RENDERER_DEBUG=true.
+      if (arRendererDebugEnabled)
+        GoRoute(
+          path: AppRoutes.arRendererDebug,
+          parentNavigatorKey: rootKey,
+          builder: (_, _) => const ArRendererDebugScreen(),
+        ),
       // Every signed-in page lives in the shell, so the bottom bar stays while pages change.
       ShellRoute(
         navigatorKey: shellKey,

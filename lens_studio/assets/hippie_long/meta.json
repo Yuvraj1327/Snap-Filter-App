@@ -1,0 +1,66 @@
+{
+ "style": "hippie_long",
+ "kind": "hair",
+ "strands": 1700,
+ "params": {
+  "top": 0.13,
+  "side": 0.17,
+  "back": 0.19,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.4,
+   0.0,
+   -0.1
+  ],
+  "front_comb": null,
+  "part": 0.0,
+  "part_dir": 1.0,
+  "lift_top": 0.2,
+  "lift_side": 0.08,
+  "grav": 0.9,
+  "back_sweep": 0.0,
+  "curl": [
+   0.9,
+   0.006
+  ],
+  "cut": null,
+  "n_roots": 1700,
+  "width": 0.0098,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.1,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "dirty_blond",
+ "triangles": 50400,
+ "glb_bytes": 1907212,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

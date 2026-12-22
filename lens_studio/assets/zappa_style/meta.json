@@ -1,0 +1,32 @@
+{
+ "style": "zappa_style",
+ "kind": "beard",
+ "strands": 640,
+ "length_m": 0.022,
+ "mode": "mix",
+ "color": "black",
+ "triangles": 4392,
+ "glb_bytes": 536308,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

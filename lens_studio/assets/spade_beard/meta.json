@@ -1,0 +1,32 @@
+{
+ "style": "spade_beard",
+ "kind": "beard",
+ "strands": 1300,
+ "length_m": 0.036,
+ "mode": "point",
+ "color": "dark_brown",
+ "triangles": 9788,
+ "glb_bytes": 864848,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

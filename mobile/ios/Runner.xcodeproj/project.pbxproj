@@ -14,6 +14,13 @@
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		C0A7A2D01F4E4B1A00A10001 /* TrackingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20001 /* TrackingMath.swift */; };
+		C0A7A2D01F4E4B1A00A10002 /* FaceTrackingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20002 /* FaceTrackingSession.swift */; };
+		C0A7A2D01F4E4B1A00A10003 /* FaceTrackingPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20003 /* FaceTrackingPlugin.swift */; };
+		C0A7A2D01F4E4B1A00A10004 /* RenderCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20004 /* RenderCore.swift */; };
+		C0A7A2D01F4E4B1A00A10005 /* FilamentRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20005 /* FilamentRenderer.swift */; };
+		C0A7A2D01F4E4B1A00A10006 /* FilamentRendererPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20006 /* FilamentRendererPlugin.swift */; };
+		C0A7A2D01F4E4B1A00A10007 /* FilamentRenderBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = C0A7A2D01F4E4B1A00A20007 /* FilamentRenderBridge.mm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,6 +62,14 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20001 /* TrackingMath.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrackingMath.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20002 /* FaceTrackingSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FaceTrackingSession.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20003 /* FaceTrackingPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FaceTrackingPlugin.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20004 /* RenderCore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RenderCore.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20005 /* FilamentRenderer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FilamentRenderer.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20006 /* FilamentRendererPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FilamentRendererPlugin.swift; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20007 /* FilamentRenderBridge.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = FilamentRenderBridge.mm; sourceTree = "<group>"; };
+		C0A7A2D01F4E4B1A00A20008 /* FilamentRenderBridge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilamentRenderBridge.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,8 +132,32 @@
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				C0A7A2D01F4E4B1A00A30001 /* CustomAr */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		C0A7A2D01F4E4B1A00A30001 /* CustomAr */ = {
+			isa = PBXGroup;
+			children = (
+				C0A7A2D01F4E4B1A00A20001 /* TrackingMath.swift */,
+				C0A7A2D01F4E4B1A00A20002 /* FaceTrackingSession.swift */,
+				C0A7A2D01F4E4B1A00A20003 /* FaceTrackingPlugin.swift */,
+				C0A7A2D01F4E4B1A00A30002 /* Render */,
+			);
+			path = CustomAr;
+			sourceTree = "<group>";
+		};
+		C0A7A2D01F4E4B1A00A30002 /* Render */ = {
+			isa = PBXGroup;
+			children = (
+				C0A7A2D01F4E4B1A00A20004 /* RenderCore.swift */,
+				C0A7A2D01F4E4B1A00A20005 /* FilamentRenderer.swift */,
+				C0A7A2D01F4E4B1A00A20006 /* FilamentRendererPlugin.swift */,
+				C0A7A2D01F4E4B1A00A20007 /* FilamentRenderBridge.mm */,
+				C0A7A2D01F4E4B1A00A20008 /* FilamentRenderBridge.h */,
+			);
+			path = Render;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -269,6 +308,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10001 /* TrackingMath.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10002 /* FaceTrackingSession.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10003 /* FaceTrackingPlugin.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10004 /* RenderCore.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10005 /* FilamentRenderer.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10006 /* FilamentRendererPlugin.swift in Sources */,
+				C0A7A2D01F4E4B1A00A10007 /* FilamentRenderBridge.mm in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -371,6 +417,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.newlooks.hairbeard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PODS_ROOT)/Filament/include",
+				);
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -550,6 +601,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.newlooks.hairbeard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PODS_ROOT)/Filament/include",
+				);
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -572,6 +628,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.newlooks.hairbeard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PODS_ROOT)/Filament/include",
+				);
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

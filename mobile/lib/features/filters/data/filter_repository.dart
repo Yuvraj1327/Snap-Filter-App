@@ -46,12 +46,29 @@ class FilterRepository {
     final key = categoryId ?? '*';
     final cached = _filters[key];
     if (!refresh && cached != null && _fresh(cached.at)) return cached.items;
-    final items = await _allPages(
-      '/filters',
-      FilterSummary.fromJson,
-      query: {'category_id': ?categoryId},
-    );
+    // Custom 3D models are listed apart (see [customFilters]): they are not pictures and not Lenses, so the 2D and Snap lists
+    // must never contain them.
+    final items = [
+      for (final f in await _allPages('/filters', FilterSummary.fromJson, query: {'category_id': ?categoryId}))
+        if (!f.isCustom3d) f,
+    ];
     _filters[key] = (items: items, at: _now());
+    return items;
+  }
+
+  List<FilterSummary>? _custom;
+  DateTime? _customAt;
+
+  /// The published custom 3D filters (hairstyles and beards rendered on the device). Only ones with usable model metadata.
+  Future<List<FilterSummary>> customFilters({bool refresh = false}) async {
+    final cached = _custom;
+    if (!refresh && cached != null && _fresh(_customAt)) return cached;
+    final items = [
+      for (final f in await _allPages('/filters', FilterSummary.fromJson, query: {'provider': 'custom_3d'}))
+        if (f.isCustom3d && f.model != null) f,
+    ];
+    _custom = items;
+    _customAt = _now();
     return items;
   }
 
@@ -64,7 +81,8 @@ class FilterRepository {
     for (final item in raw) {
       if (item is Map<String, dynamic>) {
         try {
-          items.add(FilterSummary.fromJson(item));
+          final f = FilterSummary.fromJson(item);
+          if (!f.isCustom3d) items.add(f);
         } on Object {
           // Skip a malformed item rather than failing the whole list.
         }
@@ -87,6 +105,8 @@ class FilterRepository {
     _filters.clear();
     _featured = null;
     _featuredAt = null;
+    _custom = null;
+    _customAt = null;
   }
 
   Future<List<T>> _allPages<T>(

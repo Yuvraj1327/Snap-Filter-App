@@ -1,0 +1,32 @@
+{
+ "style": "extended_goatee",
+ "kind": "beard",
+ "strands": 1000,
+ "length_m": 0.03,
+ "mode": "mix",
+ "color": "brown",
+ "triangles": 7408,
+ "glb_bytes": 791476,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

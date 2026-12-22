@@ -1,0 +1,32 @@
+{
+ "style": "circle_beard",
+ "kind": "beard",
+ "strands": 900,
+ "length_m": 0.02,
+ "mode": "mix",
+ "color": "dark_brown",
+ "triangles": 6918,
+ "glb_bytes": 732264,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

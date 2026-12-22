@@ -1,0 +1,70 @@
+{
+ "style": "man_bun",
+ "kind": "hair",
+ "strands": 900,
+ "params": {
+  "top": 0.1,
+  "side": 0.1,
+  "back": 0.1,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.22,
+  "lift_side": 0.08,
+  "grav": 0.5,
+  "back_sweep": 0.0,
+  "curl": [
+   0,
+   0
+  ],
+  "cut": null,
+  "n_roots": 900,
+  "width": 0.0098,
+  "mode": "gather",
+  "accept_x": 0.0,
+  "tie": [
+   0.0,
+   0.055,
+   0.105
+  ],
+  "hang": 0.0,
+  "bun": 0.026,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "brown",
+ "triangles": 34800,
+ "glb_bytes": 1260976,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

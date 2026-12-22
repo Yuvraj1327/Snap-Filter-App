@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import AutoFilterUpload from '../components/AutoFilterUpload.jsx'
+import Model3dUpload from '../components/Model3dUpload.jsx'
 import FilterAssetManager from '../components/FilterAssetManager.jsx'
 import { ActiveBadge, Badge } from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -16,6 +17,7 @@ import { useResource } from '../hooks/useResource.js'
 import { listAllCategories } from '../services/categoriesService.js'
 import { filtersService, saveFilterWithFiles } from '../services/filtersService.js'
 import { placementBadge } from '../utils/autoFilter.js'
+import { isModelFilter, modelSummary, typeBadge } from '../utils/model3d.js'
 import { errorMessage, fieldErrors } from '../utils/errors.js'
 import { boolFilter, PAGE_SIZE, withFilter } from '../utils/query.js'
 import { validateFilter } from '../utils/validation.js'
@@ -130,6 +132,7 @@ export default function FiltersPage() {
   const [deleting, setDeleting] = useState(null)
   const [managing, setManaging] = useState(null)
   const [uploading, setUploading] = useState(false)
+  const [uploading3d, setUploading3d] = useState(false)
   const { run, busy } = useAction()
 
   useEffect(() => {
@@ -183,11 +186,12 @@ export default function FiltersPage() {
     <>
       <PageHeader
         title="Filter Management"
-        description="Upload a picture and publish it: the system detects the type and aligns it automatically."
+        description="Upload a 3D model (.glb) or a flat 2D picture and publish it: the system checks it and aligns it to the face automatically."
         actions={
           <div className="row">
             <Button onClick={() => setEditing('new')} disabled={categoryList.length === 0} title="Create a filter record and upload its files yourself">Add manually</Button>
-            <Button variant="primary" onClick={() => setUploading(true)}>Upload filter</Button>
+            <Button onClick={() => setUploading(true)} title="A flat picture drawn over the face (2D, not a 3D model)">Upload 2D picture</Button>
+            <Button variant="primary" onClick={() => setUploading3d(true)} title="A real 3D hairstyle or beard (.glb) rendered on the phone">Upload 3D model</Button>
           </div>
         }
       />
@@ -228,10 +232,12 @@ export default function FiltersPage() {
           columns={[
             { key: 'thumb', header: 'Preview', render: (f) => (f.thumbnail_url ? <img className="thumb" src={f.thumbnail_url} alt="" loading="lazy" /> : <div className="thumb" aria-label="No thumbnail" />) },
             { key: 'name', header: 'Name', render: (f) => <><strong>{f.name}</strong>{f.is_featured && <> <Badge tone="info">Featured</Badge></>}{placementBadge(f) && <> <span title={placementBadge(f).title}><Badge tone={placementBadge(f).tone}>{placementBadge(f).label}</Badge></span></>}</> },
+            { key: 'type', header: 'Type', render: (f) => <span title={typeBadge(f).title}><Badge tone={typeBadge(f).tone}>{typeBadge(f).label}</Badge></span> },
             { key: 'category_name', header: 'Category' },
             { key: 'assets', header: 'Files', render: (f) => (
               <div className="row" style={{ gap: 4 }}>
-                <Badge tone={f.asset_path ? 'success' : 'warning'}>{f.asset_path ? 'Asset' : 'No asset'}</Badge>
+                <Badge tone={f.asset_path ? 'success' : 'warning'}>{f.asset_path ? (isModelFilter(f) ? '3D model' : 'Asset') : 'No asset'}</Badge>
+                {isModelFilter(f) && modelSummary(f).status !== 'ok' && <Badge tone={modelSummary(f).status === 'invalid' ? 'danger' : 'warning'}>{modelSummary(f).status === 'needs_review' ? 'Needs review' : 'Model problem'}</Badge>}
                 <Badge tone={f.thumbnail_path ? 'success' : 'warning'}>{f.thumbnail_path ? 'Thumbnail' : 'No thumbnail'}</Badge>
                 <Badge tone={f.preview_path ? 'success' : 'neutral'}>{f.preview_path ? 'Preview' : 'No preview'}</Badge>
               </div>
@@ -250,6 +256,7 @@ export default function FiltersPage() {
         {data && <Pagination page={state.page} pageSize={PAGE_SIZE} total={data.total} disabled={loading} onChange={(page) => setState({ ...state, page })} />}
       </Card>
 
+      {uploading3d && <Model3dUpload onClose={() => setUploading3d(false)} onChanged={() => (reload(), incomplete.reload(), categories.reload())} />}
       {uploading && <AutoFilterUpload onClose={() => setUploading(false)} onChanged={() => (reload(), incomplete.reload(), categories.reload())} />}
       {editing && <FilterForm filter={editing === 'new' ? null : editing} categories={categoryList} onClose={() => setEditing(null)} onSaved={() => (setEditing(null), reload())} />}
       {managing && <FilterAssetManager filter={managing} onClose={() => setManaging(null)} onChanged={() => (reload(), incomplete.reload())} />}

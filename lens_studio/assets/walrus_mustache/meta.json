@@ -1,0 +1,32 @@
+{
+ "style": "walrus_mustache",
+ "kind": "beard",
+ "strands": 800,
+ "length_m": 0.032,
+ "mode": "out",
+ "color": "salt_pepper",
+ "triangles": 5632,
+ "glb_bytes": 695540,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

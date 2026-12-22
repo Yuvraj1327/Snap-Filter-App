@@ -1,0 +1,66 @@
+{
+ "style": "mushroom_cut",
+ "kind": "hair",
+ "strands": 1500,
+ "params": {
+  "top": 0.04,
+  "side": 0.016,
+  "back": 0.016,
+  "front": 0.05,
+  "fade": null,
+  "comb": [
+   0.0,
+   -1.0,
+   -0.15
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.32,
+  "lift_side": 0.1,
+  "grav": 0.7,
+  "back_sweep": 0.0,
+  "curl": [
+   0,
+   0
+  ],
+  "cut": 0.04,
+  "n_roots": 1500,
+  "width": 0.0098,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "brown",
+ "triangles": 24338,
+ "glb_bytes": 900460,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

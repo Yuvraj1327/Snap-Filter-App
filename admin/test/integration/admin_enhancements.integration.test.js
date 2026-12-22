@@ -2,6 +2,7 @@
 // including real signed-URL uploads to the local storage stand-in. Run with: npm run test:integration
 
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 import { api } from '../../src/services/apiClient.js'
@@ -289,4 +290,62 @@ test('admin account: display name, avatar upload/remove, preferences persist', a
 
   // The edited display name is what the user list shows.
   assert.equal((await usersService.get(state.adminId)).full_name, 'Ada Lovelace')
+})
+
+// ------------------------------------------------------------------ custom 3D models (real GLB through the real backend)
+const GLB = (name) => new File([readFileSync(new URL(`../../../lens_studio/assets/${name}/${name}.glb`, import.meta.url))], `${name}.glb`, { type: '' })
+
+test('3D models: upload a real GLB, analyse + auto-fit it, publish it, and the customer API offers it with its hash and fit', async () => {
+  const draft = await filtersService.autoUpload3d(GLB('side_part'), { name: 'Side Part 3D', kind: 'hair' })
+  assert.equal(draft.provider, 'custom_3d')
+  assert.equal(draft.is_active, false, 'created inactive')
+  assert.equal(draft.kind, 'hair')
+  assert.equal(draft.model_meta.status, 'ok', JSON.stringify(draft.model_meta.problems))
+  assert.equal(draft.model_meta.fit.template, 'newlooks_reference_head_v1')
+  assert.match(draft.model_sha256, /^[0-9a-f]{64}$/)
+  assert.ok(draft.thumbnail_url && draft.preview_url, 'thumbnail and preview are drawn automatically')
+  const objects = await storedObjects()
+  assert.ok(objects.some((o) => o.path === draft.asset_path), 'the GLB is in storage')
+  assert.ok(objects.some((o) => o.path === draft.thumbnail_path), 'the thumbnail is in storage')
+  state.model = draft
+
+  // Not visible to customers until published.
+  const before = await (await asCustomer(state.customer, '/filters?provider=custom_3d')).json()
+  assert.ok(!before.items.some((f) => f.id === draft.id))
+
+  const live = await filtersService.enable(draft.id)
+  assert.equal(live.is_active, true)
+  const list = await (await asCustomer(state.customer, '/filters?provider=custom_3d')).json()
+  const mine = list.items.find((f) => f.id === draft.id)
+  assert.ok(mine, 'published 3D model is offered')
+  assert.equal(mine.provider, 'custom_3d')
+  assert.equal(mine.model.sha256, draft.model_sha256)
+  assert.equal(mine.model.bytes, draft.model_bytes)
+  assert.ok(mine.model.fit.offsetCm && mine.model.fit.occluders.length === 1)
+  assert.ok(!('asset_path' in mine) && !('model_meta' in mine), 'no storage path or admin analysis reaches customers')
+
+  const asset = await (await asCustomer(state.customer, `/filters/${draft.id}/asset`)).json()
+  assert.ok(asset.url && asset.version)
+})
+
+test('3D models: a wrong file is refused (a PNG renamed .glb; a beard filed as hair), and a flagged model cannot be published', async () => {
+  const fake = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0])], 'x.glb', { type: '' })
+  const bad = await rejection(filtersService.autoUpload3d(fake, { kind: 'hair' }))
+  assert.equal(bad.status, 422)
+  const mismatch = await rejection(filtersService.autoUpload3d(GLB('goatee'), { kind: 'hair' }))
+  assert.equal(mismatch.status, 422)
+  assert.equal(mismatch.code, 'kind_mismatch')
+})
+
+test('3D models: disable hides it from customers, a 2D picture is never listed as 3D, delete removes the stored files', async () => {
+  await filtersService.disable(state.model.id)
+  const list = await (await asCustomer(state.customer, '/filters?provider=custom_3d')).json()
+  assert.ok(!list.items.some((f) => f.id === state.model.id))
+  const all = await (await asCustomer(state.customer, '/filters?page_size=100')).json()
+  for (const f of all.items.filter((x) => x.provider === 'overlay_2d')) assert.equal(f.model ?? null, null, '2D filters carry no model')
+
+  await filtersService.remove(state.model.id)
+  const objects = await storedObjects()
+  assert.ok(!objects.some((o) => o.path === state.model.asset_path), 'the GLB is deleted with the filter')
+  assert.ok(!objects.some((o) => o.path === state.model.thumbnail_path))
 })

@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from app.schemas.common import ShortName
 
-Provider = Literal["overlay_2d", "snap_lens", "model_3d"]
+Provider = Literal["overlay_2d", "snap_lens", "model_3d", "custom_3d"]
 # Snap Lens / Lens Group ids are opaque tokens (UUID-like); no spaces or slashes.
 LensRef = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=r"^[A-Za-z0-9._-]+$")]
 
@@ -18,6 +18,8 @@ def check_lens_fields(provider: str | None, lens_id: str | None, lens_group_id: 
         raise ValueError("lens_id and lens_group_id must be given together.")
     if provider == "overlay_2d" and lens_id is not None:
         raise ValueError("A 2D filter has no Lens: leave lens_id and lens_group_id empty.")
+    if provider == "custom_3d" and lens_id is not None:
+        raise ValueError("A custom 3D filter runs on the device and has no Lens: leave lens_id and lens_group_id empty.")
 
 
 # ---- customer ------------------------------------------------------------
@@ -49,7 +51,13 @@ class FilterSummary(BaseModel):
     )
     provider: Provider = Field(
         "overlay_2d",
-        description="Which engine applies it: overlay_2d (the 2D picture engine), snap_lens or model_3d (Camera Kit Lens).",
+        description="Which engine applies it: overlay_2d (the 2D picture engine), snap_lens or model_3d (Camera Kit Lens), "
+        "custom_3d (a GLB model rendered on the device by the custom engine).",
+    )
+    model: dict | None = Field(
+        None,
+        description="custom_3d only: what the app needs to download, verify and fit the GLB "
+        "(sha256, bytes, triangles, fit profile). Fetch the file from /filters/{id}/asset.",
     )
     lens_id: str | None = Field(None, description="Camera Kit Lens id (snap_lens / model_3d)")
     lens_group_id: str | None = Field(None, description="Camera Kit Lens Group id the Lens is loaded from")
@@ -128,6 +136,9 @@ class AdminFilterOut(BaseModel):
     original_path: str | None = Field(
         None, description="The untouched upload in the private filter-originals bucket (automatic filters only)"
     )
+    model_meta: dict | None = Field(None, description="custom_3d: analysis of the stored GLB (status, problems, stats, fit)")
+    model_sha256: str | None = None
+    model_bytes: int | None = None
     placement_status: Literal["none", "ok", "needs_review", "invalid"] = Field(
         "none",
         description="none: hand-made filter; ok; needs_review: type not confirmed; invalid: metadata missing or unusable",

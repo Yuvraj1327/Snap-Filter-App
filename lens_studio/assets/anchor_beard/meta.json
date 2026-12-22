@@ -1,0 +1,32 @@
+{
+ "style": "anchor_beard",
+ "kind": "beard",
+ "strands": 800,
+ "length_m": 0.014,
+ "mode": "mix",
+ "color": "black",
+ "triangles": 5540,
+ "glb_bytes": 600432,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

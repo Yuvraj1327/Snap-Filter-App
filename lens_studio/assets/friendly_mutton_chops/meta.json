@@ -1,0 +1,32 @@
+{
+ "style": "friendly_mutton_chops",
+ "kind": "beard",
+ "strands": 1300,
+ "length_m": 0.03,
+ "mode": "mix",
+ "color": "auburn",
+ "triangles": 9368,
+ "glb_bytes": 919080,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

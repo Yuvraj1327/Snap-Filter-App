@@ -7,6 +7,7 @@ import android.os.Looper
 import android.util.Log
 import android.view.ViewStub
 import androidx.lifecycle.LifecycleOwner
+import com.newlooks.hairbeard.customar.ArSessionRegistry
 import com.snap.camerakit.Session
 import com.snap.camerakit.common.Consumer
 import com.snap.camerakit.invoke
@@ -59,6 +60,11 @@ internal class CameraKitHost(
     /** Creates the session on [stub] (the preview's output) and starts the camera. [owner] is the view. */
     fun attach(stub: ViewStub, owner: Any) {
         release()
+        // Native backstop: never open Camera Kit while another AR session (face tracking) holds the camera.
+        if (!ArSessionRegistry.tryAcquire(ArSessionRegistry.CAMERA_KIT)) {
+            fail("session_busy", fatal = true)
+            return
+        }
         this.owner = owner
         val lifecycleOwner = activity as? LifecycleOwner
         if (lifecycleOwner == null) {
@@ -98,6 +104,7 @@ internal class CameraKitHost(
 
     /** Releases the camera, the lens renderer and every Camera Kit resource. Safe to call repeatedly. */
     fun release() {
+        ArSessionRegistry.release(ArSessionRegistry.CAMERA_KIT)
         pendingApply?.invoke(false)
         applySeq++
         val waiting = waiters.toList()

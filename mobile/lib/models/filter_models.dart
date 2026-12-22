@@ -43,6 +43,7 @@ class FilterSummary {
     this.lensId,
     this.lensGroupId,
     this.kind,
+    this.model,
   });
 
   factory FilterSummary.fromJson(Map<String, dynamic> json) => FilterSummary(
@@ -60,12 +61,13 @@ class FilterSummary {
         lensId: json['lens_id'] as String?,
         lensGroupId: json['lens_group_id'] as String?,
         kind: json['kind'] as String?,
+        model: CustomModelInfo.tryParse(json['model']),
       );
 
   /// Which engine applies the filter: `overlay_2d` (the 2D picture engine), `snap_lens` (a Camera Kit Lens) or
   /// `model_3d` (an original 3D look published as a Camera Kit Lens). An unknown value counts as 2D.
   static String _knownProvider(Object? raw) =>
-      raw is String && const {'overlay_2d', 'snap_lens', 'model_3d'}.contains(raw) ? raw : 'overlay_2d';
+      raw is String && const {'overlay_2d', 'snap_lens', 'model_3d', 'custom_3d'}.contains(raw) ? raw : 'overlay_2d';
 
   final String id;
   final String name;
@@ -95,8 +97,45 @@ class FilterSummary {
   /// `hair` / `beard` when the backend analysed or classified the filter, else null.
   final String? kind;
 
+  /// `custom_3d` filters only: what the app needs to download, verify and fit the GLB (null when absent or unusable).
+  final CustomModelInfo? model;
+
   /// A Camera Kit Lens that can be applied (both ids known).
   bool get isLens => provider != 'overlay_2d' && lensId != null && lensGroupId != null;
+
+  /// A GLB model rendered on the device by the custom 3D engine. It has no Lens and is never a 2D picture, so the 2D camera strip,
+  /// Trending and the Snap lists must not show it as one.
+  bool get isCustom3d => provider == 'custom_3d';
+}
+
+/// The customer-safe part of a custom 3D model (`model` of `GET /filters`): enough to download it once, verify it and fit it.
+class CustomModelInfo {
+  const CustomModelInfo({required this.sha256, required this.bytes, required this.fit, this.triangles});
+
+  /// Null (not an exception) for anything unusable, so one bad record never breaks the list.
+  static CustomModelInfo? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final sha = raw['sha256'];
+    final bytes = raw['bytes'];
+    final fit = raw['fit'];
+    if (sha is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(sha)) return null;
+    if (bytes is! num || bytes <= 0 || bytes > 64 * 1024 * 1024) return null;
+    if (fit is! Map) return null;
+    return CustomModelInfo(
+      sha256: sha,
+      bytes: bytes.toInt(),
+      fit: fit.cast<String, Object?>(),
+      triangles: (raw['triangles'] as num?)?.toInt(),
+    );
+  }
+
+  /// SHA-256 (lower-case hex) of the stored GLB: the download is verified against it.
+  final String sha256;
+  final int bytes;
+  final int? triangles;
+
+  /// The automatically derived fitting profile (offsets, scale, occluders, jaw morph...), as measured by the backend.
+  final Map<String, Object?> fit;
 }
 
 /// Signed access to a filter's AR asset (`GET /filters/{id}/asset`).

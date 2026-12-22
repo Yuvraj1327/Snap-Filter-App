@@ -5,6 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_exception.dart';
 import '../../../utils/app_logger.dart';
+import '../../custom_ar/face_tracking/application/face_tracking_controller.dart' show faceTrackingRepositoryProvider;
+import '../../custom_ar/prototype/application/custom_ar_providers.dart';
+import '../../custom_ar/prototype/data/custom_ar_camera_service.dart';
+import '../../custom_ar/prototype/data/custom_ar_engine.dart';
+import '../../custom_ar/renderer/application/ar_renderer_controller.dart' show arRendererRepositoryProvider;
 import '../../filters/application/filter_providers.dart';
 import '../../filters/data/api_filter_asset_loader.dart';
 import '../../filters/data/bundled_filters.dart';
@@ -66,6 +71,26 @@ final cameraKitEngineProvider = Provider.autoDispose<CameraKitArEngine>(
   (ref) => CameraKitArEngine(ref.watch(cameraKitBridgeProvider)),
 );
 
+// -- Custom 3D engine (phase 4 prototype) -------------------------------------
+// Like Camera Kit it owns the camera while active, so it is used instead of the other two pairs, never next to them.
+
+final customArCameraServiceProvider = Provider.autoDispose<CustomArCameraService>(
+  (ref) => CustomArCameraService(
+    tracking: ref.watch(faceTrackingRepositoryProvider),
+    renderer: ref.watch(arRendererRepositoryProvider),
+  ),
+);
+
+final customArEngineProvider = Provider.autoDispose<CustomArEngine>((ref) {
+  final engine = CustomArEngine(
+    renderer: ref.watch(arRendererRepositoryProvider),
+    loadLibrary: () => ref.read(customArLibraryProvider.future),
+    resolveModel: (spec) => ref.read(customArModelStoreProvider).ensure(spec),
+  );
+  ref.onDispose(() => unawaited(engine.dispose()));
+  return engine;
+});
+
 /// Read lazily (only when a filter is selected), never watched by the controller:
 /// opening the camera must not require the API client or an auth session.
 final filterAssetLoaderProvider = Provider<FilterAssetLoader>(
@@ -96,8 +121,13 @@ class CameraScreenController extends Notifier<CameraState> {
   late CameraService _kitCamera;
   late CameraKitArEngine _kitEngine;
   late CameraKitBridge _kitBridge;
+  late CustomArCameraService _customCamera;
+  late CustomArEngine _customEngine;
 
-  /// The camera and engine in use. Always a matching pair: the Camera Kit pair, or the 2D overlay pair.
+  /// Whether the custom 3D engine can run here (asked once; the answer does not change while the app runs).
+  bool? _customOk;
+
+  /// The camera and engine in use. Always a matching pair: the Camera Kit pair, the custom 3D pair, or the 2D overlay pair.
   /// Only one camera session is ever open; [initialize] picks the pair before opening anything.
   late CameraService _camera;
   late ArEngine _engine;
@@ -138,6 +168,10 @@ class CameraScreenController extends Notifier<CameraState> {
   /// The Camera Kit engine, for the Lens list (valid whether or not it is the active one).
   CameraKitArEngine get kitEngine => _kitEngine;
 
+  /// The custom 3D engine and its camera (valid whether or not they are the active pair), for the debug overlay.
+  CustomArEngine get customEngine => _customEngine;
+  CustomArCameraService get customCamera => _customCamera;
+
   @override
   CameraState build() {
     _overlayCamera = ref.watch(cameraServiceProvider);
@@ -145,16 +179,22 @@ class CameraScreenController extends Notifier<CameraState> {
     _kitCamera = ref.watch(cameraKitServiceProvider);
     _kitEngine = ref.watch(cameraKitEngineProvider);
     _kitBridge = ref.watch(cameraKitBridgeProvider);
+    _customCamera = ref.watch(customArCameraServiceProvider);
+    _customEngine = ref.watch(customArEngineProvider);
     _camera = _overlayCamera;
     _engine = _overlayEngine;
     _tracker = ref.watch(faceTrackerProvider);
     _processor = ref.watch(photoProcessorProvider);
     _saver = ref.watch(gallerySaverProvider);
     final kitEvents = _kitBridge.events.listen(_onKitEvent, onError: (Object _) {});
+    final customChanges = _customEngine.changes.listen((_) => _syncCustomState());
+    final customFailures = _customEngine.failures.listen(_onCustomFailure);
     ref.onDispose(() {
       _disposed = true;
       _generation++;
       unawaited(kitEvents.cancel());
+      unawaited(customChanges.cancel());
+      unawaited(customFailures.cancel());
       // Leaving the screen must always release the camera (close is idempotent).
       unawaited(_camera.stopFrames().catchError((Object _) {}));
       unawaited(_camera.close());
@@ -166,20 +206,80 @@ class CameraScreenController extends Notifier<CameraState> {
   /// sure the camera of the other one is closed first. A filter of one engine means nothing to the other.
   Future<void> _chooseBackend() async {
     final kitOk = !_kitFailed && (await _kitBridge.availability()).available;
-    final useKit = kitOk && _preferred != CameraBackend.overlay;
-    final nextCamera = useKit ? _kitCamera : _overlayCamera;
+    final customOk = await _customAvailable();
+    // The custom engine is only ever used when asked for (the camera's "3D" chip); it is never the default.
+    final CameraBackend target;
+    if (_preferred == CameraBackend.custom3d && customOk) {
+      target = CameraBackend.custom3d;
+    } else if (kitOk && _preferred != CameraBackend.overlay) {
+      target = CameraBackend.cameraKit;
+    } else {
+      target = CameraBackend.overlay;
+    }
+    final (nextCamera, nextEngine) = switch (target) {
+      CameraBackend.custom3d => (_customCamera as CameraService, _customEngine as ArEngine),
+      CameraBackend.cameraKit => (_kitCamera, _kitEngine),
+      CameraBackend.overlay => (_overlayCamera, _overlayEngine),
+    };
     if (!identical(nextCamera, _camera)) {
+      final leavingCustom = identical(_camera, _customCamera);
       try {
         await _camera.stopFrames();
         await _camera.close();
       } on Object catch (e) {
         AppLogger.error('Could not close the previous camera', e);
       }
+      if (leavingCustom) await _releaseCustom();
       _camera = nextCamera;
-      _engine = useKit ? _kitEngine : _overlayEngine;
+      _engine = nextEngine;
       state = state.copyWith(clearFilter: true, clearLoadingFilter: true, trackingActive: false);
     }
-    state = state.copyWith(backend: useKit ? CameraBackend.cameraKit : CameraBackend.overlay, kitAvailable: kitOk);
+    state = state.copyWith(backend: target, kitAvailable: kitOk, customAvailable: customOk);
+  }
+
+  Future<bool> _customAvailable() async {
+    final known = _customOk;
+    if (known != null) return known;
+    bool ok;
+    try {
+      ok = await _customCamera.isAvailable();
+    } on Object catch (e) {
+      AppLogger.error('Custom 3D availability check failed', e);
+      ok = false;
+    }
+    return _customOk = ok;
+  }
+
+  /// The custom 3D camera was closed for good (switching engines): its filters are gone with its surface.
+  Future<void> _releaseCustom() async {
+    _customEngine.onSurfaceGone();
+    try {
+      await _customEngine.applyFilter(null);
+    } on Object catch (e) {
+      AppLogger.error('Could not clear the custom 3D filters', e);
+    }
+  }
+
+  /// Mirrors the engine's slots into the state (also when a load failed and its filter was taken off again).
+  void _syncCustomState() {
+    if (_disposed || !identical(_engine, _customEngine)) return;
+    final active = _customEngine.active;
+    final primary = _customEngine.primary;
+    state = primary == null
+        ? state.copyWith(clearFilter: true)
+        : state.copyWith(activeFilter: primary, customActiveIds: {for (final f in active.values) f.id});
+  }
+
+  void _onCustomFailure(CustomArFailure failure) {
+    if (_disposed) return;
+    final kind = switch (failure.code) {
+      'offline' => CameraNoticeKind.filterOffline, // not downloaded yet and no connection
+      'no_access' => CameraNoticeKind.filterGone, // withdrawn from the catalogue meanwhile
+      'download_failed' || 'corrupt' => CameraNoticeKind.filterLoadFailed,
+      _ => CameraNoticeKind.filterApplyFailed,
+    };
+    if (kind == CameraNoticeKind.filterGone) ref.read(filtersRevisionProvider.notifier).bump();
+    state = state.copyWith(notice: CameraNotice(kind, filterName: failure.filter.name), clearLoadingFilter: true);
   }
 
   void _onKitEvent(CameraKitEvent event) {
@@ -212,11 +312,13 @@ class CameraScreenController extends Notifier<CameraState> {
   Future<void> useBackend(CameraBackend backend) async {
     if (!state.isReady || state.capturing || state.switching || backend == state.backend) return;
     if (backend == CameraBackend.cameraKit && !state.kitAvailable) return;
+    if (backend == CameraBackend.custom3d && !state.customAvailable) return;
     await _switchBackend(backend);
   }
 
-  static CameraBackend _backendFor(FilterSource source) =>
-      source.usesCameraKit ? CameraBackend.cameraKit : CameraBackend.overlay;
+  static CameraBackend _backendFor(FilterSource source) => source.usesCustomEngine
+      ? CameraBackend.custom3d
+      : (source.usesCameraKit ? CameraBackend.cameraKit : CameraBackend.overlay);
 
   Future<void> _switchBackend(CameraBackend backend) async {
     _preferred = backend;
@@ -228,8 +330,13 @@ class CameraScreenController extends Notifier<CameraState> {
   Future<void> _applyRequest(TryOnRequest request) async {
     if (!state.isReady) return;
     if (_backendFor(request.source) != state.backend) {
-      // Camera Kit cannot run here, so a Snap / 3D Lens cannot be shown (the 2D camera stays open).
-      state = state.copyWith(notice: CameraNotice(CameraNoticeKind.snapUnavailable, filterName: request.filter.name));
+      // The engine this filter needs cannot run here (the 2D camera stays open).
+      state = state.copyWith(
+        notice: CameraNotice(
+          request.source.usesCustomEngine ? CameraNoticeKind.customUnavailable : CameraNoticeKind.snapUnavailable,
+          filterName: request.filter.name,
+        ),
+      );
       return;
     }
     await selectFilter(request.filter);
@@ -265,6 +372,7 @@ class CameraScreenController extends Notifier<CameraState> {
         switching: false,
       );
       await _syncTracking();
+      if (identical(_camera, _customCamera)) await _customCamera.setFullDetail(state.debugOverlay);
       await _restoreFilter(generation);
     } on CameraFailure catch (e) {
       if (_stale(generation)) return;
@@ -299,6 +407,8 @@ class CameraScreenController extends Notifier<CameraState> {
   Future<void> _restoreFilter(int generation) async {
     final filter = state.activeFilter;
     if (filter == null || !_ownsCamera) return;
+    // The custom engine keeps its own slots and reloads them when its surface is back; applying again would toggle them off.
+    if (identical(_engine, _customEngine)) return;
     try {
       await _engine.applyFilter(filter);
     } on Object catch (e) {
@@ -315,6 +425,7 @@ class CameraScreenController extends Notifier<CameraState> {
     _generation++;
     await _stopTracking();
     await _camera.close();
+    if (identical(_camera, _customCamera)) _customEngine.onSurfaceGone();
     state = state.copyWith(
       phase: CameraPhase.paused,
       trackingStatus: FaceTrackingStatus.idle,
@@ -435,6 +546,12 @@ class CameraScreenController extends Notifier<CameraState> {
   /// Developer diagnostic: draw tracked landmarks over the preview.
   Future<void> setDebugOverlay(bool enabled) async {
     state = state.copyWith(debugOverlay: enabled);
+    if (identical(_camera, _customCamera)) {
+      // The custom engine tracks natively: the overlay needs the landmark arrays and the renderer's own numbers.
+      await _customCamera.setFullDetail(enabled);
+      await _customEngine.setDebug(enabled);
+      return;
+    }
     await _syncTracking();
   }
 
@@ -477,7 +594,13 @@ class CameraScreenController extends Notifier<CameraState> {
       if (superseded()) return;
       await _engine.applyFilter(filter, assetPath: assetPath);
       if (superseded()) return;
-      state = state.copyWith(activeFilter: filter, clearLoadingFilter: true);
+      if (identical(_engine, _customEngine)) {
+        // Two independent slots: the engine says what is on now (a tap on the active one takes it off).
+        state = state.copyWith(clearLoadingFilter: true);
+        _syncCustomState();
+      } else {
+        state = state.copyWith(activeFilter: filter, clearLoadingFilter: true);
+      }
       await _syncTracking();
     } on ArEngineUnavailable catch (_) {
       if (superseded()) return;

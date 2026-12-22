@@ -32,6 +32,15 @@ fun snapProperty(key: String): String = (snapProperties.getProperty(key) ?: "").
 // One version for every Camera Kit artifact (they are published together).
 val cameraKitVersion = "1.51.0"
 
+// On-device face tracking (custom AR engine). Pinned: never "latest".
+val mediaPipeVersion = "1.5.0"
+val cameraXVersion = "1.6.0"
+
+// 3D renderer (custom AR engine, phase 3). Pinned: never "latest". Apache-2.0.
+// 1.75.1 is the newest Filament whose AARs do not demand compileSdk 37 (1.76.0+ do; AGP 8.11.1 supports 36 at most).
+// The iOS pod must be the same version (ios/Podfile).
+val filamentVersion = "1.75.1"
+
 android {
     namespace = "com.newlooks.hairbeard"
     compileSdk = flutter.compileSdkVersion
@@ -87,6 +96,8 @@ android {
             val tier = if (stagingInRelease) "staging" else "production"
             manifestPlaceholders["cameraKitApiToken"] = snapProperty("snap.camerakit.$tier.apiToken")
             manifestPlaceholders["cameraKitLensGroupIds"] = snapProperty("snap.camerakit.$tier.lensGroupIds")
+            // R8 keep rules for MediaPipe (face tracking); the Flutter plugin adds its own rules on top.
+            proguardFiles("proguard-rules.pro")
             signingConfig = when {
                 keystoreProperties.isNotEmpty() -> signingConfigs.getByName("release")
                 project.hasProperty("DEBUG_SIGNED_RELEASE") -> signingConfigs.getByName("debug")
@@ -114,6 +125,24 @@ dependencies {
     implementation("com.snap.camerakit:camerakit-kotlin:$cameraKitVersion")
     implementation("com.snap.camerakit:lenses-bundle:$cameraKitVersion")
     implementation("com.snap.camerakit:support-camerax:$cameraKitVersion")
+
+    // Custom AR engine, phase 2: on-device face tracking (MediaPipe Face Landmarker, bundled model, no network).
+    // tasks-vision 1.5.0 declares minSdk 28 while the app supports 24: the manifest overrides that and the code gates
+    // the feature on API 28 at runtime (see FaceTrackingPlugin and docs/MEDIAPIPE_FACE_TRACKING.md).
+    implementation("com.google.mediapipe:tasks-vision:$mediaPipeVersion")
+    // CameraX for the tracking camera. 1.6.0 is what the Flutter `camera` plugin already resolves, so there is still one
+    // CameraX in the app. `camera-view` adds the PreviewView used by the debug preview.
+    implementation("androidx.camera:camera-core:$cameraXVersion")
+    implementation("androidx.camera:camera-camera2:$cameraXVersion")
+    implementation("androidx.camera:camera-lifecycle:$cameraXVersion")
+    implementation("androidx.camera:camera-view:$cameraXVersion")
+
+    // Custom AR engine, phase 3: Google Filament (rendering) + gltfio (GLB/glTF loading with the precompiled ubershaders).
+    // Both Maven Central artifacts must always be the same version.
+    implementation("com.google.android.filament:filament-android:$filamentVersion")
+    implementation("com.google.android.filament:gltfio-android:$filamentVersion")
+
+    testImplementation("junit:junit:4.13.2")
 }
 
 flutter {

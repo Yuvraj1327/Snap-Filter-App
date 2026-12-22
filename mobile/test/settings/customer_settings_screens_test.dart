@@ -109,6 +109,7 @@ void main() {
   ThemeMode appThemeMode(WidgetTester tester) => tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
 
   Future<void> tapScrolled(WidgetTester tester, Finder f) async {
+    await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first); // the list is lazy: build the row first
     await tester.ensureVisible(f);
     await tester.pumpAndSettle();
     await tester.tap(f);

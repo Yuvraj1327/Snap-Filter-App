@@ -19,6 +19,7 @@ from app.schemas.catalog import (
 )
 from app.schemas.common import Page
 from app.services.filter_imaging import MAX_UPLOAD_BYTES
+from app.services.model_3d import MAX_BYTES as MAX_MODEL_BYTES
 from app.utils.pagination import PageDep
 
 router = APIRouter(tags=["admin: filters"])
@@ -131,6 +132,44 @@ async def auto_create_filter(
         chunks.append(chunk)
     data = b"".join(chunks)
     return await run_in_threadpool(service.auto_create_filter, data, filename=filename, name=name, kind=kind)
+
+
+class ModelTooLargeError(AppError):
+    status_code = 413
+    code = "file_too_large"
+    message = "The 3D model is too large."
+
+
+@router.post(
+    "/filters/auto-3d",
+    response_model=AdminFilterOut,
+    status_code=201,
+    summary="Upload a GLB hairstyle/beard: validated, measured and fitted automatically",
+    description="Send the binary `.glb` as the raw request body (`Content-Type: model/gltf-binary`). The backend validates it "
+    "(structure, textures, budgets), measures it against the fitting template, derives the fit profile, draws a thumbnail and a "
+    "preview and creates a custom 3D filter INACTIVE. It can be published (`POST /filters/{id}/enable`) only when the analysis is "
+    "`ok`. `kind` selects Hairstyles or Beards and is checked against the model's shape. No offsets or rotations are entered.",
+    responses={422: {"description": "model_invalid | kind_mismatch | not a GLB"}},
+)
+async def auto_create_3d_filter(
+    request: Request,
+    service: AdminCatalogServiceDep,
+    filename: Annotated[str, Query(min_length=1, max_length=200, description="Original file name")],
+    kind: Annotated[Literal["hair", "beard"], Query(description="Hairstyles (hair) or Beards (beard)")],
+    name: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+):
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_MODEL_BYTES:
+        raise ModelTooLargeError()
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_MODEL_BYTES:
+            raise ModelTooLargeError()
+        chunks.append(chunk)
+    data = b"".join(chunks)
+    return await run_in_threadpool(service.auto_create_3d_filter, data, filename=filename, kind=kind, name=name)
 
 
 @router.post(

@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Required in release builds to reach Supabase and the FastAPI backend. -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
@@ -15,6 +16,11 @@
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
+
+    <!-- MediaPipe tasks-vision 1.5.0 declares minSdk 28, the app supports 24. The face-tracking feature is switched off below
+         API 28 in code (FaceTrackingPlugin.availability), so no MediaPipe class is touched on those devices.
+         The list is the set of MediaPipe libraries whose manifests ask for 28. -->
+    <uses-sdk tools:overrideLibrary="com.google.mediapipe.tasks.vision, com.google.mediapipe.tasks.core"/>
 
     <application
         android:label="New Looks"

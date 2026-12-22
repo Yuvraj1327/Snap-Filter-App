@@ -7,6 +7,9 @@ import '../../../theme/app_spacing.dart';
 import '../../camera/application/camera_controller.dart';
 import '../../camera/application/camera_state.dart';
 import '../../camera/domain/ar_models.dart';
+import '../../custom_ar/prototype/application/custom_ar_providers.dart';
+import '../../custom_ar/prototype/domain/custom_ar_catalog.dart';
+import '../../custom_ar/renderer/domain/ar_fit_profile.dart';
 import '../application/filter_providers.dart';
 import '../application/snap_lens_providers.dart';
 
@@ -25,7 +28,9 @@ class FilterBrowser extends ConsumerWidget {
     // otherwise the bundled + API filters of the 2D overlay engine, with their category chips.
     final backend = ref.watch(cameraControllerProvider.select((s) => s.backend));
     final lensMode = backend == CameraBackend.cameraKit;
+    final customMode = backend == CameraBackend.custom3d;
     final kitAvailable = ref.watch(cameraControllerProvider.select((s) => s.kitAvailable));
+    final customAvailable = ref.watch(cameraControllerProvider.select((s) => s.customAvailable));
     final categories = ref.watch(cameraCategoriesProvider);
     final lensCategories = lensMode ? ref.watch(snapLensCategoriesProvider) : const <String>[];
     final rendersFilters =
@@ -43,8 +48,11 @@ class FilterBrowser extends ConsumerWidget {
             children: [
               if (!rendersFilters) const _EngineNotice(),
               // Snapchat-style source switch: the camera shows one engine at a time (never both).
-              if (kitAvailable) _SourceSwitch(lensMode: lensMode),
-              if (!lensMode) ...[
+              if (kitAvailable || customAvailable)
+                _SourceSwitch(backend: backend, kitAvailable: kitAvailable, customAvailable: customAvailable),
+              // The custom 3D engine lists its own models (bundled + downloadable); no 2D pictures, no Lenses.
+              if (customMode) const _CustomPanel(),
+              if (!customMode && !lensMode) ...[
                 SizedBox(
                   height: 44,
                   child: categories.when(
@@ -56,11 +64,11 @@ class FilterBrowser extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.sm),
               ],
               // Lens mode: Hairstyles / Beards chips, only once the Lens list actually has more than one kind.
-              if (lensMode && lensCategories.length > 1) ...[
+              if (!customMode && lensMode && lensCategories.length > 1) ...[
                 SizedBox(height: 44, child: _LensCategoryChips(categories: lensCategories)),
                 const SizedBox(height: AppSpacing.sm),
               ],
-              SizedBox(height: thumbSize + 28, child: _FilterStrip(lensMode: lensMode)),
+              if (!customMode) SizedBox(height: thumbSize + 28, child: _FilterStrip(lensMode: lensMode)),
             ],
           ),
         ),
@@ -69,11 +77,13 @@ class FilterBrowser extends ConsumerWidget {
   }
 }
 
-/// "2D Filters | Snap AR": switches which engine runs the camera. Only offered where Camera Kit is available.
+/// "2D Filters | Snap AR | 3D": switches which engine runs the camera. A chip is only offered where its engine can run.
 class _SourceSwitch extends ConsumerWidget {
-  const _SourceSwitch({required this.lensMode});
+  const _SourceSwitch({required this.backend, required this.kitAvailable, required this.customAvailable});
 
-  final bool lensMode;
+  final CameraBackend backend;
+  final bool kitAvailable;
+  final bool customAvailable;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -93,8 +103,12 @@ class _SourceSwitch extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          chip(context.l10n.cameraSource2d, !lensMode, CameraBackend.overlay, const Key('camera-source-2d')),
-          chip(context.l10n.cameraSourceSnap, lensMode, CameraBackend.cameraKit, const Key('camera-source-snap')),
+          chip(context.l10n.cameraSource2d, backend == CameraBackend.overlay, CameraBackend.overlay, const Key('camera-source-2d')),
+          if (kitAvailable)
+            chip(context.l10n.cameraSourceSnap, backend == CameraBackend.cameraKit, CameraBackend.cameraKit, const Key('camera-source-snap')),
+          // Product wording, like "Snap AR": not translated.
+          if (customAvailable)
+            chip('3D AR', backend == CameraBackend.custom3d, CameraBackend.custom3d, const Key('camera-source-3d')),
         ],
       ),
     );
@@ -240,6 +254,113 @@ class _FilterStrip extends ConsumerWidget {
         );
       },
     );
+  }
+}
+
+/// Which kind the custom strip shows (null = both).
+class SelectedCustomKind extends Notifier<ArFitKind?> {
+  @override
+  ArFitKind? build() => null;
+
+  void select(ArFitKind? kind) => state = kind;
+}
+
+final selectedCustomKindProvider = NotifierProvider<SelectedCustomKind, ArFitKind?>(SelectedCustomKind.new);
+
+/// The custom 3D engine's own panel: All / Hairstyles / Beards chips over a strip of the models. One hairstyle and one beard can be
+/// on at once; each is switched on and off on its own. A model that is not on the device yet is downloaded when it is tapped.
+class _CustomPanel extends ConsumerWidget {
+  const _CustomPanel();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(selectedCustomKindProvider);
+    final notifier = ref.read(selectedCustomKindProvider.notifier);
+    Widget chip(String label, ArFitKind? kind, Key key) => Padding(
+          padding: const EdgeInsets.only(right: AppSpacing.sm),
+          child: ChoiceChip(key: key, label: Text(label), selected: selected == kind, onSelected: (_) => notifier.select(kind)),
+        );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: 44,
+          child: ListView(
+            key: const Key('custom-kind-list'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            children: [
+              chip(context.l10n.filtersAll, null, const Key('custom-kind-all')),
+              chip(context.l10n.exploreChipHairstyles, ArFitKind.hair, const Key('custom-kind-hair')),
+              chip(context.l10n.exploreChipBeards, ArFitKind.beard, const Key('custom-kind-beard')),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: FilterBrowser.thumbSize + 28, child: _CustomStrip()),
+      ],
+    );
+  }
+}
+
+class _CustomStrip extends ConsumerWidget {
+  const _CustomStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kind = ref.watch(selectedCustomKindProvider);
+    // Until the list is read (or if it cannot be) the two bundled prototype models are still there.
+    final library = ref.watch(customArLibraryProvider).value ?? CustomArLibrary.prototype;
+    final specs = kind == null ? library.all : library.ofKind(kind).toList();
+    return ListView(
+      key: const Key('custom-filter-strip'),
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      children: [
+        const _NoFilterTile(),
+        for (final spec in specs) _CustomTile(spec: spec),
+      ],
+    );
+  }
+}
+
+class _CustomTile extends ConsumerWidget {
+  const _CustomTile({required this.spec});
+
+  final CustomArFilterSpec spec;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final on = ref.watch(cameraControllerProvider.select((s) => s.customActiveIds.contains(spec.filterId)));
+    final loading = ref.watch(cameraControllerProvider.select((s) => s.loadingFilterId == spec.filterId));
+    return _Tile(
+      key: Key('filter-${spec.filterId}'),
+      label: '${spec.name} – ${spec.kindLabel}',
+      selected: on,
+      loading: loading,
+      onTap: () => ref.read(cameraControllerProvider.notifier).selectFilter(spec.toArFilter()),
+      child: _CustomThumb(spec: spec),
+    );
+  }
+}
+
+class _CustomThumb extends StatelessWidget {
+  const _CustomThumb({required this.spec});
+
+  final CustomArFilterSpec spec;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = Icon(spec.kind == ArFitKind.hair ? Icons.face_retouching_natural : Icons.face_6, color: Colors.white70);
+    final asset = spec.thumbnailAsset;
+    final url = spec.thumbnailUrl;
+    if (asset != null) {
+      return Image.asset(asset, fit: BoxFit.cover, width: double.infinity, height: double.infinity, cacheWidth: 200, errorBuilder: (_, _, _) => icon);
+    }
+    if (url != null) {
+      return Image.network(url, fit: BoxFit.cover, width: double.infinity, height: double.infinity, cacheWidth: 200, errorBuilder: (_, _, _) => icon);
+    }
+    return icon;
   }
 }
 

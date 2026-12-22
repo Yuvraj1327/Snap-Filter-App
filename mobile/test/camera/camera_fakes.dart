@@ -238,6 +238,11 @@ class FakeFilterRepository implements FilterRepository {
     return categoryList;
   }
 
+  List<FilterSummary> customList = const [];
+
+  @override
+  Future<List<FilterSummary>> customFilters({bool refresh = false}) async => customList;
+
   @override
   Future<List<FilterSummary>> filters({String? categoryId, bool refresh = false}) async {
     filterCalls++;

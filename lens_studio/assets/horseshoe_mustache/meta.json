@@ -1,0 +1,32 @@
+{
+ "style": "horseshoe_mustache",
+ "kind": "beard",
+ "strands": 800,
+ "length_m": 0.026,
+ "mode": "mix",
+ "color": "dark_brown",
+ "triangles": 5708,
+ "glb_bytes": 674748,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

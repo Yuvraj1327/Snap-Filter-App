@@ -14,6 +14,10 @@ abstract final class AppRoutes {
   static const String gallery = '/gallery';
   static const String explore = '/explore';
 
+  /// Development-only face-tracking view (registered only with --dart-define=FACE_TRACKING_DEBUG=true).
+  static const String faceTrackingDebug = '/dev/face-tracking';
+  static const String arRendererDebug = '/dev/ar-renderer';
+
   // Settings sub-screens (children of /settings).
   static const String settingsSecurity = '/settings/security';
   static const String changePassword = '/settings/security/password';

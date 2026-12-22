@@ -2359,6 +2359,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Explore'**
   String get exploreTitle;
+
+  /// No description provided for @exploreChip3dAr.
+  ///
+  /// In en, this message translates to:
+  /// **'3D AR'**
+  String get exploreChip3dAr;
+
+  /// No description provided for @exploreChipLegacy2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy 2D Filters'**
+  String get exploreChipLegacy2d;
+
+  /// No description provided for @cameraNoticeCustomUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'3D hairstyles and beards are not available on this device.'**
+  String get cameraNoticeCustomUnavailable;
+
+  /// Settings tile: the 3D hairstyle/beard models stored on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded 3D filters'**
+  String get settingsCustomModelsTitle;
+
+  /// No description provided for @settingsCustomModelsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None downloaded} =1{1 filter, {size}} other{{count} filters, {size}}}'**
+  String settingsCustomModelsSubtitle(int count, String size);
+
+  /// No description provided for @settingsCustomModelsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete downloaded 3D filters'**
+  String get settingsCustomModelsClear;
+
+  /// No description provided for @settingsCustomModelsClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They can be downloaded again any time. Your photos and settings are not touched.'**
+  String get settingsCustomModelsClearBody;
+
+  /// No description provided for @settingsCustomModelsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded 3D filters deleted.'**
+  String get settingsCustomModelsCleared;
+
+  /// No description provided for @customFilterBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get customFilterBundled;
 }
 
 class _AppLocalizationsDelegate

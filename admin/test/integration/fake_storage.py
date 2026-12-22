@@ -61,6 +61,18 @@ class FakeStorage:
 
             def do_GET(self):
                 u = urlparse(self.path)
+                direct = re.fullmatch(rf"{PREFIX}/object/([^/]+)/(.+)", unquote(u.path))
+                if direct and direct.group(1) not in ("sign", "upload", "list"):
+                    # Server-side read (the backend re-reading a stored model, as with the real service-role key).
+                    blob = outer.objects.get((direct.group(1), direct.group(2)))
+                    if blob is None:
+                        return self._send(404, {"error": "not found"})
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(len(blob)))
+                    self.end_headers()
+                    self.wfile.write(blob)
+                    return
                 if u.path == "/_objects":
                     return self._send(200, [{"bucket": b, "path": p, "size": len(d)} for (b, p), d in outer.objects.items()])
                 self._send(404, {"error": "not found"})
@@ -68,7 +80,15 @@ class FakeStorage:
             def do_POST(self):
                 u = urlparse(self.path)
                 path = unquote(u.path)
-                body = json.loads(self._raw() or b"{}")
+                raw = self._raw()
+                direct = re.fullmatch(rf"{PREFIX}/object/([^/]+)/(.+)", path)
+                if direct and direct.group(1) not in ("sign", "upload", "list") and not self.headers.get("Content-Type", "").startswith("application/json"):
+                    # Server-side upload of a generated file (raw body), like the real service-role upload.
+                    if self.headers.get("x-upsert") != "true" and (direct.group(1), direct.group(2)) in outer.objects:
+                        return self._send(409, {"error": "exists"})
+                    outer.objects[(direct.group(1), direct.group(2))] = raw
+                    return self._send(200, {"Key": f"{direct.group(1)}/{direct.group(2)}"})
+                body = json.loads(raw or b"{}")
                 m = re.fullmatch(rf"{PREFIX}/object/upload/sign/([^/]+)/(.+)", path)
                 if m:
                     bucket, obj = m.groups()

@@ -113,6 +113,9 @@ void main() {
       };
       for (final e in cases.entries) {
         await openSettings(tester);
+        await tester.scrollUntilVisible(find.byKey(Key(e.key)), 200, scrollable: find.byType(Scrollable).first); // the list is lazy
+        await tester.ensureVisible(find.byKey(Key(e.key)));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(Key(e.key)));
         await tester.pumpAndSettle();
         expect(find.descendant(of: find.byType(AppBar), matching: find.text(e.value)), findsOneWidget,

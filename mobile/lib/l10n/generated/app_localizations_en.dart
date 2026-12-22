@@ -1287,4 +1287,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exploreTitle => 'Explore';
+
+  @override
+  String get exploreChip3dAr => '3D AR';
+
+  @override
+  String get exploreChipLegacy2d => 'Legacy 2D Filters';
+
+  @override
+  String get cameraNoticeCustomUnavailable =>
+      '3D hairstyles and beards are not available on this device.';
+
+  @override
+  String get settingsCustomModelsTitle => 'Downloaded 3D filters';
+
+  @override
+  String settingsCustomModelsSubtitle(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filters, $size',
+      one: '1 filter, $size',
+      zero: 'None downloaded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsCustomModelsClear => 'Delete downloaded 3D filters';
+
+  @override
+  String get settingsCustomModelsClearBody =>
+      'They can be downloaded again any time. Your photos and settings are not touched.';
+
+  @override
+  String get settingsCustomModelsCleared => 'Downloaded 3D filters deleted.';
+
+  @override
+  String get customFilterBundled => 'Included';
 }

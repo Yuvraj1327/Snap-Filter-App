@@ -1,0 +1,66 @@
+{
+ "style": "shoulder_length",
+ "kind": "hair",
+ "strands": 1600,
+ "params": {
+  "top": 0.09,
+  "side": 0.11,
+  "back": 0.115,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.6,
+   -0.1,
+   -0.2
+  ],
+  "front_comb": null,
+  "part": 0.0,
+  "part_dir": 1.0,
+  "lift_top": 0.2,
+  "lift_side": 0.08,
+  "grav": 0.9,
+  "back_sweep": 0.0,
+  "curl": [
+   0,
+   0
+  ],
+  "cut": null,
+  "n_roots": 1600,
+  "width": 0.0098,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "chestnut",
+ "triangles": 38468,
+ "glb_bytes": 1446244,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

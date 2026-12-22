@@ -1,0 +1,66 @@
+{
+ "style": "curly_long",
+ "kind": "hair",
+ "strands": 1000,
+ "params": {
+  "top": 0.09,
+  "side": 0.075,
+  "back": 0.09,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.5,
+  "lift_side": 0.3,
+  "grav": 0.7,
+  "back_sweep": 0.0,
+  "curl": [
+   3.0,
+   0.013
+  ],
+  "cut": null,
+  "n_roots": 1000,
+  "width": 0.016,
+  "mode": "normal",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.0
+ },
+ "color": "auburn",
+ "triangles": 39600,
+ "glb_bytes": 1449040,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}

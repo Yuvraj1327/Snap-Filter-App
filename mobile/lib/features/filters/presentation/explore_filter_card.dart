@@ -21,7 +21,7 @@ class ExploreFilterCard extends ConsumerWidget {
     final favouriteId = filter.summaryId;
     final favourite = favouriteId != null && ref.watch(favoritesProvider.select((ids) => ids.contains(favouriteId)));
     return Semantics(
-      label: '${filter.name}, ${filter.source.label}',
+      label: '${filter.name}, ${filter.source.label}, ${filter.source.typeLabel}',
       child: Material(
         color: style.light ? Colors.white.withValues(alpha: 0.9) : Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(20),
@@ -76,7 +76,8 @@ class ExploreFilterCard extends ConsumerWidget {
                       style: TextStyle(color: style.navy, fontSize: 13.5, fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      filter.categoryName,
+                      '${filter.categoryName} · ${filter.source.typeLabel}',
+                      key: Key('explore-meta-${filter.key}'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: style.body, fontSize: 11.5),
@@ -146,6 +147,7 @@ class SourceBadge extends StatelessWidget {
       FilterSource.overlay2d => const Color(0xFF2F6FED),
       FilterSource.snapAr => const Color(0xFFB08900),
       FilterSource.ar3d => const Color(0xFF7A3FD1),
+      FilterSource.custom3d => const Color(0xFF0F9D78),
     };
     return DecoratedBox(
       key: Key('source-badge-${source.name}'),

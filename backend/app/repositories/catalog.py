@@ -20,6 +20,9 @@ FILTER_EDITABLE = frozenset(
         "provider",
         "lens_id",
         "lens_group_id",
+        "model_meta",  # custom_3d: written by the backend only (the analysis of the stored GLB)
+        "model_sha256",
+        "model_bytes",
     }
 )
 
@@ -27,13 +30,13 @@ _FILTER_JOIN = "public.filters f join public.filter_categories c on c.id = f.cat
 _CUSTOMER_COLUMNS = """
     f.id, f.name, f.description, f.category_id, c.name as category_name,
     f.thumbnail_path, f.preview_path, f.asset_path, f.sort_order, f.updated_at, f.kind, f.placement,
-    f.provider, f.lens_id, f.lens_group_id
+    f.provider, f.lens_id, f.lens_group_id, f.model_meta, f.model_sha256, f.model_bytes
 """
 _ADMIN_COLUMNS = """
     f.id, f.category_id, c.name as category_name, f.name, f.description, f.asset_path,
     f.thumbnail_path, f.preview_path, f.sort_order, f.is_active, f.is_featured, f.featured_order,
     f.created_at, f.updated_at, f.kind, f.placement, f.asset_meta, f.original_path,
-    f.provider, f.lens_id, f.lens_group_id
+    f.provider, f.lens_id, f.lens_group_id, f.model_meta, f.model_sha256, f.model_bytes
 """
 
 
@@ -116,8 +119,11 @@ class FilterRepository(Repository):
         q: str | None,
         limit: int,
         offset: int,
+        provider: str | None = None,
     ) -> tuple[list[Row], int]:
         w = Where().add("f.is_active and c.is_active")
+        if provider:
+            w.add("f.provider = %s", provider)
         if category_id:
             w.add("f.category_id = %s", category_id)
         if q:

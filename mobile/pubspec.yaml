@@ -30,6 +30,7 @@ environment:
 dependencies:
   app_settings: ^6.1.1
   camera: ^0.12.0+2
+  crypto: ^3.0.6
   dio: ^5.11.1
   firebase_core: ^5.1.0
   firebase_messaging: ^17.0.1
@@ -91,6 +92,15 @@ flutter:
     - assets/filters/hairstyles/
     - assets/filters/beards/
     - assets/filters/thumbs/
+    # On-device face tracking model (MediaPipe Face Landmarker, 3.76 MB). Read natively; never downloaded. See docs/MEDIAPIPE_FACE_TRACKING.md.
+    - assets/models/
+    # The 10 Blender-generated GLB hairstyle/beard models for the Filament renderer (byte-identical copies of lens_studio/assets/*/*.glb;
+    # NOT modified). Dev validation only in phase 3; see docs/FILAMENT_3D_RENDERER.md.
+    - assets/models/3d/
+    # Models derived from the originals by reproducible scripts (lens_studio/tools); the originals above stay untouched.
+    - assets/models/derived/
+    # Thumbnails of the bundled 3D filters (rendered by lens_studio/tools/build_catalog.py).
+    - assets/models/thumbs/
     # Local development only: a link to .env so a plain `flutter run` works (see assets/env/README.md).
     # Empty in a fresh clone / CI; never read by release builds.
     - assets/env/

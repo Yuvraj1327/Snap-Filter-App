@@ -1,0 +1,66 @@
+{
+ "style": "long_dreads",
+ "kind": "hair",
+ "strands": 220,
+ "params": {
+  "top": 0.2,
+  "side": 0.22,
+  "back": 0.26,
+  "front": null,
+  "fade": null,
+  "comb": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "front_comb": null,
+  "part": null,
+  "part_dir": 1.0,
+  "lift_top": 0.5,
+  "lift_side": 0.2,
+  "grav": 0.9,
+  "back_sweep": 0.0,
+  "curl": [
+   9.0,
+   0.0035
+  ],
+  "cut": null,
+  "n_roots": 220,
+  "width": 0.014,
+  "mode": "ropes",
+  "accept_x": 0.0,
+  "tie": null,
+  "hang": 0.0,
+  "bun": 0.0,
+  "hair_raise": 0.0,
+  "jitter": 0.035,
+  "hl": 0.3,
+  "spacing": 0.0,
+  "rope_len": 0.26
+ },
+ "color": "black",
+ "triangles": 17520,
+ "glb_bytes": 555148,
+ "head_reference": {
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radii": [
+   0.078,
+   0.095,
+   0.115
+  ],
+  "face_centre": [
+   0.0,
+   -0.012,
+   -0.04
+  ],
+  "face_radii": [
+   0.071,
+   0.088,
+   0.078
+  ]
+ }
+}
