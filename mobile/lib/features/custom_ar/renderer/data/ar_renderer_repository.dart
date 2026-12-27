@@ -43,7 +43,18 @@ abstract interface class ArRendererRepository {
   Future<void> setDebug(bool enabled);
 
   /// Saves what the camera preview shows with the 3D overlay on top as a JPEG and returns where. Throws [RendererFailure].
-  Future<CompositeResult> captureComposite();
+  ///
+  /// With [background] (the path [trackStill] returned) it saves that still photo with the overlay on top instead.
+  Future<CompositeResult> captureComposite({String? background});
+
+  /// Gallery photo try-on: turns the photo at [path] upright, shrinks it, and looks for a face in it with the camera's own model
+  /// (no camera is opened; nothing is uploaded). Throws [RendererFailure]: `bad_arguments`, `unsupported_sdk`, `photo_unreadable`,
+  /// `tracker_failed`, `unsupported_platform`.
+  Future<StillPhotoResult> trackStill(String path);
+
+  /// Hands the face found by [trackStill] to the renderer, as a camera frame would be. Call it once the renderer is `ready`.
+  /// False when there is no face to hand over.
+  Future<bool> publishStill();
 
   /// The user/debug transform of the model, in metres.
   Future<void> setTransform(ArTransform3D transform);
@@ -143,8 +154,19 @@ class MethodChannelArRendererRepository implements ArRendererRepository {
   Future<void> setDebug(bool enabled) => _invoke<void>('setDebug', {'enabled': enabled});
 
   @override
-  Future<CompositeResult> captureComposite() async {
-    final raw = await _invoke<Object?>('captureComposite');
+  Future<StillPhotoResult> trackStill(String path) async {
+    final raw = await _invoke<Object?>('trackStill', {'path': path});
+    final result = StillPhotoResult.tryParse(raw);
+    if (result == null) throw const RendererFailure('bad_response', 'The renderer returned an unreadable photo result.');
+    return result;
+  }
+
+  @override
+  Future<bool> publishStill() async => (await _invoke<bool>('publishStill')) ?? false;
+
+  @override
+  Future<CompositeResult> captureComposite({String? background}) async {
+    final raw = await _invoke<Object?>('captureComposite', {'background': ?background});
     final result = CompositeResult.tryParse(raw);
     if (result == null) throw const RendererFailure('bad_response', 'The renderer returned an unreadable photo result.');
     return result;

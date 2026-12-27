@@ -12,6 +12,7 @@ import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 import com.newlooks.hairbeard.customar.ArTrackingBus
+import com.newlooks.hairbeard.customar.TrackingSample
 import java.io.File
 import java.io.FileNotFoundException
 import java.nio.ByteBuffer
@@ -30,7 +31,12 @@ import java.util.concurrent.Executors
  *  - `loadModel` also takes (phase 4) `slot` ("main" by default; "hair"/"beard" are fitted slots) and `fit` {kind, offsetCm, ...}
  *  - `unloadModel` {slot?}, `setVisible` {slot?, visible}, `setActive` {active}, `setMirrored` {mirrored}, `setRecenter` {recenter}
  *  - `setDebug` {enabled}: emits `debug` events (bounding boxes, fit factors, latency)
- *  - `captureComposite` -> {path, width, height, overlayDrawn}: the preview with the 3D overlay, as a JPEG in the cache dir
+ *  - `captureComposite` {background?} -> {path, width, height, overlayDrawn}: the preview with the 3D overlay, as a JPEG in the cache
+ *        dir. With `background` (a path from `trackStill`) it is that still photo with the overlay on top instead.
+ *  - `trackStill` {path} -> {path, width, height, found, reason?}: turns a gallery photo upright, shrinks it, and looks for a face with
+ *        the same MediaPipe model as the camera (IMAGE mode). Holds the result for `publishStill`. Errors: bad_arguments,
+ *        unsupported_sdk, photo_unreadable, tracker_failed
+ *  - `publishStill` -> bool: hands the held face to the renderer as if it came from the camera (call it after `ready`)
  *  - `setTransform` {matrix: 16 doubles, metres, column-major}          -> invalid_transform on a bad matrix
  *  - `setHeadPose` {matrix?: 16 doubles, units: "cm"|"m", confidence?, timestampMs}   (no matrix clears it)
  *  - `configure` {fovY?, lightIntensity?}
@@ -46,6 +52,12 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
     private var active: FilamentOverlayView? = null
     private val main = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "customar-model-io").apply { isDaemon = true } }
+
+    /** The face found in the last still photo (see `trackStill`); samples published before a renderer exists are lost, so it is kept. */
+    @Volatile private var stillSample: TrackingSample? = null
+
+    /** The upright copy written for the last still photo: replaced (and deleted) by the next one, and deleted on detach. */
+    @Volatile private var stillCopy: File? = null
 
     private val listener = object : RendererListener {
         override fun onReady(info: Map<String, Any?>) {
@@ -90,6 +102,9 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         ArTrackingBus.listener = null
+        stillCopy?.delete()
+        stillCopy = null
+        stillSample = null
         active?.dispose()
         active = null
         methods?.setMethodCallHandler(null)
@@ -114,7 +129,18 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
         when (call.method) {
             "availability" -> result.success(availability())
             "loadModel" -> loadModel(call, result)
-            "captureComposite" -> captureComposite(result)
+            "captureComposite" -> captureComposite(call.argument<String>("background"), result)
+            "trackStill" -> trackStill(call.argument<String>("path"), result)
+            "publishStill" -> {
+                val sample = stillSample
+                val view = active
+                if (sample == null || view == null) {
+                    result.success(false)
+                } else {
+                    view.renderer.submitSample(sample)
+                    result.success(true)
+                }
+            }
             else -> {
                 val view = active
                 if (view == null) {
@@ -262,11 +288,25 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
     }
 
     /** Saves the preview + overlay as one JPEG and returns its path (Dart saves it to the gallery and deletes it). */
-    private fun captureComposite(result: MethodChannel.Result) {
+    private fun captureComposite(background: String?, result: MethodChannel.Result) {
         val context = appContext
         val view = active
         if (context == null) {
             result.error("renderer_not_ready", "There is no app context.", null)
+            return
+        }
+        if (background != null) {
+            if (!ModelSources.isImageAllowed(background, listOf(context.filesDir, context.cacheDir))) {
+                result.error("bad_arguments", "That photo is outside the app's storage.", null)
+                return
+            }
+            CompositeCapture.captureOverPhoto(view?.textureView, background, context.cacheDir) { r ->
+                if (r.path == null) {
+                    result.error(r.errorCode ?: "capture_failed", "The photo could not be composed.", null)
+                } else {
+                    result.success(mapOf("path" to r.path, "width" to r.width, "height" to r.height, "overlayDrawn" to r.overlayDrawn))
+                }
+            }
             return
         }
         CompositeCapture.capture(view?.textureView, view?.mirrored ?: false, context.cacheDir) { r ->
@@ -274,6 +314,67 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
                 result.error(r.errorCode ?: "capture_failed", "The photo could not be composed.", null)
             } else {
                 result.success(mapOf("path" to r.path, "width" to r.width, "height" to r.height, "overlayDrawn" to r.overlayDrawn))
+            }
+        }
+    }
+
+    /**
+     * Prepares a gallery photo for the try-on: upright, bounded, saved, and searched for a face (MediaPipe, IMAGE mode, on the model
+     * IO thread). The face is held for `publishStill`. No camera is opened, nothing leaves the device.
+     */
+    private fun trackStill(path: String?, result: MethodChannel.Result) {
+        val context = appContext
+        if (context == null || path.isNullOrEmpty()) {
+            result.error("bad_arguments", "Give the path of a photo.", null)
+            return
+        }
+        if (android.os.Build.VERSION.SDK_INT < STILL_MIN_SDK) {
+            result.error("unsupported_sdk", "Face detection needs Android 9 or newer.", null)
+            return
+        }
+        if (!ModelSources.isImageAllowed(path, listOf(context.filesDir, context.cacheDir))) {
+            result.error("bad_arguments", "That photo is outside the app's storage.", null)
+            return
+        }
+        val modelPath = flutterAssets?.getAssetFilePathByName(FACE_MODEL_ASSET)
+        if (modelPath == null) {
+            result.error("tracker_failed", "The face model is missing.", null)
+            return
+        }
+        stillSample = null
+        io.execute {
+            val prepared = try {
+                com.newlooks.hairbeard.customar.StillPhoto.prepare(File(path), context.cacheDir)
+            } catch (_: Throwable) {
+                null
+            }
+            if (prepared == null) {
+                main.post { result.error("photo_unreadable", "The photo could not be read.", null) }
+                return@execute
+            }
+            stillCopy?.delete()
+            stillCopy = File(prepared.path)
+            var tracker: com.newlooks.hairbeard.customar.StillFaceTracker? = null
+            try {
+                tracker = com.newlooks.hairbeard.customar.StillFaceTracker(context, modelPath)
+                val sample = tracker.detect(prepared.bitmap)
+                main.post {
+                    stillSample = sample
+                    result.success(
+                        mapOf(
+                            "path" to prepared.path,
+                            "width" to prepared.width,
+                            "height" to prepared.height,
+                            "found" to (sample != null),
+                            "reason" to if (sample == null) "no_face" else null,
+                        ),
+                    )
+                }
+            } catch (t: Throwable) {
+                main.post { result.error("tracker_failed", "Face detection failed: ${t.javaClass.simpleName}", null) }
+            } finally {
+                tracker?.close()
+                prepared.bitmap.recycle()
             }
         }
     }
@@ -288,5 +389,9 @@ class FilamentRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, E
         const val EVENTS = "com.newlooks.hairbeard/customar/renderer/events"
         const val VIEW_TYPE = "com.newlooks.hairbeard/customar_renderer_surface"
         const val FILAMENT_VERSION = "1.75.1"
+        private const val FACE_MODEL_ASSET = "assets/models/face_landmarker.task"
+
+        /** MediaPipe tasks-vision needs Android 9 (API 28). */
+        private const val STILL_MIN_SDK = 28
     }
 }

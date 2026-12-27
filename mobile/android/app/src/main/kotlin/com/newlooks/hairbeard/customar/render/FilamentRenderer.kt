@@ -130,6 +130,27 @@ internal class FilamentRenderer(private val listener: RendererListener) {
     private val stats = RenderStats()
     private var droppedByRenderer = 0L
 
+    // One face, one set of measurements: every layer (hair, beard, moustache) is fitted from the SAME smoothed measurement, so they
+    // can never disagree about the size of the face (a layer loaded later used to start measuring from scratch).
+    private val faceAdapter = ShapeAdapter()
+
+    // Latency compensation (see PosePredictor): the pose is extrapolated to the moment of drawing.
+    private val predictor = PosePredictor()
+    @Volatile private var predictionEnabled = true
+    @Volatile private var previewLatencyMs = DEFAULT_PREVIEW_LATENCY_MS
+    @Volatile private var maxPredictionMs = DEFAULT_MAX_PREDICTION_MS
+    private var trackedMatrix: FloatArray? = null
+    private var trackedArrivalNs = 0L
+    private var trackedStatus = TrackingStatus.SEARCHING
+    private var predictedMs = 0.0
+    private var trackedBlend: Map<String, Float>? = null
+
+    // Rendering effort: anti-aliasing steps down on a device that cannot keep up; nothing is drawn while there is nothing to show.
+    private val governor = QualityGovernor()
+    private var needsClear = true
+    /** Empty frames still to draw after the last model went away: one is not always enough to wipe a double/triple-buffered surface. */
+    private var settleFrames = 0
+
     // tracking bookkeeping
     private var lastSample: TrackingSample? = null
     private var lastSampleTimestampMs = 0L
@@ -145,10 +166,16 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         val tracker = LoadTracker()
         var model: ModelSlot? = null
         var occluders: List<ModelSlot> = emptyList()
+
+        /** The model (and its occluders) this one replaces: kept on screen until the new model's own occluders are ready. */
+        var retiring: List<ModelSlot> = emptyList()
+
+        /** Occluders of [model] that are still loading: until they are in, the model is not shown (it would not be hidden behind the head). */
+        var awaitingOccluders = 0
+        var occluderDeadlineNs = 0L
         var profile: FitProfile? = null
         var userVisible = true
         var faceVisible = false
-        val adapter = ShapeAdapter()
         var factors = ShapeFactors.IDENTITY
         var matrix: FloatArray? = null
         var jawWeight = 0f
@@ -187,6 +214,9 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             val e = engine ?: return@post
             destroySwapChain()
             swapChain = e.createSwapChain(surface, swapChainFlags)
+            needsClear = true
+            governor.reset()
+            applyAntiAliasing(governor.samples)
             resizeInternal(width, height)
             announceReady()
         }
@@ -214,9 +244,18 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         if (active) startLoop() else stopLoop()
     }
 
-    fun configure(fovYDegrees: Double?, lightIntensity: Float?) = post {
+    fun configure(
+        fovYDegrees: Double?,
+        lightIntensity: Float?,
+        predictionEnabled: Boolean? = null,
+        previewLatencyMs: Double? = null,
+        maxPredictionMs: Double? = null,
+    ) = post {
         if (fovYDegrees != null && fovYDegrees in 10.0..120.0) fovY = fovYDegrees
         if (lightIntensity != null && lightIntensity in 0f..10f) lightScale = lightIntensity
+        if (predictionEnabled != null) this.predictionEnabled = predictionEnabled
+        if (previewLatencyMs != null && previewLatencyMs in 0.0..300.0) this.previewLatencyMs = previewLatencyMs
+        if (maxPredictionMs != null && maxPredictionMs in 0.0..200.0) this.maxPredictionMs = maxPredictionMs
         applyCamera()
         applyLights()
     }
@@ -370,8 +409,8 @@ internal class FilamentRenderer(private val listener: RendererListener) {
                 it.blendMode = View.BlendMode.TRANSLUCENT
                 it.antiAliasing = View.AntiAliasing.FXAA
                 it.multiSampleAntiAliasingOptions = View.MultiSampleAntiAliasingOptions().apply {
-                    enabled = true
-                    sampleCount = 4
+                    enabled = governor.samples > 0
+                    sampleCount = if (governor.samples > 0) governor.samples else 1
                 }
                 it.dithering = View.Dithering.NONE
                 // The camera image is already tone-mapped by the device's ISP; keep the model's colours linear so it does
@@ -427,6 +466,7 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         surfaceWidth = width
         surfaceHeight = height
         view?.viewport = Viewport(0, 0, width, height)
+        needsClear = true
         applyCamera()
     }
 
@@ -475,11 +515,15 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             val sc = swapChain
             val r = renderer
             val v = view
-            if (sc != null && r != null && v != null && surfaceWidth > 0) {
+            // Nothing on screen and nothing to clear: the GPU rests (the last drawn frame, empty, stays on the surface).
+            val content = hasVisibleContent()
+            if (sc != null && r != null && v != null && surfaceWidth > 0 && (content || settleFrames > 0 || needsClear)) {
                 if (r.beginFrame(sc, frameTimeNanos)) {
                     r.render(v)
                     r.endFrame()
                     rendered = true
+                    needsClear = false
+                    settleFrames = if (content) SETTLE_FRAMES else settleFrames - 1
                 } else {
                     droppedByRenderer++
                 }
@@ -490,7 +534,10 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         }
         val now = System.nanoTime()
         val snap = stats.frame(now, (now - t0) / 1e6, rendered)
-        if (snap != null && swapChain != null) emitStats(snap)
+        if (snap != null && swapChain != null) {
+            governor.onWindow(snap.avgFrameMs, snap.frames)?.let { applyAntiAliasing(it) }
+            emitStats(snap)
+        }
         if (debugEnabled && now - lastDebugNs > DEBUG_INTERVAL_NS) {
             lastDebugNs = now
             emitDebug()
@@ -512,6 +559,9 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         }
         if (mainChanged) slots[MAIN_SLOT]?.let { applyMainMatrix(it) }
         sampleSlot.getAndSet(null)?.let { applySample(it) }
+        // Every drawn frame, not only when a sample arrives: the pose is carried forward to the moment of drawing.
+        updateSlotTransforms(SystemClock.elapsedRealtimeNanos())
+        releaseLateOccluders()
     }
 
     // ---------------------------------------------------------------- fitting
@@ -540,6 +590,23 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             posePitch = p.pitch.toFloat()
         }
         val aspect = if (s.frameHeight > 0) s.frameWidth.toFloat() / s.frameHeight else 0.75f
+        if (!tracking || matrix == null) {
+            trackedMatrix = null
+            predictor.reset()
+            // A face that stays away is probably a different person next time: measure again.
+            if (s.status == TrackingStatus.LOST || s.status == TrackingStatus.SEARCHING) faceAdapter.reset()
+        } else {
+            if (s.status == TrackingStatus.TRACKING) {
+                if (s.landmarks != null) faceAdapter.update(FaceFit.measure(s.landmarks, matrix, aspect), poseYaw, posePitch, dtMs)
+                // Only a real new measurement teaches the predictor a velocity (a held, repeated pose would read as "stopped").
+                predictor.update(s.arrivalNs / 1e9, matrix)
+                trackedBlend = s.blendshapes
+            }
+            trackedMatrix = matrix
+            trackedArrivalNs = s.arrivalNs
+            trackedStatus = s.status
+        }
+        val measure = faceAdapter.current()
         for (slot in slots.values) {
             val profile = slot.profile ?: continue
             val model = slot.model ?: continue
@@ -548,19 +615,11 @@ internal class FilamentRenderer(private val listener: RendererListener) {
                     slot.faceVisible = false
                     applyVisibility(slot)
                 }
-                // A face that stays away is probably a different person next time: measure again.
-                if (s.status == TrackingStatus.LOST || s.status == TrackingStatus.SEARCHING) slot.adapter.reset()
                 continue
             }
-            if (s.status == TrackingStatus.TRACKING && s.landmarks != null) {
-                slot.adapter.update(FaceFit.measure(s.landmarks, matrix, aspect), poseYaw, posePitch, dtMs)
-            }
-            slot.factors = FaceFit.factors(profile, slot.adapter.current())
-            val m = FaceFit.modelMatrixMetres(matrix, profile, slot.factors)
-            slot.matrix = m
-            setSlotTransform(slot, m)
+            slot.factors = FaceFit.factors(profile, measure)
             if (profile.jawMorph != null && slot.jawTargetIndex >= 0) {
-                slot.jawWeight = FaceFit.jawWeight(s.blendshapes?.get("jawOpen"), profile.jawGain)
+                slot.jawWeight = FaceFit.jawWeight(s.blendshapes?.get("jawOpen") ?: trackedBlend?.get("jawOpen"), profile.jawGain)
                 applyMorph(slot, model)
             }
             if (!slot.faceVisible) {
@@ -568,9 +627,36 @@ internal class FilamentRenderer(private val listener: RendererListener) {
                 applyVisibility(slot)
             }
         }
+        updateSlotTransforms(SystemClock.elapsedRealtimeNanos())
         samplesApplied++
         val applied = (SystemClock.elapsedRealtimeNanos() - s.arrivalNs) / 1e6
         latencyMs = if (latencyMs == 0.0) applied else latencyMs * 0.9 + applied * 0.1
+    }
+
+    /**
+     * Places every fitted layer for the moment [nowNs] is drawn. The face pose of the last analysed frame is old by the time it is on
+     * screen (analysis + waiting for the next draw), while the preview shows newer frames, so the pose is advanced by that age minus
+     * the preview's own latency ([PosePredictor]). Nothing is predicted while the face is only "held" (not seen), or when turned off.
+     */
+    private fun updateSlotTransforms(nowNs: Long) {
+        val base = trackedMatrix ?: return
+        var pose = base
+        predictedMs = 0.0
+        if (predictionEnabled && trackedStatus == TrackingStatus.TRACKING) {
+            val ageMs = (nowNs - trackedArrivalNs) / 1e6
+            val horizonMs = (ageMs - previewLatencyMs).coerceIn(0.0, maxPredictionMs)
+            if (horizonMs > 0.0) {
+                pose = predictor.predict(horizonMs / 1e3, base)
+                predictedMs = if (pose === base) 0.0 else horizonMs
+            }
+        }
+        for (slot in slots.values) {
+            val profile = slot.profile ?: continue
+            if (slot.model == null || !slot.faceVisible) continue
+            val m = FaceFit.modelMatrixMetres(pose, profile, slot.factors)
+            slot.matrix = m
+            setSlotTransform(slot, m)
+        }
     }
 
     private fun setSlotTransform(slot: Slot, m: FloatArray) {
@@ -582,6 +668,11 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         }
         for (o in slot.occluders) {
             val inst = tm.getInstance(o.asset.root)
+            if (inst != 0) tm.setTransform(inst, m)
+        }
+        // The model being replaced stays on screen for a moment and must keep following the face.
+        for (old in slot.retiring) {
+            val inst = tm.getInstance(old.asset.root)
             if (inst != 0) tm.setTransform(inst, m)
         }
     }
@@ -610,21 +701,83 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         setSlotTransform(slot, matrix)
     }
 
-    private fun shouldShow(slot: Slot): Boolean = slot.userVisible && (slot.profile == null || slot.faceVisible)
+    /**
+     * A fitted model is shown only once its occluders are in: without them the part of a hairstyle behind the head would be drawn over
+     * the face for the frames between "model ready" and "occluder ready".
+     */
+    private fun shouldShow(slot: Slot): Boolean =
+        slot.userVisible && (slot.profile == null || (slot.faceVisible && slot.awaitingOccluders == 0))
 
     private fun applyVisibility(slot: Slot) {
         val s = scene ?: return
         val show = shouldShow(slot)
-        val all = listOfNotNull(slot.model) + slot.occluders
-        for (m in all) {
-            if (show && !m.inScene) {
-                s.addEntities(m.asset.entities)
-                m.inScene = true
-            } else if (!show && m.inScene) {
-                s.removeEntities(m.asset.entities)
-                m.inScene = false
+        // The model being replaced is on screen exactly while the new one is not (and the face is there): no empty frame in between.
+        val showOld = slot.userVisible && (slot.profile == null || slot.faceVisible) && !show
+        fun apply(models: List<ModelSlot>, on: Boolean) {
+            for (m in models) {
+                if (on && !m.inScene) {
+                    s.addEntities(m.asset.entities)
+                    m.inScene = true
+                } else if (!on && m.inScene) {
+                    s.removeEntities(m.asset.entities)
+                    m.inScene = false
+                }
             }
         }
+        apply(listOfNotNull(slot.model) + slot.occluders, show)
+        apply(slot.retiring, showOld)
+    }
+
+    private fun hasVisibleContent(): Boolean = slots.values.any { slot ->
+        slot.model?.inScene == true || slot.occluders.any { it.inScene } || slot.retiring.any { it.inScene }
+    }
+
+    /** A model whose occluders never arrived (a failed load) is shown anyway after a short while: a hairstyle beats no hairstyle. */
+    private fun releaseLateOccluders() {
+        var now = 0L
+        for (slot in slots.values) {
+            if (slot.awaitingOccluders <= 0) continue
+            if (now == 0L) now = System.nanoTime()
+            if (now > slot.occluderDeadlineNs) {
+                Log.w(TAG, "occluders of ${slot.name} did not arrive in time; showing the model without them")
+                slot.awaitingOccluders = 0
+                retireDone(slot)
+                applyVisibility(slot)
+            }
+        }
+    }
+
+    /** The replacement is ready: the model it replaced goes. */
+    private fun retireDone(slot: Slot) {
+        if (slot.retiring.isEmpty()) return
+        val s = scene
+        for (old in slot.retiring) {
+            if (old.inScene) s?.removeEntities(old.asset.entities)
+            old.inScene = false
+            destroyAsset(old.asset)
+        }
+        slot.retiring = emptyList()
+    }
+
+    /** One of [p]'s occluders will not come (failed or cancelled): stop waiting for it. */
+    private fun occluderSettled(p: PendingLoad) {
+        val owner = p.occluderFor ?: return
+        val slot = p.slot
+        if (slot.model !== owner || slot.awaitingOccluders <= 0) return
+        slot.awaitingOccluders--
+        if (slot.awaitingOccluders == 0) {
+            retireDone(slot)
+            applyVisibility(slot)
+        }
+    }
+
+    private fun applyAntiAliasing(samples: Int) {
+        val v = view ?: return
+        v.multiSampleAntiAliasingOptions = View.MultiSampleAntiAliasingOptions().apply {
+            enabled = samples > 0
+            sampleCount = if (samples > 0) samples else 1
+        }
+        Log.i(TAG, "anti-aliasing: ${if (samples > 0) "${samples}x MSAA" else "FXAA only"}")
     }
 
     // ---------------------------------------------------------------- loading
@@ -650,6 +803,7 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             }
             if (asset == null) {
                 next.callback?.let { fail(it, "model_invalid", "The glTF could not be parsed.") }
+                occluderSettled(next)
                 continue
             }
             next.asset = asset
@@ -663,6 +817,7 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             if (!started) {
                 destroyAsset(asset)
                 next.callback?.let { fail(it, "model_load_failed", "The texture decode could not start.") }
+                occluderSettled(next)
                 continue
             }
             active = next
@@ -701,8 +856,13 @@ internal class FilamentRenderer(private val listener: RendererListener) {
 
     private fun finishModel(p: PendingLoad, asset: FilamentAsset) {
         val slot = p.slot
-        // The new model replaces the old one only now, so the user never sees an empty frame while a model loads.
-        unloadSlot(slot)
+        // The new model replaces the old one only now, so the user never sees an empty frame while a model loads; and the old one stays
+        // on screen until the new one's occluders are in (see [shouldShow]), so a switch never shows a hairstyle un-occluded either.
+        retireDone(slot) // an older replacement that never finished
+        val replaced = listOfNotNull(slot.model) + slot.occluders
+        slot.model = null
+        slot.occluders = emptyList()
+        slot.retiring = replaced
         val box = asset.boundingBox
         val center = box.center
         val half = box.halfExtent
@@ -710,9 +870,10 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         slot.model = model
         slot.profile = p.profile
         slot.recenterPivot = p.recenter
-        slot.faceVisible = false
-        slot.adapter.reset()
-        slot.factors = ShapeFactors.IDENTITY
+        slot.faceVisible = slot.faceVisible && p.profile != null && trackedMatrix != null
+        slot.awaitingOccluders = p.profile?.occluders?.size ?: 0
+        slot.occluderDeadlineNs = System.nanoTime() + OCCLUDER_WAIT_NS
+        slot.factors = if (p.profile != null) FaceFit.factors(p.profile, faceAdapter.current()) else ShapeFactors.IDENTITY
         slot.jawTargetIndex = -1
         val jaw = p.profile?.jawMorph
         if (jaw != null) {
@@ -728,13 +889,15 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             recenter = p.recenter
             applyMainMatrix(slot)
         } else {
-            // Re-apply the latest face (if any) right away; and build the depth-only occluders.
+            // Re-apply the latest face (if any) right away; and build the depth-only occluders. They go to the FRONT of the queue: the
+            // model is hidden until they are in, so they must not wait behind the models of other layers.
             lastSample?.let { applySample(it) }
-            p.profile?.occluders?.forEach { spec ->
-                loadQueue.add(
+            p.profile?.occluders?.asReversed()?.forEach { spec ->
+                loadQueue.addFirst(
                     PendingLoad(slot, p.token, "${p.id}:occluder", OccluderGlb.build(spec), null, System.nanoTime(), 0.0, null, false, model, spec),
                 )
             }
+            if (slot.awaitingOccluders == 0) retireDone(slot)
         }
         applyVisibility(slot)
         val totalMs = (System.nanoTime() - p.startedNs) / 1e6
@@ -780,6 +943,8 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         val o = ModelSlot("occluder", asset, floatArrayOf(0f, 0f, 0f), floatArrayOf(0f, 0f, 0f))
         slot.occluders = slot.occluders + o
         slot.matrix?.let { setSlotTransform(slot, it) }
+        if (slot.awaitingOccluders > 0) slot.awaitingOccluders--
+        if (slot.awaitingOccluders == 0) retireDone(slot)
         applyVisibility(slot)
     }
 
@@ -795,6 +960,7 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         p.buffer = null
         resetResourceLoader()
         p.callback?.let { fail(it, code, null) }
+        occluderSettled(p)
     }
 
     /**
@@ -824,8 +990,10 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             if (o.inScene) s?.removeEntities(o.asset.entities)
             destroyAsset(o.asset)
         }
+        retireDone(slot)
         slot.model = null
         slot.occluders = emptyList()
+        slot.awaitingOccluders = 0
         slot.matrix = null
         slot.faceVisible = false
     }
@@ -866,6 +1034,9 @@ internal class FilamentRenderer(private val listener: RendererListener) {
             "height" to surfaceHeight,
             "trackingToRenderMs" to latencyMs,
             "samplesApplied" to samplesApplied,
+            "msaaSamples" to governor.samples,
+            "predictedMs" to predictedMs,
+            "predictionEnabled" to predictionEnabled,
         )
         main.post { if (!disposed) listener.onStats(map) }
     }
@@ -908,7 +1079,7 @@ internal class FilamentRenderer(private val listener: RendererListener) {
                 "sx" to slot.factors.sx.toDouble(),
                 "sy" to slot.factors.sy.toDouble(),
                 "sz" to slot.factors.sz.toDouble(),
-                "shapeSamples" to slot.adapter.samples,
+                "shapeSamples" to faceAdapter.samples,
                 "jawWeight" to slot.jawWeight.toDouble(),
             )
         }
@@ -991,6 +1162,21 @@ internal class FilamentRenderer(private val listener: RendererListener) {
         private const val BLOCK_TIMEOUT_MS = 1500L
         private const val LOAD_TIMEOUT_MS = 30_000.0
         private const val DEBUG_INTERVAL_NS = 100_000_000L
+
+        /** How long a model waits for its occluders before it is shown without them. */
+        private const val OCCLUDER_WAIT_NS = 1_500_000_000L
+
+        /** Empty frames drawn after the last model is removed, so the surface really shows nothing before drawing stops. */
+        private const val SETTLE_FRAMES = 8
+
+        /**
+         * How much older than the picture the pose is for a reason that is NOT the analysis: the camera frame travels to the screen
+         * for about this long, so a pose is only "late" by its age minus this. A starting value, to be tuned on physical devices.
+         */
+        const val DEFAULT_PREVIEW_LATENCY_MS = 45.0
+
+        /** The most a pose is ever carried forward. */
+        const val DEFAULT_MAX_PREDICTION_MS = 70.0
 
         /** The phase-3 debug slot: no fitting, driven by `setTransform` / `setHeadPose`. */
         const val MAIN_SLOT = "main"

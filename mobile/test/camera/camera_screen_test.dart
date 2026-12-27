@@ -268,9 +268,18 @@ void main() {
     });
   });
 
-  testWidgets('tracking debug toggle shows face status; hidden in production', (tester) async {
+  testWidgets('the face-sparkle "Face+" button is not in the customer camera (developer-only, behind FACE_TRACKING_DEBUG)', (tester) async {
     await pumpScreen(tester);
-    await tester.tap(find.byTooltip('Show tracking debug'));
+    // Neither the button nor its tooltip exists in a build made without --dart-define=FACE_TRACKING_DEBUG=true.
+    expect(find.byTooltip('Show tracking debug'), findsNothing);
+    expect(find.byIcon(Icons.face_retouching_natural), findsNothing);
+    // The rest of the toolbar is untouched: switching cameras and the flash stay.
+    expect(find.byTooltip('Switch camera'), findsOneWidget);
+  });
+
+  testWidgets('face status chip follows tracking when the developer overlay is on', (tester) async {
+    await pumpScreen(tester);
+    await ProviderScope.containerOf(tester.element(find.byType(CameraScreen))).read(cameraControllerProvider.notifier).setDebugOverlay(true);
     await tester.pump();
     expect(find.text('Looking for a face…'), findsOneWidget);
 

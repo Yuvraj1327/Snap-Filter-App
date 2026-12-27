@@ -2387,31 +2387,31 @@ abstract class AppLocalizations {
   /// Settings tile: the 3D hairstyle/beard models stored on the device
   ///
   /// In en, this message translates to:
-  /// **'Downloaded 3D filters'**
+  /// **'3D filter storage'**
   String get settingsCustomModelsTitle;
 
   /// No description provided for @settingsCustomModelsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{None downloaded} =1{1 filter, {size}} other{{count} filters, {size}}}'**
+  /// **'{count, plural, =0{Nothing saved yet} =1{1 filter saved, {size}} other{{count} filters saved, {size}}}'**
   String settingsCustomModelsSubtitle(int count, String size);
 
   /// No description provided for @settingsCustomModelsClear.
   ///
   /// In en, this message translates to:
-  /// **'Delete downloaded 3D filters'**
+  /// **'Clear saved 3D filters'**
   String get settingsCustomModelsClear;
 
   /// No description provided for @settingsCustomModelsClearBody.
   ///
   /// In en, this message translates to:
-  /// **'They can be downloaded again any time. Your photos and settings are not touched.'**
+  /// **'This frees the space they use. They are saved again automatically when needed. Your photos, account and settings are not touched.'**
   String get settingsCustomModelsClearBody;
 
   /// No description provided for @settingsCustomModelsCleared.
   ///
   /// In en, this message translates to:
-  /// **'Downloaded 3D filters deleted.'**
+  /// **'Saved 3D filters cleared.'**
   String get settingsCustomModelsCleared;
 
   /// No description provided for @customFilterBundled.
@@ -2419,6 +2419,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Included'**
   String get customFilterBundled;
+
+  /// No description provided for @connTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get connTitle;
+
+  /// No description provided for @connBodyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'New Looks needs an active internet connection to work. Check your Wi-Fi or mobile data, then try again.'**
+  String get connBodyStart;
+
+  /// No description provided for @connBodyUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach New Looks. Check that your Wi-Fi or mobile data is working, then try again.'**
+  String get connBodyUnreachable;
+
+  /// No description provided for @connTitleLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost'**
+  String get connTitleLost;
+
+  /// No description provided for @connBodyLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection dropped. Your session and your place in the app are safe: New Looks continues automatically as soon as you are back online.'**
+  String get connBodyLost;
+
+  /// No description provided for @connRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get connRetry;
+
+  /// No description provided for @connChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking connection…'**
+  String get connChecking;
+
+  /// No description provided for @connAutoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We keep checking in the background.'**
+  String get connAutoNote;
+
+  /// No description provided for @settingsCustomModelsExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'3D hairstyles and beards are saved here automatically while you are online, so they open faster. New Looks always needs an internet connection: saved filters do not work offline.'**
+  String get settingsCustomModelsExplain;
+
+  /// No description provided for @lookPreviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Complete Look'**
+  String get lookPreviewButton;
+
+  /// No description provided for @lookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Look'**
+  String get lookTitle;
+
+  /// No description provided for @lookIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix one hairstyle, one beard and one moustache. They are shown together on your face.'**
+  String get lookIntro;
+
+  /// No description provided for @lookIntroPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix one hairstyle, one beard and one moustache. They are shown together on this photo.'**
+  String get lookIntroPhoto;
+
+  /// No description provided for @lookSlotHair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hairstyle'**
+  String get lookSlotHair;
+
+  /// No description provided for @lookSlotBeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get lookSlotBeard;
+
+  /// No description provided for @lookSlotMoustache.
+  ///
+  /// In en, this message translates to:
+  /// **'Moustache'**
+  String get lookSlotMoustache;
+
+  /// No description provided for @lookNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get lookNone;
+
+  /// No description provided for @lookEmptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected'**
+  String get lookEmptySlot;
+
+  /// No description provided for @lookRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String lookRemove(String name);
+
+  /// No description provided for @lookResetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all'**
+  String get lookResetAll;
+
+  /// No description provided for @lookClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get lookClose;
+
+  /// No description provided for @lookIncludedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already included in {name}'**
+  String lookIncludedIn(String name);
+
+  /// No description provided for @lookNoStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'No styles available yet.'**
+  String get lookNoStyles;
+
+  /// No description provided for @lookMoustacheReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{beard} already has a moustache, so {moustache} was removed.'**
+  String lookMoustacheReplaced(String beard, String moustache);
+
+  /// No description provided for @lookBeardHasMoustache.
+  ///
+  /// In en, this message translates to:
+  /// **'{beard} already has a moustache. Remove it or pick a chin-only beard to add {moustache}.'**
+  String lookBeardHasMoustache(String beard, String moustache);
+
+  /// No description provided for @chipMoustaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Moustaches'**
+  String get chipMoustaches;
+
+  /// No description provided for @galleryTryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try looks on this photo'**
+  String get galleryTryTitle;
+
+  /// No description provided for @galleryTryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo from your gallery, then try hairstyles, beards and moustaches on it. Your original photo is never changed.'**
+  String get galleryTryIntro;
+
+  /// No description provided for @galleryTryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Try hairstyles & beards'**
+  String get galleryTryButton;
+
+  /// No description provided for @galleryTryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a still-photo preview: New Looks finds the face in your photo once and fits the 3D styles to it. Unlike the live camera, it does not follow movement.'**
+  String get galleryTryNote;
+
+  /// No description provided for @galleryTryCapturedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos you take with New Looks stay in your \"New Looks\" album. Open Photos to see them.'**
+  String get galleryTryCapturedNote;
+
+  /// No description provided for @galleryTryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying looks on a photo is not available on this device yet. You can still choose and view photos, and use the live camera.'**
+  String get galleryTryUnavailable;
+
+  /// No description provided for @galleryTryNoFace.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find a clear face in this photo. Try a photo where the face is front-facing and well lit.'**
+  String get galleryTryNoFace;
+
+  /// No description provided for @galleryTryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo could not be prepared. Try a different one.'**
+  String get galleryTryFailed;
+
+  /// No description provided for @galleryTryFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the face…'**
+  String get galleryTryFinding;
+
+  /// No description provided for @galleryTrySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preview'**
+  String get galleryTrySave;
+
+  /// No description provided for @galleryTryChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get galleryTryChange;
+
+  /// No description provided for @galleryTrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview saved to your photos.'**
+  String get galleryTrySaved;
+
+  /// No description provided for @galleryTrySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview could not be saved.'**
+  String get galleryTrySaveFailed;
+
+  /// No description provided for @galleryTryStillBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Still photo'**
+  String get galleryTryStillBadge;
 }
 
 class _AppLocalizationsDelegate

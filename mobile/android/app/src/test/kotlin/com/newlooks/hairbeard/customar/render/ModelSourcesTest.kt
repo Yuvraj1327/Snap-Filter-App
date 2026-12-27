@@ -47,4 +47,20 @@ class ModelSourcesTest {
         assertFalse(ModelSources.isFileAllowed(evil.path, listOf(files)))
         assertFalse(ModelSources.isFileAllowed(File(files, "../files-evil/m.glb").path, listOf(files)))
     }
+
+    @Test
+    fun photosMustBeImagesInsideAnAllowedDirectory() {
+        val files = tmp.newFolder("files")
+        val other = tmp.newFolder("other")
+        for (ext in listOf("jpg", "JPEG", "png", "webp")) {
+            assertTrue(ext, ModelSources.isImageAllowed(File(files, "p.$ext").also { it.writeText("x") }.path, listOf(files)))
+        }
+        assertFalse(ModelSources.isImageAllowed(File(other, "p.jpg").also { it.writeText("x") }.path, listOf(files)))
+        // A model, a text file or an extension-less file is not a photo, and a photo is not a model.
+        assertFalse(ModelSources.isImageAllowed(File(files, "m.glb").also { it.writeText("x") }.path, listOf(files)))
+        assertFalse(ModelSources.isImageAllowed(File(files, "p.txt").also { it.writeText("x") }.path, listOf(files)))
+        assertFalse(ModelSources.isFileAllowed(File(files, "p.jpg").path, listOf(files)))
+        assertFalse(ModelSources.isImageAllowed(null, listOf(files)))
+        assertFalse(ModelSources.isImageAllowed(File(files, "../other/p.jpg").path, listOf(files)))
+    }
 }

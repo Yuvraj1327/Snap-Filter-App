@@ -31,6 +31,9 @@ internal object CanonicalFace {
     const val CHEEK_L = 234
     const val CHEEK_R = 454
 
+    /** The top of the forehead, where the hairline starts (the highest point of the face mesh). */
+    const val FOREHEAD = 10
+
     /** Canonical positions in CENTIMETRES (canonical_face_model.obj, Apache-2.0). Face toward +Z, Y up, X to the face's right. */
     const val CHEEK_HALF_WIDTH_CM = 7.664182f
     const val CHIN_Y_CM = -9.403378f
@@ -57,6 +60,11 @@ internal data class FitProfile(
     val chinModelYCm: Float = -11.8f,
     /** Largest allowed deviation of the per-user factors from 1. */
     val adaptRange: Float = 0.10f,
+    /**
+     * Hair only: follow the measured forehead height, so the front of the hair sits on the user's own hairline (the model is
+     * scaled vertically so that its hairline lands on the tracked top of the forehead), like [adaptChin] does for a beard.
+     */
+    val adaptHairline: Boolean = true,
     /** Name of the glTF morph target that opens the jaw, or null when the model has none. */
     val jawMorph: String? = null,
     /** Multiplier from the `jawOpen` blendshape (0..1) to the morph weight. */
@@ -80,8 +88,8 @@ internal data class ShapeFactors(val sx: Float, val sy: Float, val sz: Float) {
     }
 }
 
-/** One frame's measurements of the user's face, in the canonical frame (cm). */
-internal data class FaceMeasure(val halfWidthCm: Float, val chinYCm: Float)
+/** One frame's measurements of the user's face, in the canonical frame (cm). [foreheadYCm] is NaN when it could not be measured. */
+internal data class FaceMeasure(val halfWidthCm: Float, val chinYCm: Float, val foreheadYCm: Float = Float.NaN)
 
 internal object FaceFit {
     /**
@@ -126,7 +134,9 @@ internal object FaceFit {
         val chin = landmarkInCanonical(landmarks, CanonicalFace.CHIN, m, aspect) ?: return null
         val half = abs(r[0] - l[0]) / 2f
         if (!half.isFinite() || !chin[1].isFinite()) return null
-        return FaceMeasure(half, chin[1])
+        // The forehead is optional: a model that does not use it (a beard) must not lose its measurement because of it.
+        val forehead = landmarkInCanonical(landmarks, CanonicalFace.FOREHEAD, m, aspect)?.get(1)?.takeIf { it.isFinite() } ?: Float.NaN
+        return FaceMeasure(half, chin[1], forehead)
     }
 
     /** Turns raw measurements into the user factors for [profile], clamped to its range. */
@@ -140,8 +150,16 @@ internal object FaceFit {
             val sy = if (denom > 1e-3f) clampF((profile.offsetCm[1] - measure.chinYCm) / denom) else 1f
             ShapeFactors(wr, sy, (wr + sy) / 2f)
         } else {
-            // Hair: the head's depth follows its width; its height is left alone (the top of the skull is not tracked).
-            ShapeFactors(wr, 1f, wr)
+            // Hair: the head's depth follows its width. Its height follows the forehead: the model's hairline sits at the template
+            // forehead height, and is scaled about the model origin so that it lands on the measured one (clamped like the others).
+            // The top of the skull itself is not tracked, so it only moves with that scaling.
+            val denom = CanonicalFace.FOREHEAD_Y_CM - profile.offsetCm[1]
+            val sy = if (profile.adaptHairline && measure.foreheadYCm.isFinite() && denom > 1e-3f) {
+                clampF((measure.foreheadYCm - profile.offsetCm[1]) / denom)
+            } else {
+                1f
+            }
+            ShapeFactors(wr, sy, wr)
         }
     }
 
@@ -207,15 +225,24 @@ internal object FaceFit {
  * follow an exponential average and only update while the head faces the camera (yaw and pitch small), because a turned
  * head makes the width and chin measurements unreliable. Not thread-safe (render thread).
  */
-internal class ShapeAdapter(private val timeConstantMs: Float = 600f, private val maxAbsYawDeg: Float = 22f, private val maxAbsPitchDeg: Float = 25f) {
+/**
+ * Up/down head pitch beyond which the chin and hairline are not measured. On the 9-angle reference (docs/face_angle_qa) the chin
+ * factor was 1.10 facing the camera but 1.41 at an estimated pitch of -19deg (and 0.84 looking up): the vertical landmark depth is
+ * not reliable once the head tips, and the 25deg gate let that bias in, stretching the beard past the chin.
+ */
+internal const val MAX_ADAPT_PITCH_DEG = 12f
+
+internal class ShapeAdapter(private val timeConstantMs: Float = 600f, private val maxAbsYawDeg: Float = 22f, private val maxAbsPitchDeg: Float = MAX_ADAPT_PITCH_DEG) {
     private var halfWidth = Float.NaN
     private var chinY = Float.NaN
+    private var foreheadY = Float.NaN
     var samples = 0
         private set
 
     fun reset() {
         halfWidth = Float.NaN
         chinY = Float.NaN
+        foreheadY = Float.NaN
         samples = 0
     }
 
@@ -225,13 +252,17 @@ internal class ShapeAdapter(private val timeConstantMs: Float = 600f, private va
         if (halfWidth.isNaN()) {
             halfWidth = measure.halfWidthCm
             chinY = measure.chinYCm
+            foreheadY = measure.foreheadYCm
             return
         }
         val a = 1f - kotlin.math.exp(-dtMs.coerceIn(1f, 200f) / timeConstantMs)
         halfWidth += (measure.halfWidthCm - halfWidth) * a
         chinY += (measure.chinYCm - chinY) * a
+        if (measure.foreheadYCm.isFinite()) {
+            foreheadY = if (foreheadY.isNaN()) measure.foreheadYCm else foreheadY + (measure.foreheadYCm - foreheadY) * a
+        }
     }
 
     /** The smoothed measurement, or null until a usable frame was seen. */
-    fun current(): FaceMeasure? = if (halfWidth.isNaN()) null else FaceMeasure(halfWidth, chinY)
+    fun current(): FaceMeasure? = if (halfWidth.isNaN()) null else FaceMeasure(halfWidth, chinY, foreheadY)
 }

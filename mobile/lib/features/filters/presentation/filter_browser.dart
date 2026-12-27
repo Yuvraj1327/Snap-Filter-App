@@ -9,7 +9,6 @@ import '../../camera/application/camera_state.dart';
 import '../../camera/domain/ar_models.dart';
 import '../../custom_ar/prototype/application/custom_ar_providers.dart';
 import '../../custom_ar/prototype/domain/custom_ar_catalog.dart';
-import '../../custom_ar/renderer/domain/ar_fit_profile.dart';
 import '../application/filter_providers.dart';
 import '../application/snap_lens_providers.dart';
 import 'filter_preview_image.dart';
@@ -279,15 +278,15 @@ class _FilterStrip extends ConsumerWidget {
   }
 }
 
-/// Which kind the custom strip shows (null = both).
-class SelectedCustomKind extends Notifier<ArFitKind?> {
+/// Which layer the custom strip shows (null = all).
+class SelectedCustomKind extends Notifier<LookSlot?> {
   @override
-  ArFitKind? build() => null;
+  LookSlot? build() => null;
 
-  void select(ArFitKind? kind) => state = kind;
+  void select(LookSlot? kind) => state = kind;
 }
 
-final selectedCustomKindProvider = NotifierProvider<SelectedCustomKind, ArFitKind?>(SelectedCustomKind.new);
+final selectedCustomKindProvider = NotifierProvider<SelectedCustomKind, LookSlot?>(SelectedCustomKind.new);
 
 /// The custom 3D engine's own panel: All / Hairstyles / Beards chips over a strip of the models. One hairstyle and one beard can be
 /// on at once; each is switched on and off on its own. A model that is not on the device yet is downloaded when it is tapped.
@@ -298,7 +297,7 @@ class _CustomPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(selectedCustomKindProvider);
     final notifier = ref.read(selectedCustomKindProvider.notifier);
-    Widget chip(String label, ArFitKind? kind, Key key) => Padding(
+    Widget chip(String label, LookSlot? kind, Key key) => Padding(
           padding: const EdgeInsets.only(right: AppSpacing.sm),
           child: _pill(key: key, label: Text(label), selected: selected == kind, onSelected: (_) => notifier.select(kind)),
         );
@@ -313,8 +312,9 @@ class _CustomPanel extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             children: [
               chip(context.l10n.filtersAll, null, const Key('custom-kind-all')),
-              chip(context.l10n.exploreChipHairstyles, ArFitKind.hair, const Key('custom-kind-hair')),
-              chip(context.l10n.exploreChipBeards, ArFitKind.beard, const Key('custom-kind-beard')),
+              chip(context.l10n.exploreChipHairstyles, LookSlot.hair, const Key('custom-kind-hair')),
+              chip(context.l10n.exploreChipBeards, LookSlot.beard, const Key('custom-kind-beard')),
+              chip(context.l10n.chipMoustaches, LookSlot.moustache, const Key('custom-kind-moustache')),
             ],
           ),
         ),
@@ -363,7 +363,7 @@ class _CustomStripState extends ConsumerState<_CustomStrip> {
     final kind = ref.watch(selectedCustomKindProvider);
     // Until the list is read (or if it cannot be) the two bundled prototype models are still there.
     final library = ref.watch(customArLibraryProvider).value ?? CustomArLibrary.prototype;
-    _specs = kind == null ? library.all : library.ofKind(kind).toList();
+    _specs = kind == null ? library.all : library.ofSlot(kind).toList();
     ref.listen(cameraControllerProvider.select((s) => s.customActiveIds), (before, after) => _reveal(before ?? const {}, after));
     return ListView.builder(
       key: const Key('custom-filter-strip'),
@@ -405,7 +405,7 @@ class _CustomThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Icon(spec.kind == ArFitKind.hair ? Icons.face_retouching_natural : Icons.face_6, color: Colors.white70);
+    final icon = Icon(spec.slot == LookSlot.hair ? Icons.face_retouching_natural : Icons.face_6, color: Colors.white70);
     // The realistic human preview; only a picture: tapping the tile applies the 3D model of the same filter id.
     return FilterPreviewImage(asset: spec.thumbnailAsset, url: spec.thumbnailUrl, cacheWidth: 240, placeholder: icon);
   }

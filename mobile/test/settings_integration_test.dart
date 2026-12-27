@@ -78,6 +78,8 @@ void main() {
     testWidgets('lists every Step 7 entry, keeping the existing sections', (tester) async {
       await pumpApp(tester);
       await openSettings(tester);
+      // The section header is at the top: check it before scrolling (a lazy list drops it once it is far off screen).
+      expect(find.text('Account'), findsOneWidget);
       for (final key in [
         'settings-profile',
         'settings-security',
@@ -94,7 +96,6 @@ void main() {
         await tester.scrollUntilVisible(find.byKey(Key(key)), 200);
         expect(find.byKey(Key(key)), findsOneWidget, reason: key);
       }
-      expect(find.text('Account'), findsOneWidget);
     });
 
     testWidgets('each entry opens its own screen', (tester) async {
@@ -113,7 +114,10 @@ void main() {
       };
       for (final e in cases.entries) {
         await openSettings(tester);
-        await tester.scrollUntilVisible(find.byKey(Key(e.key)), 200, scrollable: find.byType(Scrollable).first); // the list is lazy
+        // The list keeps its scroll position and is lazy: start from the top so every entry is reached by scrolling down.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.byKey(Key(e.key)), 200, scrollable: find.byType(Scrollable).first);
         await tester.ensureVisible(find.byKey(Key(e.key)));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(Key(e.key)));

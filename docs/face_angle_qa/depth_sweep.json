@@ -1,0 +1,262 @@
+{
+ "frontal-ish (front, +-45, up, down, tilts)": [
+  {
+   "zk": 0.0,
+   "mean_landmark_spread_cm": 2.423786410635245,
+   "cheek_half_width_3d_cm_mean": 7.408988306783631,
+   "cheek_half_width_3d_cm_min": 6.301760574296786,
+   "cheek_half_width_3d_cm_max": 8.066006697468532,
+   "width_factor_raw_mean": 0.966703075003129
+  },
+  {
+   "zk": 0.1,
+   "mean_landmark_spread_cm": 2.315548097799183,
+   "cheek_half_width_3d_cm_mean": 7.605867387105392,
+   "cheek_half_width_3d_cm_min": 6.48325898834463,
+   "cheek_half_width_3d_cm_max": 8.26047893297082,
+   "width_factor_raw_mean": 0.9923912802573571
+  },
+  {
+   "zk": 0.2,
+   "mean_landmark_spread_cm": 2.218396120418448,
+   "cheek_half_width_3d_cm_mean": 7.811208951097647,
+   "cheek_half_width_3d_cm_min": 6.695923746389414,
+   "cheek_half_width_3d_cm_max": 8.454951438738314,
+   "width_factor_raw_mean": 1.0191836455733496
+  },
+  {
+   "zk": 0.3,
+   "mean_landmark_spread_cm": 2.134433843739051,
+   "cheek_half_width_3d_cm_mean": 8.024241457225072,
+   "cheek_half_width_3d_cm_min": 6.936889033153981,
+   "cheek_half_width_3d_cm_max": 8.649424196541199,
+   "width_factor_raw_mean": 1.0469795024733326
+  },
+  {
+   "zk": 0.4,
+   "mean_landmark_spread_cm": 2.0658282516883024,
+   "cheek_half_width_3d_cm_mean": 8.244207224522155,
+   "cheek_half_width_3d_cm_min": 7.203315280649767,
+   "cheek_half_width_3d_cm_max": 8.843897189753081,
+   "width_factor_raw_mean": 1.0756799909660488
+  },
+  {
+   "zk": 0.5,
+   "mean_landmark_spread_cm": 2.0143218662254943,
+   "cheek_half_width_3d_cm_mean": 8.470385006788598,
+   "cheek_half_width_3d_cm_min": 7.492486872855568,
+   "cheek_half_width_3d_cm_max": 9.038370403178517,
+   "width_factor_raw_mean": 1.105191004961599
+  },
+  {
+   "zk": 0.6,
+   "mean_landmark_spread_cm": 1.9806307091560311,
+   "cheek_half_width_3d_cm_mean": 8.702104319307933,
+   "cheek_half_width_3d_cm_min": 7.801875093892729,
+   "cheek_half_width_3d_cm_max": 9.232843822902305,
+   "width_factor_raw_mean": 1.1354250615796875
+  },
+  {
+   "zk": 0.7,
+   "mean_landmark_spread_cm": 1.9642648001068046,
+   "cheek_half_width_3d_cm_mean": 8.938752948902792,
+   "cheek_half_width_3d_cm_min": 8.129171996877327,
+   "cheek_half_width_3d_cm_max": 9.427317436157436,
+   "width_factor_raw_mean": 1.1663022810396193
+  },
+  {
+   "zk": 0.8,
+   "mean_landmark_spread_cm": 1.9639451481749877,
+   "cheek_half_width_3d_cm_mean": 9.179779344981396,
+   "cheek_half_width_3d_cm_min": 8.472302323586277,
+   "cheek_half_width_3d_cm_max": 9.62179123120906,
+   "width_factor_raw_mean": 1.197750698637036
+  },
+  {
+   "zk": 0.9,
+   "mean_landmark_spread_cm": 1.9781356176221256,
+   "cheek_half_width_3d_cm_mean": 9.424691487230993,
+   "cheek_half_width_3d_cm_min": 8.829420303904243,
+   "cheek_half_width_3d_cm_max": 9.816265197252267,
+   "width_factor_raw_mean": 1.229706117003875
+  },
+  {
+   "zk": 1.0,
+   "mean_landmark_spread_cm": 2.005347220685134,
+   "cheek_half_width_3d_cm_mean": 9.673053546905434,
+   "cheek_half_width_3d_cm_min": 9.19889700328619,
+   "cheek_half_width_3d_cm_max": 10.010739324321724,
+   "width_factor_raw_mean": 1.26211167048296
+  },
+  {
+   "zk": 1.1,
+   "mean_landmark_spread_cm": 2.044248151725006,
+   "cheek_half_width_3d_cm_mean": 9.924481335034281,
+   "cheek_half_width_3d_cm_min": 9.441362218367363,
+   "cheek_half_width_3d_cm_max": 10.205213603211725,
+   "width_factor_raw_mean": 1.294917231223669
+  },
+  {
+   "zk": 1.2,
+   "mean_landmark_spread_cm": 2.0936893346078205,
+   "cheek_half_width_3d_cm_mean": 10.178637234535923,
+   "cheek_half_width_3d_cm_min": 9.605783045789414,
+   "cheek_half_width_3d_cm_max": 10.39968802540512,
+   "width_factor_raw_mean": 1.328078747938909
+  },
+  {
+   "zk": 1.3,
+   "mean_landmark_spread_cm": 2.152706147895121,
+   "cheek_half_width_3d_cm_mean": 10.435225073462593,
+   "cheek_half_width_3d_cm_min": 9.770206235669518,
+   "cheek_half_width_3d_cm_max": 10.747537572656169,
+   "width_factor_raw_mean": 1.3615575769811563
+  },
+  {
+   "zk": 1.4,
+   "mean_landmark_spread_cm": 2.2205227661608054,
+   "cheek_half_width_3d_cm_mean": 10.693985217719614,
+   "cheek_half_width_3d_cm_min": 9.93463167070803,
+   "cheek_half_width_3d_cm_max": 11.143450661225165,
+   "width_factor_raw_mean": 1.3953198420548487
+  },
+  {
+   "zk": 1.5,
+   "mean_landmark_spread_cm": 2.2965766909954826,
+   "cheek_half_width_3d_cm_mean": 10.954690036038548,
+   "cheek_half_width_3d_cm_min": 10.099059241242925,
+   "cheek_half_width_3d_cm_max": 11.545796738464,
+   "width_factor_raw_mean": 1.4293358424993754
+  }
+ ],
+ "all nine (adds both profiles)": [
+  {
+   "zk": 0.0,
+   "mean_landmark_spread_cm": 3.0694118132866848,
+   "cheek_half_width_3d_cm_mean": 6.341534382652883,
+   "cheek_half_width_3d_cm_min": 2.5961158939854094,
+   "cheek_half_width_3d_cm_max": 8.066006697468532,
+   "width_factor_raw_mean": 0.8274248161973297
+  },
+  {
+   "zk": 0.1,
+   "mean_landmark_spread_cm": 2.9413428271946405,
+   "cheek_half_width_3d_cm_mean": 6.531427940346216,
+   "cheek_half_width_3d_cm_min": 2.7456506057282386,
+   "cheek_half_width_3d_cm_max": 8.26047893297082,
+   "width_factor_raw_mean": 0.8522015709368874
+  },
+  {
+   "zk": 0.2,
+   "mean_landmark_spread_cm": 2.8233481494342496,
+   "cheek_half_width_3d_cm_mean": 6.759404094186441,
+   "cheek_half_width_3d_cm_min": 3.033662526490533,
+   "cheek_half_width_3d_cm_max": 8.454951438738314,
+   "width_factor_raw_mean": 0.8819472311835027
+  },
+  {
+   "zk": 0.3,
+   "mean_landmark_spread_cm": 2.717207671515024,
+   "cheek_half_width_3d_cm_mean": 7.0165865600432555,
+   "cheek_half_width_3d_cm_min": 3.4253979276421167,
+   "cheek_half_width_3d_cm_max": 8.649424196541199,
+   "width_factor_raw_mean": 0.9155036454044614
+  },
+  {
+   "zk": 0.4,
+   "mean_landmark_spread_cm": 2.624912486825235,
+   "cheek_half_width_3d_cm_mean": 7.2951991950746065,
+   "cheek_half_width_3d_cm_min": 3.8896433207842818,
+   "cheek_half_width_3d_cm_max": 8.843897189753081,
+   "width_factor_raw_mean": 0.9518562052773024
+  },
+  {
+   "zk": 0.5,
+   "mean_landmark_spread_cm": 2.5484885962182062,
+   "cheek_half_width_3d_cm_mean": 7.589530817472946,
+   "cheek_half_width_3d_cm_min": 4.403524829646534,
+   "cheek_half_width_3d_cm_max": 9.038370403178517,
+   "width_factor_raw_mean": 0.9902597325419654
+  },
+  {
+   "zk": 0.6,
+   "mean_landmark_spread_cm": 2.48963192833925,
+   "cheek_half_width_3d_cm_mean": 7.8956357711327785,
+   "cheek_half_width_3d_cm_min": 4.951612691827803,
+   "cheek_half_width_3d_cm_max": 9.232843822902305,
+   "width_factor_raw_mean": 1.0301994095563987
+  },
+  {
+   "zk": 0.7,
+   "mean_landmark_spread_cm": 2.4492330745496984,
+   "cheek_half_width_3d_cm_mean": 8.210801038240009,
+   "cheek_half_width_3d_cm_min": 5.523733984959063,
+   "cheek_half_width_3d_cm_max": 9.427317436157436,
+   "width_factor_raw_mean": 1.0713212497093634
+  },
+  {
+   "zk": 0.8,
+   "mean_landmark_spread_cm": 2.427101645432283,
+   "cheek_half_width_3d_cm_mean": 8.533123411347658,
+   "cheek_half_width_3d_cm_min": 6.113144656024278,
+   "cheek_half_width_3d_cm_max": 9.62179123120906,
+   "width_factor_raw_mean": 1.1133769280723838
+  },
+  {
+   "zk": 0.9,
+   "mean_landmark_spread_cm": 2.422142627690472,
+   "cheek_half_width_3d_cm_mean": 8.861229119276068,
+   "cheek_half_width_3d_cm_min": 6.715293708880463,
+   "cheek_half_width_3d_cm_max": 9.816265197252267,
+   "width_factor_raw_mean": 1.1561871990091137
+  },
+  {
+   "zk": 1.0,
+   "mean_landmark_spread_cm": 2.4328132893237147,
+   "cheek_half_width_3d_cm_mean": 9.19409705987244,
+   "cheek_half_width_3d_cm_min": 7.327041228882621,
+   "cheek_half_width_3d_cm_max": 10.010739324321724,
+   "width_factor_raw_mean": 1.1996188321039922
+  },
+  {
+   "zk": 1.1,
+   "mean_landmark_spread_cm": 2.457517219646233,
+   "cheek_half_width_3d_cm_mean": 9.530947656477547,
+   "cheek_half_width_3d_cm_min": 7.946170669267484,
+   "cheek_half_width_3d_cm_max": 10.205213603211725,
+   "width_factor_raw_mean": 1.243570110479833
+  },
+  {
+   "zk": 1.2,
+   "mean_landmark_spread_cm": 2.494809527834115,
+   "cheek_half_width_3d_cm_mean": 9.871171741455964,
+   "cheek_half_width_3d_cm_min": 8.571082487216703,
+   "cheek_half_width_3d_cm_max": 10.39968802540512,
+   "width_factor_raw_mean": 1.2879615517293252
+  },
+  {
+   "zk": 1.3,
+   "mean_landmark_spread_cm": 2.543467410197792,
+   "cheek_half_width_3d_cm_mean": 10.214283856250525,
+   "cheek_half_width_3d_cm_min": 9.20059852739939,
+   "cheek_half_width_3d_cm_max": 10.747537572656169,
+   "width_factor_raw_mean": 1.3327298146430402
+  },
+  {
+   "zk": 1.4,
+   "mean_landmark_spread_cm": 2.60250131092605,
+   "cheek_half_width_3d_cm_mean": 10.559890694455436,
+   "cheek_half_width_3d_cm_min": 9.833834607326871,
+   "cheek_half_width_3d_cm_max": 11.143450661225165,
+   "width_factor_raw_mean": 1.3778235817541176
+  },
+  {
+   "zk": 1.5,
+   "mean_landmark_spread_cm": 2.6711512097137278,
+   "cheek_half_width_3d_cm_mean": 10.907669163825208,
+   "cheek_half_width_3d_cm_min": 10.099059241242925,
+   "cheek_half_width_3d_cm_max": 11.545796738464,
+   "width_factor_raw_mean": 1.423200696933503
+  }
+ ]
+}

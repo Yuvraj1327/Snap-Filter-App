@@ -1,0 +1,1415 @@
+{
+ "left45": {
+  "label_yaw_pitch_roll": [
+   -45,
+   0,
+   0
+  ],
+  "image_px": [
+   408,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": -30.525165629932093,
+   "pitch": 6.950694029265267,
+   "roll": 4.981436160329482
+  },
+  "matrix_scale": 0.9999996423721313,
+  "distance_cm": 28.605844497680664,
+  "face_bbox_px": {
+   "width": 146.23490381240845,
+   "height": 181.34486889839172
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.198708534240723,
+    "cheek_half_width_cm_3d": 9.198884010314941,
+    "width_factor_raw": 1.2002204656600952,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.152270793914795,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -8.74757194519043,
+    "forehead_y_cm": 9.108674049377441,
+    "jaw_half_width_cm_xaxis": 7.1669464111328125,
+    "jaw_half_width_cm_3d": 7.177043914794922,
+    "beard_sy_raw": 0.998891294002533,
+    "beard_sy_clamped": 0.998891294002533,
+    "mouth_width_cm_3d": 6.163425922393799,
+    "nose_to_chin_cm": 8.676924705505371
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 7.329946041107178,
+    "cheek_half_width_cm_3d": 7.492503643035889,
+    "width_factor_raw": 0.956389844417572,
+    "width_factor_clamped_10pct": 0.956389844417572,
+    "hairline_sy_raw": 1.1230241060256958,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -8.864704132080078,
+    "forehead_y_cm": 8.94601058959961,
+    "jaw_half_width_cm_xaxis": 5.8012495040893555,
+    "jaw_half_width_cm_3d": 5.934731960296631,
+    "beard_sy_raw": 1.0093401670455933,
+    "beard_sy_clamped": 1.0093401670455933,
+    "mouth_width_cm_3d": 4.988369941711426,
+    "nose_to_chin_cm": 8.572698593139648
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 5.461184501647949,
+    "cheek_half_width_cm_3d": 6.301793098449707,
+    "width_factor_raw": 0.7125593423843384,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 1.0937776565551758,
+    "hairline_sy_clamped": 1.0937776565551758,
+    "chin_y_cm": -8.98183822631836,
+    "forehead_y_cm": 8.783348083496094,
+    "jaw_half_width_cm_xaxis": 4.435552597045898,
+    "jaw_half_width_cm_3d": 5.149880886077881,
+    "beard_sy_raw": 1.0197893381118774,
+    "beard_sy_clamped": 1.0197893381118774,
+    "mouth_width_cm_3d": 4.2891364097595215,
+    "nose_to_chin_cm": 8.613332748413086
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.007,
+   "mouthSmileRight": 0.004
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.2934,
+    0.5763,
+    -0.0753
+   ],
+   "chin": [
+    0.3358,
+    0.8169,
+    -0.0237
+   ],
+   "cheekL": [
+    0.3087,
+    0.5555,
+    0.2648
+   ],
+   "cheekR": [
+    0.6147,
+    0.533,
+    0.0401
+   ],
+   "forehead": [
+    0.3397,
+    0.3049,
+    0.0208
+   ],
+   "jawL": [
+    0.3054,
+    0.736,
+    0.1719
+   ],
+   "jawR": [
+    0.5559,
+    0.7437,
+    -0.0043
+   ],
+   "mouthL": [
+    0.2965,
+    0.6855,
+    0.0302
+   ],
+   "mouthR": [
+    0.4005,
+    0.6761,
+    -0.0547
+   ],
+   "mouthTop": [
+    0.3236,
+    0.672,
+    -0.0405
+   ],
+   "mouthBot": [
+    0.3239,
+    0.6729,
+    -0.0423
+   ]
+  },
+  "matrix_row_major": [
+   0.8635866045951843,
+   -0.004031222313642502,
+   -0.5041838884353638,
+   -3.4140124320983887,
+   0.0752720981836319,
+   0.9897926449775696,
+   0.12101511657238007,
+   -2.021233558654785,
+   0.4985494315624237,
+   -0.14245811104774475,
+   0.8550753593444824,
+   -28.605844497680664,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "front": {
+  "label_yaw_pitch_roll": [
+   0,
+   0,
+   0
+  ],
+  "image_px": [
+   407,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": 0.28271063212155806,
+   "pitch": 1.5973134470802106,
+   "roll": 0.8998903552238179
+  },
+  "matrix_scale": 0.9999997615814209,
+  "distance_cm": 27.875097274780273,
+  "face_bbox_px": {
+   "width": 158.23054802417755,
+   "height": 188.84973442554474
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.861581802368164,
+    "cheek_half_width_cm_3d": 9.86159610748291,
+    "width_factor_raw": 1.286710262298584,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.0630881786346436,
+    "hairline_sy_clamped": 1.0630881786346436,
+    "chin_y_cm": -9.858322143554688,
+    "forehead_y_cm": 8.61266040802002,
+    "jaw_half_width_cm_xaxis": 7.455584526062012,
+    "jaw_half_width_cm_3d": 7.455606460571289,
+    "beard_sy_raw": 1.0979769229888916,
+    "beard_sy_clamped": 1.0979769229888916,
+    "mouth_width_cm_3d": 5.774313449859619,
+    "nose_to_chin_cm": 9.967277526855469
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 8.793947219848633,
+    "cheek_half_width_cm_3d": 8.793993949890137,
+    "width_factor_raw": 1.1474084854125977,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.0802874565124512,
+    "hairline_sy_clamped": 1.0802874565124512,
+    "chin_y_cm": -9.794651985168457,
+    "forehead_y_cm": 8.708318710327148,
+    "jaw_half_width_cm_xaxis": 6.855154991149902,
+    "jaw_half_width_cm_3d": 6.855202674865723,
+    "beard_sy_raw": 1.0922971963882446,
+    "beard_sy_clamped": 1.0922971963882446,
+    "mouth_width_cm_3d": 5.757262229919434,
+    "nose_to_chin_cm": 9.01364517211914
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 7.726311683654785,
+    "cheek_half_width_cm_3d": 7.726426124572754,
+    "width_factor_raw": 1.0081064701080322,
+    "width_factor_clamped_10pct": 1.0081064701080322,
+    "hairline_sy_raw": 1.0974864959716797,
+    "hairline_sy_clamped": 1.0974864959716797,
+    "chin_y_cm": -9.73098087310791,
+    "forehead_y_cm": 8.803976058959961,
+    "jaw_half_width_cm_xaxis": 6.254725456237793,
+    "jaw_half_width_cm_3d": 6.254816055297852,
+    "beard_sy_raw": 1.086617350578308,
+    "beard_sy_clamped": 1.086617350578308,
+    "mouth_width_cm_3d": 5.740213394165039,
+    "nose_to_chin_cm": 8.486658096313477
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.001,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.007,
+   "mouthSmileRight": 0.008
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.5054,
+    0.5905,
+    -0.0963
+   ],
+   "chin": [
+    0.5076,
+    0.8389,
+    0.0082
+   ],
+   "cheekL": [
+    0.3073,
+    0.5497,
+    0.1918
+   ],
+   "cheekR": [
+    0.694,
+    0.5429,
+    0.1938
+   ],
+   "forehead": [
+    0.5001,
+    0.2962,
+    -0.0173
+   ],
+   "jawL": [
+    0.3489,
+    0.7478,
+    0.1334
+   ],
+   "jawR": [
+    0.662,
+    0.7419,
+    0.1345
+   ],
+   "mouthL": [
+    0.4334,
+    0.6913,
+    0.004
+   ],
+   "mouthR": [
+    0.577,
+    0.6911,
+    0.0042
+   ],
+   "mouthTop": [
+    0.5058,
+    0.6865,
+    -0.0349
+   ],
+   "mouthBot": [
+    0.5057,
+    0.6861,
+    -0.0342
+   ]
+  },
+  "matrix_row_major": [
+   0.999862015247345,
+   -0.015848610550165176,
+   0.004932292737066746,
+   0.1173698753118515,
+   0.015705173835158348,
+   0.9994878768920898,
+   0.027874760329723358,
+   -1.8455970287322998,
+   -0.00537154171615839,
+   -0.027793418616056442,
+   0.999599039554596,
+   -27.875097274780273,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "right45": {
+  "label_yaw_pitch_roll": [
+   45,
+   0,
+   0
+  ],
+  "image_px": [
+   415,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": 29.152660960535314,
+   "pitch": 8.150480157836418,
+   "roll": -6.443073075659063
+  },
+  "matrix_scale": 1.0000007152557373,
+  "distance_cm": 28.455055236816406,
+  "face_bbox_px": {
+   "width": 151.1284288764,
+   "height": 178.784539103508
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.605266571044922,
+    "cheek_half_width_cm_3d": 9.606298446655273,
+    "width_factor_raw": 1.2532670497894287,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.1445006132125854,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -8.506898880004883,
+    "forehead_y_cm": 9.065458297729492,
+    "jaw_half_width_cm_xaxis": 7.283939361572266,
+    "jaw_half_width_cm_3d": 7.292095184326172,
+    "beard_sy_raw": 0.9774218201637268,
+    "beard_sy_clamped": 0.9774218201637268,
+    "mouth_width_cm_3d": 6.560395240783691,
+    "nose_to_chin_cm": 8.853372573852539
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 7.754622936248779,
+    "cheek_half_width_cm_3d": 7.924994468688965,
+    "width_factor_raw": 1.0118004083633423,
+    "width_factor_clamped_10pct": 1.0118004083633423,
+    "hairline_sy_raw": 1.1034419536590576,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -8.62862777709961,
+    "forehead_y_cm": 8.837099075317383,
+    "jaw_half_width_cm_xaxis": 5.989717483520508,
+    "jaw_half_width_cm_3d": 6.116979122161865,
+    "beard_sy_raw": 0.9882807731628418,
+    "beard_sy_clamped": 0.9882807731628418,
+    "mouth_width_cm_3d": 5.490163803100586,
+    "nose_to_chin_cm": 8.847901344299316
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 5.903979301452637,
+    "cheek_half_width_cm_3d": 6.699305057525635,
+    "width_factor_raw": 0.7703338861465454,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 1.0623830556869507,
+    "hairline_sy_clamped": 1.0623830556869507,
+    "chin_y_cm": -8.750356674194336,
+    "forehead_y_cm": 8.608738899230957,
+    "jaw_half_width_cm_xaxis": 4.695494174957275,
+    "jaw_half_width_cm_3d": 5.3559136390686035,
+    "beard_sy_raw": 0.9991397261619568,
+    "beard_sy_clamped": 0.9991397261619568,
+    "mouth_width_cm_3d": 4.857044219970703,
+    "nose_to_chin_cm": 8.967804908752441
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.014,
+   "mouthSmileRight": 0.015
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.7004,
+    0.562,
+    -0.077
+   ],
+   "chin": [
+    0.6524,
+    0.8127,
+    -0.029
+   ],
+   "cheekL": [
+    0.3799,
+    0.5317,
+    0.0491
+   ],
+   "cheekR": [
+    0.7006,
+    0.568,
+    0.2629
+   ],
+   "forehead": [
+    0.6564,
+    0.3075,
+    0.0269
+   ],
+   "jawL": [
+    0.4362,
+    0.7345,
+    -0.0025
+   ],
+   "jawR": [
+    0.6937,
+    0.7372,
+    0.1648
+   ],
+   "mouthL": [
+    0.5889,
+    0.6703,
+    -0.0553
+   ],
+   "mouthR": [
+    0.7053,
+    0.6818,
+    0.0271
+   ],
+   "mouthTop": [
+    0.6731,
+    0.6674,
+    -0.0443
+   ],
+   "mouthBot": [
+    0.673,
+    0.6665,
+    -0.0438
+   ]
+  },
+  "matrix_row_major": [
+   0.8758557438850403,
+   0.018544068560004234,
+   0.48221802711486816,
+   3.3353734016418457,
+   -0.09890973567962646,
+   0.9849460124969482,
+   0.1417735368013382,
+   -1.9658304452896118,
+   -0.472329318523407,
+   -0.17186911404132843,
+   0.8645039796829224,
+   -28.455055236816406,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "left90": {
+  "label_yaw_pitch_roll": [
+   -90,
+   0,
+   0
+  ],
+  "image_px": [
+   408,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": -60.088985513152544,
+   "pitch": 5.240630141582463,
+   "roll": 2.141486177408103
+  },
+  "matrix_scale": 1.0,
+  "distance_cm": 30.63051986694336,
+  "face_bbox_px": {
+   "width": 129.0358715057373,
+   "height": 166.34212803840637
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 7.31489372253418,
+    "cheek_half_width_cm_3d": 7.326906204223633,
+    "width_factor_raw": 0.9544258713722229,
+    "width_factor_clamped_10pct": 0.9544258713722229,
+    "hairline_sy_raw": 1.0420113801956177,
+    "hairline_sy_clamped": 1.0420113801956177,
+    "chin_y_cm": -8.98912525177002,
+    "forehead_y_cm": 8.49543571472168,
+    "jaw_half_width_cm_xaxis": 5.758835315704346,
+    "jaw_half_width_cm_3d": 5.807034015655518,
+    "beard_sy_raw": 1.0204393863677979,
+    "beard_sy_clamped": 1.0204393863677979,
+    "mouth_width_cm_3d": 5.307897567749023,
+    "nose_to_chin_cm": 8.383345603942871
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 4.305987358093262,
+    "cheek_half_width_cm_3d": 4.403446674346924,
+    "width_factor_raw": 0.56183260679245,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 1.041388750076294,
+    "hairline_sy_clamped": 1.041388750076294,
+    "chin_y_cm": -9.018326759338379,
+    "forehead_y_cm": 8.491972923278809,
+    "jaw_half_width_cm_xaxis": 3.315992832183838,
+    "jaw_half_width_cm_3d": 3.3851866722106934,
+    "beard_sy_raw": 1.0230443477630615,
+    "beard_sy_clamped": 1.0230443477630615,
+    "mouth_width_cm_3d": 2.7370588779449463,
+    "nose_to_chin_cm": 8.396060943603516
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 1.297080636024475,
+    "cheek_half_width_cm_3d": 2.596071720123291,
+    "width_factor_raw": 0.16923926770687103,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 1.0407660007476807,
+    "hairline_sy_clamped": 1.0407660007476807,
+    "chin_y_cm": -9.047528266906738,
+    "forehead_y_cm": 8.488509178161621,
+    "jaw_half_width_cm_xaxis": 0.8731484413146973,
+    "jaw_half_width_cm_3d": 1.8063275814056396,
+    "beard_sy_raw": 1.0256491899490356,
+    "beard_sy_clamped": 1.0256491899490356,
+    "mouth_width_cm_3d": 0.5373178720474243,
+    "nose_to_chin_cm": 8.453307151794434
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.016,
+   "mouthSmileRight": 0.021
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.1935,
+    0.5289,
+    -0.0304
+   ],
+   "chin": [
+    0.2464,
+    0.7454,
+    -0.005
+   ],
+   "cheekL": [
+    0.3908,
+    0.5121,
+    0.2115
+   ],
+   "cheekR": [
+    0.5088,
+    0.5146,
+    -0.0856
+   ],
+   "forehead": [
+    0.2764,
+    0.2787,
+    0.0005
+   ],
+   "jawL": [
+    0.3446,
+    0.6907,
+    0.1547
+   ],
+   "jawR": [
+    0.4246,
+    0.7121,
+    -0.0758
+   ],
+   "mouthL": [
+    0.2462,
+    0.6168,
+    0.0488
+   ],
+   "mouthR": [
+    0.2556,
+    0.626,
+    -0.0612
+   ],
+   "mouthTop": [
+    0.2204,
+    0.6193,
+    -0.0173
+   ],
+   "mouthBot": [
+    0.2219,
+    0.6193,
+    -0.0188
+   ]
+  },
+  "matrix_row_major": [
+   0.5000530481338501,
+   0.06979510933160782,
+   -0.8631775975227356,
+   -5.657812118530273,
+   0.018698683008551598,
+   0.9956441521644592,
+   0.09133876860141754,
+   -0.510770320892334,
+   0.8657928705215454,
+   -0.061814747750759125,
+   0.496569961309433,
+   -30.63051986694336,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "up30": {
+  "label_yaw_pitch_roll": [
+   0,
+   30,
+   0
+  ],
+  "image_px": [
+   407,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": 0.08099047825154178,
+   "pitch": 39.23268411997456,
+   "roll": -0.05163404578850744
+  },
+  "matrix_scale": 1.0000007152557373,
+  "distance_cm": 27.719602584838867,
+  "face_bbox_px": {
+   "width": 165.24960047006607,
+   "height": 158.67396783828735
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 10.010919570922852,
+    "cheek_half_width_cm_3d": 10.010927200317383,
+    "width_factor_raw": 1.3061953783035278,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.9262608289718628,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -6.918237686157227,
+    "forehead_y_cm": 13.413434982299805,
+    "jaw_half_width_cm_xaxis": 6.262496471405029,
+    "jaw_half_width_cm_3d": 6.262515544891357,
+    "beard_sy_raw": 0.8357036113739014,
+    "beard_sy_clamped": 0.9,
+    "mouth_width_cm_3d": 5.287574768066406,
+    "nose_to_chin_cm": 8.2003173828125
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 9.03854751586914,
+    "cheek_half_width_cm_3d": 9.038551330566406,
+    "width_factor_raw": 1.1793231964111328,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.3793987035751343,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -5.243505001068115,
+    "forehead_y_cm": 10.371909141540527,
+    "jaw_half_width_cm_xaxis": 6.302715301513672,
+    "jaw_half_width_cm_3d": 6.302718639373779,
+    "beard_sy_raw": 0.6863073110580444,
+    "beard_sy_clamped": 0.9,
+    "mouth_width_cm_3d": 5.601188659667969,
+    "nose_to_chin_cm": 8.329670906066895
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 8.06617546081543,
+    "cheek_half_width_cm_3d": 8.066180229187012,
+    "width_factor_raw": 1.0524508953094482,
+    "width_factor_clamped_10pct": 1.0524508953094482,
+    "hairline_sy_raw": 0.8325366973876953,
+    "hairline_sy_clamped": 0.9,
+    "chin_y_cm": -3.5687718391418457,
+    "forehead_y_cm": 7.330384254455566,
+    "jaw_half_width_cm_xaxis": 6.342935085296631,
+    "jaw_half_width_cm_3d": 6.3429388999938965,
+    "beard_sy_raw": 0.5369110107421875,
+    "beard_sy_clamped": 0.9,
+    "mouth_width_cm_3d": 5.914820194244385,
+    "nose_to_chin_cm": 8.872152328491211
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.03,
+   "mouthSmileRight": 0.027
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.4906,
+    0.3584,
+    -0.0743
+   ],
+   "chin": [
+    0.4932,
+    0.6195,
+    -0.1624
+   ],
+   "cheekL": [
+    0.2908,
+    0.5057,
+    0.1678
+   ],
+   "cheekR": [
+    0.6968,
+    0.5065,
+    0.1686
+   ],
+   "forehead": [
+    0.4996,
+    0.2053,
+    0.1678
+   ],
+   "jawL": [
+    0.3357,
+    0.6593,
+    -0.0093
+   ],
+   "jawR": [
+    0.6549,
+    0.6593,
+    -0.0083
+   ],
+   "mouthL": [
+    0.4214,
+    0.4881,
+    -0.0738
+   ],
+   "mouthR": [
+    0.5703,
+    0.4901,
+    -0.0742
+   ],
+   "mouthTop": [
+    0.4915,
+    0.4581,
+    -0.0956
+   ],
+   "mouthBot": [
+    0.4931,
+    0.4599,
+    -0.0977
+   ]
+  },
+  "matrix_row_major": [
+   1.0000001192092896,
+   0.00026940880343317986,
+   0.0010949134593829513,
+   -0.18971160054206848,
+   -0.0009011844522319734,
+   0.774583637714386,
+   0.6324717402458191,
+   0.5473987460136414,
+   -0.0006777087110094726,
+   -0.6324723362922668,
+   0.7745833396911621,
+   -27.719602584838867,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "right90": {
+  "label_yaw_pitch_roll": [
+   90,
+   0,
+   0
+  ],
+  "image_px": [
+   415,
+   348
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": 57.3823246557444,
+   "pitch": 4.4243973187422165,
+   "roll": -9.454829653960857
+  },
+  "matrix_scale": 1.0000004768371582,
+  "distance_cm": 30.525222778320312,
+  "face_bbox_px": {
+   "width": 129.19809967279434,
+   "height": 159.97816801071167
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 7.669123649597168,
+    "cheek_half_width_cm_3d": 7.708524227142334,
+    "width_factor_raw": 1.0006448030471802,
+    "width_factor_clamped_10pct": 1.0006448030471802,
+    "hairline_sy_raw": 0.9363380670547485,
+    "hairline_sy_clamped": 0.9363380670547485,
+    "chin_y_cm": -8.791765213012695,
+    "forehead_y_cm": 7.9077043533325195,
+    "jaw_half_width_cm_xaxis": 6.3467206954956055,
+    "jaw_half_width_cm_3d": 6.358394145965576,
+    "beard_sy_raw": 1.002833604812622,
+    "beard_sy_clamped": 1.002833604812622,
+    "mouth_width_cm_3d": 6.406808376312256,
+    "nose_to_chin_cm": 8.138949394226074
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 4.553852081298828,
+    "cheek_half_width_cm_3d": 4.609588623046875,
+    "width_factor_raw": 0.59417325258255,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 0.9037453532218933,
+    "hairline_sy_clamped": 0.9037453532218933,
+    "chin_y_cm": -8.88405704498291,
+    "forehead_y_cm": 7.726431369781494,
+    "jaw_half_width_cm_xaxis": 3.792836904525757,
+    "jaw_half_width_cm_3d": 3.914052724838257,
+    "beard_sy_raw": 1.0110666751861572,
+    "beard_sy_clamped": 1.0110666751861572,
+    "mouth_width_cm_3d": 3.783968925476074,
+    "nose_to_chin_cm": 8.271791458129883
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 1.43857741355896,
+    "cheek_half_width_cm_3d": 2.61478328704834,
+    "width_factor_raw": 0.18770135939121246,
+    "width_factor_clamped_10pct": 0.9,
+    "hairline_sy_raw": 0.8711528182029724,
+    "hairline_sy_clamped": 0.9,
+    "chin_y_cm": -8.976346969604492,
+    "forehead_y_cm": 7.545158386230469,
+    "jaw_half_width_cm_xaxis": 1.2389516830444336,
+    "jaw_half_width_cm_3d": 2.3257381916046143,
+    "beard_sy_raw": 1.0192993879318237,
+    "beard_sy_clamped": 1.0192993879318237,
+    "mouth_width_cm_3d": 1.767688274383545,
+    "nose_to_chin_cm": 8.418331146240234
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.001,
+   "mouthSmileRight": 0.001
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.8222,
+    0.5318,
+    -0.0348
+   ],
+   "chin": [
+    0.778,
+    0.7506,
+    -0.0214
+   ],
+   "cheekL": [
+    0.514,
+    0.486,
+    -0.0838
+   ],
+   "cheekR": [
+    0.6297,
+    0.5084,
+    0.2222
+   ],
+   "forehead": [
+    0.747,
+    0.3064,
+    0.0234
+   ],
+   "jawL": [
+    0.5782,
+    0.6862,
+    -0.09
+   ],
+   "jawR": [
+    0.6821,
+    0.6753,
+    0.1465
+   ],
+   "mouthL": [
+    0.7441,
+    0.6267,
+    -0.0704
+   ],
+   "mouthR": [
+    0.7837,
+    0.6256,
+    0.0452
+   ],
+   "mouthTop": [
+    0.7918,
+    0.6251,
+    -0.0246
+   ],
+   "mouthBot": [
+    0.7886,
+    0.6231,
+    -0.0252
+   ]
+  },
+  "matrix_row_major": [
+   0.5427017211914062,
+   -0.01584782265126705,
+   0.8397768139839172,
+   6.65739631652832,
+   -0.09037735313177109,
+   0.9929159879684448,
+   0.07714361697435379,
+   -0.4248669147491455,
+   -0.835049569606781,
+   -0.11776267737150192,
+   0.5374247431755066,
+   -30.525222778320312,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "down30": {
+  "label_yaw_pitch_roll": [
+   0,
+   -30,
+   0
+  ],
+  "image_px": [
+   408,
+   347
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": -0.4405674331714156,
+   "pitch": -19.092132864582595,
+   "roll": -0.11340459061674374
+  },
+  "matrix_scale": 1.0000003576278687,
+  "distance_cm": 27.93165397644043,
+  "face_bbox_px": {
+   "width": 157.10752487182617,
+   "height": 171.6395190358162
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.276878356933594,
+    "cheek_half_width_cm_3d": 9.276938438415527,
+    "width_factor_raw": 1.2104198932647705,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 0.7865702509880066,
+    "hairline_sy_clamped": 0.9,
+    "chin_y_cm": -13.312108039855957,
+    "forehead_y_cm": 7.074728965759277,
+    "jaw_half_width_cm_xaxis": 7.325416564941406,
+    "jaw_half_width_cm_3d": 7.325498580932617,
+    "beard_sy_raw": 1.4060755968093872,
+    "beard_sy_clamped": 1.1,
+    "mouth_width_cm_3d": 5.979343414306641,
+    "nose_to_chin_cm": 11.663033485412598
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 8.45477294921875,
+    "cheek_half_width_cm_3d": 8.45488452911377,
+    "width_factor_raw": 1.103153944015503,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 0.6942808032035828,
+    "hairline_sy_clamped": 0.9,
+    "chin_y_cm": -11.628519058227539,
+    "forehead_y_cm": 6.561435699462891,
+    "jaw_half_width_cm_xaxis": 6.582496643066406,
+    "jaw_half_width_cm_3d": 6.582638740539551,
+    "beard_sy_raw": 1.2558892965316772,
+    "beard_sy_clamped": 1.1,
+    "mouth_width_cm_3d": 5.785400390625,
+    "nose_to_chin_cm": 8.383984565734863
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 7.632668495178223,
+    "cheek_half_width_cm_3d": 7.632918357849121,
+    "width_factor_raw": 0.9958881735801697,
+    "width_factor_clamped_10pct": 0.9958881735801697,
+    "hairline_sy_raw": 0.6019911170005798,
+    "hairline_sy_clamped": 0.9,
+    "chin_y_cm": -9.944931983947754,
+    "forehead_y_cm": 6.048141002655029,
+    "jaw_half_width_cm_xaxis": 5.83957576751709,
+    "jaw_half_width_cm_3d": 5.839841365814209,
+    "beard_sy_raw": 1.1057031154632568,
+    "beard_sy_clamped": 1.1,
+    "mouth_width_cm_3d": 5.591482162475586,
+    "nose_to_chin_cm": 6.051501750946045
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.005,
+   "mouthClose": 0.003,
+   "mouthSmileLeft": 0.023,
+   "mouthSmileRight": 0.017
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.4953,
+    0.717,
+    -0.0785
+   ],
+   "chin": [
+    0.4967,
+    0.8938,
+    0.1068
+   ],
+   "cheekL": [
+    0.3062,
+    0.56,
+    0.1509
+   ],
+   "cheekR": [
+    0.6854,
+    0.5626,
+    0.1479
+   ],
+   "forehead": [
+    0.494,
+    0.3994,
+    -0.1211
+   ],
+   "jawL": [
+    0.353,
+    0.7512,
+    0.1776
+   ],
+   "jawR": [
+    0.6432,
+    0.7541,
+    0.1754
+   ],
+   "mouthL": [
+    0.4268,
+    0.765,
+    0.0484
+   ],
+   "mouthR": [
+    0.5657,
+    0.7638,
+    0.0478
+   ],
+   "mouthTop": [
+    0.497,
+    0.7792,
+    0.0122
+   ],
+   "mouthBot": [
+    0.4968,
+    0.7787,
+    0.0123
+   ]
+  },
+  "matrix_row_major": [
+   0.9999738931655884,
+   -0.00042067389586009085,
+   -0.0072663226164877415,
+   -0.10995382070541382,
+   -0.0019792343955487013,
+   0.9449923634529114,
+   -0.32708826661109924,
+   -2.956523895263672,
+   0.007004218641668558,
+   0.32709404826164246,
+   0.9449663758277893,
+   -27.93165397644043,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "tiltleft20": {
+  "label_yaw_pitch_roll": [
+   0,
+   0,
+   -20
+  ],
+  "image_px": [
+   407,
+   347
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": -2.5342479495897674,
+   "pitch": 0.3779611040198545,
+   "roll": 20.572067310913365
+  },
+  "matrix_scale": 0.9999998211860657,
+  "distance_cm": 29.01720428466797,
+  "face_bbox_px": {
+   "width": 167.27947986125946,
+   "height": 180.42967265844345
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.846328735351562,
+    "cheek_half_width_cm_3d": 9.846498489379883,
+    "width_factor_raw": 1.2847200632095337,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.0779125690460205,
+    "hairline_sy_clamped": 1.0779125690460205,
+    "chin_y_cm": -9.320693969726562,
+    "forehead_y_cm": 8.695110321044922,
+    "jaw_half_width_cm_xaxis": 7.55713415145874,
+    "jaw_half_width_cm_3d": 7.557300567626953,
+    "beard_sy_raw": 1.050017237663269,
+    "beard_sy_clamped": 1.050017237663269,
+    "mouth_width_cm_3d": 5.856510639190674,
+    "nose_to_chin_cm": 9.33051872253418
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 8.78027057647705,
+    "cheek_half_width_cm_3d": 8.781210899353027,
+    "width_factor_raw": 1.1456239223480225,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.0910440683364868,
+    "hairline_sy_clamped": 1.0910440683364868,
+    "chin_y_cm": -9.307836532592773,
+    "forehead_y_cm": 8.768144607543945,
+    "jaw_half_width_cm_xaxis": 6.962369918823242,
+    "jaw_half_width_cm_3d": 6.9631218910217285,
+    "beard_sy_raw": 1.048870325088501,
+    "beard_sy_clamped": 1.048870325088501,
+    "mouth_width_cm_3d": 5.836489677429199,
+    "nose_to_chin_cm": 8.557432174682617
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 7.714211463928223,
+    "cheek_half_width_cm_3d": 7.720150947570801,
+    "width_factor_raw": 1.0065276622772217,
+    "width_factor_clamped_10pct": 1.0065276622772217,
+    "hairline_sy_raw": 1.104175329208374,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -9.294981002807617,
+    "forehead_y_cm": 8.841177940368652,
+    "jaw_half_width_cm_xaxis": 6.367607593536377,
+    "jaw_half_width_cm_3d": 6.372697830200195,
+    "beard_sy_raw": 1.0477235317230225,
+    "beard_sy_clamped": 1.0477235317230225,
+    "mouth_width_cm_3d": 5.8210906982421875,
+    "nose_to_chin_cm": 8.216374397277832
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.0,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.006,
+   "mouthSmileRight": 0.006
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.4841,
+    0.5467,
+    -0.0943
+   ],
+   "chin": [
+    0.5576,
+    0.7611,
+    0.002
+   ],
+   "cheekL": [
+    0.3085,
+    0.5787,
+    0.2002
+   ],
+   "cheekR": [
+    0.6546,
+    0.4248,
+    0.1793
+   ],
+   "forehead": [
+    0.4028,
+    0.2844,
+    -0.011
+   ],
+   "jawL": [
+    0.3953,
+    0.7407,
+    0.1358
+   ],
+   "jawR": [
+    0.6823,
+    0.6175,
+    0.1193
+   ],
+   "mouthL": [
+    0.451,
+    0.6629,
+    0.0056
+   ],
+   "mouthR": [
+    0.5817,
+    0.6056,
+    -0.0022
+   ],
+   "mouthTop": [
+    0.5128,
+    0.6304,
+    -0.0358
+   ],
+   "mouthBot": [
+    0.5126,
+    0.6302,
+    -0.0362
+   ]
+  },
+  "matrix_row_major": [
+   0.9355153441429138,
+   -0.3505077660083771,
+   -0.044215597212314606,
+   -0.6185564994812012,
+   0.35111668705940247,
+   0.9363083243370056,
+   0.006596616469323635,
+   -0.4875476658344269,
+   0.03908725082874298,
+   -0.021696243435144424,
+   0.9990004301071167,
+   -29.01720428466797,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "tiltright20": {
+  "label_yaw_pitch_roll": [
+   0,
+   0,
+   20
+  ],
+  "image_px": [
+   415,
+   347
+  ],
+  "detected": true,
+  "landmark_count": 478,
+  "tracking_confidence": "n/a (the Face Landmarker task does not expose one)",
+  "pose_deg": {
+   "yaw": 4.465707961104648,
+   "pitch": 0.8446445285904639,
+   "roll": -20.16942230460411
+  },
+  "matrix_scale": 1.0000001192092896,
+  "distance_cm": 28.93619155883789,
+  "face_bbox_px": {
+   "width": 166.6441012918949,
+   "height": 181.9371083676815
+  },
+  "landmarks_out_of_frame": 0,
+  "variants": {
+   "zk=1.0": {
+    "cheek_half_width_cm_xaxis": 9.909669876098633,
+    "cheek_half_width_cm_3d": 9.91025447845459,
+    "width_factor_raw": 1.2929846048355103,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.0968436002731323,
+    "hairline_sy_clamped": 1.0968436002731323,
+    "chin_y_cm": -9.261489868164062,
+    "forehead_y_cm": 8.800400733947754,
+    "jaw_half_width_cm_xaxis": 7.519984245300293,
+    "jaw_half_width_cm_3d": 7.520890235900879,
+    "beard_sy_raw": 1.0447359085083008,
+    "beard_sy_clamped": 1.0447359085083008,
+    "mouth_width_cm_3d": 5.799206733703613,
+    "nose_to_chin_cm": 9.378829002380371
+   },
+   "zk=0.5": {
+    "cheek_half_width_cm_xaxis": 8.803900718688965,
+    "cheek_half_width_cm_3d": 8.806550979614258,
+    "width_factor_raw": 1.1487071514129639,
+    "width_factor_clamped_10pct": 1.1,
+    "hairline_sy_raw": 1.1039397716522217,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -9.274124145507812,
+    "forehead_y_cm": 8.83986759185791,
+    "jaw_half_width_cm_xaxis": 6.911315441131592,
+    "jaw_half_width_cm_3d": 6.913486003875732,
+    "beard_sy_raw": 1.0458629131317139,
+    "beard_sy_clamped": 1.0458629131317139,
+    "mouth_width_cm_3d": 5.750365734100342,
+    "nose_to_chin_cm": 8.721260070800781
+   },
+   "zk=0.0": {
+    "cheek_half_width_cm_xaxis": 7.698132514953613,
+    "cheek_half_width_cm_3d": 7.716116428375244,
+    "width_factor_raw": 1.0044296979904175,
+    "width_factor_clamped_10pct": 1.0044296979904175,
+    "hairline_sy_raw": 1.111035704612732,
+    "hairline_sy_clamped": 1.1,
+    "chin_y_cm": -9.286759376525879,
+    "forehead_y_cm": 8.87933349609375,
+    "jaw_half_width_cm_xaxis": 6.302648067474365,
+    "jaw_half_width_cm_3d": 6.31744384765625,
+    "beard_sy_raw": 1.046990156173706,
+    "beard_sy_clamped": 1.046990156173706,
+    "mouth_width_cm_3d": 5.717124938964844,
+    "nose_to_chin_cm": 8.464560508728027
+   }
+  },
+  "blendshapes_jaw_mouth": {
+   "jawOpen": 0.001,
+   "mouthClose": 0.0,
+   "mouthSmileLeft": 0.004,
+   "mouthSmileRight": 0.003
+  },
+  "key_landmarks_normalized": {
+   "nose": [
+    0.5616,
+    0.5542,
+    -0.0928
+   ],
+   "chin": [
+    0.4859,
+    0.7751,
+    -0.0021
+   ],
+   "cheekL": [
+    0.3781,
+    0.4348,
+    0.1682
+   ],
+   "cheekR": [
+    0.719,
+    0.5869,
+    0.2047
+   ],
+   "forehead": [
+    0.6344,
+    0.2941,
+    -0.0054
+   ],
+   "jawL": [
+    0.3566,
+    0.6292,
+    0.1084
+   ],
+   "jawR": [
+    0.6369,
+    0.7498,
+    0.1366
+   ],
+   "mouthL": [
+    0.463,
+    0.6167,
+    -0.0079
+   ],
+   "mouthR": [
+    0.5893,
+    0.6729,
+    0.0061
+   ],
+   "mouthTop": [
+    0.5304,
+    0.6419,
+    -0.0373
+   ],
+   "mouthBot": [
+    0.5304,
+    0.6415,
+    -0.0377
+   ]
+  },
+  "matrix_row_major": [
+   0.9365010857582092,
+   0.34191328287124634,
+   0.0778539702296257,
+   1.9444857835769653,
+   -0.3439979553222656,
+   0.9388549327850342,
+   0.014741295948624611,
+   -0.7892436385154724,
+   -0.06805329769849777,
+   -0.04058688133955002,
+   0.9968559741973877,
+   -28.93619155883789,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ }
+}

@@ -116,7 +116,7 @@ void main() {
     gate!.complete();
     await Future.wait([first, second]);
     expect(renderer.fitted.map((f) => f.id), ['r-hair2'], reason: 'the first download finished after the user moved on and was dropped');
-    expect(engine.active[ArFitKind.hair]!.id, 'custom3d:r-hair2');
+    expect(engine.active[LookSlot.hair]!.id, 'custom3d:r-hair2');
   });
 
   test('"none" while a download is running cancels it (nothing is shown afterwards)', () async {
@@ -162,7 +162,7 @@ void main() {
     await engine.applyFilter(CustomArCatalog.classicShort.toArFilter());
     await engine.applyFilter(library.byFilterId('custom3d:r-beard')!.toArFilter());
     expect(renderer.fitted.map((f) => f.slot), ['hair', 'beard']);
-    expect(engine.active.keys, unorderedEquals([ArFitKind.hair, ArFitKind.beard]));
+    expect(engine.active.keys, unorderedEquals([LookSlot.hair, LookSlot.beard]));
   });
 
   test('an id that is not a custom filter, or that the library does not know, is refused', () async {

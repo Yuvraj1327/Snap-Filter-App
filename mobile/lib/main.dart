@@ -7,6 +7,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'config/app_config.dart';
 import 'config/env_file.dart';
+import 'core/connectivity/connectivity_controller.dart';
+import 'core/connectivity/connectivity_service.dart';
 import 'core/providers/providers.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/ads/application/ad_controller.dart';
@@ -59,6 +61,8 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         appConfigProvider.overrideWithValue(config),
+        // Reachability is verified against the backend's health endpoint, never inferred from Wi-Fi / mobile-data state.
+        connectivityServiceProvider.overrideWithValue(HttpConnectivityService(apiBaseUrl: config.apiBaseUrl)),
         localeStoreProvider.overrideWithValue(SharedPreferencesLocaleStore(prefs)),
         themeStoreProvider.overrideWithValue(SharedPreferencesThemeStore(prefs)),
         deviceStoreProvider.overrideWithValue(SharedPreferencesDeviceStore(prefs)),

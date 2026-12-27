@@ -3,12 +3,15 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/connectivity/connectivity_controller.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../utils/app_logger.dart';
 import '../../custom_ar/face_tracking/application/face_tracking_controller.dart' show faceTrackingRepositoryProvider;
 import '../../custom_ar/prototype/application/custom_ar_providers.dart';
 import '../../custom_ar/prototype/data/custom_ar_camera_service.dart';
 import '../../custom_ar/prototype/data/custom_ar_engine.dart';
+import '../../custom_ar/prototype/domain/custom_ar_catalog.dart' show LookSlot;
+import '../../custom_ar/prototype/data/custom_ar_model_store.dart' show CustomArModelException;
 import '../../custom_ar/renderer/application/ar_renderer_controller.dart' show arRendererRepositoryProvider;
 import '../../filters/application/filter_providers.dart';
 import '../../filters/data/api_filter_asset_loader.dart';
@@ -85,7 +88,11 @@ final customArEngineProvider = Provider.autoDispose<CustomArEngine>((ref) {
   final engine = CustomArEngine(
     renderer: ref.watch(arRendererRepositoryProvider),
     loadLibrary: () => ref.read(customArLibraryProvider.future),
-    resolveModel: (spec) => ref.read(customArModelStoreProvider).ensure(spec),
+    // A model saved on the device never lets the app work offline: without a verified connection nothing is opened from the cache.
+    resolveModel: (spec) {
+      if (ref.read(connectivityControllerProvider).isOffline) throw const CustomArModelException('offline');
+      return ref.read(customArModelStoreProvider).ensure(spec);
+    },
   );
   ref.onDispose(() => unawaited(engine.dispose()));
   return engine;
@@ -542,6 +549,16 @@ class CameraScreenController extends Notifier<CameraState> {
   }
 
   void clearMessage() => state = state.copyWith(clearMessage: true);
+
+  /// Complete Look: takes ONE layer (hairstyle, beard or moustache) off and leaves the others on the face. A no-op unless the
+  /// custom 3D camera is the one open.
+  Future<void> removeLookSlot(LookSlot slot) async {
+    if (!state.isReady || state.capturing || !identical(_engine, _customEngine)) return;
+    await _customEngine.removeSlot(slot);
+  }
+
+  /// Complete Look "Reset all": every layer off (the same as choosing "none" in the strip).
+  Future<void> resetLook() => selectFilter(null);
 
   /// Developer diagnostic: draw tracked landmarks over the preview.
   Future<void> setDebugOverlay(bool enabled) async {

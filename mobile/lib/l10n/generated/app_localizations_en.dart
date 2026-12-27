@@ -1302,30 +1302,170 @@ class AppLocalizationsEn extends AppLocalizations {
       '3D hairstyles and beards are not available on this device.';
 
   @override
-  String get settingsCustomModelsTitle => 'Downloaded 3D filters';
+  String get settingsCustomModelsTitle => '3D filter storage';
 
   @override
   String settingsCustomModelsSubtitle(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count filters, $size',
-      one: '1 filter, $size',
-      zero: 'None downloaded',
+      other: '$count filters saved, $size',
+      one: '1 filter saved, $size',
+      zero: 'Nothing saved yet',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsCustomModelsClear => 'Delete downloaded 3D filters';
+  String get settingsCustomModelsClear => 'Clear saved 3D filters';
 
   @override
   String get settingsCustomModelsClearBody =>
-      'They can be downloaded again any time. Your photos and settings are not touched.';
+      'This frees the space they use. They are saved again automatically when needed. Your photos, account and settings are not touched.';
 
   @override
-  String get settingsCustomModelsCleared => 'Downloaded 3D filters deleted.';
+  String get settingsCustomModelsCleared => 'Saved 3D filters cleared.';
 
   @override
   String get customFilterBundled => 'Included';
+
+  @override
+  String get connTitle => 'No internet connection';
+
+  @override
+  String get connBodyStart =>
+      'New Looks needs an active internet connection to work. Check your Wi-Fi or mobile data, then try again.';
+
+  @override
+  String get connBodyUnreachable =>
+      'We couldn\'t reach New Looks. Check that your Wi-Fi or mobile data is working, then try again.';
+
+  @override
+  String get connTitleLost => 'Connection lost';
+
+  @override
+  String get connBodyLost =>
+      'Your connection dropped. Your session and your place in the app are safe: New Looks continues automatically as soon as you are back online.';
+
+  @override
+  String get connRetry => 'Retry';
+
+  @override
+  String get connChecking => 'Checking connection…';
+
+  @override
+  String get connAutoNote => 'We keep checking in the background.';
+
+  @override
+  String get settingsCustomModelsExplain =>
+      '3D hairstyles and beards are saved here automatically while you are online, so they open faster. New Looks always needs an internet connection: saved filters do not work offline.';
+
+  @override
+  String get lookPreviewButton => 'Preview Complete Look';
+
+  @override
+  String get lookTitle => 'Complete Look';
+
+  @override
+  String get lookIntro =>
+      'Mix one hairstyle, one beard and one moustache. They are shown together on your face.';
+
+  @override
+  String get lookIntroPhoto =>
+      'Mix one hairstyle, one beard and one moustache. They are shown together on this photo.';
+
+  @override
+  String get lookSlotHair => 'Hairstyle';
+
+  @override
+  String get lookSlotBeard => 'Beard';
+
+  @override
+  String get lookSlotMoustache => 'Moustache';
+
+  @override
+  String get lookNone => 'None';
+
+  @override
+  String get lookEmptySlot => 'Nothing selected';
+
+  @override
+  String lookRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get lookResetAll => 'Reset all';
+
+  @override
+  String get lookClose => 'Done';
+
+  @override
+  String lookIncludedIn(String name) {
+    return 'Already included in $name';
+  }
+
+  @override
+  String get lookNoStyles => 'No styles available yet.';
+
+  @override
+  String lookMoustacheReplaced(String beard, String moustache) {
+    return '$beard already has a moustache, so $moustache was removed.';
+  }
+
+  @override
+  String lookBeardHasMoustache(String beard, String moustache) {
+    return '$beard already has a moustache. Remove it or pick a chin-only beard to add $moustache.';
+  }
+
+  @override
+  String get chipMoustaches => 'Moustaches';
+
+  @override
+  String get galleryTryTitle => 'Try looks on this photo';
+
+  @override
+  String get galleryTryIntro =>
+      'Choose a photo from your gallery, then try hairstyles, beards and moustaches on it. Your original photo is never changed.';
+
+  @override
+  String get galleryTryButton => 'Try hairstyles & beards';
+
+  @override
+  String get galleryTryNote =>
+      'This is a still-photo preview: New Looks finds the face in your photo once and fits the 3D styles to it. Unlike the live camera, it does not follow movement.';
+
+  @override
+  String get galleryTryCapturedNote =>
+      'Photos you take with New Looks stay in your \"New Looks\" album. Open Photos to see them.';
+
+  @override
+  String get galleryTryUnavailable =>
+      'Trying looks on a photo is not available on this device yet. You can still choose and view photos, and use the live camera.';
+
+  @override
+  String get galleryTryNoFace =>
+      'We could not find a clear face in this photo. Try a photo where the face is front-facing and well lit.';
+
+  @override
+  String get galleryTryFailed =>
+      'This photo could not be prepared. Try a different one.';
+
+  @override
+  String get galleryTryFinding => 'Finding the face…';
+
+  @override
+  String get galleryTrySave => 'Save preview';
+
+  @override
+  String get galleryTryChange => 'Change photo';
+
+  @override
+  String get galleryTrySaved => 'Preview saved to your photos.';
+
+  @override
+  String get galleryTrySaveFailed => 'The preview could not be saved.';
+
+  @override
+  String get galleryTryStillBadge => 'Still photo';
 }

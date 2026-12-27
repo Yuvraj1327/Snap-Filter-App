@@ -11,6 +11,7 @@ import '../../../shared/widgets/wave_page.dart';
 import '../../../theme/app_spacing.dart';
 import '../application/gallery_providers.dart';
 import '../domain/photo_models.dart';
+import 'photo_try_on_screen.dart';
 
 /// Pick a photo from the device gallery (system picker; no broad storage
 /// permission) or jump to the photo app to see photos saved by this app.
@@ -50,6 +51,15 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
     }
   }
 
+  /// Opens the still-photo try-on for the chosen photo (a full-screen page above the shell).
+  Future<void> _tryOn() async {
+    final photo = _photo;
+    if (photo == null) return;
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute<void>(builder: (_) => PhotoTryOnScreen(photo: photo)),
+    );
+  }
+
   Future<void> _openPhotos() async {
     try {
       await ref.read(gallerySaverProvider).openGallery();
@@ -79,7 +89,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
                       ? _StateCard(
                           icon: Icons.photo_library_outlined,
                           title: l10n.galleryNoPhoto,
-                          message: l10n.galleryNoPhotoBody(galleryAlbumLabel),
+                          message: '${l10n.galleryTryIntro}\n\n${l10n.galleryNoPhotoBody(galleryAlbumLabel)}',
                         )
                       : Padding(
                           padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
@@ -118,7 +128,17 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 children: [
-                  GradientButton(
+                  if (_photo != null) ...[
+                    GradientButton(
+                      key: const Key('gallery-try-on'),
+                      label: l10n.galleryTryButton,
+                      icon: Icons.layers_outlined,
+                      onPressed: _tryOn,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                  ],
+                  _OutlinePillButton(
+                    key: const Key('gallery-choose'),
                     label: l10n.galleryChoose,
                     icon: Icons.add_photo_alternate_outlined,
                     loading: _busy,
@@ -245,18 +265,21 @@ class _StateCard extends StatelessWidget {
 
 /// The secondary action: a white pill with a blue outline.
 class _OutlinePillButton extends StatelessWidget {
-  const _OutlinePillButton({required this.label, required this.icon, required this.onPressed});
+  const _OutlinePillButton({required this.label, required this.icon, required this.onPressed, this.loading = false, super.key});
 
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
     final style = WaveStyle.of(context);
     return OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 20),
+      onPressed: loading ? null : onPressed,
+      icon: loading
+          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+          : Icon(icon, size: 20),
       label: Text(label),
       style: OutlinedButton.styleFrom(
         minimumSize: const Size.fromHeight(54),

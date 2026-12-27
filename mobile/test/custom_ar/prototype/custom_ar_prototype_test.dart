@@ -99,7 +99,7 @@ void main() {
       await engine.initialize();
       await engine.applyFilter(hair);
       expect(renderer.fitted, isEmpty);
-      expect(engine.active.keys, [ArFitKind.hair]);
+      expect(engine.active.keys, [LookSlot.hair]);
       renderer.pushReady();
       await pumpEventQueue();
       expect(renderer.fitted.map((f) => f.id), ['classic_short']);
@@ -112,7 +112,7 @@ void main() {
       await engine.applyFilter(hair);
       await engine.applyFilter(beard);
       expect(renderer.fitted.map((f) => f.slot), ['hair', 'beard']);
-      expect(engine.active.keys, unorderedEquals([ArFitKind.hair, ArFitKind.beard]));
+      expect(engine.active.keys, unorderedEquals([LookSlot.hair, LookSlot.beard]));
       expect(engine.primary!.id, beard.id, reason: 'the one chosen last');
     });
 
@@ -124,7 +124,7 @@ void main() {
       await engine.applyFilter(beard);
       await engine.applyFilter(hair);
       expect(renderer.slotUnloads, ['hair']);
-      expect(engine.active.keys, [ArFitKind.beard]);
+      expect(engine.active.keys, [LookSlot.beard]);
       await engine.applyFilter(beard);
       expect(renderer.slotUnloads, ['hair', 'beard']);
       expect(engine.active, isEmpty);

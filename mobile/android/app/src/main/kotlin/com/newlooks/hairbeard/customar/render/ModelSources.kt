@@ -18,10 +18,16 @@ internal object ModelSources {
     }
 
     /** True when [path] resolves (symlinks included) to a model file inside one of [allowedDirs]. */
-    fun isFileAllowed(path: String?, allowedDirs: List<File>): Boolean {
+    fun isFileAllowed(path: String?, allowedDirs: List<File>): Boolean = isInside(path, allowedDirs, setOf(".glb"))
+
+    /** True when [path] resolves (symlinks included) to a photo (JPEG, PNG or WebP) inside one of [allowedDirs]. */
+    fun isImageAllowed(path: String?, allowedDirs: List<File>): Boolean =
+        isInside(path, allowedDirs, setOf(".jpg", ".jpeg", ".png", ".webp"))
+
+    private fun isInside(path: String?, allowedDirs: List<File>, extensions: Set<String>): Boolean {
         if (path.isNullOrEmpty()) return false
         val lower = path.lowercase()
-        if (!lower.endsWith(".glb")) return false
+        if (extensions.none { lower.endsWith(it) }) return false
         return try {
             val canonical = File(path).canonicalFile
             allowedDirs.any { dir ->

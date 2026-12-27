@@ -33,6 +33,8 @@ List<CustomArFilterSpec> bundledSpecsFromFitJson(Map<String, Object?> json) {
       thumbnailAsset: thumb is String && thumb.startsWith('assets/') ? thumb : null,
       sha256: sha is String && RegExp(r'^[0-9a-f]{64}$').hasMatch(sha) ? sha : null,
       tags: [for (final t in (v['tags'] as List? ?? const [])) if (t is String) t],
+      slotHint: lookSlotFromName(v['slot']),
+      includesMoustacheHint: v['includesMoustache'] is bool ? v['includesMoustache'] as bool : null,
     ));
   }
   return out;

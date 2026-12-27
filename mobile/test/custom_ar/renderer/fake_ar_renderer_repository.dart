@@ -109,8 +109,33 @@ class FakeArRendererRepository implements ArRendererRepository {
   @override
   Future<void> setDebug(bool enabled) async => debugCalls.add(enabled);
 
+  /// Gallery photo try-on.
+  StillPhotoResult stillResult = const StillPhotoResult(path: '/tmp/still.jpg', width: 900, height: 1200, found: true);
+  RendererFailure? stillFailure;
+  Completer<void>? stillGate;
+  final stillPaths = <String>[];
+  int stillPublishes = 0;
+  final compositeBackgrounds = <String?>[];
+
   @override
-  Future<CompositeResult> captureComposite() async {
+  Future<StillPhotoResult> trackStill(String path) async {
+    stillPaths.add(path);
+    final gate = stillGate;
+    if (gate != null) await gate.future;
+    final f = stillFailure;
+    if (f != null) throw f;
+    return stillResult;
+  }
+
+  @override
+  Future<bool> publishStill() async {
+    stillPublishes++;
+    return stillResult.found;
+  }
+
+  @override
+  Future<CompositeResult> captureComposite({String? background}) async {
+    compositeBackgrounds.add(background);
     composites++;
     final f = compositeFailure;
     if (f != null) throw f;

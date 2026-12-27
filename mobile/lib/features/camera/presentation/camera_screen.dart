@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,7 +8,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/photo_text.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/providers/providers.dart';
 import '../../ads/application/ad_controller.dart';
 import '../../../routing/app_routes.dart';
 import '../../../shared/widgets/messages.dart';
@@ -17,7 +18,12 @@ import '../application/camera_state.dart';
 import '../ar/face_debug_painter.dart';
 import '../domain/camera_models.dart';
 import '../domain/face_models.dart';
+import '../../custom_ar/face_tracking/face_tracking_debug_flag.dart';
 import '../../custom_ar/prototype/presentation/custom_ar_debug_overlay.dart';
+import '../../custom_ar/look/presentation/complete_look_sheet.dart';
+import '../../custom_ar/prototype/application/custom_ar_providers.dart';
+import '../../custom_ar/prototype/domain/custom_ar_catalog.dart';
+import '../../custom_ar/prototype/domain/look_rules.dart';
 import 'camera_status_views.dart';
 import '../../filters/presentation/filter_browser.dart';
 
@@ -36,6 +42,7 @@ class CameraScreen extends ConsumerStatefulWidget {
 class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBindingObserver {
   bool _filtersOpen = false;
   bool _flash = false; // white shutter flash
+  StreamSubscription<LookConflict>? _conflicts;
 
   @override
   void initState() {
@@ -44,12 +51,38 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
     // Start after the first frame so provider state changes don't happen mid-build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(cameraControllerProvider.notifier).startWith(widget.tryOn);
+      if (!mounted) return;
+      final controller = ref.read(cameraControllerProvider.notifier);
+      // Complete Look: say so when a choice changed another one (a beard that has its own moustache and a moustache never share the face).
+      _conflicts = controller.customEngine.conflicts.listen(_onLookConflict);
+      controller.startWith(widget.tryOn);
     });
   }
 
+  void _onLookConflict(LookConflict c) {
+    if (!mounted) return;
+    final l10n = context.l10n;
+    AppMessages.info(
+      context,
+      switch (c.kind) {
+        LookConflictKind.moustacheReplacedByBeard => l10n.lookMoustacheReplaced(c.beardName, c.moustacheName ?? ''),
+        LookConflictKind.beardAlreadyHasMoustache => l10n.lookBeardHasMoustache(c.beardName, c.moustacheName ?? ''),
+      },
+    );
+  }
+
+  Future<void> _openLook() => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        // The camera stays visible above the sheet, so the look can be judged on the live face.
+        barrierColor: Colors.transparent,
+        builder: (_) => const _CameraLookSheet(),
+      );
+
   @override
   void dispose() {
+    unawaited(_conflicts?.cancel());
     WidgetsBinding.instance.removeObserver(this);
     SystemChrome.setPreferredOrientations(const []); // restore app default
     super.dispose();
@@ -151,6 +184,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // Complete Look: only the 3D camera can combine a hairstyle, a beard and a moustache.
+                    if (state.backend == CameraBackend.custom3d)
+                      _LookButton(active: state.customActiveIds.isNotEmpty, onPressed: _openLook),
                     if (_filtersOpen) const FilterBrowser(),
                     _BottomBar(
                       state: state,
@@ -278,7 +314,6 @@ class _SideToolbar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(cameraControllerProvider.notifier);
-    final config = ref.watch(appConfigProvider);
     final l10n = context.l10n;
     final gap = const SizedBox(height: AppSpacing.sm);
     return Column(
@@ -308,8 +343,9 @@ class _SideToolbar extends ConsumerWidget {
           ),
           gap,
         ],
-        // The face-tracking diagnostic belongs to the ML Kit pipeline (2D) and to the custom 3D engine; Camera Kit tracks natively.
-        if (!config.isProduction && state.backend != CameraBackend.cameraKit)
+        // The face-tracking diagnostic (the face-sparkle button the client knew as "Face+") is a developer tool: it exists only in
+        // builds made with --dart-define=FACE_TRACKING_DEBUG=true, never in a customer build, staging or production.
+        if (faceTrackingDebugEnabled && state.backend != CameraBackend.cameraKit)
           _RoundButton(
             icon: Icons.face_retouching_natural,
             tooltip: state.debugOverlay ? l10n.cameraTrackingHide : l10n.cameraTrackingShow,
@@ -334,6 +370,20 @@ class _BottomBar extends ConsumerWidget {
   final bool filtersOpen;
   final VoidCallback onToggleFilters;
 
+  /// Opens the gallery. The 3D renderer has ONE surface: the gallery's photo try-on needs it, so the live 3D camera lets go of the
+  /// camera and the surface first and comes back when the gallery is closed (never two camera sessions, never two 3D surfaces).
+  Future<void> _openGallery(BuildContext context, WidgetRef ref) async {
+    if (state.backend != CameraBackend.custom3d) {
+      await context.push(AppRoutes.gallery);
+      return;
+    }
+    final controller = ref.read(cameraControllerProvider.notifier);
+    await controller.onBackground();
+    if (!context.mounted) return;
+    await context.push(AppRoutes.gallery);
+    if (context.mounted) unawaited(controller.onForeground());
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -347,7 +397,7 @@ class _BottomBar extends ConsumerWidget {
             child: _RoundButton(
               icon: Icons.photo_library_outlined,
               tooltip: l10n.cameraGallery,
-              onPressed: () => context.push(AppRoutes.gallery),
+              onPressed: () => _openGallery(context, ref),
             ),
           ),
           _Shutter(capturing: state.capturing, onCapture: onCapture, label: l10n.cameraTakePhoto),
@@ -362,6 +412,64 @@ class _BottomBar extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The "Preview Complete Look" pill above the bottom bar: one labelled button, no extra toolbar icons on the camera.
+class _LookButton extends StatelessWidget {
+  const _LookButton({required this.active, required this.onPressed});
+
+  final bool active;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+        child: Material(
+          color: active ? Colors.white : const Color(0x8C000000),
+          shape: const StadiumBorder(),
+          child: InkWell(
+            key: const Key('look-button'),
+            customBorder: const StadiumBorder(),
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.layers_outlined, size: 18, color: active ? Colors.black : Colors.white),
+                  const SizedBox(width: 8),
+                  Text(
+                    context.l10n.lookPreviewButton,
+                    style: TextStyle(color: active ? Colors.black : Colors.white, fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
+/// The sheet's camera wiring: the engine's layers in, the controller's calls out.
+class _CameraLookSheet extends ConsumerWidget {
+  const _CameraLookSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(cameraControllerProvider.notifier);
+    // Rebuild whenever a layer changes or a model is loading.
+    ref.watch(cameraControllerProvider.select((s) => s.customActiveIds));
+    final loading = ref.watch(cameraControllerProvider.select((s) => s.loadingFilterId));
+    final library = ref.watch(customArLibraryProvider).value ?? CustomArLibrary.prototype;
+    return CompleteLookSheet(
+      library: library,
+      look: controller.customEngine.look,
+      loadingId: loading,
+      onChoose: (spec) => controller.selectFilter(spec.toArFilter()),
+      onRemove: controller.removeLookSlot,
+      onReset: controller.resetLook,
     );
   }
 }

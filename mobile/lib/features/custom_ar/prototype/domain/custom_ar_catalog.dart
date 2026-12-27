@@ -15,6 +15,11 @@ enum CustomArOrigin {
   remote,
 }
 
+/// Where a model sits on the face. A hairstyle, a beard and a moustache are three independent layers, so a complete look can
+/// show one of each at the same time. (A moustache model is fitted like a beard, see [CustomArFilterSpec.kind]; it only has a
+/// slot of its own so that it can be combined with a beard that has none.)
+enum LookSlot { hair, beard, moustache }
+
 /// One filter of the custom 3D engine. Kept apart from the 2D catalogue and from Snap Lenses: it has its own list, its own ids and
 /// its own engine.
 class CustomArFilterSpec {
@@ -29,6 +34,8 @@ class CustomArFilterSpec {
     this.model,
     this.sha256,
     this.tags = const [],
+    this.slotHint,
+    this.includesMoustacheHint,
   });
 
   /// A downloadable filter from the catalogue API. Null when its metadata is unusable (it is then not offered at all).
@@ -55,6 +62,8 @@ class CustomArFilterSpec {
       summaryId: f.id,
       model: info,
       sha256: info.sha256,
+      slotHint: lookSlotFromName(info.fit['slot']),
+      includesMoustacheHint: info.fit['includesMoustache'] is bool ? info.fit['includesMoustache'] as bool : null,
     );
   }
 
@@ -81,6 +90,37 @@ class CustomArFilterSpec {
   /// "short", "curly", "fade", "stubble"... (search / display only).
   final List<String> tags;
 
+  /// Explicit data (`slot` / `includesMoustache` in the model's fit data) that wins over the name-based fallback below. Null =
+  /// not stated.
+  final LookSlot? slotHint;
+  final bool? includesMoustacheHint;
+
+  /// The layer this model occupies: a hairstyle, a beard or a moustache.
+  LookSlot get slot {
+    if (kind == ArFitKind.hair) return LookSlot.hair;
+    final hint = slotHint;
+    if (hint == LookSlot.beard || hint == LookSlot.moustache) return hint!;
+    return _moustacheOnly.hasMatch('$name $modelId') ? LookSlot.moustache : LookSlot.beard;
+  }
+
+  /// A beard model that already carries its own moustache (a full beard, boxed beard, stubble, Van Dyke...). Choosing it together
+  /// with a separate moustache would draw two moustaches, so the look never allows both. Always false for hair and moustaches.
+  ///
+  /// Stated data wins; otherwise a name-based fallback: a beard is assumed to include a moustache (the safe side: no duplicate
+  /// geometry) unless it is clearly a chin-only style (goatee, soul patch, chin strap, anchor...).
+  bool get includesMoustache {
+    if (slot != LookSlot.beard) return false;
+    final hint = includesMoustacheHint;
+    if (hint != null) return hint;
+    final n = '$name $modelId'.toLowerCase();
+    if (_withMoustache.hasMatch(n)) return true;
+    return !_chinOnly.hasMatch(n);
+  }
+
+  static final _moustacheOnly = RegExp(r'mo?u?stache', caseSensitive: false);
+  static final _withMoustache = RegExp(r'van[ _-]?dyke|stubble|imperial|garibaldi|full|boxed|corporate|viking|balbo');
+  static final _chinOnly = RegExp(r'goatee|soul[ _-]?patch|chin|anchor|circle|spade');
+
   bool get isBundled => origin == CustomArOrigin.bundled;
 
   String get filterId => '$customArFilterIdPrefix$modelId';
@@ -89,7 +129,11 @@ class CustomArFilterSpec {
   String get categoryName => kind == ArFitKind.hair ? 'Hairstyles' : 'Beards';
 
   /// The caption under the name (product wording, not localised, like the "2D Filter" / "3D AR" badges).
-  String get kindLabel => kind == ArFitKind.hair ? '3D Hairstyle' : '3D Beard';
+  String get kindLabel => switch (slot) {
+        LookSlot.hair => '3D Hairstyle',
+        LookSlot.beard => '3D Beard',
+        LookSlot.moustache => '3D Moustache',
+      };
 
   ArFilter toArFilter() => ArFilter(
         id: filterId,
@@ -99,6 +143,9 @@ class CustomArFilterSpec {
         thumbnailUrl: thumbnailUrl,
       );
 }
+
+/// `moustache` -> [LookSlot.moustache]; null for anything that is not a slot name.
+LookSlot? lookSlotFromName(Object? name) => LookSlot.values.where((s) => s.name == name).firstOrNull;
 
 /// The two filters of the phase 4 prototype. They are bundled, so they always exist; the full list is [CustomArLibrary].
 abstract final class CustomArCatalog {
@@ -145,6 +192,7 @@ class CustomArLibrary {
   Iterable<CustomArFilterSpec> get bundled => all.where((s) => s.isBundled);
   Iterable<CustomArFilterSpec> get remote => all.where((s) => !s.isBundled);
   Iterable<CustomArFilterSpec> ofKind(ArFitKind kind) => all.where((s) => s.kind == kind);
+  Iterable<CustomArFilterSpec> ofSlot(LookSlot slot) => all.where((s) => s.slot == slot);
 
   /// The spec for a filter id, or null for anything that is not a known custom filter.
   CustomArFilterSpec? byFilterId(String? id) {

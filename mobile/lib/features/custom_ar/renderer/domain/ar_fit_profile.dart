@@ -32,6 +32,7 @@ class ArFitProfile {
     this.jawMorph,
     this.jawGain = 1.2,
     this.occluders = const [],
+    this.slotName,
   });
 
   /// The model id (`classic_short`).
@@ -44,6 +45,28 @@ class ArFitProfile {
   /// A downloaded, verified model in the app's private storage (a model that is not bundled). Exactly one of [assetPath] and
   /// [filePath] is set; the native side only reads files inside the app's own directories.
   final String? filePath;
+
+  /// The native slot this model goes into when it is not the one of its [kind]: a moustache is fitted like a beard but has its own
+  /// slot, so a beard and a moustache can be on the face together. Null = the slot of the kind.
+  final String? slotName;
+
+  /// The same profile in another native slot (same fit maths).
+  ArFitProfile inSlot(String slot) => ArFitProfile(
+        id: id,
+        kind: kind,
+        assetPath: assetPath,
+        filePath: filePath,
+        offsetCm: offsetCm,
+        modelScale: modelScale,
+        adaptWidth: adaptWidth,
+        adaptChin: adaptChin,
+        chinModelYCm: chinModelYCm,
+        adaptRange: adaptRange,
+        jawMorph: jawMorph,
+        jawGain: jawGain,
+        occluders: occluders,
+        slotName: slot,
+      );
 
   /// The same profile pointing at a local file instead (used once a model has been downloaded and verified).
   ArFitProfile withFile(String path) => ArFitProfile(
@@ -59,6 +82,7 @@ class ArFitProfile {
         jawMorph: jawMorph,
         jawGain: jawGain,
         occluders: occluders,
+        slotName: slotName,
       );
 
   /// Channel arguments that say where the model comes from.
@@ -79,8 +103,8 @@ class ArFitProfile {
   final double jawGain;
   final List<ArOccluder> occluders;
 
-  /// The native slot name: one slot per kind, so a hairstyle and a beard can be on screen together.
-  String get slot => kind.name;
+  /// The native slot name: one slot per layer (hair, beard, moustache), so they can all be on screen together.
+  String get slot => slotName ?? kind.name;
 
   Map<String, Object?> toChannelMap() => {
         'kind': kind.name,

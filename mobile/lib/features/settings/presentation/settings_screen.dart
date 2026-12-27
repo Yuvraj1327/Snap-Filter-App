@@ -150,7 +150,7 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 
-/// Storage used by downloaded 3D filters, with a button that deletes them. Only the model files go: photos, account data and
+/// Storage used by the 3D filters that are saved automatically while online (there is no manual download), with a way to clear them. Only the model files go: photos, account data and
 /// settings are not stored there and are never touched.
 class _DownloadedModelsTile extends ConsumerWidget {
   const _DownloadedModelsTile();
@@ -165,7 +165,16 @@ class _DownloadedModelsTile extends ConsumerWidget {
       key: const Key('settings-3d-models'),
       leading: const Icon(Icons.view_in_ar_outlined, size: 28),
       title: Text(l10n.settingsCustomModelsTitle),
-      subtitle: Text(l10n.settingsCustomModelsSubtitle(stored.count, _size(stored.bytes))),
+      isThreeLine: true,
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.settingsCustomModelsSubtitle(stored.count, _size(stored.bytes)), key: const Key('settings-3d-models-size')),
+          const SizedBox(height: 2),
+          // Said plainly: the saved files make looks open faster; they never make the app work offline.
+          Text(l10n.settingsCustomModelsExplain, key: const Key('settings-3d-models-explain')),
+        ],
+      ),
       trailing: stored.count == 0 ? null : const Icon(Icons.delete_outline),
       onTap: stored.count == 0
           ? null

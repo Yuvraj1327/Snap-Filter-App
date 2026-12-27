@@ -271,3 +271,24 @@ class CompositeResult {
     return CompositeResult(path: path, width: w.toInt(), height: h.toInt(), overlayDrawn: raw['overlayDrawn'] == true);
   }
 }
+
+/// A gallery photo prepared for the try-on: turned upright and shrunk by the native side ([path] is the copy to show), with
+/// whether a face was found in it.
+class StillPhotoResult {
+  const StillPhotoResult({required this.path, required this.width, required this.height, required this.found});
+
+  final String path;
+  final int width;
+  final int height;
+  final bool found;
+
+  double get aspect => height == 0 ? 1 : width / height;
+
+  static StillPhotoResult? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final path = raw['path'];
+    final w = raw['width'], h = raw['height'];
+    if (path is! String || path.isEmpty || w is! num || h is! num || w <= 0 || h <= 0) return null;
+    return StillPhotoResult(path: path, width: w.toInt(), height: h.toInt(), found: raw['found'] == true);
+  }
+}

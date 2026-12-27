@@ -62,7 +62,12 @@ FACE = {"center": (0.0, -0.04, 0.012), "radii": (0.071, 0.078, 0.088)}
 TEMPLATE = {
     "hair": {
         "offsetCm": [0.0, 2.7, -4.2],
-        "occluders": [{"centerM": [0.0, 0.0, 0.0], "radiiM": [0.078, 0.115, 0.095], "minYM": -0.02, "scale": 0.985}],
+        "occluders": [
+            {"centerM": [0.0, 0.0, 0.0], "radiiM": [0.078, 0.115, 0.095], "minYM": -0.02, "scale": 0.985},
+            # Lower face: hides the back-of-head hair that would otherwise be drawn through the eyes, nose and cheeks (the skull
+            # ellipsoid above stops at eye level). Same shape the app adds on its own for older hair profiles.
+            {"centerM": [0.0, -0.0425, 0.015], "radiiM": [0.071, 0.078, 0.088], "minYM": -0.2, "scale": 0.985},
+        ],
     },
     "beard": {
         "offsetCm": [0.0, 2.45, -3.9],

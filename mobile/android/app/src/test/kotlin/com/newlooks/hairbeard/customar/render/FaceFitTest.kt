@@ -49,7 +49,7 @@ class FaceFitTest {
     }
 
     /** Landmark array with the three points the fitter reads, at their canonical positions, placed by [m] and optionally widened. */
-    private fun face(m: FloatArray, widen: Float = 1f, chinDy: Float = 0f): FloatArray {
+    private fun face(m: FloatArray, widen: Float = 1f, chinDy: Float = 0f, foreheadDy: Float = 0f): FloatArray {
         val lm = FloatArray(478 * 3)
         fun put(i: Int, x: Float, y: Float, z: Float) {
             val l = landmarkOf(m, x, y, z)
@@ -58,6 +58,7 @@ class FaceFitTest {
         put(CanonicalFace.CHEEK_L, -CanonicalFace.CHEEK_HALF_WIDTH_CM * widen, 0f, 1f)
         put(CanonicalFace.CHEEK_R, CanonicalFace.CHEEK_HALF_WIDTH_CM * widen, 0f, 1f)
         put(CanonicalFace.CHIN, 0f, CanonicalFace.CHIN_Y_CM + chinDy, 5f)
+        put(CanonicalFace.FOREHEAD, 0f, CanonicalFace.FOREHEAD_Y_CM + foreheadDy, CanonicalFace.FOREHEAD_Z_CM)
         return lm
     }
 
@@ -127,6 +128,49 @@ class FaceFitTest {
         val chinY = CanonicalFace.CHIN_Y_CM - 0.8f
         val landed = beard.offsetCm[1] + longer.sy * beard.chinModelYCm
         assertEquals(chinY, landed, 0.1f)
+    }
+
+    @Test
+    fun aHigherForeheadLengthensTheHairAndALowerOneShortensIt() {
+        val m = pose()
+        val canonical = FaceFit.factors(hair, FaceFit.measure(face(m), m, aspect))
+        assertEquals("the template forehead needs no change", 1f, canonical.sy, 0.01f)
+        val high = FaceFit.factors(hair, FaceFit.measure(face(m, foreheadDy = 0.5f), m, aspect))
+        val low = FaceFit.factors(hair, FaceFit.measure(face(m, foreheadDy = -0.5f), m, aspect))
+        assertTrue("higher forehead stretches the hair", high.sy > 1.02f)
+        assertTrue("lower forehead shrinks the hair", low.sy < 0.98f)
+        // The model hairline (template forehead height) lands on the measured one.
+        val measured = CanonicalFace.FOREHEAD_Y_CM + 0.5f
+        val landed = hair.offsetCm[1] + high.sy * (CanonicalFace.FOREHEAD_Y_CM - hair.offsetCm[1])
+        assertEquals(measured, landed, 0.1f)
+        val huge = FaceFit.factors(hair, FaceFit.measure(face(m, foreheadDy = 4f), m, aspect))
+        assertEquals("clamped to 1 + range", 1.10f, huge.sy, 1e-5f)
+    }
+
+    @Test
+    fun hairlineAdaptationCanBeSwitchedOffPerProfile() {
+        val m = pose()
+        val off = hair.copy(adaptHairline = false)
+        val f = FaceFit.factors(off, FaceFit.measure(face(m, foreheadDy = 0.6f), m, aspect))
+        assertEquals(1f, f.sy, 1e-6f)
+    }
+
+    @Test
+    fun aMissingForeheadLeavesTheHairHeightAlone() {
+        val f = FaceFit.factors(hair, FaceMeasure(CanonicalFace.CHEEK_HALF_WIDTH_CM, CanonicalFace.CHIN_Y_CM))
+        assertEquals(1f, f.sy, 1e-6f)
+    }
+
+    @Test
+    fun theShapeAdapterSmoothsTheForeheadAndIgnoresTurnedHeads() {
+        val a = ShapeAdapter()
+        a.update(FaceMeasure(7.6f, -9.4f, 8.0f), 0f, 0f, 33f)
+        assertEquals(8.0f, a.current()!!.foreheadYCm, 1e-6f)
+        a.update(FaceMeasure(7.6f, -9.4f, 9.0f), 0f, 0f, 33f)
+        val f = a.current()!!.foreheadYCm
+        assertTrue("moved towards the new value, not all the way", f > 8.0f && f < 9.0f)
+        a.update(FaceMeasure(7.6f, -9.4f, 12.0f), 40f, 0f, 33f)
+        assertEquals("a turned head is not measured", f, a.current()!!.foreheadYCm, 1e-6f)
     }
 
     @Test
@@ -222,6 +266,10 @@ class FaceFitTest {
         a.update(FaceMeasure(12f, -10f), 0f, 0f, 33f)
         assertTrue(a.current()!!.halfWidthCm < 8.4f)
         a.update(FaceMeasure(8f, -10f), 0f, 30f, 33f)
+        // -19deg (the reference's "looking down" pose) used to pass the old 25deg gate and bias the chin by +28%
+        val chinBefore = a.current()!!.chinYCm
+        a.update(FaceMeasure(8f, -13f), 0f, -19f, 33f)
+        assertEquals("a head tipped 19deg is not measured", chinBefore, a.current()!!.chinYCm, 1e-6f)
         a.reset()
         assertNull(a.current())
         assertEquals(0, a.samples)

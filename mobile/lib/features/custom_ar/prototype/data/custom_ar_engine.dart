@@ -14,6 +14,7 @@ import '../../renderer/domain/ar_fit_profile.dart';
 import '../../renderer/domain/renderer_models.dart';
 import '../../renderer/presentation/ar_renderer_surface.dart';
 import '../domain/custom_ar_catalog.dart';
+import '../domain/look_rules.dart';
 import 'custom_ar_bundled.dart';
 import 'custom_ar_model_store.dart';
 
@@ -35,9 +36,11 @@ class CustomArFailure {
 /// `CustomArCameraService`), so it is a [CameraOwningArEngine]: the camera screen runs no frame analysis for it and a captured
 /// photo already contains the filter.
 ///
-/// Two independent slots: one hairstyle and one beard. Selecting a filter of a kind replaces that kind's filter; selecting the
-/// one that is already on removes it; [applyFilter] with null removes both. Models are loaded natively, fitted to the tracked
-/// face automatically and hidden whenever the face is lost; Dart only chooses what is on.
+/// Three independent layers ([LookSlot]): one hairstyle, one beard and one moustache, all fitted to the same tracked face. Choosing
+/// a filter replaces the one in its layer; choosing the one that is already on removes it; [applyFilter] with null removes
+/// everything. [LookSelection.choose] keeps a look from drawing a moustache twice (a beard that has its own moustache and a
+/// separate moustache never share the face). Models are loaded natively, fitted to the tracked face automatically and hidden
+/// whenever the face is lost; Dart only chooses what is on.
 ///
 /// The native surface does not exist until the camera screen shows it. A filter chosen before that is remembered and loaded when
 /// the renderer announces `ready` (which also happens again after the surface was recreated).
@@ -70,10 +73,11 @@ class CustomArEngine implements CameraOwningArEngine {
   bool _disposed = false;
   bool _debug = false;
 
-  /// What is on, by kind. Insertion order = the order the filters were chosen.
-  final Map<ArFitKind, ArFilter> _active = {};
-  final Map<ArFitKind, int> _requests = {};
+  /// What is on, by layer. Insertion order = the order the filters were chosen.
+  final Map<LookSlot, ArFilter> _active = {};
+  final Map<LookSlot, int> _requests = {};
   final _failures = StreamController<CustomArFailure>.broadcast();
+  final _conflicts = StreamController<LookConflict>.broadcast();
   final _changes = StreamController<void>.broadcast();
 
   @override
@@ -88,8 +92,23 @@ class CustomArEngine implements CameraOwningArEngine {
         note: 'Native on-device tracking and 3D rendering; prototype quality models.',
       );
 
-  /// The filters that are on: at most one hairstyle and one beard.
-  Map<ArFitKind, ArFilter> get active => Map.unmodifiable(_active);
+  /// The filters that are on: at most one hairstyle, one beard and one moustache.
+  Map<LookSlot, ArFilter> get active => Map.unmodifiable(_active);
+
+  /// The models that are on, as a look (the rules of [LookSelection] work on it).
+  LookSelection get look => _look();
+
+  LookSelection _look() {
+    CustomArFilterSpec? of(LookSlot slot) {
+      final f = _active[slot];
+      return f == null ? null : _specs[f.id];
+    }
+
+    return LookSelection(hair: of(LookSlot.hair), beard: of(LookSlot.beard), moustache: of(LookSlot.moustache));
+  }
+
+  /// A choice changed or refused something else (a beard with its own moustache and a moustache are never both on).
+  Stream<LookConflict> get conflicts => _conflicts.stream;
 
   /// The filter chosen last that is still on, or null.
   ArFilter? get primary => _active.isEmpty ? null : _active.values.last;
@@ -138,26 +157,47 @@ class CustomArEngine implements CameraOwningArEngine {
     final spec = _specs[filter.id] ?? CustomArCatalog.byFilterId(filter.id) ?? await _lookup(filter.id);
     if (spec == null) throw const ArEngineUnavailable('That is not a custom 3D filter.');
     if (spec.isBundled && _profiles?[spec.modelId] == null) throw const ArEngineUnavailable('This 3D filter has no fit data.');
-    final kind = spec.kind;
-    if (_active[kind]?.id == filter.id) {
-      // Tapping the one that is on takes it off.
-      _active.remove(kind);
-      _requests[kind] = (_requests[kind] ?? 0) + 1;
-      _notify();
-      if (_rendererReady) await _safe(() => _renderer.unloadSlot(kind.name));
-      return;
-    }
-    _active.remove(kind); // re-insert: it becomes the most recent
-    _active[kind] = filter;
     _specs[filter.id] = spec;
+    final before = _look();
+    final choice = before.choose(spec);
+    if (choice.conflict != null && !_conflicts.isClosed) _conflicts.add(choice.conflict!);
+    final slot = spec.slot;
+    var loadNew = false;
+    for (final s in LookSlot.values) {
+      final was = before[s]?.filterId;
+      final now = choice.look[s]?.filterId;
+      if (was == now) continue;
+      if (now == null) {
+        // Taken off: by the user, or because the beard that was chosen already has a moustache.
+        _active.remove(s);
+        _requests[s] = (_requests[s] ?? 0) + 1;
+        if (_rendererReady) await _safe(() => _renderer.unloadSlot(s.name));
+      } else {
+        loadNew = true;
+      }
+    }
+    if (loadNew) {
+      _active.remove(slot); // re-insert: it becomes the most recent
+      _active[slot] = filter;
+    }
     _notify();
+    if (!loadNew) return;
     if (_rendererReady) {
-      await _load(kind, filter);
+      await _load(slot, filter);
     } else if (!spec.isBundled) {
       // The surface is not up yet (Explore's Try On opens the camera first): start the download now, so the model is usually ready
       // by the time the renderer is. A failure here is reported by the real load.
       unawaited(_profileFor(spec).then<void>((_) {}, onError: (Object _) {}));
     }
+  }
+
+  /// Takes one layer off (a hairstyle, a beard or a moustache) and leaves the others on.
+  Future<void> removeSlot(LookSlot slot) async {
+    if (_disposed || !_active.containsKey(slot)) return;
+    _active.remove(slot);
+    _requests[slot] = (_requests[slot] ?? 0) + 1;
+    _notify();
+    if (_rendererReady) await _safe(() => _renderer.unloadSlot(slot.name));
   }
 
   Future<CustomArFilterSpec?> _lookup(String filterId) async {
@@ -174,7 +214,7 @@ class CustomArEngine implements CameraOwningArEngine {
     if (spec.isBundled) {
       final profile = _profiles?[spec.modelId];
       if (profile == null) throw const CustomArModelException('no_fit');
-      return profile;
+      return _inSlot(profile, spec);
     }
     final info = spec.model;
     final resolve = _resolveModel;
@@ -186,10 +226,14 @@ class CustomArEngine implements CameraOwningArEngine {
       throw CustomArModelException('bad_fit', e.message);
     }
     final file = await resolve(spec);
-    return fit.withFile(file.path);
+    return _inSlot(fit.withFile(file.path), spec);
   }
 
-  Future<void> _load(ArFitKind kind, ArFilter filter) async {
+  /// A moustache is fitted like a beard but goes into its own native slot.
+  static ArFitProfile _inSlot(ArFitProfile profile, CustomArFilterSpec spec) =>
+      profile.slot == spec.slot.name ? profile : profile.inSlot(spec.slot.name);
+
+  Future<void> _load(LookSlot kind, ArFilter filter) async {
     final request = (_requests[kind] ?? 0) + 1;
     _requests[kind] = request;
     bool stale() => _disposed || _requests[kind] != request || _active[kind]?.id != filter.id;
@@ -282,6 +326,7 @@ class CustomArEngine implements CameraOwningArEngine {
     _readySub = null;
     _errorSub = null;
     await _failures.close();
+    await _conflicts.close();
     await _changes.close();
   }
 }

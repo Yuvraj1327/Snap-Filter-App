@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/connectivity/connectivity_controller.dart';
+import 'core/connectivity/connectivity_models.dart';
 import 'core/l10n/l10n.dart';
 import 'core/providers/providers.dart';
 import 'features/ads/application/ad_controller.dart';
 import 'features/auth/application/auth_state.dart';
+import 'features/custom_ar/prototype/application/custom_ar_providers.dart';
 import 'features/localization/application/locale_controller.dart';
 import 'features/notifications/application/push_controller.dart';
 import 'features/settings/application/theme_controller.dart';
@@ -68,12 +73,27 @@ class _AppSessionServicesState extends ConsumerState<AppSessionServices>
     // Reading it starts the purchase-stream listener.
     ref.read(purchaseControllerProvider);
     ref.read(adControllerProvider.notifier).start();
+    _prefetchModels();
+  }
+
+  /// Saves the downloadable 3D models in the background (only online, signed in and on Wi-Fi; see `CustomArPrefetcher`).
+  void _prefetchModels() {
+    if (!mounted) return;
+    final net = ref.read(connectivityControllerProvider);
+    if (net.isOnline && net.isUnmetered && ref.read(authControllerProvider).isAuthenticated) {
+      unawaited(ref.read(customArPrefetchStarterProvider)());
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     ref.listen<AuthStatus>(authControllerProvider.select((s) => s.status), (prev, next) {
       if (next == AuthStatus.authenticated && prev != AuthStatus.authenticated) _onSignedIn();
+    });
+
+    // Back online (or onto Wi-Fi): continue saving models for faster looks.
+    ref.listen<ConnectivityState>(connectivityControllerProvider, (prev, next) {
+      if (next.isOnline && (prev == null || !prev.isOnline || prev.network != next.network)) _prefetchModels();
     });
 
     // A message arrived while the app is open: say so, with a way to read it.

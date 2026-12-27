@@ -636,11 +636,11 @@
   "exploreChip3dAr": "3D AR",
   "exploreChipLegacy2d": "Legacy 2D Filters",
   "cameraNoticeCustomUnavailable": "3D hairstyles and beards are not available on this device.",
-  "settingsCustomModelsTitle": "Downloaded 3D filters",
+  "settingsCustomModelsTitle": "3D filter storage",
   "@settingsCustomModelsTitle": {
     "description": "Settings tile: the 3D hairstyle/beard models stored on the device"
   },
-  "settingsCustomModelsSubtitle": "{count, plural, =0{None downloaded} =1{1 filter, {size}} other{{count} filters, {size}}}",
+  "settingsCustomModelsSubtitle": "{count, plural, =0{Nothing saved yet} =1{1 filter saved, {size}} other{{count} filters saved, {size}}}",
   "@settingsCustomModelsSubtitle": {
     "placeholders": {
       "count": {
@@ -651,8 +651,82 @@
       }
     }
   },
-  "settingsCustomModelsClear": "Delete downloaded 3D filters",
-  "settingsCustomModelsClearBody": "They can be downloaded again any time. Your photos and settings are not touched.",
-  "settingsCustomModelsCleared": "Downloaded 3D filters deleted.",
-  "customFilterBundled": "Included"
+  "settingsCustomModelsClear": "Clear saved 3D filters",
+  "settingsCustomModelsClearBody": "This frees the space they use. They are saved again automatically when needed. Your photos, account and settings are not touched.",
+  "settingsCustomModelsCleared": "Saved 3D filters cleared.",
+  "customFilterBundled": "Included",
+  "connTitle": "No internet connection",
+  "connBodyStart": "New Looks needs an active internet connection to work. Check your Wi-Fi or mobile data, then try again.",
+  "connBodyUnreachable": "We couldn't reach New Looks. Check that your Wi-Fi or mobile data is working, then try again.",
+  "connTitleLost": "Connection lost",
+  "connBodyLost": "Your connection dropped. Your session and your place in the app are safe: New Looks continues automatically as soon as you are back online.",
+  "connRetry": "Retry",
+  "connChecking": "Checking connection…",
+  "connAutoNote": "We keep checking in the background.",
+  "settingsCustomModelsExplain": "3D hairstyles and beards are saved here automatically while you are online, so they open faster. New Looks always needs an internet connection: saved filters do not work offline.",
+  "lookPreviewButton": "Preview Complete Look",
+  "lookTitle": "Complete Look",
+  "lookIntro": "Mix one hairstyle, one beard and one moustache. They are shown together on your face.",
+  "lookIntroPhoto": "Mix one hairstyle, one beard and one moustache. They are shown together on this photo.",
+  "lookSlotHair": "Hairstyle",
+  "lookSlotBeard": "Beard",
+  "lookSlotMoustache": "Moustache",
+  "lookNone": "None",
+  "lookEmptySlot": "Nothing selected",
+  "lookRemove": "Remove {name}",
+  "lookResetAll": "Reset all",
+  "lookClose": "Done",
+  "lookIncludedIn": "Already included in {name}",
+  "lookNoStyles": "No styles available yet.",
+  "lookMoustacheReplaced": "{beard} already has a moustache, so {moustache} was removed.",
+  "lookBeardHasMoustache": "{beard} already has a moustache. Remove it or pick a chin-only beard to add {moustache}.",
+  "chipMoustaches": "Moustaches",
+  "galleryTryTitle": "Try looks on this photo",
+  "galleryTryIntro": "Choose a photo from your gallery, then try hairstyles, beards and moustaches on it. Your original photo is never changed.",
+  "galleryTryButton": "Try hairstyles & beards",
+  "galleryTryNote": "This is a still-photo preview: New Looks finds the face in your photo once and fits the 3D styles to it. Unlike the live camera, it does not follow movement.",
+  "galleryTryCapturedNote": "Photos you take with New Looks stay in your \"New Looks\" album. Open Photos to see them.",
+  "galleryTryUnavailable": "Trying looks on a photo is not available on this device yet. You can still choose and view photos, and use the live camera.",
+  "galleryTryNoFace": "We could not find a clear face in this photo. Try a photo where the face is front-facing and well lit.",
+  "galleryTryFailed": "This photo could not be prepared. Try a different one.",
+  "galleryTryFinding": "Finding the face…",
+  "galleryTrySave": "Save preview",
+  "galleryTryChange": "Change photo",
+  "galleryTrySaved": "Preview saved to your photos.",
+  "galleryTrySaveFailed": "The preview could not be saved.",
+  "galleryTryStillBadge": "Still photo",
+  "@lookRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@lookIncludedIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@lookMoustacheReplaced": {
+    "placeholders": {
+      "beard": {
+        "type": "String"
+      },
+      "moustache": {
+        "type": "String"
+      }
+    }
+  },
+  "@lookBeardHasMoustache": {
+    "placeholders": {
+      "beard": {
+        "type": "String"
+      },
+      "moustache": {
+        "type": "String"
+      }
+    }
+  }
 }

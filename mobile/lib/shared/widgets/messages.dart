@@ -10,6 +10,10 @@ abstract final class AppMessages {
   static void error(BuildContext context, String message) =>
       _show(context, message, Icons.error_outline, isError: true);
 
+  /// A neutral note ("this was changed for you"), neither a success nor a failure.
+  static void info(BuildContext context, String message) =>
+      _show(context, message, Icons.info_outline, isError: false);
+
   static void _show(BuildContext context, String message, IconData icon,
       {required bool isError}) {
     final scheme = Theme.of(context).colorScheme;

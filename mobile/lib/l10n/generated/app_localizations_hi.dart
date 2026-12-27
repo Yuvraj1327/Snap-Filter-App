@@ -1302,31 +1302,170 @@ class AppLocalizationsHi extends AppLocalizations {
       '3D हेयरस्टाइल और दाढ़ी इस डिवाइस पर उपलब्ध नहीं हैं।';
 
   @override
-  String get settingsCustomModelsTitle => 'डाउनलोड किए गए 3D फ़िल्टर';
+  String get settingsCustomModelsTitle => '3D फ़िल्टर स्टोरेज';
 
   @override
   String settingsCustomModelsSubtitle(int count, String size) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count फ़िल्टर, $size',
-      one: '1 फ़िल्टर, $size',
-      zero: 'कुछ भी डाउनलोड नहीं',
+      other: '$count फ़िल्टर सहेजे गए, $size',
+      one: '1 फ़िल्टर सहेजा गया, $size',
+      zero: 'अभी कुछ सहेजा नहीं गया',
     );
     return '$_temp0';
   }
 
   @override
-  String get settingsCustomModelsClear => 'डाउनलोड किए गए 3D फ़िल्टर हटाएँ';
+  String get settingsCustomModelsClear => 'सहेजे गए 3D फ़िल्टर हटाएँ';
 
   @override
   String get settingsCustomModelsClearBody =>
-      'इन्हें कभी भी दोबारा डाउनलोड किया जा सकता है। आपकी फ़ोटो और सेटिंग्स नहीं बदलेंगी।';
+      'इससे उनकी जगह खाली होगी। ज़रूरत पड़ने पर वे अपने-आप फिर सहेजे जाएँगे। आपकी फ़ोटो, खाता और सेटिंग्स को कुछ नहीं होता।';
 
   @override
-  String get settingsCustomModelsCleared =>
-      'डाउनलोड किए गए 3D फ़िल्टर हटा दिए गए।';
+  String get settingsCustomModelsCleared => 'सहेजे गए 3D फ़िल्टर हटा दिए गए।';
 
   @override
   String get customFilterBundled => 'शामिल';
+
+  @override
+  String get connTitle => 'इंटरनेट कनेक्शन नहीं है';
+
+  @override
+  String get connBodyStart =>
+      'New Looks को चलने के लिए सक्रिय इंटरनेट कनेक्शन चाहिए। अपना Wi-Fi या मोबाइल डेटा जाँचें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get connBodyUnreachable =>
+      'हम New Looks तक नहीं पहुँच पाए। जाँचें कि आपका Wi-Fi या मोबाइल डेटा काम कर रहा है, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get connTitleLost => 'कनेक्शन टूट गया';
+
+  @override
+  String get connBodyLost =>
+      'आपका कनेक्शन टूट गया। आपका सत्र और ऐप में आपकी जगह सुरक्षित हैं: ऑनलाइन होते ही New Looks अपने-आप आगे बढ़ेगा।';
+
+  @override
+  String get connRetry => 'दोबारा कोशिश करें';
+
+  @override
+  String get connChecking => 'कनेक्शन जाँचा जा रहा है…';
+
+  @override
+  String get connAutoNote => 'हम बैकग्राउंड में जाँचते रहते हैं।';
+
+  @override
+  String get settingsCustomModelsExplain =>
+      'ऑनलाइन रहते हुए 3D हेयरस्टाइल और दाढ़ी अपने-आप यहाँ सहेजे जाते हैं, ताकि वे जल्दी खुलें। New Looks को हमेशा इंटरनेट कनेक्शन चाहिए: सहेजे गए फ़िल्टर ऑफ़लाइन काम नहीं करते।';
+
+  @override
+  String get lookPreviewButton => 'पूरा लुक प्रीव्यू करें';
+
+  @override
+  String get lookTitle => 'पूरा लुक';
+
+  @override
+  String get lookIntro =>
+      'एक हेयरस्टाइल, एक दाढ़ी और एक मूँछ चुनें। वे आपके चेहरे पर एक साथ दिखते हैं।';
+
+  @override
+  String get lookIntroPhoto =>
+      'एक हेयरस्टाइल, एक दाढ़ी और एक मूँछ चुनें। वे इस फ़ोटो पर एक साथ दिखते हैं।';
+
+  @override
+  String get lookSlotHair => 'हेयरस्टाइल';
+
+  @override
+  String get lookSlotBeard => 'दाढ़ी';
+
+  @override
+  String get lookSlotMoustache => 'मूँछ';
+
+  @override
+  String get lookNone => 'कोई नहीं';
+
+  @override
+  String get lookEmptySlot => 'कुछ चुना नहीं गया';
+
+  @override
+  String lookRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get lookResetAll => 'सब रीसेट करें';
+
+  @override
+  String get lookClose => 'हो गया';
+
+  @override
+  String lookIncludedIn(String name) {
+    return '$name में पहले से शामिल है';
+  }
+
+  @override
+  String get lookNoStyles => 'अभी कोई स्टाइल उपलब्ध नहीं है।';
+
+  @override
+  String lookMoustacheReplaced(String beard, String moustache) {
+    return '$beard में पहले से मूँछ है, इसलिए $moustache हटा दी गई।';
+  }
+
+  @override
+  String lookBeardHasMoustache(String beard, String moustache) {
+    return '$beard में पहले से मूँछ है। $moustache जोड़ने के लिए उसे हटाएँ या सिर्फ़ ठोड़ी वाली दाढ़ी चुनें।';
+  }
+
+  @override
+  String get chipMoustaches => 'मूँछें';
+
+  @override
+  String get galleryTryTitle => 'इस फ़ोटो पर लुक आज़माएँ';
+
+  @override
+  String get galleryTryIntro =>
+      'अपनी गैलरी से फ़ोटो चुनें, फिर उस पर हेयरस्टाइल, दाढ़ी और मूँछ आज़माएँ। आपकी मूल फ़ोटो कभी नहीं बदलती।';
+
+  @override
+  String get galleryTryButton => 'हेयरस्टाइल और दाढ़ी आज़माएँ';
+
+  @override
+  String get galleryTryNote =>
+      'यह स्थिर फ़ोटो का प्रीव्यू है: New Looks आपकी फ़ोटो में चेहरा एक बार ढूँढता है और 3D स्टाइल उस पर फ़िट करता है। लाइव कैमरे की तरह यह हलचल का पीछा नहीं करता।';
+
+  @override
+  String get galleryTryCapturedNote =>
+      'New Looks से ली गई फ़ोटो आपके \"New Looks\" एल्बम में रहती हैं। उन्हें देखने के लिए फ़ोटो खोलें।';
+
+  @override
+  String get galleryTryUnavailable =>
+      'इस डिवाइस पर फ़ोटो पर लुक आज़माना अभी उपलब्ध नहीं है। आप फ़ोटो चुनकर देख सकते हैं और लाइव कैमरा इस्तेमाल कर सकते हैं।';
+
+  @override
+  String get galleryTryNoFace =>
+      'इस फ़ोटो में साफ़ चेहरा नहीं मिला। ऐसी फ़ोटो आज़माएँ जिसमें चेहरा सामने से और अच्छी रोशनी में हो।';
+
+  @override
+  String get galleryTryFailed =>
+      'यह फ़ोटो तैयार नहीं हो सकी। कोई दूसरी फ़ोटो आज़माएँ।';
+
+  @override
+  String get galleryTryFinding => 'चेहरा ढूँढा जा रहा है…';
+
+  @override
+  String get galleryTrySave => 'प्रीव्यू सहेजें';
+
+  @override
+  String get galleryTryChange => 'फ़ोटो बदलें';
+
+  @override
+  String get galleryTrySaved => 'प्रीव्यू आपकी फ़ोटो में सहेजा गया।';
+
+  @override
+  String get galleryTrySaveFailed => 'प्रीव्यू सहेजा नहीं जा सका।';
+
+  @override
+  String get galleryTryStillBadge => 'स्थिर फ़ोटो';
 }

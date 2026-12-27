@@ -9,6 +9,9 @@ import '../../../filters/application/filter_providers.dart';
 import '../data/custom_ar_bundled.dart';
 import '../data/custom_ar_catalog_cache.dart';
 import '../data/custom_ar_model_store.dart';
+import '../data/custom_ar_prefetcher.dart';
+import '../../../../core/connectivity/connectivity_controller.dart';
+import '../../../../core/providers/providers.dart';
 import '../domain/custom_ar_catalog.dart';
 
 /// Disk store of downloaded 3D models: `<app support dir>/custom_ar_models/`. Application *support* (not cache): the OS must not
@@ -64,3 +67,25 @@ final customArStoredProvider = FutureProvider.autoDispose<({int count, int bytes
     return (count: 0, bytes: 0);
   }
 });
+
+/// Background saving of downloadable models (see [CustomArPrefetcher]). Started by `AppSessionServices` once the app is online.
+final customArPrefetcherProvider = Provider<CustomArPrefetcher>((ref) {
+  return CustomArPrefetcher(
+    store: ref.watch(customArModelStoreProvider),
+    canRun: () {
+      final net = ref.read(connectivityControllerProvider);
+      return net.isOnline && net.isUnmetered && ref.read(authControllerProvider).isAuthenticated;
+    },
+    onStored: () => ref.invalidate(customArStoredProvider),
+  );
+});
+
+/// Runs one background save pass over the catalogue (a function, so a widget can call it with its own `ref`).
+final customArPrefetchStarterProvider = Provider<Future<void> Function()>((ref) => () async {
+      try {
+        final remote = await ref.read(customArRemoteProvider.future);
+        await ref.read(customArPrefetcherProvider).run(remote);
+      } on Object catch (e) {
+        AppLogger.error('Background save of 3D models could not start', e);
+      }
+    });

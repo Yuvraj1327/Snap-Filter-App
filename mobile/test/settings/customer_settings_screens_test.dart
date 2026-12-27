@@ -100,7 +100,14 @@ void main() {
   Future<void> openSettingsEntry(WidgetTester tester, String key) async {
     await tester.tap(find.byKey(const Key('nav-settings')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(Key(key)));
+    // The list is lazy: build the row first (the page grows when a section gets taller).
+    final list = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.byKey(Key(key)), 200, scrollable: list);
+    // A row built in the list's cache area is "found" but can still be below the visible part: scroll until it is really on screen.
+    for (var i = 0; i < 20 && tester.getRect(find.byKey(Key(key))).bottom > tester.getRect(list).bottom; i++) {
+      await tester.drag(list, const Offset(0, -150));
+      await tester.pumpAndSettle();
+    }
     await tester.tap(find.byKey(Key(key)));
     await tester.pumpAndSettle();
   }

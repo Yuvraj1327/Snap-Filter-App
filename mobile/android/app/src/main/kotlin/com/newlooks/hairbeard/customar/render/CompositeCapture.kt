@@ -71,4 +71,48 @@ internal object CompositeCapture {
             main.post { done(result) }
         }
     }
+
+    /**
+     * The saved preview of a still gallery photo: the (already upright, bounded) photo at [photoPath] with the 3D overlay on top, at
+     * the photo's own resolution. Nothing is mirrored (a gallery photo is shown as it is), and the overlay surface has the photo's
+     * aspect, so the two layers line up exactly. Must be called on the main thread; [done] is called on the main thread.
+     */
+    fun captureOverPhoto(overlay: TextureView?, photoPath: String, cacheDir: File, done: (Result) -> Unit) {
+        val photo = try {
+            android.graphics.BitmapFactory.decodeFile(photoPath)
+        } catch (_: Throwable) {
+            null
+        }
+        if (photo == null) {
+            done(Result(null, "no_photo"))
+            return
+        }
+        val overlayBitmap = try {
+            overlay?.takeIf { it.isAvailable && it.width > 0 && it.height > 0 }?.getBitmap(photo.width, photo.height)
+        } catch (_: Throwable) {
+            null
+        }
+        io.execute {
+            val result = try {
+                val out = Bitmap.createBitmap(photo.width, photo.height, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(out)
+                val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+                canvas.drawBitmap(photo, 0f, 0f, paint)
+                var drawn = false
+                if (overlayBitmap != null) {
+                    canvas.drawBitmap(overlayBitmap, 0f, 0f, paint)
+                    drawn = true
+                }
+                val file = File(cacheDir, "customar_still_look_${System.currentTimeMillis()}.jpg")
+                FileOutputStream(file).use { out.compress(Bitmap.CompressFormat.JPEG, 94, it) }
+                Result(file.absolutePath, null, out.width, out.height, drawn)
+            } catch (t: Throwable) {
+                Result(null, "capture_failed")
+            } finally {
+                overlayBitmap?.recycle()
+                photo.recycle()
+            }
+            main.post { done(result) }
+        }
+    }
 }
